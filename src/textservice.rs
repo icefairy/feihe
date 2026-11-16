@@ -1173,6 +1173,31 @@ impl FeiheTextService {
         }
     }
 
+    /// 中文态下按**字面数字**上屏的键：小键盘 0–9、小键盘小数点，以及主键盘 `0`。
+    ///
+    /// 这一条是给「版本号 / 金额 / IP」这类输入留的：中文态里数字键本来是选词的，
+    /// 但主键盘只认 `1`–`9`（见 `OnKeyDown` 的 `0x31..=0x39` 分支），`0` 和小键盘
+    /// 一直没人管。以前它们落在兜底分支「先提交、再把键还给应用」上，看起来没问题——
+    /// 可 `OnTestKeyDown` 在组合态 / 联想态对**所有键**返回 TRUE，经典宿主（记事本 /
+    /// EmEditor / Windows Terminal）认下之后，`OnKeyDown` 再回 FALSE 也补不回来
+    /// （同一个坑见 `handoff.md` 的「联想窗会吃掉一次回车」）。于是「0.8.7」在中文态
+    /// 里偶发少字符，还只在部分窗口出现——WinUI3 / Chromium 不调 `OnTestKeyDown`，
+    /// 那边反而是好的。
+    ///
+    /// 所以这几个键改成**由我们插字并吞掉键**：在哪个宿主里都一样，不依赖宿主行为。
+    /// 小数点固定给半角 `.`，不能走 `chinese_punct_for`（那会变成「。」）。
+    ///
+    /// 小键盘的 `* + - /` 不在这里：它们只在计算模式（`calc_char`）里有意义，
+    /// 其余时候照旧交给应用。
+    fn literal_digit(vk: u8) -> Option<char> {
+        match vk {
+            0x60..=0x69 => Some((b'0' + (vk - 0x60)) as char),
+            0x6E => Some('.'), // VK_DECIMAL
+            0x30 => Some('0'), // 主键盘 0，本来就不是选词键
+            _ => None,
+        }
+    }
+
     /// 分隔符能不能插在当前编码后面。
     ///
     /// 三种情况没有信息量，直接吞掉：编码为空、已经有分隔符结尾、快捷输入态。
@@ -3060,6 +3085,41 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
             }
         }
 
+        // ── 字面数字：小键盘 0–9、小键盘小数点、主键盘 0 ──────────
+        //
+        // 这几个键以前落在兜底分支（先提交、再返回 FALSE），但 `OnTestKeyDown` 在
+        // 组合态 / 联想态会把它们一起认下来，经典宿主于是把键吃掉——症状就是中文态
+        // 里打「0.8.7」偶发少字符。根因和修法见 `literal_digit` 的注释。
+        //
+        // 放在联想态之后：上面那条分支已经把联想窗收掉了，这里只管插字。
+        // 计算模式（`/c`）除外——算式里的数字归算式，判在 `calc_char` 那条路上。
+        // 组合态 / 分词态先按正常语义把已有的字上屏，数字**粘在同一个 EditOp 里**，
+        // 不能先 commit 再 insert：`pending_op` 只有一个槽位，后写的会把前一个冲掉。
+        if insert::chinese()
+            && !FeiheTextService::modifiers_down()
+            && !FeiheTextService::in_calc(&self.code.borrow())
+        {
+            if let Some(ch) = FeiheTextService::literal_digit(vk) {
+                let mut buf = [0u8; 4];
+                let text = ch.encode_utf8(&mut buf);
+                if !self.segments.borrow().is_empty() {
+                    // 和标点那条路一样：有段根本选不出字（多半在打英文）就按字母上屏，
+                    // 否则会拼出「面ap0」这种东西
+                    let has_letters = self.segments.borrow().iter().any(|s| s.word.is_empty());
+                    if has_letters {
+                        self.commit_raw_segments(text);
+                    } else {
+                        self.commit_segments(text);
+                    }
+                } else if self.is_composing() {
+                    self.commit_with(text);
+                } else {
+                    self.insert_direct(text);
+                }
+                return Ok(BOOL::from(true));
+            }
+        }
+
         if FeiheTextService::is_shift(vk) {
             return Ok(BOOL::from(false));
         }
@@ -4106,6 +4166,36 @@ mod tests {
         // 别的字母、空格、退格都不归算式
         for vk in [0x41u8, 0x5A, 0x20, 0x08, 0x0D] {
             assert_eq!(S::calc_char(vk, false), None, "vk=0x{vk:02x}");
+        }
+    }
+
+    /// 字面数字：小键盘 0–9 / 小键盘小数点 / 主键盘 0 要认，其余都是别人的键。
+    ///
+    /// 这条测试守的是「中文态打版本号」那条路：`1`–`9` 归选词、小键盘运算符归算式，
+    /// 谁都不能被 `literal_digit` 抢走，否则要么选不了词、要么算式里多出个数字。
+    #[test]
+    fn literal_digits_cover_numpad_and_zero() {
+        use FeiheTextService as S;
+        for d in 0..=9u8 {
+            assert_eq!(
+                S::literal_digit(0x60 + d),
+                Some((b'0' + d) as char),
+                "小键盘 {d}"
+            );
+        }
+        assert_eq!(S::literal_digit(0x6E), Some('.'), "VK_DECIMAL 给半角句点");
+        assert_eq!(S::literal_digit(0x30), Some('0'), "主键盘 0 不是选词键");
+        // 主键盘 1–9 是选词键，不能在这条路上重复认
+        for d in 1..=9u8 {
+            assert_eq!(S::literal_digit(0x30 + d), None, "vk=0x{:02x}", 0x30 + d);
+        }
+        // 小键盘运算符只归算式
+        for vk in [0x6Au8, 0x6B, 0x6D, 0x6F] {
+            assert_eq!(S::literal_digit(vk), None, "vk=0x{vk:02x}");
+        }
+        // 字母 / 空格 / 回车 / 退格不掺和
+        for vk in [0x41u8, 0x20, 0x0D, 0x08] {
+            assert_eq!(S::literal_digit(vk), None, "vk=0x{vk:02x}");
         }
     }
 
