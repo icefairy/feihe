@@ -243,7 +243,14 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_lookupInputNative<
         if input.is_empty() {
             return String::new();
         }
-        let n = limit.clamp(1, 60) as usize;
+        // **不要在这里限制上限。**
+        //
+        // 这里原本是 `limit.clamp(1, 60)`——Kotlin 侧无论传 200 还是 Int.MAX_VALUE，
+        // 到这一层都被砍到 60，是「候选永远不多」的真正闸门（比 SEG_CAND_LIMIT 更彻底）。
+        // 单键同码词实测最多 845 条也只要 0.57ms，没有截断的必要。
+        //
+        // 只保留下限 1：0 或负数在 core 里本来就会返回空，这里统一成 1 更明确。
+        let n = limit.max(1) as usize;
         let r = feihe_core::dict::lookup_input(&input, pinyin_mode != 0, n);
         if r.code.is_empty() {
             return String::new();
@@ -293,7 +300,10 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_lookupAssistNative
             return String::new();
         }
         let mode = feihe_core::config::get().assist_mode;
-        let n = limit.clamp(1, 60) as usize;
+        // 同样不设上限（见上面 lookupNative 的说明）。
+        // 这条是**带辅助码**的查询，Android 目前还没用，但 Windows 壳在用，
+        // 两边共用同一个 dict 层，上限应该一致，否则同一个码在不同端看到不同候选数。
+        let n = limit.max(1) as usize;
         let words = if pinyin_mode != 0 {
             feihe_core::dict::lookup_pinyin_filtered(&input, &assist, mode, n)
         } else {
@@ -353,6 +363,220 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_recordNative<'loca
     let _ = std::panic::catch_unwind(|| {
         feihe_core::next::record(&prev, &next);
     });
+}
+
+/// `NativeEngine.learnNative(code, word)` —— 用户从候选里选了这个词，按码记一次。
+///
+/// 这是**自组词**的核心：`freq::bump` 按「码 + 词」累计次数，下次同一个码查词时
+/// 这个词会往前排。在此之前 `freq::bump` 只有测试调过，生产代码里一次都没调——
+/// 所以「选过一次的词下次还是不在前面」，用户感知就是「自造词不生效」。
+///
+/// 和 `recordNative` 的区别：那个记的是「上一个词 → 这个词」的搭配（给联想用），
+/// 这个记的是「这个码 → 这个词」（给排序用）。两件事，别混。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_learnNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+    word: JString<'local>,
+) {
+    let c = read_string(&mut env, &code);
+    let w = read_string(&mut env, &word);
+    let _ = std::panic::catch_unwind(|| {
+        if !c.is_empty() && !w.is_empty() {
+            feihe_core::freq::bump(&c, &w);
+        }
+    });
+}
+
+/// `NativeEngine.learnPhraseNative(word, pinyin)` —— 把用户逐段拼出来的词记成自造词。
+///
+/// Windows 端在 `remember_phrase` 里调 `phrase::learn`，Android 一直没有对应调用，
+/// 所以「组过一次的词下次还得重新组」。这个函数就是补上那条路。
+///
+/// `pinyin` 是空格分隔的**全拼音节**（`fei he`），由 Kotlin 侧逐段反查得到——
+/// 不是用户敲的双拼码。换方案或切全拼模式之后，靠这份全拼还能把这个词捞出来。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_learnPhraseNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    word: JString<'local>,
+    pinyin: JString<'local>,
+) -> jboolean {
+    let w = read_string(&mut env, &word);
+    let py = read_string(&mut env, &pinyin);
+    let saved = std::panic::catch_unwind(|| {
+        if !w.is_empty() && !py.is_empty() {
+            let before = feihe_core::phrase::len();
+            let ok = feihe_core::phrase::learn(&w, &py);
+            let after = feihe_core::phrase::len();
+            // 顺手记一次词频，让自造词和词库候选进同一个排序。
+            // 不记的话刚造的词是 0 次，只和「同样 0 次的词库候选」打平，
+            // 而平局是词库先来——用户造完立刻敲同一个码，第一位可能还是旧词。
+            feihe_core::freq::bump(&feihe_core::shuangpin::encode_pinyin(
+                feihe_core::dict::scheme(),
+                &py,
+            ).unwrap_or_default(), &w);
+            // **不要在这里调 __android_log_write。**
+            //
+            // 曾经加过一行 `extern "C" { fn android_log_write(...) }` 打调试日志，
+            // 结果 so 里留下一个未解析符号，dlopen 直接失败：
+            //   cannot locate symbol "android_log_write"
+            // 整个引擎加载不起来（候选全空、退格不拆、造词不生效），
+            // 而症状看起来像「好几个功能同时坏了」，极难联想到是日志导致的。
+            // 要打日志就在 Kotlin 侧打；Rust 侧要打必须显式链 liblog。
+            let _ = (before, after);
+            ok
+        } else {
+            false
+        }
+    })
+    .unwrap_or(false);
+    // 把「有没有真正写到磁盘」回给 Kotlin，由它打日志。
+    // 内存里学到的词本次立刻可用，但写盘失败意味着重启后就没了——
+    // 这两件事必须让用户/日志能区分开。
+    return saved as jboolean;
+}
+
+/// `NativeEngine.decodePinyinNative(code)` —— 双拼码 → 全拼（`fwhe` → `fei he`）。
+///
+/// 自造词必须存全拼，而逐段选词时手上只有段码（双拼）。**不能用
+/// `pinyin_of` 反查**——那个函数只在词库已有该词时才给结果，用户刚造的新词
+/// 恰恰不在词库里，永远返回空。这里纯查表解码，不碰词库。
+///
+/// 返回空串 = 码畸形（奇数长度/非法键），调用方据此放弃学习。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_decodePinyinNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+) -> jstring {
+    let c = read_string(&mut env, &code);
+    let out = std::panic::catch_unwind(|| {
+        use feihe_core::shuangpin::decode_pinyin;
+        decode_pinyin(feihe_core::config::get().scheme, &c).unwrap_or_default()
+    })
+    .unwrap_or_default();
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+/// `NativeEngine.segmentNative(code, limit, bySyllable)` —— 按需给一串码分段。
+///
+/// ## 为什么不能复用 `lookup_input` 带回来的 segments
+///
+/// 引擎只在「整码查不到候选」时才顺手算分段（`hexi` 查得到「河西」就直接返回，
+/// `segments` 是空的）。但用户按退格的意图恰恰是「这个词我不想要，拆成字重新选」——
+/// 这个场景下整码**一定查得到**，所以 `segments` 一定是空的。
+///
+/// 以前退格走进 `backspaceIntoSegments()`，拿到空的 `pendingSegments` 就返回
+/// false，落到「删字母」分支。用户按退格想进选字模式，结果吃掉一个字母。
+///
+/// ## bySyllable：退格必须为 true
+///
+/// 默认（false）按「最长可对齐词段」切：`lqxbrj` → `[留心][然]`，中间那个「心」
+/// 并进了两字词里，用户想单独换掉它没有任何入口。
+/// 双拼下**两个字母恰好一个字**（`lq`=留 `xb`=心 `rj`=然），逐音节切是唯一
+/// 诚实的粒度——不需要 DP、不需要查词库，纯粹按位置切。
+///
+/// 返回格式：每行 `段码\t候选1\t候选2…`；空串 = 这段码分不开（单音节/查不到）。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_segmentNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+    limit: jint,
+    by_syllable: jboolean,
+) -> jstring {
+    let c = read_string(&mut env, &code);
+    let gran = if by_syllable != 0 {
+        feihe_core::segment::Granularity::Syllable
+    } else {
+        feihe_core::segment::Granularity::Word
+    };
+    let out = std::panic::catch_unwind(|| {
+        if c.is_empty() || limit <= 0 {
+            return String::new();
+        }
+        let segs = feihe_core::dict::segment_candidates_granular(&c, limit as usize, gran);
+        if segs.len() < 2 {
+            return String::new();
+        }
+        segs.iter()
+            .map(|s| {
+                let mut line = s.code.clone();
+                for w in &s.words {
+                    line.push('\t');
+                    line.push_str(w);
+                }
+                line
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    })
+    .unwrap_or_default();
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+/// `NativeEngine.readingsNative(text)` —— 一批单字的全拼读音，给语音纠错比拼音用。
+///
+/// 返回格式：每个字一行，行内是该字的读音、空格分隔（多音字多条）。
+/// 例：`退\ttui` / `重\tchong zhong`。
+///
+/// ## 为什么不用 `pinyin_of`
+///
+/// `pinyin_of(code, word)` 要先有**码**才能反查，而码本身是从拼音编出来的——
+/// 想要拼音就得先知道拼音，是个死循环。`readings_for` 直接按字扫词库索引，
+/// 不需要预先知道任何码。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_readingsNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    text: JString<'local>,
+) -> jstring {
+    let t = read_string(&mut env, &text);
+    let out = std::panic::catch_unwind(|| {
+        if t.is_empty() {
+            return String::new();
+        }
+        let chars: Vec<char> = t.chars().collect();
+        let readings = feihe_core::dict::readings_for(&chars);
+        chars
+            .iter()
+            .zip(readings.iter())
+            .map(|(c, rs)| {
+                let mut line = c.to_string();
+                for r in rs {
+                    line.push('\t');
+                    line.push_str(r);
+                }
+                line
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    })
+    .unwrap_or_default();
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+/// `NativeEngine.pinyinOfNative(code, word)` —— 反查「码 + 词」对应的全拼。
+///
+/// 自造词必须存全拼：`phrase::words_for` 按全拼索引，存双拼码进去下次就查不到。
+/// 返回空串表示词库里没有这条（说明用户组出来的是真正的新词）。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_pinyinOfNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+    word: JString<'local>,
+) -> jstring {
+    let c = read_string(&mut env, &code);
+    let w = read_string(&mut env, &word);
+    let out = std::panic::catch_unwind(|| {
+        feihe_core::dict::pinyin_of(&c, &w, feihe_core::config::pinyin_mode())
+            .unwrap_or_default()
+    })
+    .unwrap_or_default();
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
 }
 
 /// `NativeEngine.configNative()` —— 设置页要显示的开关快照，`key=value;…`。

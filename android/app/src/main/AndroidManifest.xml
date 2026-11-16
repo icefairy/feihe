@@ -13,6 +13,28 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!--
+      下载语音模型要用网络。
+
+      **这个权限以前整个应用都没有**——输入法此前完全离线，不需要。加下载功能
+      就必须补上，否则 HttpURLConnection 抛的是
+      `Permission denied (missing INTERNET permission?)`，看着像服务器拒绝，
+      其实是本地权限没声明。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      前台服务：81 MB 下载期间要在通知栏常驻进度，否则用户切走应用就被系统掐掉。
+
+      FOREGROUND_SERVICE 是 Android 9+ 的通用权限；Android 14 起还需要按类型
+      声明（FOREGROUND_SERVICE_DATA_SYNC）。两个都写，低版本忽略不认识的。
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- 完成时提示一声。Android 13+ 不声明的话通知会被静默丢弃。 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
       短信验证码：**默认不读**。设置页里「从短信读取验证码」默认关，打开时才申请
       这个权限，而且只在「当前输入框像验证码框」时读最近 10 分钟的短信，取到 4-8 位
       数字就把正文丢掉（见 clip/SmsOtp.kt 的三道闸）。
@@ -46,20 +68,53 @@
         </service>
 
         <!--
-          设置页。三个入口都指向它：键盘状态条上的齿轮、系统设置里的「设置」、桌面图标。
-          桌面图标（MAIN/LAUNCHER）是刻意加的——输入法装完不会自动出现在桌面上，
-          用户想找设置时第一反应是翻应用列表。
+          语音模型下载。
+
+          必须是 foregroundService：81 MB 在国内网下要一分钟上下，普通后台线程
+          会在用户切走应用时被系统掐掉（国产 ROM 尤其如此）。前台服务顺带让
+          通知栏能显示进度——这正是用户提的第二个要求。
+
+          foregroundServiceType 用 dataSync：Android 14 起声明类型是硬性要求，
+          不给会直接抛 MissingForegroundServiceTypeException。用 dataSync 而不是
+          dataTransfer 是因为前者 minSdk 24 就能用（dataTransfer 是 34 才加的）。
+        -->
+        <service
+            android:name=".voice.ModelDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!--
+          引导页。**桌面图标的落点**。
+          
+          为什么不是设置页：输入法装完是「不可用」状态，用户第一时间需要的是
+          「怎么才能开始打字」，而不是候选个数、双拼方案这些细节。别的输入法
+          （豆包/搜狗/讯飞）都有一页两步引导，我们以前没有，用户只能靠猜。
+          
+          引导页自己判断状态：两步都完成时只显示「完成」按钮，不会挡住设置入口。
         -->
         <activity
-            android:name=".SettingsActivity"
+            android:name=".SetupActivity"
             android:exported="true"
-            android:label="@string/settings_title"
+            android:label="@string/app_name"
             android:theme="@style/Theme.Feihe">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+          设置页。三个入口：键盘状态条上的齿轮、系统设置里的「设置」（走 service 的
+          android:settingsActivity）、以及引导页底部的「进入设置」。
+          
+          **不加 MAIN/LAUNCHER**：桌面图标必须唯一，两个 LAUNCHER Activity 会让
+          应用列表里出现两个「飞鹤输入法」图标，用户点哪个都不对。
+        -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/settings_title"
+            android:theme="@style/Theme.Feihe" />
     </application>
 
 </manifest>

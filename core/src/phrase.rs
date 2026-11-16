@@ -124,8 +124,20 @@ impl Table {
         let arr = self.index(which);
         let start = arr.partition_point(|(c, _)| c.as_ref() < code);
         let mut hits: Vec<(u32, u32)> = Vec::new(); // (次数, entries 下标)
+        // **码长上限：最多比输入多一个字。**
+        //
+        // 前缀匹配本身没有远近概念，`lqx`（1.5 音节）会把「刘欣然」（6 键）也带出来，
+        // 那是三个字——用户还没打完一个字就看到三字词，候选条会被长词淹掉。
+        //
+        // 尺度沿用 dict 侧的 `reach_cap`：双拼 +2 键 = +1 个字；全拼 +4 字母 = +1 个字。
+        // 两处必须一致，否则同一个词在「词库候选」和「自造词候选」里出现的时机不同，
+        // 用户会看到「打一半有词库的词、却没有自己造的」这种莫名其妙的不一致。
+        let cap = code.len() + if which == Idx::Flat { 4 } else { 2 };
         for (c, i) in &arr[start..] {
-            if c.as_ref() != code {
+            let hit = c.as_ref().starts_with(code) && c.as_ref().len() <= cap;
+            if !hit {
+                // 索引按码升序，`partition_point` 保证 arr[start] >= code，
+                // 所以第一个不匹配就是已经越过整个前缀段。
                 break;
             }
             hits.push((self.entries[*i as usize].n, *i));
@@ -200,14 +212,62 @@ fn load_from_disk() -> Vec<Entry> {
     parse(&std::fs::read_to_string(file()).unwrap_or_default())
 }
 
+/// 惰性加载：第一次用到才读文件。
+///
+/// ## 为什么每次都要比一次 mtime（不是「只读一次」）
+///
+/// 自造词是**多个进程共享**的用户数据：输入法进程、设置页进程、Windows 端、
+/// 甚至用户手改文件，随时可能写进同一个 `phrases.txt`。
+///
+/// 只在进程启动时读一次的直接后果（用户报过）：
+/// **在 A 软件里造的词，切到 B 软件后打同一个码还是不出来**——因为 B 那边的
+/// 进程内存里是旧表，而且它根本不知道磁盘变了。
+///
+/// 代价：每次读取多一次 `stat`（微秒级，几十万条词库的查询本身要几百微秒）。
+/// 收益：跨进程/跨窗口的写入立刻可见，不需要重启输入法。
+///
+/// 只在 mtime 真的变了才整读整解析，所以稳态下就是一个 stat。
 fn ensure_loaded() {
-    if TABLE.read().map(|g| g.is_none()).unwrap_or(false) {
+    if TABLE.read().map(|g| g.is_none()).unwrap_or(true) {
         let t = Table::build(load_from_disk());
         if let Ok(mut g) = TABLE.write() {
             if g.is_none() {
                 *g = Some(t);
             }
         }
+    }
+    refresh_if_changed();
+}
+
+/// 磁盘比内存新就整份重读。**不合并**：用户改掉一行，这里就该跟着变。
+///
+/// ## 只在「文件存在且更新了」时才动内存表
+///
+/// 文件不存在时**故意什么都不做**。看起来「删文件 = 清空」很合理，但这条在
+/// 读路径上做会误杀：`learn()` 写完内存还没落盘的那一瞬间、或者写盘失败
+/// （目录只读），文件就是不存在，此时清空等于把用户刚造的词当场扔掉。
+///
+/// 真正的「删文件即清空」走 [`refresh`]（显式调用，导入备份/切窗口时用），
+/// 那里没有这个竞态。读路径只负责「别人的新数据我能看见」这一件事。
+fn refresh_if_changed() {
+    let path = file();
+    let Some(m) = std::fs::metadata(&path).ok().and_then(|x| x.modified().ok()) else {
+        // 文件还没生成（或已被删）。保留内存表，见上面的理由。
+        return;
+    };
+    {
+        let mut g = match LAST_MTIME.lock() {
+            Ok(g) => g,
+            Err(e) => e.into_inner(),
+        };
+        if *g == Some(m) {
+            return;
+        }
+        *g = Some(m);
+    }
+    let disk = load_from_disk();
+    if let Ok(mut g) = TABLE.write() {
+        *g = Some(Table::build(disk));
     }
 }
 
@@ -252,12 +312,17 @@ pub fn words_for(code: &str, pinyin: bool) -> Vec<String> {
 ///
 /// 写盘策略和 `pin` 一样：**先读盘、再改、再写盘**。自造词是低频事件（一个人
 /// 一天也不会造几个），每次整读整写完全不是问题，换来的是多进程之间不互相覆盖。
-pub fn learn(word: &str, pinyin: &str) {
+/// 记一个自造词。
+///
+/// @return 是否**成功落盘**。内存表总是会更新（本次输入立即可用），
+/// 但磁盘写失败意味着重启后这个词就没了——调用方必须能看到这个区别，
+/// 否则用户遇到的是「今天造的词明天不见了」而且毫无线索。
+pub fn learn(word: &str, pinyin: &str) -> bool {
     if word.is_empty() || word.is_ascii() || pinyin.is_empty() {
-        return;
+        return false;
     }
     if shuangpin::encode_pinyin(Scheme::Xiaohe, pinyin).is_none() {
-        return;
+        return false;
     }
     // 整个「合并磁盘 → 累加 → 前插」都在写锁内完成。
     //
@@ -302,7 +367,7 @@ pub fn learn(word: &str, pinyin: &str) {
         let entries = std::mem::take(&mut t.entries);
         *t = Table::build(entries);
     });
-    write_now();
+    write_now()
 }
 
 /// 学到的词条数（设置窗显示用）
@@ -322,10 +387,14 @@ pub fn clear() -> usize {
 }
 
 /// 把内存表整份写盘（原子改名），顺序就是「新学的在前」。
-fn write_now() {
+/// 把内存表整份写盘。
+///
+/// @return 是否写成功。失败**不重试**（自造词是低频事件，下一次 learn 会整份重写），
+/// 但必须把失败告诉调用方——静默吞掉的话，用户看到的是「词造了，过两天又没了」。
+fn write_now() -> bool {
     // 测试进程绝不写盘（和 config::save 同样的理由）
     if cfg!(test) {
-        return;
+        return true;
     }
     let text = with_table(|t| {
         let mut s = String::with_capacity(t.entries.len() * 24 + 64);
@@ -342,15 +411,18 @@ fn write_now() {
     });
 
     // 走统一的原子写（临时名带进程 id，见 `config::write_atomic`）。
-    // 写失败不重试：自造词是低频事件，下一次 learn 会整份重写。
     let path = file();
-    let _ = crate::config::write_atomic(&path, &text);
+    let ok = match crate::config::write_atomic(&path, &text) {
+        Ok(()) => true,
+        Err(_) => false,
+    };
     // 记下自己刚写的 mtime，免得紧接着的 refresh() 白读一遍
     if let Some(m) = std::fs::metadata(&path).ok().and_then(|x| x.modified().ok()) {
         if let Ok(mut g) = LAST_MTIME.lock() {
             *g = Some(m);
         }
     }
+    ok
 }
 
 /// 别的进程记过新词之后把内容拉进来。**在 `Activate` 里调**（切窗口、切输入法时）。
@@ -504,9 +576,37 @@ mod tests {
         assert_eq!(t.words_with_code(Idx::Flat, "limingyuan").len(), 1);
         // 微软双拼：li=l+i、ming=m+`;`、yuan=y+r
         assert_eq!(t.words_with_code(Idx::Ms, "lim;yr").len(), 1);
-        // 别的码不能命中（整码匹配，不做前缀）
-        assert!(t.words_with_code(Idx::Xiaohe, "limk").is_empty());
+        // 比词码更长的输入不该命中
         assert!(t.words_with_code(Idx::Xiaohe, "limkyrr").is_empty());
+    }
+
+    /// **打到一半也要能查到自造词**（前缀匹配）。
+    ///
+    /// 用户报：造了「刘欣然」（lqxbrj），打到 `lqxbr` 差一个字母时候选条里
+    /// 没有它，必须打满 6 个字母才出。原因是 `words_with_code` 原来精确匹配
+    /// `c == code`，自造词永远只认整码。
+    ///
+    /// 「李明远」6 键，所以 5 键 / 4 键都该命中（cap = 输入 + 2 键 = 多一个字）。
+    #[test]
+    fn partial_code_finds_learned_phrase() {
+        let t = Table::build(vec![ent("李明远", "li ming yuan")]);
+        assert_eq!(t.words_with_code(Idx::Xiaohe, "limkyr").len(), 1, "整码");
+        assert_eq!(t.words_with_code(Idx::Xiaohe, "limky").len(), 1, "差一字母");
+        assert_eq!(t.words_with_code(Idx::Xiaohe, "limk").len(), 1, "差一音节");
+    }
+
+    /// 前缀匹配必须受「最多多一个字」的码长上限约束。
+    ///
+    /// 「李明远」6 键 = 3 个字。打 `li`（1 个字）或 `lim`（1.5 个字）时
+    /// 不该冒出三字词——候选条会被长词淹掉，而且和 dict 侧的 `reach_cap`
+    /// 不一致（同一个词在词库候选和自造词候选里出现的时机不同）。
+    #[test]
+    fn partial_code_respects_reach_cap() {
+        let t = Table::build(vec![ent("李明远", "li ming yuan")]);
+        // cap = len + 2，所以 4 键及以上能命中 6 键词，3 键以下不能
+        assert!(t.words_with_code(Idx::Xiaohe, "limk").len() == 1, "4 键 -> cap 6，应命中");
+        assert!(t.words_with_code(Idx::Xiaohe, "lim").is_empty(), "3 键 -> cap 5，不该命中 6 键词");
+        assert!(t.words_with_code(Idx::Xiaohe, "li").is_empty(), "2 键 -> cap 4，不该命中 6 键词");
     }
 
     /// 学一个词之后必须立刻查得到（写盘在测试里被跳过，内存表要先生效）。

@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.feihe.ime.Palette
+import com.feihe.ime.UiPrefs
 
 /**
  * 把 [KeyboardPages] 的行数据画成一棵 View 树。
@@ -21,7 +22,29 @@ import com.feihe.ime.Palette
 object KeyboardView {
 
     private const val KEY_HEIGHT_DP = 46f
-    private const val GAP_DP = 5f
+    private const val GAP_DP = 3f
+
+/**
+ * 空格键按住多久进语音（毫秒）。
+ *
+ * ## 为什么从 220ms 提到 400ms
+ *
+ * 220ms 太短了：普通人点一下键的接触时长是 150~250ms（按下到抬起），
+ * 落在 220ms 两侧，**同一个手势有时当空格、有时当语音**。用户体感就是
+ * 「空格单击完全失效了」——其实是按钮把每一次稍慢的点击都吃成了长按。
+ *
+ * 400ms 是明确的分界：正常点击达不到，想说一句话也无需干等。
+ * 系统长按判定 500ms 太迟钝，所以不用系统的。
+ */
+private const val VOICE_HOLD_MS = 400L
+
+/**
+ * 手指移动超过这个距离（dp）就取消语音判定。
+ *
+ * 打字时手指常带一点滑动，尤其空格这种大键。不判移动的话「手一歪」
+ * 也会进语音，而用户本意是打空格。
+ */
+private const val VOICE_CANCEL_SLOP_DP = 24f
 
     /**
      * 上档键的 tag。
@@ -43,13 +66,16 @@ object KeyboardView {
         shift: ShiftState = ShiftState.OFF,
         rowHeightDp: Float = KEY_HEIGHT_DP,
         onLongKey: (Key) -> Unit = {},
+        onVoiceUp: () -> Unit = {},
         onKey: (Key) -> Unit,
     ): View {
         val p = Palette.of(ctx)
         val root = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(p.keyboardBg)
-            setPadding(dp(ctx, 3f), dp(ctx, 6f), dp(ctx, 3f), dp(ctx, 6f))
+            // 左右只留 2dp：原先 3dp 在 1080p 上是 9px，看着明显的白边，
+            // 而字母键本身已经被 margin 收缩过了，两侧不需要再额外让位。
+            setPadding(dp(ctx, 2f), dp(ctx, 4f), dp(ctx, 2f), dp(ctx, 4f))
         }
 
         for (row in rows) {
@@ -66,7 +92,10 @@ object KeyboardView {
             ).apply { bottomMargin = dp(ctx, GAP_DP) }
 
             for (key in row) {
-                rowView.addView(makeKey(ctx, key, shift, onLongKey, onKey), keyParams(ctx, key))
+                rowView.addView(
+                    makeKey(ctx, key, shift, onLongKey, onVoiceUp, onKey),
+                    keyParams(ctx, key),
+                )
             }
             root.addView(rowView, lp)
         }
@@ -127,17 +156,37 @@ object KeyboardView {
         key: Key,
         shift: ShiftState,
         onLongKey: (Key) -> Unit,
+        onVoiceUp: () -> Unit,
         onKey: (Key) -> Unit,
     ): View {
         val p = Palette.of(ctx)
         val lit = key.kind == KeyKind.SHIFT && shift != ShiftState.OFF
+        // 空格键长按说话的状态。每建一个键就重置：键盘页切换后旧的判定必须作废，
+        // 否则「上一页按到一半的长按」会误触发新页面上的语音。
+        var voiceHoldTriggered = false
+        // 长按判定是否还有效（手指没滑开）。滑开就置 false 并撤销定时器。
+        var held = false
+        val voiceHoldRunnable = Runnable {
+            voiceHoldTriggered = true
+            onLongKey(key)
+        }
         val view = TextView(ctx).apply {
-            text = if (key.kind == KeyKind.SHIFT) shiftLabel(shift) else key.label
+            text = when {
+                key.kind == KeyKind.SHIFT -> shiftLabel(shift)
+                // 空格键带一个麦克风小字，提示「按住可以说话」。
+                // 用 ⌾ 而不是 🎤：emoji 在 16sp 下会被系统画成彩色方块，
+                // 压过空格键本身；这个符号是单色字形，跟着 fnText 颜色走。
+                key.kind == KeyKind.SPACE -> "⌾ 空格"
+                else -> key.label
+            }
             gravity = Gravity.CENTER
-            // 数字/符号页的键比字母页宽得多，字符也跟着放大一点，不然看着像空的
+            // 数字/符号页的键比字母页宽得多，字符也跟着放大一点，不然看着像空的。
+            // **调试大键盘的字号必须同比放大**：键高放大 2.6 倍而字不变，
+            // 看起来像一排空盒子，反而更难确认「我点的是哪个键」。
+            val sizeScale = UiPrefs.keyScale(ctx)
             setTextSize(
                 TypedValue.COMPLEX_UNIT_SP,
-                if (key.kind == KeyKind.CHAR || key.kind == KeyKind.TEXT) 20f else 16f,
+                keyTextSizeSp(key) * sizeScale,
             )
             // 点亮的 ⇧ 用反色（底色是强调色），其余按「可打的字 / 功能键」分两档
             setTextColor(
@@ -150,7 +199,12 @@ object KeyboardView {
             background = keyBackground(ctx, key, shift)
             isClickable = true
             contentDescription = accessibilityLabel(key, shift)
-            setOnClickListener { onKey(key) }
+            // 空格键的点击由下面的 OnTouch 自己触发（见那里注释），
+            // 这里不能再挂 OnClickListener，否则一旦某条路径同时走了两边
+            // 就会打出两个空格。
+            if (key.kind != KeyKind.SPACE) {
+                setOnClickListener { onKey(key) }
+            }
         }
         if (key.kind == KeyKind.SHIFT) view.tag = SHIFT_TAG
         // 中/英键要能在切模式时就地改字（中 ⇄ 英），所以打上标记。
@@ -172,13 +226,85 @@ object KeyboardView {
             }
         }
 
-        // 上档长按 = 锁定/解锁。**不用双击**：和「连按两下打两个大写」抢时间窗口，
-        // 阈值松了误触、紧了按不出来；长按是这套键盘已有的手势（⌫ 长按连续删）。
-        if (key.kind == KeyKind.SHIFT) {
-            view.setOnLongClickListener {
-                onLongKey(key)
-                true
+        // 空格键：**普通点击 + 长按说话**，两套手势共存。
+        //
+        // ## 为什么必须自己接管触摸并自己触发点击
+        //
+        // 试过「OnTouch 返回 false 放行给 OnClickListener」，在真机上是坏的：
+        // DOWN 返回 false 后，View 不认为自己开始了一次手势，后续 UP 也就
+        // 不再回传给这个 OnTouchListener——但 `isPressed` 已经在 DOWN 里被设成
+        // true，于是用户看到键亮了（「页面上有反应」），可点击永远不触发
+        // （「没法输入空格」）。
+        //
+        // 结论：接管就完整接管，UP 时自己调 onKey(key)，一次都别指望系统。
+        if (key.kind == KeyKind.SPACE) {
+            val slop = VOICE_CANCEL_SLOP_DP * ctx.resources.displayMetrics.density
+            var downX = 0f
+            var downY = 0f
+            var moved = false
+            view.setOnTouchListener { v, ev ->
+                when (ev.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        v.isPressed = true
+                        voiceHoldTriggered = false
+                        held = true
+                        moved = false
+                        downX = ev.x
+                        downY = ev.y
+                        v.postDelayed(voiceHoldRunnable, VOICE_HOLD_MS)
+                        // 消费 DOWN：既然要自己判 UP，就必须全程接管，
+                        // 否则拿不到后续事件。
+                        true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        // 手指滑出键帽范围就取消（既有长按，也有这次点击）：
+                        // 键盘上滑出去一般是想改主意，不该还把空格打上去。
+                        if (!moved && (Math.abs(ev.x - downX) > slop ||
+                                Math.abs(ev.y - downY) > slop)
+                        ) {
+                            moved = true
+                            held = false
+                            v.isPressed = false
+                            v.removeCallbacks(voiceHoldRunnable)
+                        }
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        v.isPressed = false
+                        v.removeCallbacks(voiceHoldRunnable)
+                        held = false
+                        if (voiceHoldTriggered) {
+                            // 长按走了语音：松手 = 说完了，不再补一个空格
+                            voiceHoldTriggered = false
+                            onVoiceUp()
+                        } else if (!moved) {
+                            // 普通点击：自己上屏空格
+                            onKey(key)
+                        }
+                        true
+                    }
+                    MotionEvent.ACTION_CANCEL -> {
+                        v.isPressed = false
+                        v.removeCallbacks(voiceHoldRunnable)
+                        held = false
+                        // 被系统取消（来电、窗口失焦）：如果在录音就收尾，
+                        // 但不打空格——用户的手指动作并不是「点了一下」。
+                        if (voiceHoldTriggered) {
+                            voiceHoldTriggered = false
+                            onVoiceUp()
+                        }
+                        true
+                    }
+                    else -> false
+                }
             }
+        }
+
+        // 上档双击 = 锁定/解锁（单击仍是一次性）。判时间戳的状态在 FeiheIme 里，
+        // 这里只把「这一次点击的时间」传出去，保持 KeyboardView 无状态。
+        if (key.kind == KeyKind.SHIFT) {
+            view.setOnClickListener { onKey(key) }
+            return view
         }
         // 有上滑字符的键要包一层：键帽右上角画小字，并接管触摸判方向。
         // 长按类（⌫/⇧）没有上滑，两套手势不会撞。
@@ -276,7 +402,18 @@ object KeyboardView {
                     keyView.isPressed = false
                     preview(false)
                     if (swiped) {
-                        key.swipe?.let { onKey(Key(it, KeyKind.TEXT, it)) }
+                        // 上滑字符的 kind **跟随原键**，不能一律当 TEXT。
+                        //
+                        // TEXT 是「直接上屏、不碰候选」，而 PUNCT 是「先把候选上屏
+                        // 再粘标点」。底排的 `，` 键上滑出 `。` 时如果按 TEXT 处理，
+                        // 用户打着拼音上滑句号，会得到「lmhdilvi。」这种拼音标点混串
+                        // ——PUNCT 分支里的 commitPending 那一步被跳过了。
+                        //
+                        // 字母键的上滑仍然走 TEXT：那些是 `1` `！` `，` 这类独立符号，
+                        // 语义上确实不该触发候选上屏（打 `q` 上滑出 `1` 时把半截拼音
+                        // 顶上去反而更怪）。只有 PUNCT 键需要保序语义。
+                        val kind = if (key.kind == KeyKind.PUNCT) KeyKind.PUNCT else KeyKind.TEXT
+                        key.swipe?.let { onKey(Key(it, kind, it)) }
                     } else {
                         v.performClick()
                     }
@@ -298,10 +435,11 @@ object KeyboardView {
         ctx: Context,
         key: Key,
         shift: ShiftState = ShiftState.OFF,
-    ): GradientDrawable {
+    ): android.graphics.drawable.Drawable {
         val p = Palette.of(ctx)
         val radius = dp(ctx, 6f).toFloat()
-        return GradientDrawable().apply {
+
+        fun base(): GradientDrawable = GradientDrawable().apply {
             cornerRadius = radius
             setColor(
                 when {
@@ -320,10 +458,40 @@ object KeyboardView {
             // 底部一条深色描边当"键帽影子"，纯色方块看着不像能按的东西
             setStroke(dp(ctx, 1f), p.stroke)
         }
+
+        // 按下态：整键压暗一档。以前只有一个静态 GradientDrawable，手指按下去
+        // 屏幕毫无变化，用起来像「没点着」，尤其在打长句时很没底。
+        // 用 StateListDrawable 而不是在 OntouchListener 里改背景，是因为键的
+        // 背景还有 ⇧ 点亮等状态，手势回调里改会把那些状态冲掉。
+        val pressed = GradientDrawable().apply {
+            cornerRadius = radius
+            setColor(blend(p.keyBg, 0xFF000000.toInt(), 0.18f))
+            setStroke(dp(ctx, 1f), p.stroke)
+        }
+        return android.graphics.drawable.StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), pressed)
+            addState(intArrayOf(), base())
+        }
+    }
+
+    /**
+     * 把 [color] 向 [toward] 混 [ratio]，用来生成按下态颜色。
+     *
+     * 手写而不是用 `ColorUtils`：那要引入 androidx.core，为一个小函数把整个
+     * core 拖进来不值。ARGB 四个通道分别插值即可。
+     */
+    private fun blend(color: Int, toward: Int, ratio: Float): Int {
+        val r = ratio.coerceIn(0f, 1f)
+        fun ch(shift: Int): Int {
+            val a = (color shr shift) and 0xFF
+            val b = (toward shr shift) and 0xFF
+            return (a + (b - a) * r).toInt().coerceIn(0, 255) shl shift
+        }
+        return ch(24) or ch(16) or ch(8) or ch(0)
     }
 
     private fun accessibilityLabel(key: Key, shift: ShiftState = ShiftState.OFF): String = when (key.kind) {
-        KeyKind.CHAR, KeyKind.TEXT -> key.label
+        KeyKind.CHAR, KeyKind.TEXT -> key.label.ifEmpty { "空白键" }
         KeyKind.DELETE -> "删除"
         KeyKind.SHIFT -> shiftAccessibilityLabel(shift)
         KeyKind.SPACE -> "空格"
@@ -333,7 +501,30 @@ object KeyboardView {
         KeyKind.SELECT -> "选第 ${key.code} 个候选"
         // 按钮上写的是「123」/「ABC」/「符」/「😊」，读屏念这些没意义，念出「切到哪」才行
         KeyKind.PAGE -> accessibilityPageLabel(key.code)
+        KeyKind.NAV -> navAccessibilityLabel(key.code)
     }
+
+    /**
+     * 导航键的读屏文案。
+     *
+     * 方向键的 label 本来就是「←」，读屏念出来是「左箭头」而不是「左移光标」——
+     * 对看不见屏幕的人，「左箭头」这四个字不能告诉他按下去会发生什么。
+     */
+    private fun navAccessibilityLabel(code: String): String =
+        NavAction.of(code)?.let {
+            when (it) {
+                NavAction.LEFT -> "光标左移"
+                NavAction.RIGHT -> "光标右移"
+                NavAction.UP -> "光标上移"
+                NavAction.DOWN -> "光标下移"
+                NavAction.SELECT_ALL -> "全选"
+                NavAction.COPY -> "复制"
+                NavAction.PASTE -> "粘贴"
+                NavAction.CUT -> "剪切"
+                NavAction.LINE_START -> "移到行首"
+                NavAction.LINE_END -> "移到行尾"
+            }
+        } ?: "控制键"
 
     /**
      * 换页键的读屏文案。
@@ -351,4 +542,25 @@ object KeyboardView {
 
     private fun dp(ctx: Context, v: Float): Int =
         (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
+}
+
+/**
+ * 键帽文字的字号（sp，未乘缩放）。
+ *
+ * ## 只有回车单独一档
+ *
+ * 以前是两档：字母/文本键 20，其余一律 16。问题是回车键宽 1.8 倍、是底排最宽的键，
+ * 而 `↵` 这个字形本身笔画细、留白多，16sp 摊在那么大一块键帽上**又细又小**，
+ * 用户原话「回车键上的符号也太单薄或者太小」。
+ *
+ * 所以只给回车抬到 22sp，**其余功能键保持 16sp 不动**——用户明确说过
+ * 「其他按键体积不大」，不要顺手把 ⇧ ⌫ 123 中 ⌘ 都放大，那会让底排拥挤。
+ *
+ * 22 而不是更大：回车右侧紧邻键盘边界，`↵` 放太大会贴边；22sp 已经比
+ * 同字号汉字显得实一档（符号笔画比汉字细），视觉上刚好压过键面积差。
+ */
+internal fun keyTextSizeSp(key: Key): Float = when (key.kind) {
+    KeyKind.CHAR, KeyKind.TEXT -> 20f
+    KeyKind.ENTER -> 26f
+    else -> 16f
 }

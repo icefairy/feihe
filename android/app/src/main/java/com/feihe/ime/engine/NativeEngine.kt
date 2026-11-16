@@ -72,7 +72,18 @@ object NativeEngine {
      *
      * `utcOffsetMinutes` 给自定义短语的 `{hour}` 之类变量用——Rust 侧拿不到时区。
      */
+    /**
+     * 引擎数据目录（`init` 传进来的那个绝对路径）。
+     *
+     * 给 [phrases] 这类需要**直接读文件**的场景用：自造词是低频小文件，
+     * 整读一次几毫秒，不值得为它再加一个 JNI 序列化接口。
+     */
+    private var dataDir: String = ""
+
     fun init(dataDir: String) {
+        // 记下来给 `phrases()` 这类直接读文件的场景用。**必须在 ensureLoaded()
+        // 之前赋值**：那样即使引擎加载失败，这条路径也还有值。
+        this.dataDir = dataDir
         if (!ensureLoaded()) return
         val offset = java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 60_000
         runCatching { initNative(dataDir, offset) }
@@ -203,6 +214,151 @@ object NativeEngine {
     fun record(prev: String, next: String) {
         if (prev.isEmpty() || next.isEmpty() || !ensureLoaded()) return
         runCatching { recordNative(prev, next) }
+    }
+
+    /**
+     * 用户从候选里选了这个词：按码记一次，下次同码它往前排。
+     *
+     * 这是「自组词」真正生效的地方。之前只有 [record]（记词对给联想用），
+     * 选词本身从来没被记住，所以自造词永远排不上来。
+     *
+     * [code] 必须是**查词用的码**（`lookupInput` 返回的那个），不是用户敲的原始
+     * 字母——全拼模式下两者不同，传错就等于记到了别的码上。
+     */
+    fun learn(code: String, word: String) {
+        if (code.isEmpty() || word.isEmpty() || !ensureLoaded()) return
+        runCatching { learnNative(code, word) }
+    }
+
+    /**
+     * 把一个「用户逐段拼出来的词」记成自造词。
+     *
+     * 和 [learn] 的区别：那个只记「码 → 词」的次数，作用范围仅限**词库里已有的词**
+     * ——排序能把它们往前挪，但造不出新词。用户打「飞鹤」这种词库里没有的组合时，
+     * 无论选多少次，下次还是只能横滑着一个个找。
+     *
+     * [pinyin] 必须是**全拼**（`fei he`），空格分隔。`phrase` 模块按全拼建索引，
+     * 传双拼码进去下次查不到，等于白记。
+     */
+    fun learnPhrase(word: String, pinyin: String) {
+        if (word.isEmpty() || pinyin.isEmpty() || !ensureLoaded()) return
+        val saved = runCatching { learnPhraseNative(word, pinyin) }.getOrDefault(false)
+        if (!saved) {
+            // 内存里已经记上了（本次输入立刻可用），但**磁盘没写成功**——
+            // 重启后这个词就没了。这条日志是用户报「造的词过几天又不见了」时
+            // 唯一能查到实情的线索，别删。
+            Log.w(TAG, "自造词写盘失败：word=[$word] pinyin=[$pinyin]（本次可用，重启后丢失）")
+        }
+    }
+
+    /**
+     * 反查「码 + 词」对应的全拼。返回空串 = 词库里没有这条。
+     *
+     * 用来判断「这是不是个新词」：查得到说明词库本来就有，不该记成自造词
+     * （会往表里灌重复数据，而且自动切分沿用的默认候选也会被误记）。
+     */
+    fun pinyinOf(code: String, word: String): String {
+        if (code.isEmpty() || word.isEmpty() || !ensureLoaded()) return ""
+        return runCatching { pinyinOfNative(code, word) }.getOrDefault("")
+    }
+
+    /**
+     * 双拼码 → 全拼（`fwhe` → `fei he`）。空串 = 码畸形。
+     *
+     * 自造词落库要全拼，而逐段选词时手上只有段码。**不能用 [pinyinOf]**：
+     * 那个函数只在词库已有该词时才给结果，用户刚造的新词恰恰不在词库里，
+     * 永远返回空 —— 这就是「组过一次词，下次还是没有」的根因。
+     */
+    fun decodePinyin(code: String): String {
+        if (code.isEmpty() || !ensureLoaded()) return ""
+        return runCatching { decodePinyinNative(code) }.getOrDefault("")
+    }
+
+    /**
+     * 把一串码按需分段，返回每段 `(段码, 候选词)`。
+     *
+     * **退格进「逐字选词」必须走这里，不能用 `lookupInput` 带回来的 [Lookup.segments]**：
+     * 引擎只在「整码查不到候选」时才顺手算分段。用户按退格要求拆词时，
+     * 整码一定查得到（不然他压根没有词可拆），所以那条路上的 segments 恒为空，
+     * 退格就会落到「删字母」，把用户的码吃掉一截。
+     *
+     * [bySyllable] 默认 true：**两个字母一个字**，退格逐字改字必须用这个。
+     * 传 false 才是「最长可对齐词段」——`lqxbrj` 会被切成 `[留心][然]`，
+     * 中间的字没有入口可换。
+     *
+     * 返回空表 = 这串码分不开（单音节，或某段查不到字）。
+     */
+    fun segments(
+        code: String,
+        limit: Int = 9,
+        bySyllable: Boolean = true,
+    ): List<Pair<String, List<String>>> {
+        if (code.isEmpty() || limit <= 0 || !ensureLoaded()) return emptyList()
+        val raw = runCatching { segmentNative(code, limit, bySyllable) }.getOrDefault("")
+        if (raw.isEmpty()) return emptyList()
+        return raw.split('\n').mapNotNull { line ->
+            val parts = line.split('\t')
+            if (parts.isEmpty() || parts[0].isEmpty()) return@mapNotNull null
+            val segCode = parts[0]
+            val words = parts.drop(1).filter { it.isNotEmpty() }
+            if (words.isEmpty()) null else segCode to words
+        }
+    }
+
+    /**
+     * 读用户自造词库（`phrases.txt`），解析成「词面 + 全拼」。
+     *
+     * 文件格式：`词<TAB>全拼<TAB>次数`，全拼音节用空格分隔（`退格\ttui ge\t3`）。
+     * 次数列可能不存在（老版本的文件只有两列），所以按列数宽松解析。
+     *
+     * 为什么直接读文件而不是加一个 JNI 列接口：自造词是**低频小文件**
+     * （一个人一天造不了几个词），整读一次几毫秒；而 JNI 每加一个接口就要
+     * 在 Rust/Kotlin 两侧各写一份序列化，为这点收益不值得。
+     * 用户真正需要的是「纠错时能用上这些词」，不是「有个 API」。
+     */
+    fun phrases(): List<Pair<String, String>> {
+        if (!ensureLoaded()) return emptyList()
+        val f = runCatching { java.io.File(filesDirPath(), "phrases.txt") }.getOrNull() ?: return emptyList()
+        if (!f.isFile) return emptyList()
+        return runCatching {
+            f.readLines(Charsets.UTF_8).mapNotNull { line ->
+                val parts = line.split('\t')
+                if (parts.size < 2) return@mapNotNull null
+                val word = parts[0].trim()
+                val pinyin = parts[1].trim()
+                // 全拼必须是「音节 空格 音节」的形式，空或带制表符的都算坏数据
+                if (word.isEmpty() || pinyin.isEmpty() || pinyin.contains('\t')) null
+                else word to pinyin
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    /** 引擎数据目录（`NativeEngine.init` 传进来的那个）。 */
+    private fun filesDirPath(): String = dataDir
+
+    /**
+     * 一批单字 → 各自的全拼读音（`退` → `tui`）。
+     *
+     * **不能走 `pinyinOf(code, word)`**：那个要先用拼音编出码才能反查，
+     * 想要拼音得先知道拼音，是个死循环。`readings_for` 直接按字扫词库索引。
+     *
+     * 返回 `字 → 读音列表`（多音字多条）。查不到的字不出现在表里，
+     * 纠错器据此跳过该字——宁可这次不纠，也不能拿猜的拼音去比对。
+     */
+    fun readings(text: String): Map<String, List<String>> {
+        if (text.isEmpty() || !ensureLoaded()) return emptyMap()
+        val raw = runCatching { readingsNative(text) }.getOrDefault("")
+        if (raw.isEmpty()) return emptyMap()
+        val out = LinkedHashMap<String, List<String>>()
+        for (line in raw.split('\n')) {
+            if (line.isEmpty()) continue
+            val parts = line.split('\t')
+            val ch = parts[0]
+            if (ch.isEmpty()) continue
+            val rs = parts.drop(1).filter { it.isNotEmpty() }
+            if (rs.isNotEmpty()) out[ch] = rs
+        }
+        return out
     }
 
     /**
@@ -403,6 +559,18 @@ object NativeEngine {
     private external fun suggestNative(prev: String, limit: Int): String
 
     private external fun recordNative(prev: String, next: String)
+
+    private external fun learnNative(code: String, word: String)
+
+    private external fun learnPhraseNative(word: String, pinyin: String): Boolean
+
+    private external fun pinyinOfNative(code: String, word: String): String
+
+    private external fun decodePinyinNative(code: String): String
+
+    private external fun segmentNative(code: String, limit: Int, bySyllable: Boolean): String
+
+    private external fun readingsNative(text: String): String
 
     private external fun configNative(): String
 
