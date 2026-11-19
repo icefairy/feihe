@@ -52,6 +52,38 @@ fn popup_probe() -> bool {
     fullscreen::covers_popup(fullscreen::scene())
 }
 
+/// 装自定义 panic hook：panic 现场写进 `feihe.log`。
+///
+/// 为什么必须有：输入法活在宿主进程里，panic 默认打到 stderr——GUI 进程没人听，
+/// 消息凭空消失；panic 一旦跨出 `extern "system"` 回调（wndproc / COM 方法）就是
+/// `abort()`（事件日志里表现为 0xc0000409 + 子码 7），宿主整个死掉，我们却连
+/// 「哪一行 unwrap 炸了」都不知道。装上 hook 后，panic 消息、触发位置和回溯
+/// 全部落盘，下次崩溃日志直接点名。
+///
+/// `std::sync::Once` 保证每个进程只装一次（DllMain 可能随 DLL 加载/卸载多次进）。
+fn install_panic_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        std::panic::set_hook(Box::new(|info| {
+            let loc = info
+                .location()
+                .map(|l| format!("{}:{}:{}", l.file(), l.line(), l.column()))
+                .unwrap_or_else(|| "<unknown>".into());
+            let msg = if let Some(s) = info.payload().downcast_ref::<&str>() {
+                (*s).to_string()
+            } else if let Some(s) = info.payload().downcast_ref::<String>() {
+                s.clone()
+            } else {
+                "<non-string panic payload>".into()
+            };
+            crate::diag::log(format_args!(
+                "PANIC at {loc}: {msg}\n{:#?}",
+                std::backtrace::Backtrace::force_capture()
+            ));
+        }));
+    });
+}
+
 #[no_mangle]
 extern "system" fn DllMain(
     _hinst: HINSTANCE,
@@ -68,6 +100,8 @@ extern "system" fn DllMain(
         // 同样只登记函数指针——真正的系统调用发生在用户按下繁体开关 / 敲 `/fc` 时。
         feihe_core::zhconv::set_converter(nls::to_traditional);
         feihe_core::fancha::set_clipboard_reader(clipboard::text);
+        // panic 现场落盘（只登记，不做 I/O；真正写盘发生在 panic 那一刻）
+        install_panic_hook();
     }
     BOOL::from(true)
 }
