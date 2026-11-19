@@ -2685,6 +2685,14 @@ impl FeiheTextService_Impl {
 
     fn request_edit_session(&self) {
         let Some(context) = self.context.borrow().as_ref().cloned() else {
+            // 静默丢弃 = 键被吞、什么都没上屏，查起来没有头绪（0.3.85 排查
+            // 「小键盘数字打不出来」时补的日志）。每种原因只记第一次。
+            crate::dlog_change!(
+                KEY_REFUSE,
+                35,
+                "编辑会话没有 context，op 丢弃（fg={}）",
+                crate::diag::fg_class()
+            );
             return;
         };
         let session: ITfEditSession = self.to_interface();
@@ -2692,6 +2700,12 @@ impl FeiheTextService_Impl {
             context.RequestEditSession(self.tid.get(), &session, TF_ES_SYNC | TF_ES_READWRITE)
         };
         if hr.is_err() {
+            crate::dlog_change!(
+                KEY_REFUSE,
+                36,
+                "RequestEditSession 失败，op 丢弃（fg={} hr={hr:?}）",
+                crate::diag::fg_class()
+            );
             self.pending_op.borrow_mut().take();
         }
     }
@@ -3057,6 +3071,18 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
                     FeiheTextService::layout_shift_char_is,
                 )
                 .is_some());
+        // 诊断：字面数字（小键盘 0-9 等）空闲态交还应用插字。这行出现 = 宿主走
+        // OnTestKeyDown（经典宿主）；没有这行说明宿主不调 Test（WinUI3/Chromium），
+        // 数字走 OnKeyDown 的 insert_direct 那条路——两端哪个环节断了日志能对上。
+        if !take && FeiheTextService::literal_digit_for(vk, FeiheTextService::shift_down()).is_some()
+        {
+            crate::dlog_change!(
+                KEY_REFUSE,
+                39,
+                "字面数字空闲态交还应用（fg={}）",
+                crate::diag::fg_class()
+            );
+        }
         Ok(BOOL::from(take))
     }
 
@@ -3707,9 +3733,23 @@ impl FeiheTextService_Impl {
                     // 但快捷输入的日期/星期文本要跟着走，所以统一在这里过一遍
                     let text = crate::zhconv::apply(&text);
                     let Ok(range) = caret_range(&context, ec) else {
+                        crate::dlog_change!(
+                            KEY_REFUSE,
+                            37,
+                            "直插拿不到光标 range（fg={}）",
+                            crate::diag::fg_class()
+                        );
                         return Ok(());
                     };
-                    range.SetText(ec, 0, &to_utf16(&text))?;
+                    if let Err(e) = range.SetText(ec, 0, &to_utf16(&text)) {
+                        crate::dlog_change!(
+                            KEY_REFUSE,
+                            38,
+                            "直插 SetText 失败（fg={} err={e:?}）",
+                            crate::diag::fg_class()
+                        );
+                        return Ok(());
+                    }
                     range.Collapse(ec, TF_ANCHOR_END)?;
                     put_caret(&context, ec, &range);
                     // 标点插进去之后光标也动了：下一次联想（以及状态浮窗跟随）
