@@ -1198,6 +1198,45 @@ impl FeiheTextService {
         }
     }
 
+    /// 中文态下这个键**现在**该不该按字面数字上屏。
+    ///
+    /// Shift 组合一律不算。数字键的上档位是标点：`Shift+0` 该出 `）`、`Shift+9` 出
+    /// `（`（见 `SHIFT_PUNCT`）。这条判断在 `OnKeyDown` 里位于 Shift 标点那一段
+    /// **之前**，漏掉 Shift 就等于把上档标点整个吞掉——0.3.82 的现场就是
+    /// 「Shift+9 出 `（`、Shift+0 还是 `0`」（`VK_9` 不在 `literal_digit` 里，
+    /// 只有 `VK_0` 被抢走，所以只坏一半，更难看出来）。
+    ///
+    /// 小键盘的 Shift 组合同样不该由我们插字：`Shift+小键盘1` 在宿主里是 `End`。
+    fn literal_digit_for(vk: u8, shift: bool) -> Option<char> {
+        if shift {
+            return None;
+        }
+        Self::literal_digit(vk)
+    }
+
+    /// 中文态下 `1`–`9` 选第几个候选。
+    ///
+    /// Shift 按下时**一般**不算选词：`Shift+2` 在美式布局上是 `@`，用户要的是
+    /// 那个符号（同 `Shift+0` 出 `）` 的道理）。
+    ///
+    /// 例外是「要按 Shift 才出数字」的布局（法语 AZERTY）：那里的 `Shift+2`
+    /// **就是** `2`，按下去当然是要选词。所以这里跟 `SHIFT_PUNCT` 用同一个布局闸
+    /// （`layout_shift_char_is`），而不是一刀切。
+    fn select_digit(
+        vk: u8,
+        shift: bool,
+        layout_shift_char_is: impl FnOnce(u8, char) -> bool,
+    ) -> Option<usize> {
+        if !(0x31..=0x39).contains(&vk) {
+            return None;
+        }
+        let d = (vk - 0x30) as usize;
+        if shift && !layout_shift_char_is(vk, (b'0' + d as u8) as char) {
+            return None;
+        }
+        Some(d)
+    }
+
     /// 分隔符能不能插在当前编码后面。
     ///
     /// 三种情况没有信息量，直接吞掉：编码为空、已经有分隔符结尾、快捷输入态。
@@ -2032,7 +2071,14 @@ impl FeiheTextService_Impl {
                 Ok(BOOL::from(true))
             }
             // 1-9：选当前段第 n 个候选（翻过页就要带上页偏移）
-            0x31..=0x39 => {
+            // Shift 组合不算选词，见 `select_digit`。
+            v if FeiheTextService::select_digit(
+                v,
+                FeiheTextService::shift_down(),
+                FeiheTextService::layout_shift_char_is,
+            )
+            .is_some() =>
+            {
                 self.confirm_segment(
                     self.page.get() * candidate::PAGE_SIZE + (vk - 0x30) as usize - 1,
                 );
@@ -2606,17 +2652,34 @@ impl FeiheTextService_Impl {
         let Ok(range) = caret_range(context, ec) else {
             return Err(Error::new(E_FAIL, "no caret range"));
         };
+        // 手上还留着旧组合引用（`clear_state` 故意不动它）就先结束掉。
+        // 直接 `replace` 会把它从 RefCell 里丢掉，而文档里那串仍然处于「组合中」：
+        // 宿主从此不画光标、也不再把它当普通文本——用户看到的就是「输入法死了、
+        // 光标没了，点一下输入框才恢复」。
+        if let Some(old) = self.composition.borrow_mut().take() {
+            let _ = old.EndComposition(ec);
+        }
         let comp_mgr: ITfContextComposition = context.cast()?;
         let sink: ITfCompositionSink = self.to_interface();
         let comp = comp_mgr.StartComposition(ec, &range, &sink)?;
 
-        let r = comp.GetRange()?;
-        r.SetText(ec, 0, &to_utf16(&text))?;
-        r.Collapse(ec, TF_ANCHOR_END)?;
-        put_caret(context, ec, &r);
+        // 从这里往后任何一步失败，都必须把这个组合**结束掉**再返回。
+        // 只管 `return Err` 的话，组合串留在文档里、我们又没存引用 = 僵尸组合：
+        // 宿主不画光标，后面每个键也写不进去（要等下一次按键重新起一串）。
+        let written = (|| -> Result<()> {
+            let r = comp.GetRange()?;
+            r.SetText(ec, 0, &to_utf16(&text))?;
+            r.Collapse(ec, TF_ANCHOR_END)?;
+            put_caret(context, ec, &r);
+            self.remember_caret(context, ec, &r);
+            Ok(())
+        })();
+        if let Err(e) = written {
+            let _ = comp.EndComposition(ec);
+            return Err(e);
+        }
 
         self.composition.borrow_mut().replace(comp);
-        self.remember_caret(context, ec, &r);
         Ok(())
     }
 
@@ -3068,13 +3131,18 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
         // 的按键白吃一次。收窗本身看门狗已经做过，这里只是对齐 UI 线程的认知。
         self.flush_foreground_change();
         if self.suggesting.get() {
-            if insert::chinese()
-                && !FeiheTextService::modifiers_down()
-                && (0x31..=0x39).contains(&vk)
-            {
-                let idx = self.page.get() * candidate::PAGE_SIZE + (vk - 0x30) as usize - 1;
-                self.pick_suggestion(idx);
-                return Ok(BOOL::from(true));
+            // Shift+数字不是选联想词：那是上档标点（`Shift+1` → `！`），
+            // 得往下走 `SHIFT_PUNCT` 那条路。见 `select_digit`。
+            if insert::chinese() && !FeiheTextService::modifiers_down() {
+                if let Some(n) = FeiheTextService::select_digit(
+                    vk,
+                    FeiheTextService::shift_down(),
+                    FeiheTextService::layout_shift_char_is,
+                ) {
+                    let idx = self.page.get() * candidate::PAGE_SIZE + n - 1;
+                    self.pick_suggestion(idx);
+                    return Ok(BOOL::from(true));
+                }
             }
             self.dismiss_suggestion();
             if vk == 0x1B {
@@ -3097,7 +3165,9 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
             && !FeiheTextService::modifiers_down()
             && !FeiheTextService::in_calc(&self.code.borrow())
         {
-            if let Some(ch) = FeiheTextService::literal_digit(vk) {
+            if let Some(ch) =
+                FeiheTextService::literal_digit_for(vk, FeiheTextService::shift_down())
+            {
                 let mut buf = [0u8; 4];
                 let text = ch.encode_utf8(&mut buf);
                 if !self.segments.borrow().is_empty() {
@@ -3328,8 +3398,14 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
                 self.backspace();
                 Ok(BOOL::from(true))
             }
-            // 1-9：选第 n 个候选
-            0x31..=0x39 => {
+            // 1-9：选第 n 个候选（Shift 组合见 `select_digit`：那是上档标点）
+            v if FeiheTextService::select_digit(
+                v,
+                FeiheTextService::shift_down(),
+                FeiheTextService::layout_shift_char_is,
+            )
+            .is_some() =>
+            {
                 self.pick((vk - 0x30) as usize);
                 Ok(BOOL::from(true))
             }
@@ -3530,19 +3606,54 @@ impl FeiheTextService_Impl {
             match op {
                 EditOp::Start => {
                     if self.begin_composition(&context, ec).is_err() {
-                        self.clear_state();
+                        // 组合串没开起来（宿主刚拿到焦点、选区还没就绪、文档只读……）。
+                        // **编码保留，不清状态**：下一个键会再试一次（见下面 Update 的
+                        // else 分支），用户打进去的字一个都不会丢。
+                        //
+                        // 以前这里连 code 一起清掉：屏幕上什么都不出现，用户看到的就是
+                        // 「第一个键没了、输入法像闪退」，而且只发生在新窗口/新输入框的
+                        // 第一次按键上，重敲一次又好了——最难查的那类 bug。
+                        crate::dlog_change!(
+                            KEY_REFUSE,
+                            32,
+                            "组合串开不起来，编码保留待重试（fg={} code={}）",
+                            crate::diag::fg_class(),
+                            self.code.borrow()
+                        );
                     }
                 }
                 EditOp::Update(text) => {
                     // 先把引用 clone 出来，避免 RefCell 借用跨越 EndComposition 之类的重入
                     let comp = self.composition.borrow().as_ref().cloned();
                     if let Some(comp) = comp {
-                        let r = comp.GetRange()?;
-                        r.SetText(ec, 0, &to_utf16(&text))?;
-                        r.Collapse(ec, TF_ANCHOR_END)?;
-                        put_caret(&context, ec, &r);
-                        self.remember_caret(&context, ec, &r);
+                        let written = (|| -> Result<()> {
+                            let r = comp.GetRange()?;
+                            r.SetText(ec, 0, &to_utf16(&text))?;
+                            r.Collapse(ec, TF_ANCHOR_END)?;
+                            put_caret(&context, ec, &r);
+                            self.remember_caret(&context, ec, &r);
+                            Ok(())
+                        })();
+                        if let Err(e) = written {
+                            // 组合串已经失效（宿主换了文档 / 只读区 / range 被回收）。
+                            // 必须先结束它再清状态：留着就是一个「文档里在组合、我们
+                            // 这边没有引用」的僵尸串，宿主从此不画光标。
+                            crate::dlog_change!(
+                                KEY_REFUSE,
+                                33,
+                                "组合串更新失败，已结束组合（fg={} err={e:?}）",
+                                crate::diag::fg_class()
+                            );
+                            self.composition.borrow_mut().take();
+                            let _ = comp.EndComposition(ec);
+                            self.clear_state();
+                        }
                     } else {
+                        // 手上没有组合对象，但编码里有字：说明上一次 Start 没落地，或者
+                        // 宿主在别处把组合串结束了而我们没收到通知。这时**重新开一串**，
+                        // 别让用户后面打的每个键都写进虚空（症状就是「输入法像死了，
+                        // 点一下输入框又好了」）。
+                        let _ = self.begin_composition(&context, ec);
                     }
                 }
                 EditOp::Commit(text) => {
@@ -3551,16 +3662,38 @@ impl FeiheTextService_Impl {
                     let text = crate::zhconv::apply(&text);
                     let comp = self.composition.borrow_mut().take();
                     if let Some(comp) = comp {
-                        let r = comp.GetRange()?;
-                        r.SetText(ec, 0, &to_utf16(&text))?;
-                        r.Collapse(ec, TF_ANCHOR_END)?;
-                        put_caret(&context, ec, &r);
-                        // 上屏后光标右移了：联想窗要贴新位置，不能贴旧位置
-                        // （贴旧位置会盖住刚打出来的字）。必须在 EndComposition
-                        // 之前取——那之后这个 range 就失效了。
-                        self.store_caret(&context, ec, &r);
+                        let written = (|| -> Result<()> {
+                            let r = comp.GetRange()?;
+                            r.SetText(ec, 0, &to_utf16(&text))?;
+                            r.Collapse(ec, TF_ANCHOR_END)?;
+                            put_caret(&context, ec, &r);
+                            // 上屏后光标右移了：联想窗要贴新位置，不能贴旧位置
+                            // （贴旧位置会盖住刚打出来的字）。必须在 EndComposition
+                            // 之前取——那之后这个 range 就失效了。
+                            self.store_caret(&context, ec, &r);
+                            Ok(())
+                        })();
+                        if let Err(e) = written {
+                            // 写失败时**不能**再补插一遍：SetText 可能已经生效，
+                            // 补插就是「你好你好」。记录一笔，让日志能说明白。
+                            crate::dlog_change!(
+                                KEY_REFUSE,
+                                34,
+                                "上屏写组合串失败（fg={} err={e:?}）",
+                                crate::diag::fg_class()
+                            );
+                        }
                         let _ = comp.EndComposition(ec);
                     } else {
+                        // 没有组合串（Start 没落地 / 宿主结束了组合）：**字不能丢**，
+                        // 直接插到光标处。以前这条 else 是空的，空格一按下去候选就
+                        // 凭空消失，用户只能重打。
+                        if let Ok(range) = caret_range(&context, ec) {
+                            range.SetText(ec, 0, &to_utf16(&text))?;
+                            range.Collapse(ec, TF_ANCHOR_END)?;
+                            put_caret(&context, ec, &range);
+                            self.store_caret(&context, ec, &range);
+                        }
                     }
                     self.hide_candidates();
                 }
@@ -3581,10 +3714,14 @@ impl FeiheTextService_Impl {
                 EditOp::Cancel => {
                     let comp = self.composition.borrow_mut().take();
                     if let Some(comp) = comp {
-                        let r = comp.GetRange()?;
-                        r.SetText(ec, 0, &[])?;
-                        r.Collapse(ec, TF_ANCHOR_END)?;
-                        put_caret(&context, ec, &r);
+                        // 清空失败也**必须**结束组合，否则留下僵尸串（光标消失）。
+                        let _ = (|| -> Result<()> {
+                            let r = comp.GetRange()?;
+                            r.SetText(ec, 0, &[])?;
+                            r.Collapse(ec, TF_ANCHOR_END)?;
+                            put_caret(&context, ec, &r);
+                            Ok(())
+                        })();
                         let _ = comp.EndComposition(ec);
                     }
                     self.hide_candidates();
@@ -4183,6 +4320,18 @@ mod tests {
         }
         assert_eq!(S::literal_digit(0x6E), Some('.'), "VK_DECIMAL 给半角句点");
         assert_eq!(S::literal_digit(0x30), Some('0'), "主键盘 0 不是选词键");
+        // Shift 组合不归这条：数字键的上档位是标点（`Shift+0` → `）`）。
+        // 这里守的是「主键盘 0 被字面数字抢走」那个回归——只有 0 会中，
+        // `Shift+9` 本来就轮不到 literal_digit，于是坏一半、极难发现。
+        for vk in [0x30u8, 0x60, 0x61, 0x6E] {
+            assert_eq!(
+                S::literal_digit_for(vk, true),
+                None,
+                "Shift 按下时 vk=0x{vk:02x} 必须留给上档字符"
+            );
+        }
+        assert_eq!(S::literal_digit_for(0x30, false), Some('0'));
+        assert_eq!(S::literal_digit_for(0x60, false), Some('0'));
         // 主键盘 1–9 是选词键，不能在这条路上重复认
         for d in 1..=9u8 {
             assert_eq!(S::literal_digit(0x30 + d), None, "vk=0x{:02x}", 0x30 + d);
@@ -4194,6 +4343,31 @@ mod tests {
         // 字母 / 空格 / 回车 / 退格不掺和
         for vk in [0x41u8, 0x20, 0x0D, 0x08] {
             assert_eq!(S::literal_digit(vk), None, "vk=0x{vk:02x}");
+        }
+    }
+
+    /// `1`–`9` 的选词判定：Shift 组合默认不是选词（那是上档符号），
+    /// 只有「这个布局上 Shift+键 本身就出这个数字」才继续当数字用。
+    ///
+    /// 布局判据做成闭包注入，才能在没有真实键盘布局的机器上把两边都断言到。
+    #[test]
+    fn shift_digits_select_only_where_shift_is_the_digit() {
+        use FeiheTextService as S;
+        let qwerty = |_: u8, _: char| false; // 美式：数字键不用 Shift
+        let azerty = |vk: u8, c: char| vk == 0x32 && c == '2'; // 法语：Shift+2 才出 2
+
+        // Shift+2 在美式布局上是 `@`，不能拿去选第二个候选
+        assert_eq!(S::select_digit(0x32, true, qwerty), None);
+        assert_eq!(S::select_digit(0x32, false, qwerty), Some(2));
+        // 不用 Shift 的选词照旧
+        for d in 1..=9usize {
+            assert_eq!(S::select_digit(0x30 + d as u8, false, qwerty), Some(d));
+        }
+        // AZERTY：Shift+2 就是「2」，该选词
+        assert_eq!(S::select_digit(0x32, true, azerty), Some(2));
+        // 0 / 字母 / 小键盘都不在这条路上
+        for vk in [0x30u8, 0x41, 0x60, 0x61] {
+            assert_eq!(S::select_digit(vk, false, qwerty), None, "vk=0x{vk:02x}");
         }
     }
 
