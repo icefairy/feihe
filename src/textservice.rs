@@ -3015,13 +3015,18 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
         //
         // 放在英文态判断**之前**：英文态那段直接返回 FALSE，联想窗就再也收不掉了。
         if self.suggesting.get() {
-            // 回车 / 退格：**在这里就收掉联想窗并放行**。
+            // 回车 / 退格 / 空格：**在这里就收掉联想窗并放行**。
             //
             // 不能照旧返回 TRUE：经典宿主（记事本 / EmEditor / Windows Terminal）
             // 一旦在 OnTestKeyDown 认下这个键，OnKeyDown 再回 FALSE 也补不回来——
-            // 键已经不在队列里了。用户看到的就是「第一次回车只关掉联想窗，第二次
-            // 才换行」。收窗提前到这里，OnKeyDown 那条路照旧（WinUI3 不调 OnTestKeyDown）。
-            if vk == 0x0D || vk == 0x08 {
+            // 键已经不在队列里了。用户看到的就是「第一次按键只关掉联想窗，第二次
+            // 才换行 / 退格 / 出空格」。收窗提前到这里，OnKeyDown 那条路照旧
+            //（WinUI3 不调 OnTestKeyDown）。
+            //
+            // 空格必须放行：联想态没有组合串，空格的本分是上屏一个真空格，
+            // 不是选第一个联想词（见 handoff「空格不选词」）。返回 TRUE 会被宿主
+            // 吞掉，于是「第一次空格只收窗、第二次才出空格」。回车 / 退格同理。
+            if vk == 0x0D || vk == 0x08 || vk == 0x20 {
                 self.dismiss_suggestion();
                 return Ok(BOOL::from(false));
             }
