@@ -481,19 +481,22 @@ unsafe fn ensure_window() -> HWND {
         return HWND(raw as *mut core::ffi::c_void);
     }
     let hinst = GetModuleHandleW(None).unwrap_or_default();
-    // 显式带 WS_VISIBLE：窗口一建出来就是可见的。创建点的调用方已经
-    // 判断过该弹（见 `config::no_popup`），后面只用 `SetWindowPos` 改位置。
+    // **建窗时不带 WS_VISIBLE**，可见性交给下面那条 `SetWindowPos` 的
+    // `SWP_SHOWWINDOW`（同步生效，不依赖宿主消息循环）。
     //
-    // 不这么写的话，「可见性」要靠宿主消息队列里那条 `WM_SHOWWINDOW`
-    // （`CreateWindowEx` 末尾用 `PostMessage` 投递的）来落地——宿主线程没
-    // 在跑消息循环（无桌面会话、单测进程）时它会一直挂在队列里，
-    // 窗口就「建出来了但不可见」，而候选窗是用 `SWP_NOACTIVATE` 弹的，
-    // 没有任何重试路径。
+    // 以前这里带 WS_VISIBLE，实测代价很大：新进程里**第一次**建候选窗时，
+    // 这个带 WS_EX_TOPMOST 的顶层窗会被输入队列当成活动窗口，前台短暂切到
+    // `FeiheCandidateWindow` 上；宿主（记事本 WinUI3）随即判定丢焦点、结束
+    // 组合串，我们的 `OnCompositionTerminated` 又把编码清空——用户看到的就是
+    // 「新窗口里第一个键丢了、候选框也不出来」，而日志里只留下
+    // `OnCompositionTerminated fg=FeiheCandidateWindow` 这一条（0.3.90 定位）。
+    //
+    // 不激活 + 不显式显示，只是「建好摆在那儿」，就不会动前台窗口。
     let hwnd = CreateWindowExW(
         WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
         CLASS_NAME,
         w!(""),
-        WS_POPUP | WS_VISIBLE,
+        WS_POPUP,
         0,
         0,
         10,
@@ -1018,6 +1021,13 @@ pub fn show(items: &[&str], selected: usize, page: usize, rows: usize, x: i32, y
             SWP_NOACTIVATE | SWP_SHOWWINDOW,
         );
         let _ = InvalidateRect(Some(hwnd), None, true);
+        if crate::textservice::tracing() {
+            crate::dlog!(
+                "candidate::show 摆到 ({px},{py}) {w}x{h} rows={} items={}",
+                rows.max(1),
+                items.len()
+            );
+        }
     }
 }
 
@@ -1025,6 +1035,9 @@ pub fn hide() {
     let raw = WND.load(Ordering::Acquire);
     if raw == 0 {
         return;
+    }
+    if crate::textservice::tracing() {
+        crate::dlog!("candidate::hide 收窗");
     }
     unsafe {
         let hwnd = HWND(raw as *mut core::ffi::c_void);

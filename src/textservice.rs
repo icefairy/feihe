@@ -39,7 +39,7 @@ use windows_core::{implement, IUnknownImpl};
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
-use std::sync::atomic::AtomicU8;
+use std::sync::atomic::{AtomicU8, AtomicUsize, Ordering};
 use std::sync::Arc;
 
 /// 「按键被拒」的原因码，只在变化时写一行日志（见 `diag::log_change`）。
@@ -47,6 +47,35 @@ use std::sync::Arc;
 /// 用户报「字母直接进文档」时，最需要知道的就是**在哪一步被拒的**：modifiers、
 /// 密码框、还是根本没进 TIP。这几条从外面看完全一样。
 static KEY_REFUSE: AtomicU8 = AtomicU8::new(255);
+
+/// 每个进程只记前 KEY_TRACE_N 次按键的逐键轨迹，之后彻底静默。
+///
+/// 为什么按「进程里的前几个键」而不是给个开关：报障永远发生在**新开的窗口**里
+/// （Xshell 每开一个窗口就是一个新进程），要看的也正是这个进程的头几个键——
+/// 「第一个键丢了」这种症状，除了逐键轨迹没有别的证据可留。前 12 个键的写盘
+/// 开销可以忽略，却省掉「让用户去改配置打开调试」这一步。
+static TEST_SEQ: AtomicUsize = AtomicUsize::new(0);
+static DOWN_SEQ: AtomicUsize = AtomicUsize::new(0);
+const KEY_TRACE_N: usize = 12;
+
+/// 记一条「某个键走到了哪一步」。Test 有、Down 没有 = 键在 OnKeyDown 之前就没了
+/// （宿主/系统吞的）；两条都有但文档里没字 = 我们自己吞的，看后面的状态和拒绝码。
+/// 这两种情况以前在日志里长得一模一样（都是什么都没有）。
+pub fn tracing() -> bool {
+    TEST_SEQ.load(Ordering::Relaxed) < KEY_TRACE_N || DOWN_SEQ.load(Ordering::Relaxed) < KEY_TRACE_N
+}
+
+fn trace_key(seq: &AtomicUsize, tag: &str, vk: u8, chinese: bool, composing: bool, suggesting: bool) {
+    let n = seq.load(Ordering::Relaxed);
+    if n >= KEY_TRACE_N {
+        return;
+    }
+    seq.store(n + 1, Ordering::Relaxed);
+    crate::dlog!(
+        "Key{tag} #{n} vk=0x{vk:02x} chinese={chinese} composing={composing} suggesting={suggesting} fg={}",
+        crate::diag::fg_class()
+    );
+}
 
 /// 候选不设上限：有多少取多少（`usize::MAX` 就是「不截断」）。
 ///
@@ -153,6 +182,14 @@ pub struct FeiheTextService {
     /// 翻页的步子仍然是一行，数字键仍然只认活动页——所以展开与不展开，打出来的
     /// 字完全一样，只是「能一眼看到多少」不同。
     expanded: Cell<bool>,
+    /// 「光标位置变了，候选窗该重新摆一次」的待处理标记。
+    ///
+    /// 光标是在编辑会话里取的，但**弹窗必须等会话结束之后**：在
+    /// `DoEditSession` 里 `CreateWindowEx` / `SetWindowPos` 会同步派发窗口消息，
+    /// 第一次建候选窗时前台会切到它自己身上，宿主随即判定丢焦点、结束组合串——
+    /// 实测（Notepad，新进程第一个键）组合串在 `begin_composition` 还没返回时就被
+    /// 结束，编码被清空，用户看到的就是「第一个键丢了，候选框也不出来」。
+    want_show: Cell<bool>,
     /// 上次探测过「是不是密码框」的 context（`as_raw` 指针），用来缓存结论。
     ///
     /// 探测要开一个同步编辑会话（`ITfReadOnlyProperty::GetValue` 要 edit cookie），
@@ -237,6 +274,7 @@ impl FeiheTextService {
             selected: Cell::new(0),
             page: Cell::new(0),
             expanded: Cell::new(false),
+            want_show: Cell::new(false),
             pw_ctx: Cell::new(0),
             pw: Cell::new(false),
             caret_x: Cell::new(0),
@@ -260,6 +298,17 @@ impl FeiheTextService {
 
     /// 清掉输入状态（不动文档，也不动 composition 引用）
     fn clear_state(&self) {
+        // 编码被谁清掉是「第一个键没了」的核心线索：清空那一刻手里还剩什么、
+        // 在哪个宿主里。只在进程头几个键的轨迹窗口里记（见 `tracing`）。
+        if tracing() {
+            crate::dlog!(
+                "clear_state: code={:?} segments={} suggesting={} fg={}",
+                self.code.borrow(),
+                self.segments.borrow().len(),
+                self.suggesting.get(),
+                crate::diag::fg_class()
+            );
+        }
         self.code.borrow_mut().clear();
         self.assist.borrow_mut().clear();
         self.assist_active.set(false);
@@ -273,12 +322,20 @@ impl FeiheTextService {
         self.expanded.set(false);
         self.pending_op.borrow_mut().take();
         self.suggesting.set(false);
+        self.want_show.set(false);
         self.hide_candidates();
     }
 
     /// 收掉候选显示。自绘窗和 UILess 元素都要收——只收一边的话，提交后宿主的
     /// 候选框会一直挂在屏幕上（它不知道我们这边组合已经结束了）。
     fn hide_candidates(&self) {
+        if tracing() {
+            crate::dlog!(
+                "hide_candidates: code={:?} fg={}",
+                self.code.borrow(),
+                crate::diag::fg_class()
+            );
+        }
         candidate::hide();
         // 先把句柄克隆出来再调用，别让 RefCell 的借用跨过 COM 回调
         let sess = self.uielement.borrow().as_ref().cloned();
@@ -1494,6 +1551,15 @@ impl FeiheTextService_Impl {
         // 兜底：组合串只允许当前模式的编码键。万一有控制字符漏进来（例如宿主直接调
         // OnKeyDown 送来了 Ctrl / 退格），宁可不组合，也绝不写进文档。
         if code.is_empty() || !FeiheTextService::code_allowed(&code) {
+            // 这里清掉编码就等于「键没了」：编码不合法时组合串开不起来，用户看到
+            // 文档里什么都没多。记一笔才能和「宿主根本没派发」区分开。
+            crate::dlog_change!(
+                KEY_REFUSE,
+                41,
+                "组合串编码不合法，丢弃（fg={} code={}）",
+                crate::diag::fg_class(),
+                self.code.borrow()
+            );
             self.clear_state();
             return;
         }
@@ -1586,6 +1652,15 @@ impl FeiheTextService_Impl {
     /// `Insert` 会把前一个冲掉，结果是字没上屏、只剩标点。
     fn commit_with(&self, suffix: &str) {
         let word = self.current_word();
+        if tracing() {
+            crate::dlog!(
+                "commit_with: code={:?} -> {:?} suffix={:?} fg={}",
+                self.code.borrow(),
+                word,
+                suffix,
+                crate::diag::fg_class()
+            );
+        }
         // 学的是「拼上标点之前」的那个词。晚一步就会把「你好，」当成一个词记进去，
         // 而候选里永远不会有带标点的词，这条记录等于白存。
         // 码一起带上：同一个词在不同码下的次数要分开算（多音字）。
@@ -2519,6 +2594,18 @@ impl FeiheTextService {
     fn show_candidates(&self) {
         // 先克隆一份快照，避免借用跨过 candidate::show（它会加锁、发窗口消息）
         let snapshot: Vec<Cow<'static, str>> = self.candidates.borrow().clone();
+        if tracing() {
+            crate::dlog!(
+                "show_candidates: {} 条 at ({}, {}) sel={} page={} ui_less={} fg={}",
+                snapshot.len(),
+                self.caret_x.get(),
+                self.caret_y.get(),
+                self.selected.get(),
+                self.page.get(),
+                self.ui_less.get(),
+                crate::diag::fg_class()
+            );
+        }
         if snapshot.is_empty() {
             self.hide_candidates();
             return;
@@ -2573,10 +2660,13 @@ impl FeiheTextService {
         }
     }
 
-    /// 记住光标屏幕位置并刷新候选窗
+    /// 记住光标屏幕位置，并**预约**一次候选窗刷新。
+    ///
+    /// 刷新本身要等到编辑会话结束之后（见 `want_show`）：在会话里建窗 / 挪窗会把
+    /// 前台抢走，宿主当场结束组合串，第一个键就没了。
     fn remember_caret(&self, context: &ITfContext, ec: u32, range: &ITfRange) {
         self.store_caret(context, ec, range);
-        self.show_candidates();
+        self.want_show.set(true);
     }
 
     // ─────────────────────────────────────────────────────────
@@ -2680,6 +2770,9 @@ impl FeiheTextService_Impl {
         }
 
         self.composition.borrow_mut().replace(comp);
+        if tracing() {
+            crate::dlog!("组合串建立: text={:?} fg={}", text, crate::diag::fg_class());
+        }
         Ok(())
     }
 
@@ -2707,6 +2800,9 @@ impl FeiheTextService_Impl {
                 crate::diag::fg_class()
             );
             self.pending_op.borrow_mut().take();
+        } else if self.want_show.replace(false) {
+            // 会话已经结束，现在弹窗不会打断任何组合串（见 `remember_caret`）。
+            self.show_candidates();
         }
     }
 }
@@ -2993,6 +3089,17 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
     fn OnSetFocus(&self, fforeground: BOOL) -> Result<()> {
         // 看门狗发现前台换过人：先收掉挂着的联想窗（见 `flush_foreground_change`）
         self.flush_foreground_change();
+        // 焦点事件也会「顺手把组合串上屏」（下面那条 commit_current）——新窗口里
+        // 焦点事件和第一个按键挨得极近，这条日志能说明是不是它把刚敲的字交出去的。
+        if tracing() {
+            crate::dlog!(
+                "OnSetFocus fg_fore={} composing={} code={:?} fg={}",
+                fforeground.as_bool(),
+                self.is_composing(),
+                self.code.borrow(),
+                crate::diag::fg_class()
+            );
+        }
         // 失焦即提交，避免组合串残留在别人的文档里
         if self.is_composing() {
             self.commit_current();
@@ -3014,6 +3121,14 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
         _lparam: LPARAM,
     ) -> Result<BOOL> {
         let vk = (wparam.0 & 0xff) as u8;
+        trace_key(
+            &TEST_SEQ,
+            "Test",
+            vk,
+            insert::chinese(),
+            self.is_composing(),
+            self.suggesting.get(),
+        );
         // 记住「Shift 是按着不动的组合键」——经典宿主里 Shift 自己的 OnKeyDown
         // 收不到（OnTestKeyDown 拒了就不派发），所以只能在这里做标记。
         self.note_shift_combo(vk);
@@ -3044,6 +3159,15 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
                 self.dismiss_suggestion();
                 return Ok(BOOL::from(false));
             }
+            // 经典宿主里 OnTestKeyDown 回 TRUE 就等于把这个键从队列里拿走了，
+            // OnKeyDown 再回 FALSE 也补不回来。这条日志出现而后面文档里没字，
+            // 说明「收联想窗」那一步把用户的键一起带走了（fg 就是出事宿主）。
+            crate::dlog_change!(
+                KEY_REFUSE,
+                40,
+                "联想态在 OnTestKeyDown 认下键（fg={}）",
+                crate::diag::fg_class()
+            );
             return Ok(BOOL::from(true));
         }
         // 英文态：默认一个键都不吃，全部交给应用。
@@ -3093,6 +3217,16 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
         _lparam: LPARAM,
     ) -> Result<BOOL> {
         let vk = (wparam.0 & 0xff) as u8;
+
+        // 逐键轨迹：只在这个进程的头几个键上写（见 trace_key）
+        trace_key(
+            &DOWN_SEQ,
+            "Down",
+            vk,
+            insert::chinese(),
+            self.is_composing(),
+            self.suggesting.get(),
+        );
 
         // 在应用里敲键就说明用户已经回到打字，软键盘可以收了
         softkbd::hide();
@@ -3606,7 +3740,14 @@ impl ITfCompositionSink_Impl for FeiheTextService_Impl {
         _ec: u32,
         _composition: Ref<'_, ITfComposition>,
     ) -> Result<()> {
-        // 系统或宿主应用主动结束了组合（点了别处、应用被关掉等）
+        // 系统或宿主应用主动结束了组合（点了别处、应用被关掉等）。
+        // 这条**一定要记**：它会连编码一起清掉，从外面看就是「刚敲的字母没了」。
+        // 以前这里是全静默的，日志里「组合没了」和「宿主没派发按键」因此分不开。
+        crate::dlog!(
+            "OnCompositionTerminated: 宿主结束了组合 code={:?} fg={}",
+            self.code.borrow(),
+            crate::diag::fg_class()
+        );
         self.composition.borrow_mut().take();
         self.clear_state();
         Ok(())

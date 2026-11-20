@@ -2551,3 +2551,34 @@ chinesecj「免费公开」——免费不等于可再分发。MIT 项目打包�
 
 **下次再遇到「输入法像死了」**：先看安装目录的 `feihe.log`，上面两条日志会直接指出是
 「开不起来」还是「更新失败」，以及出事的宿主类名（`fg=`）。
+
+## 新窗口第一个键丢失：候选窗在编辑会话里创建，把宿主的前台抢走了（0.3.90）
+
+**症状**：新开一个程序（记事本 / 新 Xshell 窗口）第一次打字，第一个字母不上屏、候选框也不出来；同一个窗口里之后都正常。之前一直当成「组合串没开起来」查，查不到——因为日志里什么都没有。
+
+**定位过程**（这批诊断日志是 0.3.87~0.3.89 加的，值得留着）：
+
+- 每个**进程**只逐键记前 12 个键（`KeyTest` / `KeyDown`，带上 `chinese` / `composing` / `suggesting` / `fg`），之后彻底静默。不加开关是故意的：报障永远发生在新进程的头几个键上。
+- 这一下就分开了两类「键没了」：**有 KeyTest 没 KeyDown** = 宿主/系统吞的；**两条都有但文档没字** = 我们自己吞的。
+- 实际抓到的现场（Notepad）：
+
+```
+744ms KeyDown #0 vk=0x43 (c) composing=false
+749ms show_candidates: 167 条 at (442,554)
+763ms OnCompositionTerminated: 宿主结束了组合 code="c" fg=FeiheCandidateWindow
+764ms clear_state: code="c"
+772ms 组合串建立: text="c" fg=FeiheCandidateWindow   ← 存进去的是一个已经结束的引用
+```
+
+**根因**：`begin_composition` → `remember_caret` → `show_candidates` → `candidate::show` → `CreateWindowEx` **全都在 `DoEditSession` 里面**。候选窗建出来就带 `WS_VISIBLE`，又是 `WS_EX_TOPMOST` 的顶层窗，新进程**第一次**建它时输入队列把它当成活动窗口（日志里 `fg=FeiheCandidateWindow`），宿主判定文档丢焦点 → 结束组合串 → `OnCompositionTerminated` 连编码一起清掉。窗口只建一次，所以只有第一个键会中招。
+
+**修法**（两条都要，缺一条都不够）：
+
+1. **弹窗移出编辑会话**：`remember_caret` 只记光标 + 置 `want_show`，真正的 `show_candidates()` 放在 `RequestEditSession` 返回之后。编辑会话里同步派发窗口消息本来就会重入自己的状态机（这次还顺手把死引用存进了 `self.composition`）。
+2. **建窗不带 `WS_VISIBLE`**：`CreateWindowEx` 只建、不显示，可见性交给 `SetWindowPos(..., SWP_NOACTIVATE | SWP_SHOWWINDOW)`（同步生效，不依赖宿主消息循环）。建窗那一刻不动前台窗口，宿主就不会丢焦点。
+
+**通用规矩**：
+
+- `DoEditSession` 里只做文档读写。**不许建窗、不许挪窗、不许弹任何 UI**——这些都会同步派发消息，而 TSF 在编辑会话里对重入是最不容忍的。
+- 顶层窗口**建的时候一律不带 `WS_VISIBLE`**，要显示就用 `SWP_NOACTIVATE | SWP_SHOWWINDOW`。`WS_EX_NOACTIVATE` 只管「点击不激活」，管不住「创建时被当成活动窗口」。
+- 以后遇到「新窗口第一个键丢了」，先看安装目录 `feihe.log`：`KeyDown #0` 后面紧跟 `OnCompositionTerminated ... fg=FeiheCandidateWindow` 就是这条；紧跟 `组合串开不起来` 才是 0.3.82 那条。
