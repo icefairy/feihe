@@ -211,6 +211,8 @@ class FeiheIme : InputMethodService() {
 
     /** 录音波形，显示在候选条位置。空闲时应为 GONE。 */
     private var voiceWave: com.feihe.ime.voice.VoiceWaveView? = null
+    /** 流式识别的实时文字面板（与 voiceWave 同槽，最多一个可见）。 */
+    private var voiceLiveText: com.feihe.ime.voice.VoiceLiveText? = null
 
     /** 英文单词建议（系统拼写检查器给的）。只在英文组合态非空。 */
     private var englishWords: List<String> = emptyList()
@@ -369,6 +371,10 @@ class FeiheIme : InputMethodService() {
             // 音量回调在录音线程，必须切主线程再动 View
             onLevel = { lv ->
                 voiceUiHandler.post { voiceWave?.push(lv) }
+            },
+            // 流式中间结果（后台线程）→ 主线程刷新实时文字面板
+            onPartial = { partial ->
+                voiceUiHandler.post { voiceLiveText?.setPartial(partial) }
             },
         )
         // 英文建议器：懒连接系统拼写检查服务，第一次用英文输入时才建
@@ -1038,6 +1044,20 @@ class FeiheIme : InputMethodService() {
             ),
         )
 
+        // 流式识别的实时文字面板：和波形占同一个槽位，两者最多一个可见。
+        // 说话时把中间结果显示在这里（不写输入框——聚焦时外部 setText 刷不出来）。
+        voiceLiveText = com.feihe.ime.voice.VoiceLiveText(this).apply {
+            visibility = View.GONE
+            setPadding(dp(10f).toInt(), dp(6f).toInt(), dp(10f).toInt(), dp(6f).toInt())
+        }
+        root.addView(
+            voiceLiveText,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(CANDIDATE_ROW_DP),
+            ),
+        )
+
         // 数字选词行：夹在候选条和键盘之间。没候选时整行 GONE（高度 0），
         // 所以它不占字母键的高度——这是 A2「不挤掉字母高度」的落点。
         numberRowKey = Int.MIN_VALUE
@@ -1267,10 +1287,13 @@ class FeiheIme : InputMethodService() {
             busy -> "…"
             else -> "🎤"
         }
-        // 波形只在这三态下露头：正在收音/正在识别/加载模型。
-        // 其余状态（空闲、报错、没权限）藏起来，让候选条回到正常位置——
-        // 一直挂着一条静止的波形会让用户以为还在听。
-        voiceWave?.visibility = if (busy) View.VISIBLE else View.GONE
+        // 波形/实时文字只在这三态下露头：正在收音/正在识别/加载模型。
+        // 其余状态藏起来，让候选条回到正常位置。
+        // 流式模式显示实时文字面板（边说边出字），离线模式显示波形。
+        val streaming = UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM
+        voiceWave?.visibility = if (busy && !streaming) View.VISIBLE else View.GONE
+        voiceLiveText?.visibility = if (busy && streaming) View.VISIBLE else View.GONE
+        if (!busy) voiceLiveText?.clear()
         // 录音时不显示候选：候选条和波形是同一个高度槽位，同时出现会叠在一起。
         // 这里的 visibility 会被 updateTopSlot 覆盖，所以 updateTopSlot 里也要认
         // 「正在录音」这个条件（见那里的注释）。

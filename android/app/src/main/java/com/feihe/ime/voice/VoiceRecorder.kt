@@ -9,6 +9,9 @@ import android.media.MediaRecorder
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.feihe.ime.UiPrefs
+import com.k2fsa.sherpa.onnx.OnlineRecognizer
+import com.k2fsa.sherpa.onnx.OnlineStream
 import com.k2fsa.sherpa.onnx.Vad
 
 /**
@@ -35,6 +38,11 @@ class VoiceRecorder(
     private val onResult: (String) -> Unit,
     /** 每帧 PCM 的音量（0f..1f），给波形用。在后台线程回调，实现里要自己切主线程。 */
     private val onLevel: (Float) -> Unit = {},
+    /**
+     * 流式识别的中间结果（边说边出字）。**在后台线程回调**，实现里要自己切主线程。
+     * 只在 STREAM 模式触发；OFFLINE 模式不会调用。
+     */
+    private val onPartial: (String) -> Unit = {},
 ) {
     enum class State { IDLE, LOADING, RECORDING, RECOGNIZING, NO_PERMISSION, NO_MODEL, FAILED, EMPTY }
 
@@ -54,6 +62,14 @@ class VoiceRecorder(
         ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
 
+    /** 当前模式/档位（开始时读一次，录音期间不变）。 */
+    private val mode: UiPrefs.VoiceMode get() = UiPrefs.voiceMode(ctx)
+    private val tier: StreamModelDownloader.Tier get() =
+        when (UiPrefs.streamTier(ctx)) {
+            UiPrefs.StreamTier.BASE -> StreamModelDownloader.Tier.BASE
+            UiPrefs.StreamTier.HQ -> StreamModelDownloader.Tier.HQ
+        }
+
     /** 按住：开始录。电源/模型没就绪时直接给状态，不启动线程。 */
     fun start() {
         if (thread?.isAlive == true) return
@@ -61,12 +77,16 @@ class VoiceRecorder(
             onState(State.NO_PERMISSION)
             return
         }
-        if (!VoiceEngine.modelReady(ctx)) {
+        val ready = if (mode == UiPrefs.VoiceMode.STREAM)
+            VoiceEngine.streamReady(ctx, tier)
+        else
+            VoiceEngine.modelReady(ctx)
+        if (!ready) {
             onState(State.NO_MODEL)
             return
         }
         recording = true
-        thread = Thread { run() }.also {
+        thread = Thread { if (mode == UiPrefs.VoiceMode.STREAM) runStream() else run() }.also {
             it.name = "feihe-voice"
             it.start()
         }
@@ -76,6 +96,102 @@ class VoiceRecorder(
     fun stop() {
         recording = false
     }
+
+    /**
+     * 流式识别路径：边说边出字。
+     *
+     * 与 [run] 的离线路径不同：每帧 PCM 直接喂给 OnlineStream，decode 后立刻把
+     * 中间结果回调 [onPartial] 给 UI 显示；松手后 inputFinished 拿最终结果上屏。
+     * 结束仍由松手决定（不做自动断句上屏多段），但中间结果让用户能看到进展。
+     */
+    private fun runStream() {
+        main.post { onState(State.LOADING) }
+        // 确保流式识别器加载好（26MB/162MB 冷加载几秒）
+        VoiceEngine.streamWithEngine(ctx, tier) { _, _ -> Unit } ?: run {
+            main.post { onState(State.FAILED) }
+            return
+        }
+
+        val bufferSize = AudioRecord.getMinBufferSize(
+            VoiceEngine.SAMPLE_RATE,
+            AudioFormat.CHANNEL_IN_MONO,
+            AudioFormat.ENCODING_PCM_16BIT,
+        ).let { maxOf(it, VoiceEngine.VAD_WINDOW * 2) }
+
+        val record = try {
+            AudioRecord(
+                MediaRecorder.AudioSource.MIC,
+                VoiceEngine.SAMPLE_RATE,
+                AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT,
+                bufferSize,
+            )
+        } catch (e: SecurityException) {
+            main.post { onState(State.NO_PERMISSION) }
+            return
+        }
+        if (record.state != AudioRecord.STATE_INITIALIZED) {
+            record.release()
+            main.post { onState(State.FAILED) }
+            return
+        }
+
+        var gotFrames = 0
+        var lastPartial = ""
+        try {
+            record.startRecording()
+            main.post { onState(State.RECORDING) }
+            // 整个录音期间持有一个 stream，逐帧喂。streamWithEngine 会把 block
+            // 放在 @Synchronized 里、stream 用完自动 release。
+            VoiceEngine.streamWithEngine(ctx, tier) { recognizer, stream ->
+                val pcm = ShortArray(VoiceEngine.VAD_WINDOW)
+                while (recording && gotFrames < maxSamples) {
+                    val n = record.read(pcm, 0, pcm.size)
+                    if (n <= 0) continue
+                    gotFrames += n
+                    val now = System.currentTimeMillis()
+                    if (now - lastLevelAt >= LEVEL_INTERVAL_MS) {
+                        lastLevelAt = now
+                        onLevel(VoiceWave.levelOf(pcm, n))
+                    }
+                    // 增量喂给流式识别器
+                    stream.acceptWaveform(VoiceEngine.pcm16ToFloat(pcm.copyOf(n)), VoiceEngine.SAMPLE_RATE)
+                    recognizer.decode(stream)
+                    // 中间结果只在变化时上报，避免同样的字刷屏
+                    val partial = VoiceEngine.streamText(recognizer, stream)
+                    if (partial.isNotBlank() && partial != lastPartial) {
+                        lastPartial = partial
+                        onPartial(partial)
+                    }
+                }
+                // 松手：告诉识别器输入结束，再 decode 一次拿最终结果
+                stream.inputFinished()
+                recognizer.decode(stream)
+                finalStreamText = VoiceEngine.streamText(recognizer, stream)
+            }
+            record.stop()
+        } catch (e: Throwable) {
+            Log.e(TAG, "流式录音异常：${e.message}")
+            main.post { onState(State.FAILED) }
+            return
+        } finally {
+            record.release()
+        }
+
+        val raw = finalStreamText.orEmpty()
+        main.post {
+            if (raw.isBlank()) {
+                onState(if (VoiceEngine.lastStreamError() != null) State.FAILED else State.EMPTY)
+            } else {
+                onResult(VoicePunctuator.punctuate(raw.trim()))
+                onState(State.IDLE)
+            }
+        }
+    }
+
+    /** runStream 的最终结果（在识别线程写、主线程读，@Volatile 保证可见）。 */
+    @Volatile
+    private var finalStreamText: String? = null
 
     private fun run() {
         main.post { onState(State.LOADING) }

@@ -23,6 +23,14 @@ object UiPrefs {
     private const val KEY_SMS_OTP = "sms_otp"
     private const val KEY_VOICE_CORRECT = "voice_correct"
     private const val KEY_DEBUG_BIG_KEYS = "debug_big_keys"
+    private const val KEY_VOICE_MODE = "voice_mode"
+    private const val KEY_STREAM_TIER = "stream_tier"
+
+    /** 语音识别模式。流式=边说边出字；离线=松手整段识别。 */
+    enum class VoiceMode { OFFLINE, STREAM }
+
+    /** 流式模型的档位。两个模型都留在手机上，可随时切换。 */
+    enum class StreamTier { BASE, HQ }
 
     private fun prefs(ctx: Context) =
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -81,5 +89,24 @@ object UiPrefs {
 
     /** 调试放大倍数：正常 1f，大键盘 2.6f（46dp → 120dp）。 */
     fun keyScale(ctx: Context): Float = if (debugBigKeys(ctx)) 2.6f else 1f
+
+    /**
+     * 当前语音识别模式。默认离线（现有行为不变，流式模型需要单独下载）。
+     * 只有流式模型下好且用户手动切到 STREAM 才走边说边出字。
+     */
+    fun voiceMode(ctx: Context): VoiceMode = runCatching {
+        VoiceMode.valueOf(prefs(ctx).getString(KEY_VOICE_MODE, "OFFLINE") ?: "OFFLINE")
+    }.getOrDefault(VoiceMode.OFFLINE)
+
+    fun setVoiceMode(ctx: Context, mode: VoiceMode) =
+        prefs(ctx).edit().putString(KEY_VOICE_MODE, mode.name).apply()
+
+    /** 流式模型档位，默认基础版（26MB，低端机也能跑）。 */
+    fun streamTier(ctx: Context): StreamTier = runCatching {
+        StreamTier.valueOf(prefs(ctx).getString(KEY_STREAM_TIER, "BASE") ?: "BASE")
+    }.getOrDefault(StreamTier.BASE)
+
+    fun setStreamTier(ctx: Context, tier: StreamTier) =
+        prefs(ctx).edit().putString(KEY_STREAM_TIER, tier.name).apply()
 }
 
