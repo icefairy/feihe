@@ -361,7 +361,15 @@ object VoiceEngine {
         touchStream(ctx, tier)
         ensureStream(ctx, tier)
         val r = streamRecognizer ?: return null
-        val stream = r.createStream()
+        // createStream 走 JNI，模型加载后分配原生 stream 时可能抛 OOM/UnsatisfiedLinkError。
+        // 必须在 try 内——否则异常逃逸到录音线程顶层，Android 默认处理器直接杀进程。
+        val stream = try {
+            r.createStream()
+        } catch (e: Throwable) {
+            streamLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "创建流式 stream 失败：$streamLoadError")
+            return null
+        }
         return try {
             block(r, stream)
         } catch (e: Throwable) {

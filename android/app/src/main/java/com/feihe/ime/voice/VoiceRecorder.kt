@@ -86,7 +86,16 @@ class VoiceRecorder(
             return
         }
         recording = true
-        thread = Thread { if (mode == UiPrefs.VoiceMode.STREAM) runStream() else run() }.also {
+        // 兜底：runStream/run 里任何遗漏的 Throwable（含原生加载抛出的 OOM/LinkageError）
+        // 若逃逸到线程顶层，Android 默认处理器会杀掉整个输入法进程。这里全部接住转成 FAILED 状态。
+        thread = Thread {
+            try {
+                if (mode == UiPrefs.VoiceMode.STREAM) runStream() else run()
+            } catch (e: Throwable) {
+                Log.e("VoiceRecorder", "语音线程未捕获异常：${e.javaClass.simpleName}: ${e.message}", e)
+                main.post { onState(State.FAILED) }
+            }
+        }.also {
             it.name = "feihe-voice"
             it.start()
         }
