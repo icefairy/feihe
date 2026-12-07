@@ -469,23 +469,6 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_decodePinyinNative
     env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
 }
 
-/// `NativeEngine.segmentNative(code, limit, bySyllable)` —— 按需给一串码分段。
-///
-/// ## 为什么不能复用 `lookup_input` 带回来的 segments
-///
-/// 引擎只在「整码查不到候选」时才顺手算分段（`hexi` 查得到「河西」就直接返回，
-/// `segments` 是空的）。但用户按退格的意图恰恰是「这个词我不想要，拆成字重新选」——
-/// 这个场景下整码**一定查得到**，所以 `segments` 一定是空的。
-///
-/// 以前退格走进 `backspaceIntoSegments()`，拿到空的 `pendingSegments` 就返回
-/// false，落到「删字母」分支。用户按退格想进选字模式，结果吃掉一个字母。
-///
-/// ## bySyllable：退格必须为 true
-///
-/// 默认（false）按「最长可对齐词段」切：`lqxbrj` → `[留心][然]`，中间那个「心」
-/// 并进了两字词里，用户想单独换掉它没有任何入口。
-/// 双拼下**两个字母恰好一个字**（`lq`=留 `xb`=心 `rj`=然），逐音节切是唯一
-/// 诚实的粒度——不需要 DP、不需要查词库，纯粹按位置切。
 /// `NativeEngine.consumedLenNative(code, word)` —— 这条候选上屏时吃掉输入开头多少键。
 ///
 /// 直接转 `feihe_core::dict::consumed_len`，**不在这一层判断**：前缀候选该吃几键
@@ -506,6 +489,23 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_consumedLenNative<
     std::panic::catch_unwind(|| feihe_core::dict::consumed_len(&c, &w) as jint).unwrap_or(0)
 }
 
+/// `NativeEngine.segmentNative(code, limit, bySyllable)` —— 按需给一串码分段。
+///
+/// ## 为什么不能复用 `lookup_input` 带回来的 segments
+///
+/// 引擎只在「整码查不到候选」时才顺手算分段（`hexi` 查得到「河西」就直接返回，
+/// `segments` 是空的）。但用户按退格的意图恰恰是「这个词我不想要，拆成字重新选」——
+/// 这个场景下整码**一定查得到**，所以 `segments` 一定是空的。
+///
+/// 以前退格走进 `backspaceIntoSegments()`，拿到空的 `pendingSegments` 就返回
+/// false，落到「删字母」分支。用户按退格想进选字模式，结果吃掉一个字母。
+///
+/// ## bySyllable：退格必须为 true
+///
+/// 默认（false）按「最长可对齐词段」切：`lqxbrj` → `[留心][然]`，中间那个「心」
+/// 并进了两字词里，用户想单独换掉它没有任何入口。
+/// 双拼下**两个字母恰好一个字**（`lq`=留 `xb`=心 `rj`=然），逐音节切是唯一
+/// 诚实的粒度——不需要 DP、不需要查词库，纯粹按位置切。
 ///
 /// 返回格式：每行 `段码\t候选1\t候选2…`；空串 = 这段码分不开（单音节/查不到）。
 #[no_mangle]
