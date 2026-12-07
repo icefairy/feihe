@@ -100,15 +100,22 @@ fn keep_keyboard_open() -> bool {
     if tid == 0 {
         return false;
     }
-    let Some(tim) = thread_mgr() else {
+    let Some(comp) = keyboard_compartment() else {
         return false;
     };
-    let Ok(mgr) = tim.cast::<ITfCompartmentMgr>() else {
-        return false;
-    };
-    let Ok(comp) = (unsafe { mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }) else {
-        return false;
-    };
+    set_keyboard_open(&comp, tid)
+}
+
+/// 本线程的「键盘打开」compartment。Activate / 状态浮窗定时器都在 TIP 的 UI 线程上，
+/// `CoCreateInstance` 拿到的就是那个线程的 thread manager。
+fn keyboard_compartment() -> Option<ITfCompartment> {
+    let tim = thread_mgr()?;
+    let mgr = tim.cast::<ITfCompartmentMgr>().ok()?;
+    unsafe { mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }.ok()
+}
+
+/// 把 compartment 写成「打开」。只能写 1，理由见 `keep_keyboard_open` 的注释。
+fn set_keyboard_open(comp: &ITfCompartment, tid: u32) -> bool {
     let mut v = unsafe { VariantInit() };
     unsafe {
         // VARIANT_0.Anonymous 是 ManuallyDrop，必须显式解引用
@@ -117,6 +124,48 @@ fn keep_keyboard_open() -> bool {
         inner.Anonymous.lVal = KEYBOARD_OPEN;
     }
     unsafe { comp.SetValue(tid, &v) }.is_ok()
+}
+
+/// 会话中途自检：compartment 被写成 0 就修回 1，并记录一条日志。
+///
+/// 0.3.7 起 `Activate` 会写 1，但**只在激活那一刻**。Windows Terminal + WSL 的焦点
+/// 会在窗口线程和每个 pane 的 conhost 线程之间来回跳，线程级 compartment 完全可能
+/// 在激活之后被重新写成 0（或新线程那份本来就是 0）。一旦变 0，MSCTF 就不再把按键
+/// 派发进 TIP——症状正是「浮窗显示中、字母直出、Shift 切不动，反复切输入法才好」。
+/// 代码里没有别的恢复入口（收不到键就没法在 `OnKeyUp` 里切回来）。
+///
+/// 由状态浮窗的 300ms 定时器调用，它在 TIP 的 UI 线程上跑，是现成的、能安全碰 COM
+/// 的钩子。看门狗线程不行——它碰 `!Sync` 状态/窗口会崩（见 `setup_foreground_watch`）。
+///
+/// 每次调用付一次 `GetValue` 的 COM 开销；300ms 一次可以忽略。只在需要修复时写盘，
+/// 所以日志不会被刷屏。
+pub(crate) fn ensure_keyboard_open() {
+    let tid = client_tid();
+    if tid == 0 {
+        return;
+    }
+    let Some(comp) = keyboard_compartment() else {
+        return;
+    };
+    let v = match unsafe { comp.GetValue() } {
+        Ok(v) => v,
+        Err(e) => {
+            crate::dlog!("ensure_keyboard_open: GetValue 失败 {e:?}");
+            return;
+        }
+    };
+    let (vt, val) = unsafe {
+        let inner = &*v.Anonymous.Anonymous;
+        (inner.vt, inner.Anonymous.lVal)
+    };
+    if vt == VT_I4 && val == KEYBOARD_OPEN {
+        return;
+    }
+    crate::dlog!(
+        "ensure_keyboard_open: compartment vt={vt:?} val={val} → 写回 1（fg={}）",
+        crate::diag::fg_class()
+    );
+    let _ = set_keyboard_open(&comp, tid);
 }
 
 /// 写进 `GUID_COMPARTMENT_KEYBOARD_OPENCLOSE` 的**唯一**合法值。

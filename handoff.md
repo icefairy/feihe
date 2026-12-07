@@ -2582,3 +2582,17 @@ chinesecj「免费公开」——免费不等于可再分发。MIT 项目打包�
 - `DoEditSession` 里只做文档读写。**不许建窗、不许挪窗、不许弹任何 UI**——这些都会同步派发消息，而 TSF 在编辑会话里对重入是最不容忍的。
 - 顶层窗口**建的时候一律不带 `WS_VISIBLE`**，要显示就用 `SWP_NOACTIVATE | SWP_SHOWWINDOW`。`WS_EX_NOACTIVATE` 只管「点击不激活」，管不住「创建时被当成活动窗口」。
 - 以后遇到「新窗口第一个键丢了」，先看安装目录 `feihe.log`：`KeyDown #0` 后面紧跟 `OnCompositionTerminated ... fg=FeiheCandidateWindow` 就是这条；紧跟 `组合串开不起来` 才是 0.3.82 那条。
+
+## Windows Terminal + WSL：浮窗显示中却直出字母、Shift 切不动（0.3.91）
+
+**症状**：Windows Terminal 里跑 WSL bash，很多时候浮窗显示「中」，但打字直接出字母、没有候选条；此时按 Shift 也切不了中英，反复切输入法才能恢复。
+
+**判读**：浮窗和按键走同一个 `insert::CHINESE`（`statusbar.rs` 画、`textservice.rs:3177/3475` 判），所以浮窗显示中就一定是我们认为的中态。字母直出 + Shift 无效 = 按键压根没进 TIP（切中英在 `OnKeyUp`，`textservice.rs:3722`）。反复切输入法才好 = Deactivate/Activate 重跑了 compartment 写入 + `AdviseKeyEventSink`。这正是 `insert.rs:86-97` 记的死锁：`GUID_COMPARTMENT_KEYBOARD_OPENCLOSE` 为 0 时 MSCTF 不派发按键，而收不到键就没法在 `OnKeyUp` 里切回来。
+
+**缺口**：0.3.7 把 `keep_keyboard_open()` 改成只写 1，但只在 `Activate` 时写一次。Windows Terminal 的焦点会在窗口线程和每个 pane 的 conhost 线程之间跳，线程级 compartment 可能在激活之后被写成 0；代码里没有中途恢复入口。
+
+**修法**：`insert::ensure_keyboard_open()` 先读 compartment，只在非 1 时写回 1 并记日志。挂在两个现成的 UI 线程钩子上：
+- 状态浮窗的 300ms 定时器（`statusbar.rs` 的 `WM_TIMER`，仅 `mine` 时跑）；
+- `OnSetFocus(TRUE)`。
+
+定时器在 TIP 的 UI 线程上，能安全碰 COM；看门狗线程不行（0.3.20 的崩溃教训）。这样用户不必再手动切输入法。日志里出现 `ensure_keyboard_open: compartment ... → 写回 1` 就是这条被触发的证据；若日志里 compartment 一直是 1 而症状仍在，方向要改成查 `AdviseKeyEventSink` 是否丢了前台 sink。

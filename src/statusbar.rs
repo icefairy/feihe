@@ -972,6 +972,14 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 GetWindowThreadProcessId(fg, Some(&mut pid));
                 pid == OWNER_PID.load(Ordering::Acquire) as u32
             };
+            // 会话中途自检「键盘打开」compartment：Windows Terminal + WSL 下焦点会在
+            // 窗口线程和每个 pane 的 conhost 线程之间跳，线程级 compartment 可能在
+            // Activate 之后被写成 0。一旦为 0，MSCTF 就不再把按键派发进 TIP，症状是
+            // 「浮窗显示中、字母直出、Shift 切不动，反复切输入法才好」。定时器在 TIP
+            // 的 UI 线程上跑，是现成的、能安全碰 COM 的钩子（看门狗线程不行）。
+            if mine {
+                crate::insert::ensure_keyboard_open();
+            }
             let shown = VISIBLE.load(Ordering::Acquire);
             if mine && !shown {
                 // **必须走 `show()`，不能直接 `ShowWindow`。** 直接弹会绕过

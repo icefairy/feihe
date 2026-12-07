@@ -3089,6 +3089,13 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
     fn OnSetFocus(&self, fforeground: BOOL) -> Result<()> {
         // 看门狗发现前台换过人：先收掉挂着的联想窗（见 `flush_foreground_change`）
         self.flush_foreground_change();
+        // 焦点回到文档时自检「键盘打开」compartment。线程级 compartment 可能被宿主
+        // 在 Activate 之后写成 0（Windows Terminal + WSL 切 pane/窗口时常见），一旦
+        // 为 0 按键就不再进 TIP，浮窗却还显示中、Shift 也切不动。这里在 UI 线程上
+        // 修回 1；更稳的兜底是状态浮窗的 300ms 定时器（见 statusbar 的 WM_TIMER）。
+        if fforeground.as_bool() {
+            insert::ensure_keyboard_open();
+        }
         // 焦点事件也会「顺手把组合串上屏」（下面那条 commit_current）——新窗口里
         // 焦点事件和第一个按键挨得极近，这条日志能说明是不是它把刚敲的字交出去的。
         if tracing() {
