@@ -105,11 +105,13 @@ val buildRust by tasks.registering(Exec::class) {
     )
     // 仓库根目录的 rust-toolchain.toml 是给 Windows 桌面构建固定 llvm-mingw 的
     // （channel = "stable-x86_64-pc-windows-gnu"），cargo 在 android/jni 下会继承到它，
-    // 于是 Android 构建试图切到 Windows 工具链并报
-    // 「target tuple in channel name 'stable-x86_64-pc-windows-gnu'」。
-    // RUSTUP_TOOLCHAIN 环境变量优先级高于 toolchain 文件，这里钉死 Linux 工具链
-    // （android 的 aarch64/x86_64-linux-android target 装在这个 toolchain 上）。
-    environment("RUSTUP_TOOLCHAIN", "stable-x86_64-unknown-linux-gnu")
+    // 这没问题：aarch64-linux-android 的 std 就装在**同一个** toolchain 上
+    // （`rustup show` 的 installed targets 里有它），交叉编译不需要 Linux 宿主。
+    //
+    // 以前这里用 RUSTUP_TOOLCHAIN 强制切到 stable-x86_64-unknown-linux-gnu，本机那份
+    // 是坏的（rustup run 报 missing manifest），于是 :app:buildRust 必失败，而同一台
+    // 机器上手动 cargo build 完全正常。不覆盖、用默认配置，少一个必炸的环境假设。
+    environment.remove("RUSTUP_TOOLCHAIN")
     // 清掉可能从宿主 shell 漏进来的交叉编译专用变量：它们会让 host 侧的
     // build script / proc-macro 按 android 目标链接而失败。
     environment.remove("CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER")
