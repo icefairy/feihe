@@ -119,7 +119,7 @@ class UiFixesContractTest {
         assertTrue("NativeEngine 要声明 convertTextNative", ne.contains("external fun convertTextNative"))
         assertTrue("NativeEngine 要有 convert() 包装", ne.contains("fun convert(text: String)"))
         val cnt = Regex("ic\\.commitText\\(NativeEngine\\.convert\\(word\\), 1\\)").findAll(ime).count()
-        assertTrue("commitWord/Suggestion/Quick 三处上屏都要过 convert（实际 $cnt 处）", cnt == 3)
+        assertTrue("commitWord/Suggestion/Quick/Prefix 四处上屏都要过 convert（实际 $cnt 处）", cnt == 4)
         // 学习口径不能跟着转：record/learn 仍传 word
         assertTrue("record 仍用简体 word", ime.contains("NativeEngine.record(prev, word)"))
         assertTrue("learn 仍用简体 word", ime.contains("NativeEngine.learn(code, word)"))

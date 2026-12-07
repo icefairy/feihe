@@ -1,13 +1,14 @@
 # 飞鹤输入法（feihe）
 
 **目标：替换搜狗输入法。** 一套 Rust 引擎（`feihe-core`）两个壳：Windows TSF（windows-rs / COM）
-+ Android IME（Kotlin / JNI）。两个平台共用同一份双拼编码、词库、词频、联想与分段逻辑，
++ Android IME（Kotlin / JNI）。两个平台共用同一份双拼 / 全拼编码、词库、词频、联想与分段逻辑，
 所以「桌面改了什么，手机就是什么」，不会出现两端候选对不上。
 
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
+编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**Windows 端当前版本 0.3.20** ｜ 安装包 2.54 MB ｜ 装完约 12.6 MB ｜ 单字 8573 ｜ 词条 74869 ｜
-不联网、不弹窗、无账号、密码框不接管 ｜ 402 项 Rust 单测 + 97 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
+**Windows 端当前版本 0.3.94** ｜ 安装包 2.65 MB ｜ 装完约 12.9 MB ｜ 单字 8573 ｜ 词条 74869 ｜
+不联网、不弹窗、无账号、密码框不接管 ｜ 425 项 Rust 单测 + 354 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
 > **Android 版**见 [「Android 输入法」](#android-输入法) 一节：26 键键盘、双拼/全拼、逐段选择、
 > 上档锁定、数字选词、离线语音输入、数据备份，已可装机（真机验收待补）。
@@ -48,7 +49,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 ## 和主流输入法比，飞鹤是什么定位
 
-一句话：**一个只有几 MB、不联网、不弹窗、源码全开的双拼输入法，目标是把搜狗替下来**。
+一句话：**一个只有几 MB、不联网、不弹窗、源码全开的双拼 / 全拼输入法，目标是把搜狗替下来**。
 
 这个目标是认真的，不是「只服务小众」的托辞：搜狗有的日常能力（双拼 / 全拼、词库、
 动态词频、联想、模糊音、纠错、自定义短语、标点、简繁、皮肤、语音、设置页、备份），
@@ -70,8 +71,8 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 | 维度 | 飞鹤 | 搜狗拼音 | 微软拼音 |
 |---|---|---|---|
-| 安装包 | **2.54 MB** | 百 MB 量级 | 随系统预装 |
-| 装完占用 | **约 12.6 MB**（两份 DLL + 词库数据） | 134 MB + 用户数据 | 随系统 |
+| 安装包 | **2.65 MB** | 百 MB 量级 | 随系统预装 |
+| 装完占用 | **约 12.9 MB**（两份 DLL + 词库数据） | 134 MB + 用户数据 | 随系统 |
 | 广告 / 热点推送 | **没有这功能** | 有（可在设置里关） | 无 |
 | 账号 / 联网 | **完全不需要** | 登录后云同步 | 微软账户可选 |
 | 开源 | **是**（Rust，全文可改） | 否 | 否 |
@@ -181,7 +182,7 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 
 ```bash
 cd android
-JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 97 项 JVM 单测
+JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 354 项 JVM 单测
 JAVA_HOME=D:/soft/jdk17 ./gradlew assembleDebug       # 同时交叉编译 Rust 引擎
 ```
 
@@ -474,7 +475,7 @@ jj 解决   bt 不同   um 什么   vd 知道   ux 首先   zx 在线
 - **错音容错**：按**默认读音**打也能出，追加在该码正常候选的**末尾**。打 `zhongqing`
   先出「钟情」（它本来就是这个词），翻到最后还有「重庆」。
 
-「易错」的判定是逐字比较：词库读音 ≠ 这个字的默认读音、且该字是多音字。全库 4.6 万条
+「易错」的判定是逐字比较：词库读音 ≠ 这个字的默认读音、且该字是多音字。全库 7.5 万条
 里只有 **753 条**（`重庆`、`弹窗`、`川芎`、`六安`、`水雷屯`…），表在 `core/src/hint.txt`，
 26 KB，随 DLL 发布。其余词的读音没有歧义，不标注也不占宽度。
 
@@ -1119,15 +1120,15 @@ NSIS 安装包用 `%ProgramFiles%\Feihe\`（并会在安装时尽力清掉老的
 ## 测试
 
 ```bash
-# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，共 402 项）
+# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，共 425 项）
 cargo test --release          # 需先让 PATH 含 llvm-mingw 的 bin（build.ps1 里有）
-# 384 = feihe（TSF 壳）133 项 + feihe-core（平台无关）251 项。两个包都会跑，
-# 靠 Cargo.toml 的 default-members 保证——别去掉那行，否则 core 那 237 项会被静默跳过。
+# 425 = feihe（TSF 壳）301 项 + feihe-core（平台无关）124 项。两个包都会跑，
+# 靠 Cargo.toml 的 default-members 保证——别去掉那行，否则 core 那 124 项会被静默跳过。
 
 # COM 骨架冒烟测试：加载 DLL → DllGetClassObject → CreateInstance → 引用计数归零
 python tools/smoke_com.py
 
-# Android 侧 97 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
+# Android 侧 354 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
 cd android && ./gradlew testDebugUnitTest
 ```
 
@@ -1157,7 +1158,7 @@ cargo build --target x86_64-pc-windows-msvc --release
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.20.exe
+# 产物：dist\Feihe-Setup-0.3.94.exe
 ```
 
 **为什么必须提权**：输入法的 COM / TSF 注册要写
@@ -1220,7 +1221,7 @@ HKCU（0.3.0–0.3.8）。新版一律注册到 HKLM、装到 `%LOCALAPPDATA%\Fe
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.20.exe
+# 产物：dist\Feihe-Setup-0.3.94.exe
 ```
 
 `build_setup.ps1` 做四件事：
@@ -1329,9 +1330,9 @@ src/dllcount.rs       COM 对象计数（DllCanUnloadNow 用）
 src/textservice.rs    TSF 核心（Activate / 按键 sink / 组合态 / edit session / 候选调度）
 src/datadir.rs        数据目录策略（安装目录优先、不可写回落 %APPDATA%；只注册不执行）
 src/diag.rs           诊断日志的平台部分（前台窗口类名）
-src/dict.txt          基础词库（38573 条 / 626KB，gen_dict.py 生成，勿手改）
+src/dict.txt          基础词库（68573 条 / 1.24 MB，gen_dict.py 生成，勿手改）
 src/extra_dict.txt    常用词补充表（183 行，手工维护，只放基础词库里缺的词）
-src/extra_common.txt  日常常用词（4892 条，gen_extra.py 生成，勿手改）
+src/extra_common.txt  日常常用词（4872 条，gen_extra.py 生成，勿手改）
 src/extra_it.txt      IT 行业词汇（353 条，同上）
 src/extra_place.txt   地名（438 条，同上）
 src/extra_drug.txt    通用药品名（611 条，同上）
@@ -1689,5 +1690,5 @@ python tools/import_sogou.py --dir "D:\soft\sogoupinyin\用户数据\SogouPY.use
 手工验收步骤按里程碑分组，已移到 [`docs/验证清单.md`](docs/验证清单.md)
 （Windows 384 条 + Android 15 条）。不需要全跑——改到哪块就跑哪组，比如动
 `textservice.rs` 的按键路径至少要跑 M2 + 分词 + 回车三组。自动化那部分仍然是
-`cargo test --workspace`（402 项）+ `tools/smoke_com.py` + Android 的
-`gradlew testDebugUnitTest`（97 项）。
+`cargo test --workspace`（425 项）+ `tools/smoke_com.py` + Android 的
+`gradlew testDebugUnitTest`（354 项）。
