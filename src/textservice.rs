@@ -828,12 +828,84 @@ impl FeiheTextService {
         s
     }
 
+    /// 组合串里**一段**的显示文本：有词显示词，没词显示码。
+    ///
+    /// 空词段显示码的理由见 `composition_text`：前缀候选之后剩下一段切不开的码时，
+    /// 屏幕上必须看得见它，否则「选了一个字，拼音都没了」的体感原封不动。
+    /// 显示层过一遍简繁（`zhconv`），和上屏一致。
+    fn segment_display(seg: &Segment) -> String {
+        if seg.word.is_empty() {
+            seg.code.clone()
+        } else {
+            crate::zhconv::apply(&seg.word).to_string()
+        }
+    }
+
+    /// 前缀候选 → 逐段态的段表（纯逻辑：`plan` / `first` 从参数进来，好单测）。
+    ///
+    /// 输入 `query` 是**去掉分隔符的整串码**，`consumed` 是这条候选吃掉的键数，
+    /// `word` 是用户点的那条候选。第一段固定成「用户选好的词」，后面是剩下的码
+    /// 切出来的段（`plan` 由 `segment::plan` 算，和自动分词同一份规则）。
+    ///
+    /// 剩下的码切不成多段时只留**一段**，那一段的 `word` 怎么填是关键：
+    ///
+    /// - 剩的是**整个音节**（`xtxi|rf` 点「学习」剩 `rf`）：填第一候选（人），
+    ///   和自动分段一个口径，空格就上屏汉字。
+    /// - 剩的是**半个音节**（`xtxi|...|r`，用户没打完就点了候选）：填**字母本身**。
+    ///   绝不能留给 `merge_segments` 的空词兜底去补查——那个补查是前缀匹配，
+    ///   会给 `xirfhenwr`（差一键）凑出「袭人河内容」，替用户多写几个没打完的字；
+    ///   而填字母是确定的：用户按空格/回车，上屏的就是他自己敲的那串。
+    fn prefix_segments(
+        query: &str,
+        consumed: usize,
+        word: &str,
+        plan: Vec<String>,
+        first: impl Fn(&str) -> Option<String>,
+    ) -> Vec<Segment> {
+        let mut segs = vec![Segment {
+            code: query.get(..consumed).unwrap_or("").to_string(),
+            word: word.to_string(),
+            picked: true,
+        }];
+        if plan.is_empty() {
+            let rest = query.get(consumed..).unwrap_or("");
+            // 音节切得完 = 一个完整音节（`plan` 对「单音节」和「半截码」都返回空，
+            // 只能靠 `syllables` 自己判断）。
+            let units = FeiheTextService::syllables(rest);
+            let whole = !units.is_empty() && units.concat() == rest;
+            let w = match first(rest) {
+                Some(w) if whole => w,
+                _ => rest.to_string(),
+            };
+            segs.push(Segment {
+                code: rest.to_string(),
+                word: w,
+                picked: false,
+            });
+            return segs;
+        }
+        for c in plan {
+            let w = first(&c).unwrap_or_default();
+            segs.push(Segment {
+                code: c,
+                word: w,
+                picked: false,
+            });
+        }
+        segs
+    }
+
     fn merge_segments(segs: &[Segment]) -> String {
         segs.iter()
             .map(|s| {
                 if !s.word.is_empty() {
                     return s.word.clone();
                 }
+                // 空词段**补查一次**：段码查得到就回填候选（否则上屏会吞掉用户敲的码）。
+                // 这条兜底不能拿掉——`merge_segments_keeps_empty_segment_visible`
+                // 盯着它。正因为有这条兜底，前缀候选那条路（`prefix_segments`）才必须
+                // **自己把段词填满**：半截码（`xirfhenwr` 差一键）交给这里补查会被
+                // 前缀匹配凑出「袭人河内容」，替用户多写几个还没打完的字。
                 FeiheTextService::lookup_any_first(&s.code)
                     .map(|w| w.to_string())
                     .unwrap_or_else(|| s.code.clone())
@@ -1448,7 +1520,12 @@ impl FeiheTextService {
             for (i, seg) in segs.iter().enumerate() {
                 // 组合串要显示「将来会写进文档的样子」，否则开了繁体之后
                 // 预览是简体、上屏是繁体，看着像 bug
-                let word = crate::zhconv::apply(&seg.word);
+                //
+                // 空词段显示**它的码**：前缀候选落进来的第一段之后，剩下的码如果
+                // 切不成词（还差半个音节、或词库里没有能对齐的段），就只剩下这一种
+                // 段。渲染成空白的话，用户点了「学」就看不见后面还剩什么，
+                // 和「拼音丢了」是同一个体感——这正是要修的那个报障。
+                let word = FeiheTextService::segment_display(seg);
                 if i == cur {
                     s.push('[');
                     s.push_str(&word);
@@ -1651,6 +1728,15 @@ impl FeiheTextService_Impl {
     /// 必须合成**一个** `EditOp`：`pending_op` 只有一个槽位，连着发 `Commit` 和
     /// `Insert` 会把前一个冲掉，结果是字没上屏、只剩标点。
     fn commit_with(&self, suffix: &str) {
+        // 空格 / 标点是「选当前候选」的另一种按法，前缀候选同样只吃自己那段码。
+        // 已经进了逐段态（或整串候选）就不必再判一次，`start_segments_from_prefix`
+        // 自己在第一行挡住。
+        if self.start_segments_from_prefix(&self.current_word()) {
+            if !suffix.is_empty() {
+                self.commit_segments(suffix);
+            }
+            return;
+        }
         let word = self.current_word();
         if tracing() {
             crate::dlog!(
@@ -1907,7 +1993,14 @@ impl FeiheTextService_Impl {
                 .or_else(|| list.first())
                 .map(|s| s.to_string())
         };
-        let Some(word) = word else { return };
+        let Some(word) = word else {
+            // 这一段一个候选都没有——前缀候选后面剩下**半个音节**时就是这样
+            // （`xtxirfhenwr` 少打一键，点「学习」，余码 `rfhenwr` 拆不出整音节）。
+            // 这里绝不能默默 `return`：空格就成了死键，用户按下去什么都不发生，
+            // 只能靠回车才发现「原来要按回车」。按「确认到底」处理，和回车同义。
+            self.commit_segments("");
+            return;
+        };
         {
             let mut segs = self.segments.borrow_mut();
             segs[idx].word = word;
@@ -2312,12 +2405,81 @@ impl FeiheTextService_Impl {
         self.pick_index(self.page.get() * candidate::PAGE_SIZE + (n - 1));
     }
 
+    /// 候选只覆盖输入的**前半段**码时，不整串上屏，把剩下的码留成逐段态继续打。
+    ///
+    /// ## 这是 Rime 的 `Candidate::end()` 语义
+    ///
+    /// librime 那边每条候选都记着自己在输入里**结束于哪一键**（`Phrase(start_, end_, ...)`），
+    /// 点它就只消耗到那个位置（`ConcreteEngine::OnSelect`：`seg.end == input.length()`
+    /// 才算打完，否则 `composition().Forward()` 继续组）。所以打 `nihao` 时点「你」
+    /// 留下 `hao`、点「你好」才整串收工。
+    ///
+    /// 飞鹤以前每条候选都按整串处理（那时候候选里确实只有整条），没有这个语义；
+    /// 一旦把**前缀词**列进候选轴（`dict::prefix_phrases`，用户的现场：
+    /// `xtxirfhenwrs` 出「学习任何内容 / 学习 / 学」），选「学」就必须只吃两键，
+    /// 否则症状正是用户报的「选了一个字，其余拼音全没了」。
+    ///
+    /// ## 为什么落到「逐段态」而不是「上屏 + 重新开组合串」
+    ///
+    /// TSF 的组合串是一个**文档区间**，往里插字只能结束它（`EndComposition`），
+    /// 想接着组合就得在同一把按键里重开一个新的——那条路要跨两次编辑会话，
+    /// 宿主中途取消一次就丢字。逐段态本来就有「已选段 + 待选段」这套状态，
+    /// 组合串一直活着，上屏推迟到用户确认到最后一段（`commit_segments`），
+    /// 一条既有路径就够了。`picked = true` 保证中途按**回车**时这一段仍是汉字
+    /// （`raw_text` 的语义：选过的段不还原成字母）。
+    ///
+    /// 返回 `true` = 已接管（组合串、候选、页号都更新了），调用方不要再上屏。
+    fn start_segments_from_prefix(&self, word: &str) -> bool {
+        // 逐段态自己有另一套确认流程（`confirm_segment`）；形码态筛的是整串；
+        // 全拼模式的码不是双拼码（`consumed_len` 查的是双拼索引，问不出答案）。
+        if !self.segments.borrow().is_empty() || self.assist_active.get() || config::pinyin_mode() {
+            return false;
+        }
+        let raw = self.code.borrow().clone();
+        if raw.is_empty() || raw.starts_with(quick::PREFIX) {
+            return false;
+        }
+        let query = FeiheTextService::query_code(&raw).into_owned();
+        let consumed = dict::consumed_len(&query, word);
+        // 吃掉整串（普通候选，绝大多数）或者一看到底也认不出（自造词、错音提示词）
+        // → 保持原来的整串上屏。**这条判断是回归保险**：只有真·前缀候选才走新路。
+        if consumed == 0 || consumed >= query.len() {
+            return false;
+        }
+        let rest = query[consumed..].to_string();
+        let has = |p: &str| FeiheTextService::lookup_any_has(p);
+        let segs = FeiheTextService::prefix_segments(
+            &query,
+            consumed,
+            word,
+            FeiheTextService::plan_segments(&rest, has),
+            |c| FeiheTextService::lookup_any_first(c).map(|s| s.to_string()),
+        );
+
+        let n = segs.len();
+        *self.segments.borrow_mut() = segs;
+        // 焦点落在「剩下的码」的第一段上：用户点了「学」，接着要选的是后面那个词。
+        self.seg_idx.set(1.min(n - 1));
+        self.assist.borrow_mut().clear();
+        self.refresh();
+        self.page.set(0);
+        self.selected.set(0);
+        self.update_composition();
+        self.show_candidates();
+        true
+    }
+
     /// 按**全表下标**上屏。多行摊开时鼠标可能点的是任意可见页里的项，
     /// 所以鼠标路径必须能直接指定全表下标，不能再假设「点的都在当前页」。
     fn pick_index(&self, idx: usize) {
         let word = self.candidates.borrow().get(idx).map(|s| s.to_string());
         match word {
             Some(w) => {
+                // 前缀候选：只消耗属于它的那段码，剩下的留在组合串里继续打。
+                // 必须在下面的 `clear_state()` 之前——它会清掉 `code`。
+                if self.start_segments_from_prefix(&w) {
+                    return;
+                }
                 // **选词就要学**。数字键和鼠标点是和空格完全等价的「我选了这个词」。
                 //
                 // 这里以前直接上屏、不记次数，于是只有**空格选中的第一个候选**会被学，
@@ -3994,6 +4156,73 @@ mod tests {
     }
 
     use super::*;
+
+    /// 前缀候选落成逐段态：第一段是**用户选好的词**（`picked`），后面是剩下的码。
+    ///
+    /// 现场（用户报障）：`xtxirfhenwrs` 的候选轴是「学习任何内容 / 学习 / 学」，
+    /// 点「学」必须只吃 2 键，剩下 `xirfhenwrs` 留在组合串里继续选。以前没有这个
+    /// 段表，点它不仅上屏「学」，整串码还被 `clear_state()` 一起丢掉。
+    #[test]
+    fn prefix_segments_keep_rest() {
+        let _g = crate::config::test_guard();
+        let _g2 = lock();
+        config::set_pinyin_mode(false);
+        let segs = FeiheTextService::prefix_segments(
+            "xtxirfhenwrs",
+            2,
+            "学",
+            vec!["xirf".to_string(), "henw".to_string(), "rs".to_string()],
+            |c| Some(format!("[{c}]")),
+        );
+        assert_eq!(segs.len(), 4, "第一段 + 剩余三段：{segs:?}");
+        assert_eq!(segs[0].code, "xt");
+        assert_eq!(segs[0].word, "学");
+        assert!(segs[0].picked, "用户点过的段要算确认过：回车也不能还原成字母");
+        assert_eq!(segs[1].code, "xirf");
+        assert!(!segs[1].picked);
+        // 段码拼起来还是整串 —— `remember_phrase` 靠这个等式判定「码和词对得上」
+        let joined: String = segs.iter().map(|s| s.code.as_str()).collect();
+        assert_eq!(joined, "xtxirfhenwrs");
+    }
+
+    /// 剩下的码切不成多段时，那一段**按字母**留着：不丢、也不瞎猜成别处的词。
+    ///
+    /// 现场：`xtxirfhenwr`（差一键）时点「学习」，剩的 `xirfhenwr` 不是一个完整音节。
+    /// 交给 `merge_segments` 的空词兜底去补查，会被前缀匹配凑出「袭人河内容」——
+    /// 用户少打的那一键被输入法替他补完了。所以这里直接把字母填进段词。
+    #[test]
+    fn prefix_segments_keep_unsplittable_rest_as_letters() {
+        // `syllables` / `segment_display` 都读 config（方案、简繁），要这两把锁
+        let _g = crate::config::test_guard();
+        let _g2 = lock();
+        config::set_pinyin_mode(false);
+        let segs = FeiheTextService::prefix_segments(
+            "xtxirfhenwr",
+            4,
+            "学习",
+            Vec::new(),
+            |_| Some("袭人河内容".to_string()),
+        );
+        assert_eq!(segs.len(), 2);
+        assert_eq!(segs[1].code, "rfhenwr");
+        assert_eq!(
+            segs[1].word, "rfhenwr",
+            "半截码填字母：不能让它落到 merge_segments 的空段补查上去凑词"
+        );
+        assert_eq!(
+            FeiheTextService::merge_segments(&segs),
+            "学习rfhenwr",
+            "上屏：选过的段出汉字，没打完的那截出字母"
+        );
+        assert_eq!(
+            FeiheTextService::raw_text(&segs),
+            "学习rfhenwr",
+            "回车原样上屏：选过的段仍是汉字"
+        );
+        // 组合串要**看得见**那半截
+        assert_eq!(FeiheTextService::segment_display(&segs[1]), "rfhenwr");
+        assert_eq!(FeiheTextService::segment_display(&segs[0]), "学习");
+    }
 
     /// 测试用：把 `Punct` 摊平成实际文本，`Pair` 取左半。
     ///

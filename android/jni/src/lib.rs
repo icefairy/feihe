@@ -486,6 +486,26 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_decodePinyinNative
 /// 并进了两字词里，用户想单独换掉它没有任何入口。
 /// 双拼下**两个字母恰好一个字**（`lq`=留 `xb`=心 `rj`=然），逐音节切是唯一
 /// 诚实的粒度——不需要 DP、不需要查词库，纯粹按位置切。
+/// `NativeEngine.consumedLenNative(code, word)` —— 这条候选上屏时吃掉输入开头多少键。
+///
+/// 直接转 `feihe_core::dict::consumed_len`，**不在这一层判断**：前缀候选该吃几键
+/// 是「词库 + 双拼音节边界」的事，两端必须同一份实现，否则 Windows 选「学」留下
+/// `xirfhenwrs`、Android 选「学」整串没了——那正是用户报的那个 bug 的跨端版本。
+///
+/// 返回值口径来自 core：认不出这条候选的码时返回**输入长度**（整串消耗）。
+/// Kotlin 侧据此判断 `used >= code.length` = 普通候选，走原来的整串上屏。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_consumedLenNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+    word: JString<'local>,
+) -> jint {
+    let c = read_string(&mut env, &code);
+    let w = read_string(&mut env, &word);
+    std::panic::catch_unwind(|| feihe_core::dict::consumed_len(&c, &w) as jint).unwrap_or(0)
+}
+
 ///
 /// 返回格式：每行 `段码\t候选1\t候选2…`；空串 = 这段码分不开（单音节/查不到）。
 #[no_mangle]
