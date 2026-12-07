@@ -553,6 +553,77 @@ pub fn lookup_input(input: &str, pinyin_mode: bool, limit: usize) -> LookupResul
     }
 }
 
+/// 候选降级流：词 → 整句拆字 → 首音节全部候选字。
+///
+/// ## 为什么要这条流
+///
+/// 搜狗 / 豆包的手感是：打一长串拼音，先出词库里能匹配到的**词**；词翻完之后
+/// 自动接上「按音节拆开拼出的**整句**」；再往下翻，把**第一个音节**的候选字
+/// 全部列出来。用户一路翻页就能从词走到字，不用反复退格去拆码。
+///
+/// 飞鹤以前「有词就不出字」：`nihao` 只有词，想换字只能退格进分段态；拼音一长、
+/// 整码又查不到，就得连按好几次退格——这正是用户报的痛点。降级流把这条路铺平：
+/// 词之后总能翻到拆好的整句和首音节的每一个字。
+///
+/// ## 位置与去重
+///
+/// 纯函数，词典操作从参数进来（真词库内容不许进断言）。生产路径用
+/// [`fallback_candidates`]，两端（Windows `refresh` / Android JNI）都在自己的
+/// 候选列表末尾追加本函数的结果——共用同一份真值，避免两端各写一遍切法导致
+/// 翻出来的字不一样。已在 `existing` 里的候选不再追加（词库词和整句常常重合）。
+pub fn fallback_candidates_with(
+    existing: &[Cow<'static, str>],
+    sentence: Option<String>,
+    first_unit_words: Vec<Cow<'static, str>>,
+) -> Vec<Cow<'static, str>> {
+    let mut seen: HashSet<String> = existing.iter().map(|w| w.to_string()).collect();
+    let mut out = Vec::new();
+    if let Some(s) = sentence {
+        if seen.insert(s.clone()) {
+            out.push(Cow::Owned(s));
+        }
+    }
+    for w in first_unit_words {
+        // 首音节位置只要单字：用户要的是「第一个音节能打哪些字」，不是以它开头的词。
+        if w.chars().count() != 1 {
+            continue;
+        }
+        if seen.insert(w.to_string()) {
+            out.push(w);
+        }
+    }
+    out
+}
+
+/// [`fallback_candidates_with`] 的生产版本：真词库查整句 + 首音节候选。
+///
+/// `input` 是原始按键串（可含 `'` 分隔符），两端都传原始串、内部统一走
+/// [`lookup_input`] 解析，保证手机和桌面拿到同一条码、切出同一批降级候选。
+/// 单音节码（`de`）直接返回空——它本来就是一堆同码单字，没有「拆字」可做。
+pub fn fallback_candidates(
+    input: &str,
+    pinyin_mode: bool,
+    existing: &[Cow<'static, str>],
+    limit: usize,
+) -> Vec<Cow<'static, str>> {
+    if input.is_empty() || limit == 0 {
+        return Vec::new();
+    }
+    // 复用 lookup_input 的解析（含半截音节截断），拿到的码和候选主查询完全一致。
+    let code = lookup_input(input, pinyin_mode, 1).code;
+    if code.is_empty() {
+        return Vec::new();
+    }
+    // r.code 永远是双拼码（全拼模式也是 encode_phrase 之后的码），按两键一音节切。
+    let units = crate::segment::double_syllables(&code);
+    if units.len() < 2 {
+        return Vec::new();
+    }
+    let sentence = compose_sentence(&code);
+    let first = lookup(&units[0], limit);
+    fallback_candidates_with(existing, sentence, first)
+}
+
 /// 长串自动分词上屏：把双拼码切成几段，每段取第一名拼起来。
 ///
 /// 手机上打 `vhsjli` 之前是空候选条，现在会给出「张三李」。分段规则和桌面端
@@ -2811,6 +2882,58 @@ pub(crate) mod tests {
             }
             .to_string(),
         )
+    }
+
+    // ── 候选降级流（词 → 整句 → 首音节字） ─────────────────────────
+    //
+    // 用假数据喂纯函数，不碰真词库：钉死顺序、去重、单字过滤。
+
+    #[test]
+    fn fallback_stream_order_sentence_then_first_syllable_chars() {
+        let existing: Vec<Cow<'static, str>> = vec![Cow::Borrowed("你好"), Cow::Borrowed("您好")];
+        let first = vec![
+            Cow::Borrowed("你"),
+            Cow::Borrowed("尼"),
+            Cow::Borrowed("你好"), // 词（两字）→ 过滤器丢掉
+            Cow::Borrowed("泥"),
+        ];
+        let got = fallback_candidates_with(
+            &existing,
+            Some("你好世界".into()),
+            first,
+        );
+        // 整句在前，首音节单字在后；两字词「你好」与 existing 重复不追加
+        assert_eq!(
+            got.iter().map(|c| c.as_ref()).collect::<Vec<_>>(),
+            vec!["你好世界", "你", "尼", "泥"]
+        );
+    }
+
+    #[test]
+    fn fallback_stream_dedups_against_existing_and_between_parts() {
+        let existing: Vec<Cow<'static, str>> = vec![Cow::Borrowed("你")];
+        let first = vec![
+            Cow::Borrowed("你"),   // 已在 existing → 跳过
+            Cow::Borrowed("尼"),
+            Cow::Borrowed("尼"),   // 自己重复 → 跳过
+        ];
+        let got = fallback_candidates_with(&existing, Some("你".into()), first);
+        // 整句「你」也在 existing → 跳过；只剩一个「尼」
+        assert_eq!(
+            got.iter().map(|c| c.as_ref()).collect::<Vec<_>>(),
+            vec!["尼"]
+        );
+    }
+
+    #[test]
+    fn fallback_stream_no_sentence_still_lists_chars() {
+        let existing: Vec<Cow<'static, str>> = vec![];
+        let first = vec![Cow::Borrowed("张"), Cow::Borrowed("章")];
+        let got = fallback_candidates_with(&existing, None, first);
+        assert_eq!(
+            got.iter().map(|c| c.as_ref()).collect::<Vec<_>>(),
+            vec!["张", "章"]
+        );
     }
 
     /// 该切成 `vhsj|li` 而不是 `vh|sj|li`：能切完的前提下取最长段。

@@ -1290,6 +1290,17 @@ impl FeiheTextService {
         // 硬塞进来等于把用户刚做的那道筛选当没发生。
         if assist_prefix.is_empty() {
             FeiheTextService::append_wrong_reading(&mut list, query, config::pinyin_mode());
+            // 候选降级流：词翻完之后接「整句拆字 + 首音节全部候选字」，
+            // 一路翻页就能从词走到字，不用反复退格拆码（对齐搜狗 / 豆包手感）。
+            // 与手机端共用 core 的 fallback_candidates 一份真值——同一串码两端
+            // 翻出来的降级候选必须一模一样。
+            let extra = feihe_core::dict::fallback_candidates(
+                query,
+                config::pinyin_mode(),
+                &list,
+                limit,
+            );
+            list.extend(extra);
         }
 
         self.candidates.borrow_mut().clone_from(&list);

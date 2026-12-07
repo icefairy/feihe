@@ -265,7 +265,21 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_lookupInputNative<
             return String::new();
         }
         let mut out = r.code;
-        for w in r.words {
+        for w in &r.words {
+            out.push('\n');
+            out.push_str(w.as_ref());
+        }
+        // 候选降级流：词翻完之后接「整句拆字 + 首音节全部候选字」，一路翻页就能
+        // 从词走到字，不用反复退格（对齐搜狗 / 豆包手感）。与 Windows 端共用
+        // core 的 fallback_candidates 一份真值，同一串码两端翻出来的字一模一样。
+        // 辅助码查询（lookupAssistNative）不走这条——那是用户主动筛选，不该被污染。
+        let extra = feihe_core::dict::fallback_candidates(
+            &input,
+            pinyin_mode != 0,
+            &r.words,
+            n,
+        );
+        for w in extra {
             out.push('\n');
             out.push_str(w.as_ref());
         }
