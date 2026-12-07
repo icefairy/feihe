@@ -82,4 +82,5 @@ tyme4rs = "1.5.0"
 [profile.release]
 opt-level = "s"
 lto = true
-strip = true
+# 不再 strip：安装包是自用，体积不重要，符号和调试信息完整才能在崩溃时
+# 反符号化定位 panic 位置（见 lib.rs 里的 panic hook，会把现场写进 feihe.log）。

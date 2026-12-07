@@ -275,6 +275,26 @@ object NativeEngine {
     }
 
     /**
+     * 这条候选上屏时**吃掉输入开头多少键**（Rime 的 `Candidate::end()`）。
+     *
+     * 现场：打 `xtxirfhenwrs`（学习任何内容）时候选轴是「学习任何内容 / 学习 / 学」，
+     * 点「学」只该吃掉 2 键，剩下 `xirfhenwrs` 留在组合串里继续打。以前没有这个
+     * 语义，点它就把整串码一起清了——用户说的「选了一个字，其他拼音全没了」。
+     *
+     * 返回值口径（全部来自 core，**不要在这里另算**）：
+     * - `>= code.length`：普通候选 / 认不出来 → 整串上屏
+     * - `0 < used < code.length`：真·前缀候选 → 只吃前缀
+     * - `0`：输入为空
+     *
+     * 两端共用 `feihe_core::dict::consumed_len`。Kotlin 里再写一份「按字数×2 估算」
+     * 必然和 Windows 漂——`search` 是前缀匹配，更长的词会混进短前缀档。
+     */
+    fun consumedLen(code: String, word: String): Int {
+        if (code.isEmpty() || word.isEmpty() || !ensureLoaded()) return code.length
+        return runCatching { consumedLenNative(code, word) }.getOrDefault(code.length)
+    }
+
+    /**
      * 把一串码按需分段，返回每段 `(段码, 候选词)`。
      *
      * **退格进「逐字选词」必须走这里，不能用 `lookupInput` 带回来的 [Lookup.segments]**：
@@ -588,6 +608,8 @@ object NativeEngine {
     private external fun pinyinOfNative(code: String, word: String): String
 
     private external fun decodePinyinNative(code: String): String
+
+    private external fun consumedLenNative(code: String, word: String): Int
 
     private external fun segmentNative(code: String, limit: Int, bySyllable: Boolean): String
 

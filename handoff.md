@@ -2501,6 +2501,101 @@ chinesecj「免费公开」——免费不等于可再分发。MIT 项目打包�
 `sdkmanager` 不带 `--sdk_root` 会报 `Could not determine SDK root`。这也是
 「`sdkmanager` 装不了包」的一半原因（另一半是 `dl.google.com` 不通）。
 
+## Shift+0 出不了「）」：字面数字抢在上档标点之前（0.3.82）
+
+**症状**：中文态 `Shift+9` 正常出 `（`，`Shift+0` 出来的还是半角 `0`。
+
+**根因**：`literal_digit`（0.3.82 加的那条「小键盘 0–9 / 主键盘 0 自己插字」）在
+`OnKeyDown` 里排在 `SHIFT_PUNCT` **之前**，而它只排除了 Ctrl/Alt/Win，没排除 Shift。
+主键盘 `1`–`9` 不在那张表里（是选词键），所以只有 `0` 会中——**坏一半，最难发现**。
+
+**修法**：数字的每条路都过一道「Shift 闸」，但闸的形状不一样：
+
+| 路径 | 规则 |
+|---|---|
+| 字面数字（`literal_digit_for`） | Shift 按下就整条不算：数字键的上档位是标点，小键盘的 Shift 组合在宿主里是导航键（`Shift+1` = End） |
+| 候选选词（`select_digit`） | 默认不算，**除非这个布局上 Shift+键 本身就出这个数字**（法语 AZERTY）。判据仍是 `layout_shift_char_is`，和 `SHIFT_PUNCT` 共用 |
+
+选词的例外不能省：一刀切会让 AZERTY 用户按 `Shift+2`（那里就是「2」）选不了词。
+布局判据做成闭包注入，单测才能在没装法语键盘的机器上把两边都钉住。
+
+## 组合串失败必须 `EndComposition`：否则宿主不画光标、按键写进虚空（0.3.82）
+
+**症状**：中文态在**某些窗口**里第一次按键，候选窗/浮窗闪一下就没了，那个键也没
+上屏，光标跟着消失，鼠标点一下输入框才恢复；同一窗口里不会连着发生第二次。
+
+**根因**（三处，都是「组合对象没了，文档里那串还在」）：
+
+1. `begin_composition` 里 `StartComposition` 之后的 `GetRange` / `SetText` /
+   `Collapse` 用 `?` 直接返回，**组合没有 `EndComposition`**；
+2. `run_edit_session` 的 `Commit` / `Cancel` 同样在 `?` 上丢下组合不管；
+3. `start_composition` 失败时 `clear_state()` 把编码也清了——文档里什么都没有，
+   用户看到的就是「第一个键没了」。
+
+组合串一旦成了僵尸，宿主就认为文档一直在输入法手里：不画光标、也不再当普通文本，
+直到那次组合被系统结束（换焦点 / 点别处）。所以「点一下输入框又好了」，而且只发生
+在「新输入框的第一次按键」这种初始化窗口里。
+
+**修法**：
+
+- `begin_composition`：先结束旧引用；`StartComposition` 之后任何失败都
+  `EndComposition` 再返回；
+- `Update` 失败 → 结束组合 + 清状态并记日志（`组合串更新失败`）；
+- `Update` 时手上没有组合对象 → **重新开一串**（编码还在，字不会丢）；
+- `Commit` 时没有组合对象（或写失败）→ 直接把词插到光标处，别再留空 `else`；
+- `Start` 失败 → **保留编码**，下一个键重试，并记日志（`组合串开不起来`）。
+
+**通用规矩**：`StartComposition` 成功那一刻起，这个组合就归我们负责到底——成功、
+失败、取消，三条路都必须以 `EndComposition`（或者把引用存进 `self`）收尾。中间任何
+`?` 提前返回，都会在文档里留下一只看不见的手。
+
+**下次再遇到「输入法像死了」**：先看安装目录的 `feihe.log`，上面两条日志会直接指出是
+「开不起来」还是「更新失败」，以及出事的宿主类名（`fg=`）。
+
+## 新窗口第一个键丢失：候选窗在编辑会话里创建，把宿主的前台抢走了（0.3.90）
+
+**症状**：新开一个程序（记事本 / 新 Xshell 窗口）第一次打字，第一个字母不上屏、候选框也不出来；同一个窗口里之后都正常。之前一直当成「组合串没开起来」查，查不到——因为日志里什么都没有。
+
+**定位过程**（这批诊断日志是 0.3.87~0.3.89 加的，值得留着）：
+
+- 每个**进程**只逐键记前 12 个键（`KeyTest` / `KeyDown`，带上 `chinese` / `composing` / `suggesting` / `fg`），之后彻底静默。不加开关是故意的：报障永远发生在新进程的头几个键上。
+- 这一下就分开了两类「键没了」：**有 KeyTest 没 KeyDown** = 宿主/系统吞的；**两条都有但文档没字** = 我们自己吞的。
+- 实际抓到的现场（Notepad）：
+
+```
+744ms KeyDown #0 vk=0x43 (c) composing=false
+749ms show_candidates: 167 条 at (442,554)
+763ms OnCompositionTerminated: 宿主结束了组合 code="c" fg=FeiheCandidateWindow
+764ms clear_state: code="c"
+772ms 组合串建立: text="c" fg=FeiheCandidateWindow   ← 存进去的是一个已经结束的引用
+```
+
+**根因**：`begin_composition` → `remember_caret` → `show_candidates` → `candidate::show` → `CreateWindowEx` **全都在 `DoEditSession` 里面**。候选窗建出来就带 `WS_VISIBLE`，又是 `WS_EX_TOPMOST` 的顶层窗，新进程**第一次**建它时输入队列把它当成活动窗口（日志里 `fg=FeiheCandidateWindow`），宿主判定文档丢焦点 → 结束组合串 → `OnCompositionTerminated` 连编码一起清掉。窗口只建一次，所以只有第一个键会中招。
+
+**修法**（两条都要，缺一条都不够）：
+
+1. **弹窗移出编辑会话**：`remember_caret` 只记光标 + 置 `want_show`，真正的 `show_candidates()` 放在 `RequestEditSession` 返回之后。编辑会话里同步派发窗口消息本来就会重入自己的状态机（这次还顺手把死引用存进了 `self.composition`）。
+2. **建窗不带 `WS_VISIBLE`**：`CreateWindowEx` 只建、不显示，可见性交给 `SetWindowPos(..., SWP_NOACTIVATE | SWP_SHOWWINDOW)`（同步生效，不依赖宿主消息循环）。建窗那一刻不动前台窗口，宿主就不会丢焦点。
+
+**通用规矩**：
+
+- `DoEditSession` 里只做文档读写。**不许建窗、不许挪窗、不许弹任何 UI**——这些都会同步派发消息，而 TSF 在编辑会话里对重入是最不容忍的。
+- 顶层窗口**建的时候一律不带 `WS_VISIBLE`**，要显示就用 `SWP_NOACTIVATE | SWP_SHOWWINDOW`。`WS_EX_NOACTIVATE` 只管「点击不激活」，管不住「创建时被当成活动窗口」。
+- 以后遇到「新窗口第一个键丢了」，先看安装目录 `feihe.log`：`KeyDown #0` 后面紧跟 `OnCompositionTerminated ... fg=FeiheCandidateWindow` 就是这条；紧跟 `组合串开不起来` 才是 0.3.82 那条。
+
+## Windows Terminal + WSL：浮窗显示中却直出字母、Shift 切不动（0.3.91）
+
+**症状**：Windows Terminal 里跑 WSL bash，很多时候浮窗显示「中」，但打字直接出字母、没有候选条；此时按 Shift 也切不了中英，反复切输入法才能恢复。
+
+**判读**：浮窗和按键走同一个 `insert::CHINESE`（`statusbar.rs` 画、`textservice.rs:3177/3475` 判），所以浮窗显示中就一定是我们认为的中态。字母直出 + Shift 无效 = 按键压根没进 TIP（切中英在 `OnKeyUp`，`textservice.rs:3722`）。反复切输入法才好 = Deactivate/Activate 重跑了 compartment 写入 + `AdviseKeyEventSink`。这正是 `insert.rs:86-97` 记的死锁：`GUID_COMPARTMENT_KEYBOARD_OPENCLOSE` 为 0 时 MSCTF 不派发按键，而收不到键就没法在 `OnKeyUp` 里切回来。
+
+**缺口**：0.3.7 把 `keep_keyboard_open()` 改成只写 1，但只在 `Activate` 时写一次。Windows Terminal 的焦点会在窗口线程和每个 pane 的 conhost 线程之间跳，线程级 compartment 可能在激活之后被写成 0；代码里没有中途恢复入口。
+
+**修法**：`insert::ensure_keyboard_open()` 先读 compartment，只在非 1 时写回 1 并记日志。挂在两个现成的 UI 线程钩子上：
+- 状态浮窗的 300ms 定时器（`statusbar.rs` 的 `WM_TIMER`，仅 `mine` 时跑）；
+- `OnSetFocus(TRUE)`。
+
+定时器在 TIP 的 UI 线程上，能安全碰 COM；看门狗线程不行（0.3.20 的崩溃教训）。这样用户不必再手动切输入法。日志里出现 `ensure_keyboard_open: compartment ... → 写回 1` 就是这条被触发的证据；若日志里 compartment 一直是 1 而症状仍在，方向要改成查 `AdviseKeyEventSink` 是否丢了前台 sink。
 ## 标点布局重排：频次依据已就绪（2026-11-14）
 
 **背景**：用户反馈「标点分布不合理、不科学，常用符号（尤其下划线 `_`）特别难找」。

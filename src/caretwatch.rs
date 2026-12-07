@@ -129,6 +129,14 @@ pub fn enable() {
 }
 
 /// 停掉看门狗线程（反激活 / 析构时）。返回时线程已经退出。
+///
+/// **join 绝不许 panic 穿出去。** `disable` 的调用方之一是 `deactivate_sink`，
+/// 它会跑在 `IUnknown::Release` / `Drop` 这种**不能展开**的栈上——那里 panic
+/// 直接 abort（0xc0000409），宿主整个进程死掉。0.3.84 的诊断日志实锤过：
+/// std join 内部的 `Arc::get_mut(...).expect("threads should not terminate
+/// unexpectedly")` 在个别时序下会炸（join 返回时线程的 packet 还没放干净），
+/// 一炸就是宿主崩溃。所以这里把 join 包进 `catch_unwind`：最坏情况是留下一个
+/// 已 detach 的线程多跑 ≤120ms（DLL 卸载窗口内的老风险，可接受），绝不 abort。
 pub fn disable() {
     RUNNING.store(false, Ordering::Release);
     if let Ok(mut g) = WAKE.lock() {
@@ -137,7 +145,17 @@ pub fn disable() {
     WAKE_CV.notify_all();
     let handle = THREAD.lock().ok().and_then(|mut s| s.take());
     if let Some(h) = handle {
-        let _ = h.join();
+        let finished = h.is_finished();
+        let joined = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| h.join()));
+        match joined {
+            Ok(Ok(())) => {}
+            // join 自身 panic（std 那条 expect）；线程内部 panic 过只会让 join
+            // 返回 Err，不会走到 catch_unwind 的 Err 分支，两种都要记一笔。
+            other => crate::dlog!(
+                "caretwatch join 异常：finished={finished} panicked={}",
+                other.is_err()
+            ),
+        }
     }
 }
 

@@ -2,11 +2,20 @@ package com.feihe.ime.voice
 
 import android.content.Context
 import android.content.res.AssetManager
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.Looper
 import android.util.Log
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineParaformerModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OnlineModelConfig
+import com.k2fsa.sherpa.onnx.OnlineRecognizer
+import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OnlineRecognizerResult
+import com.k2fsa.sherpa.onnx.OnlineStream
+import com.k2fsa.sherpa.onnx.OnlineZipformer2CtcModelConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
@@ -45,6 +54,18 @@ object VoiceEngine {
     const val VAD_WINDOW = 512
     const val SAMPLE_RATE = 16_000
 
+    /**
+     * 空闲多久后释放模型（毫秒）。
+     *
+     * 输入法进程常驻，81 MB 识别器一直占着内存不划算（见 handoff.md 的内存记录）。
+     * 5 分钟是折中：连续说话的用户不会每次都重新加载（冷加载 2.7s），
+     * 而用完就走的用户能让出内存。测试可改这个值。
+     */
+    private const val DEFAULT_IDLE_TIMEOUT_MS = 5 * 60 * 1000L
+
+    @Volatile
+    private var idleTimeoutMs: Long = DEFAULT_IDLE_TIMEOUT_MS
+
     @Volatile
     private var recognizer: OfflineRecognizer? = null
 
@@ -53,6 +74,26 @@ object VoiceEngine {
 
     @Volatile
     private var loadError: String? = null
+
+    // ---- 流式（在线）识别：与离线路径并存，各自独立加载/释放 ----
+    @Volatile
+    private var streamRecognizer: OnlineRecognizer? = null
+
+    /** 当前加载的流式模型档位，null = 未加载。切换档位时据此判断要不要重建。 */
+    @Volatile
+    private var streamTier: StreamModelDownloader.Tier? = null
+
+    @Volatile
+    private var streamLoadError: String? = null
+
+    // ---- 空闲释放：专用后台 looper，避免占用主线程 ----
+    @Volatile
+    private var idleThread: HandlerThread? = null
+
+    @Volatile
+    private var idleHandler: Handler? = null
+
+    private val releaseIdleRunnable = Runnable { releaseIdle() }
 
     /**
      * 模型从哪来。
@@ -90,6 +131,48 @@ object VoiceEngine {
     fun lastError(): String? = loadError
 
     /**
+     * 加载前校验下载来的模型文件（assets 内置的不校验——它跟 APK 一起被签名保护）。
+     *
+     * 返回 `null` = 全部通过；否则返回给用户的错误描述，并**删掉坏文件**让
+     * `ModelDownloader.isComplete()` 变 false，这样设置页会显示「未就绪」引导重下，
+     * 而不是每次点麦克风都加载一个损坏的模型再失败。
+     *
+     * 注意：这里算 81 MB 的 sha256 约 2 秒（实测），只在**真正要加载**时做，不放进
+     * `modelReady()` 这种每次 UI 刷新都调的路径。
+     */
+    private fun verifyDownloaded(ctx: Context): String? {
+        val dir = ModelDownloader.dir(ctx)
+        for (f in ModelDownloader.FILES) {
+            val p = java.io.File(dir, f.remote)
+            if (!p.isFile) return "${f.remote} 缺失，请重新下载模型"
+            if (p.length() != f.bytes) {
+                p.delete()
+                return "${f.remote} 大小不对（${p.length()}），已删除，请重新下载"
+            }
+            val actual = ModelDownloader.sha256Of(p)
+            if (!actual.equals(f.sha256, ignoreCase = true)) {
+                p.delete()
+                return "${f.remote} 校验失败，已删除，请重新下载"
+            }
+        }
+        return null
+    }
+
+    /**
+     * 供 JVM 单测的纯决策：给定 (期望sha, 实际sha, 期望大小, 实际大小) 判断是否通过，
+     * 以及失败时该显示哪类提示。native 无关。
+     */
+    enum class VerifyResult { OK, WRONG_SIZE, WRONG_HASH }
+    internal fun classifyVerify(
+        expectBytes: Long, actualBytes: Long,
+        expectSha: String, actualSha: String,
+    ): VerifyResult = when {
+        actualBytes != expectBytes -> VerifyResult.WRONG_SIZE
+        !actualSha.equals(expectSha, ignoreCase = true) -> VerifyResult.WRONG_HASH
+        else -> VerifyResult.OK
+    }
+
+    /**
      * 同步初始化（**必须在后台线程调**）。幂等；失败后记下原因，下次还会重试。
      */
     @Synchronized
@@ -99,6 +182,17 @@ object VoiceEngine {
         if (src == Source.NONE) {
             loadError = "模型未下载"
             return
+        }
+        // 下载来的模型加载前验一次哈希：文件被截断/篡改/换源时，大小检查可能
+        // 依然通过（攻击者补齐长度就行），只有哈希能发现。assets 内置的跳过。
+        if (src == Source.FILE) {
+            verifyDownloaded(ctx)?.let { reason ->
+                loadError = reason
+                recognizer = null
+                vad = null
+                Log.e(TAG, "模型校验失败：$reason")
+                return
+            }
         }
         try {
             // VAD 只有内置一份（629 KB，跟着 APK 走，不从网上下——单独为它拉一次
@@ -171,8 +265,11 @@ object VoiceEngine {
     /** 模型刚从「没有」变成「有」时调，让下次 `withEngine` 重新加载。 */
     @Synchronized
     fun invalidate() {
+        idleHandler?.removeCallbacks(releaseIdleRunnable)
         runCatching { recognizer?.release() }
         recognizer = null
+        runCatching { vad?.release() }
+        vad = null
         loadError = null
     }
 
@@ -184,6 +281,8 @@ object VoiceEngine {
      */
     @Synchronized
     fun <T> withEngine(ctx: Context, block: (OfflineRecognizer, Vad) -> T): T? {
+        // 用了模型就重置空闲计时（在 ensure 之前，这样加载失败也不会误触发释放）
+        touch(ctx)
         ensure(ctx)
         val r = recognizer ?: return null
         val v = vad ?: return null
@@ -194,6 +293,174 @@ object VoiceEngine {
             Log.e(TAG, "识别失败：${loadError}")
             null
         }
+    }
+
+    // ============ 流式（在线）识别：边说边出字 ============
+
+    /**
+     * 构造流式识别配置。两组模型都是 zipformer2-ctc，区别只在模型文件。
+     *
+     * 路径用绝对路径（filesDir/asr_stream_*），因为模型是下载来的、不在 assets。
+     * 端点检测（静音断句）用官方默认值：rule1 尾点 2.4s / rule2 1.4s / rule3 20s。
+     */
+    private fun streamConfig(ctx: Context, tier: StreamModelDownloader.Tier): OnlineRecognizerConfig {
+        val base = StreamModelDownloader.dir(ctx, tier).absolutePath
+        val model = OnlineModelConfig(
+            zipformer2Ctc = OnlineZipformer2CtcModelConfig(model = "$base/model.int8.onnx"),
+            tokens = "$base/tokens.txt",
+            numThreads = 2,
+            provider = "cpu",
+        )
+        return OnlineRecognizerConfig(
+            modelConfig = model,
+            featConfig = com.k2fsa.sherpa.onnx.FeatureConfig(sampleRate = SAMPLE_RATE),
+            enableEndpoint = true,
+            decodingMethod = "greedy_search",
+        )
+    }
+
+    /** 确保流式识别器已加载指定档位（**后台线程调**）。切换档位会重建。 */
+    @Synchronized
+    private fun ensureStream(ctx: Context, tier: StreamModelDownloader.Tier) {
+        if (streamRecognizer != null && streamTier == tier) return
+        // 档位变了或之前加载失败：先干净地释放旧的
+        runCatching { streamRecognizer?.release() }
+        streamRecognizer = null
+        streamTier = null
+        // 加载前校验（流式模型和离线一样可能被截断/篡改）
+        StreamModelDownloader.verify(ctx, tier)?.let { reason ->
+            streamLoadError = reason
+            Log.e(TAG, "流式模型校验失败：$reason")
+            return
+        }
+        try {
+            streamRecognizer = OnlineRecognizer(config = streamConfig(ctx, tier))
+            streamTier = tier
+            streamLoadError = null
+            Log.i(TAG, "流式模型加载完成：${tier.label}")
+        } catch (e: Throwable) {
+            streamLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "流式模型加载失败：$streamLoadError")
+        }
+    }
+
+    /**
+     * 流式识别会话：回调里拿到 [OnlineRecognizer] 和新建的 [OnlineStream]，
+     * 调用方按帧 `stream.acceptWaveform(pcm, SAMPLE_RATE)` → `recognizer.decode(stream)`
+     * → `recognizer.getResult(stream).text` 拿**中间结果**边说边显示。
+     *
+     * 与 [withEngine] 一样用 `@Synchronized` 串行化，避免两个线程同时操作原生指针。
+     * stream 用完后自动 release（use 块）。
+     */
+    @Synchronized
+    fun <T> streamWithEngine(
+        ctx: Context,
+        tier: StreamModelDownloader.Tier,
+        block: (OnlineRecognizer, OnlineStream) -> T,
+    ): T? {
+        touchStream(ctx, tier)
+        ensureStream(ctx, tier)
+        val r = streamRecognizer ?: return null
+        val stream = r.createStream()
+        return try {
+            block(r, stream)
+        } catch (e: Throwable) {
+            streamLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "流式识别失败：$streamLoadError")
+            null
+        } finally {
+            runCatching { stream.release() }
+        }
+    }
+
+    /** 取流式识别的当前文本（已解码的中间结果）。 */
+    fun streamText(r: OnlineRecognizer, s: OnlineStream): String =
+        runCatching { r.getResult(s).text }.getOrDefault("")
+
+    /** 是否到达端点（静音断句，可以把这句定稿上屏了）。 */
+    fun streamIsEndpoint(r: OnlineRecognizer, s: OnlineStream): Boolean =
+        runCatching { r.isEndpoint(s) }.getOrDefault(false)
+
+    /** 流式识别最后失败原因，null = 正常。 */
+    fun lastStreamError(): String? = streamLoadError
+
+    /** 流式模型是否已就绪（指定档位）。 */
+    fun streamReady(ctx: Context, tier: StreamModelDownloader.Tier): Boolean =
+        StreamModelDownloader.isComplete(ctx, tier)
+
+    /** 释放流式识别器（切档/空闲/退出时）。 */
+    @Synchronized
+    fun releaseStream() {
+        runCatching { streamRecognizer?.release() }
+        streamRecognizer = null
+        streamTier = null
+        streamLoadError = null
+    }
+
+    /** 流式也在 touch 时重置空闲计时；切档先释放旧识别器。 */
+    private fun touchStream(ctx: Context, tier: StreamModelDownloader.Tier) {
+        if (streamTier != null && streamTier != tier) releaseStream()
+        val h = ensureIdleHandler()
+        h.removeCallbacks(releaseIdleRunnable)
+        h.postDelayed(releaseIdleRunnable, idleTimeoutMs)
+    }
+
+    /**
+     * 重置空闲计时器：取消上一次的释放任务，重新倒计时。
+     *
+     * 必须在**后台 looper** 上操作 Handler（主线程也可以 post，但我们不想占用主线程
+     * 的消息队列）。HandlerThread 懒创建，第一次语音才起，不用语音时零开销。
+     */
+    private fun touch(ctx: Context) {
+        val app = ctx.applicationContext
+        val h = ensureIdleHandler()
+        h.removeCallbacks(releaseIdleRunnable)
+        // 用 applicationContext，避免持有 Activity 造成泄漏
+        h.postDelayed(releaseIdleRunnable, idleTimeoutMs)
+    }
+
+    private fun ensureIdleHandler(): Handler {
+        idleHandler?.let { return it }
+        synchronized(this) {
+            idleHandler?.let { return it }
+            val t = HandlerThread("FeiheVoiceIdle").apply { start() }
+            idleThread = t
+            return Handler(t.looper).also { idleHandler = it }
+        }
+    }
+
+    /**
+     * 空闲到点：释放模型占的内存。
+     *
+     * 走 `@Synchronized` 和 withEngine 串行化——如果此刻正在识别，会等识别结束才释放，
+     * 不会把正在用的原生指针释放掉。
+     */
+    @Synchronized
+    private fun releaseIdle() {
+        if (recognizer == null && vad == null && streamRecognizer == null) return
+        Log.i(TAG, "空闲 ${idleTimeoutMs / 1000}s，释放语音模型（离线+流式）")
+        runCatching { recognizer?.release() }
+        recognizer = null
+        // Vad 也持有原生指针，一起释放
+        runCatching { vad?.release() }
+        vad = null
+        loadError = null
+        // 流式识别器也一起释放（两边都是常驻内存的负担）
+        runCatching { streamRecognizer?.release() }
+        streamRecognizer = null
+        streamTier = null
+        streamLoadError = null
+    }
+
+    /** 测试用：设置空闲超时（毫秒），立即生效于下一次 touch。 */
+    internal fun setIdleTimeoutForTest(ms: Long) { idleTimeoutMs = ms }
+
+    /** 测试用：直接触发一次空闲释放，返回是否真的释放了东西。 */
+    @Synchronized
+    internal fun forceReleaseIdleForTest(): Boolean {
+        val had = recognizer != null || vad != null
+        releaseIdle()
+        return had
     }
 
     /**

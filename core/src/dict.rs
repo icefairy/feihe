@@ -437,6 +437,173 @@ pub struct LookupResult {
 /// 把最坏情况钉住，不让一根超长串把按键线程拖垮。正常输入（一句以内）永远够用。
 const MAX_SENTENCE_SYLLABLES: usize = 24;
 
+/// 「这条候选上屏时吃掉输入开头多少键」——Rime 里 `Candidate::end()` 的等价物。
+///
+/// ## 为什么必须有它
+///
+/// 用户打 `xtxirfhenwrs`（学习任何内容）时，候选轴上既有整句，也有前缀词
+/// （Rime 的 `AppendPrefixPhrases`：`学习`、`学`）。点「学」的语义是「我只要这个
+/// 字」，剩下 `xirfhenwrs` 必须留在组合串里继续打——这就是 Rime 的行为：候选自带
+/// `end()`，提交只消耗它那一段，剩下的 composition 原样保留。
+///
+/// 飞鹤以前候选只有整句一条，选哪个都是整串上屏，看起来还行；一旦把前缀词列进
+/// 候选，没有这个函数就只能整串上屏，症状正是用户报的「选了一个字，其他拼音全没了」。
+///
+/// ## 保守规则
+///
+/// 认不出这条候选的码（自造词、错音提示词、整句）时返回**输入长度**——整串消耗。
+/// 宁可多吃，不可少算：少算会把用户还没确认的码留在组合串里，看起来像输入法卡住。
+pub fn consumed_len(code: &str, word: &str) -> usize {
+    if code.is_empty() || word.is_empty() {
+        return code.len();
+    }
+    let which = match scheme() {
+        Scheme::Xiaohe => Idx::Xiaohe,
+        Scheme::Ms => Idx::Ms,
+    };
+    // **必须逐个前缀边界试，不能只查整串那一条。**
+    //
+    // `search` 是「码以查询串开头」的前缀匹配，所以 `xtxirfhenwrs` 那一档只有整句，
+    // 挂在前缀码 `xtxi` 上的「学习」在那里根本不在——只查整串的话，每条前缀候选
+    // 都会被判成「认不出 → 整串消耗」，那这个函数等于没写（改完一点变化都没有，
+    // 我第一版就是这么错的）。
+    //
+    // 顺序：从**最长**前缀往短了试。同一个词可能在 4 键和 8 键各挂一条
+    // （`any` / `任何内容`），用户点的若是长的那条，就该把长的那段码一起吃掉。
+    let units = crate::segment::syllables(code, false);
+    let mut stop = code.len();
+    for i in (0..units.len()).rev() {
+        stop = stop.saturating_sub(units[i].len());
+        let Some(prefix) = code.get(..stop) else {
+            continue;
+        };
+        if prefix.is_empty() {
+            break;
+        }
+        if has_entry(which, prefix, word) {
+            return stop;
+        }
+    }
+    code.len()
+}
+
+/// 词库里是否**恰好**有一条「码 == `code` 且词 == `word`」的条目（用户词库优先）。
+///
+/// 与 `pinyin_of` 里那段扫描同一个判据：`prefix_range` 给出的桶里码长写在前缀上，
+/// 码长等于 `code` 长度的那批才是「码正好是它」的条目。
+fn has_entry(which: Idx, code: &str, word: &str) -> bool {
+    let want = code.len();
+    let user = user_source();
+    match &user {
+        UserSrc::Mapped(b) => {
+            let (ps, pe) = b.prefix_range(which, code);
+            for p in ps..pe {
+                if b.rank_key(which, p).0 == want && b.word_at(which, p) == word {
+                    return true;
+                }
+            }
+        }
+        UserSrc::Heap(ov) => {
+            let (ps, pe) = ov.prefix_range(which, code);
+            for p in ps..pe {
+                if ov.rank_key(which, p).0 == want && ov.word_at(which, p) == word {
+                    return true;
+                }
+            }
+        }
+        UserSrc::None => {}
+    }
+    let bin = dictbin::get();
+    let (ps, pe) = bin.prefix_range(which, code);
+    for p in ps..pe {
+        if bin.rank_key(which, p).0 == want && bin.word_at(which, p) == word {
+            return true;
+        }
+    }
+    false
+}
+
+/// 整串查不到词时的「前缀词」候选：Rime `AppendPrefixPhrases` 的对应实现。
+///
+/// ## 为什么要有它（这是「选了一个字，其余拼音全没了」的根治）
+///
+/// 打 `xtxirfhenwrs`（学习任何内容）时词库里没有这句话，飞鹤就把整串切成段、只给
+/// 一条整句候选。用户想改第一个词，**没有任何入口**——候选条上只有整句，按哪个键
+/// 都是整串上屏（或者得先按退格去猜「能进逐段选择」）。
+///
+/// Rime 不是这么做的：它的候选轴是**同一列上的多个粒度**——整句在最前，后面跟着
+/// 「输入前缀」能命中的短语，按**码长降序**（长词→短词→单字）。用户点哪个就消耗
+/// 到哪个位置，剩下的码留在组合串里继续打。这是码表/双拼输入法最自然的逐字改法，
+/// 不需要任何「模式」。
+///
+/// 返回 `(词, 消耗的码长)`，码长降序；词面去重。
+pub fn prefix_phrases(code: &str, pinyin: bool, per_stop: usize) -> Vec<(String, usize)> {
+    prefix_phrases_with(code, pinyin, per_stop, |p| {
+        // 多要几条：`search` 是**前缀匹配**，`xtxi` 这一档会返回「学习任务」这种
+        // 4 字的长词，按字数过滤之后可能一条都不剩。
+        let scan = per_stop.saturating_mul(8).max(8);
+        search(pinyin, p, "", AssistMode::Off, scan)
+            .into_iter()
+            .map(|w| w.into_owned())
+            .collect()
+    })
+}
+
+/// [`prefix_phrases`] 的纯逻辑版本：查询从参数进来（便于单测喂假表）。
+///
+/// **只保留字数恰好等于该前缀音节数的词**。前缀匹配会把更长的词也带出来
+/// （`xtxi` 档里的「学习任务」是 4 字 / 8 键），收了它，记录下来的消耗长度就
+/// 撒谎——用户点「学习任务」本该吃掉 8 键，却只吃 4 键，剩下 `rfwu` 还留在
+/// 组合串里，看着像输入法没反应。这条判据和 `segment` 的对齐判据（字数 ==
+/// 音节数）是同一把尺子。
+pub fn prefix_phrases_with(
+    code: &str,
+    pinyin: bool,
+    per_stop: usize,
+    candidates: impl Fn(&str) -> Vec<String>,
+) -> Vec<(String, usize)> {
+    if code.is_empty() || per_stop == 0 {
+        return Vec::new();
+    }
+    // 只在**音节边界**上取前缀：半个音节的码（`wfjmyul`）词库里不存在，
+    // 按字节枚举只会白查。
+    let units = crate::segment::syllables(code, pinyin);
+    if units.len() < 2 {
+        return Vec::new();
+    }
+    let mut out: Vec<(String, usize)> = Vec::new();
+    let mut stop = 0usize;
+    for (i, u) in units.iter().enumerate() {
+        stop += u.len();
+        // 最后一个边界就是整串本身，那条由调用方（整句）自己出
+        if i + 1 == units.len() {
+            break;
+        }
+        let syl = i + 1;
+        let Some(prefix) = code.get(..stop) else {
+            break;
+        };
+        let mut taken = 0usize;
+        for w in candidates(prefix) {
+            if w.chars().count() != syl {
+                continue;
+            }
+            if out.iter().any(|(x, _)| x == &w) {
+                continue;
+            }
+            out.push((w, stop));
+            taken += 1;
+            if taken >= per_stop {
+                break;
+            }
+        }
+    }
+    // 码长降序：长词先给（`学习` 在 `学` 前面）。同长度保持词频顺序——排序是稳定
+    // 排序，`freq::rank` 已经排好的相对次序不会被这个 sort 打乱。
+    out.sort_by(|a, b| b.1.cmp(&a.1));
+    out
+}
+
 /// 按键串 → 码 + 候选（+ 整句时的分段）。Android 的 `lookupInputNative` 就是它。
 ///
 /// 返回码是给状态条用的：打 `nihao` 时显示 `nihao→nihc`，让人看得见引擎在干什么；
@@ -488,6 +655,7 @@ pub fn lookup_input(input: &str, pinyin_mode: bool, limit: usize) -> LookupResul
                     let sentence: String =
                         segs.iter().map(|s| s.words[0].as_str()).collect();
                     words.push(Cow::Owned(sentence));
+                    append_prefix_candidates(&mut words, &r.code, limit);
                     return LookupResult { code: r.code, words, segments: segs };
                 }
             }
@@ -543,10 +711,12 @@ pub fn lookup_input(input: &str, pinyin_mode: bool, limit: usize) -> LookupResul
                 LookupResult::default()
             } else {
                 let sentence: String = segs.iter().map(|s| s.words[0].as_str()).collect();
+                let mut words = vec![Cow::Owned(sentence)];
+                append_prefix_candidates(&mut words, input, limit);
                 LookupResult {
                     code: input.to_string(),
                     segments: segs,
-                    words: vec![Cow::Owned(sentence)],
+                    words,
                 }
             }
         }
@@ -622,6 +792,25 @@ pub fn fallback_candidates(
     let sentence = compose_sentence(&code);
     let first = lookup(&units[0], limit);
     fallback_candidates_with(existing, sentence, first)
+}
+
+/// 把前缀词追加到候选轴末尾（整句之后、码长降序）。
+///
+/// 抽成函数是因为 `lookup_input` 有两条路会走到「整句兜底」（码编得出 / 编不出），
+/// 两处的追加规则必须完全一样——分开写必然漏一处，而漏的那条路正是某些用户的码。
+fn append_prefix_candidates(words: &mut Vec<Cow<'static, str>>, code: &str, limit: usize) {
+    if words.len() >= limit {
+        return;
+    }
+    for (w, _span) in prefix_phrases(code, false, 1) {
+        if words.len() >= limit {
+            break;
+        }
+        if words.iter().any(|x| x.as_ref() == w.as_str()) {
+            continue;
+        }
+        words.push(Cow::Owned(w));
+    }
 }
 
 /// 长串自动分词上屏：把双拼码切成几段，每段取第一名拼起来。
@@ -1835,6 +2024,44 @@ fn repo_src() -> std::path::PathBuf {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+
+    /// 前缀词候选必须只收「字数 == 音节数」的词。
+    ///
+    /// 现场：`xtxirfhenwrs`（学习任何内容）整串无词，候选轴要变成
+    /// [整句][学习][学]（Rime 的 AppendPrefixPhrases）。前缀匹配会把「学习任务」
+    /// （4 字 / 8 键）也塞进 4 键这一档，端上按「字数×2」算消耗只吃 4 键，
+    /// 剩下 `rfwu` 留在组合串里——看着像输入法没反应。
+    #[test]
+    fn prefix_phrases_drop_longer_words() {
+        let table = |p: &str| -> Vec<String> {
+            match p {
+                "xtxi" => vec!["学习任务".into(), "学习".into(), "学系".into()],
+                "xt" => vec!["学".into(), "血".into()],
+                _ => vec![],
+            }
+        };
+        let got = prefix_phrases_with("xtxirfhenwrs", false, 1, table);
+        assert_eq!(
+            got,
+            vec![("学习".to_string(), 4), ("学".to_string(), 2)],
+            "码长降序、只留打满这一档的词"
+        );
+    }
+
+    /// 前缀词按码长降序（长词在前），和 Rime 一致：整句 → 长词 → 短词 → 单字。
+    #[test]
+    fn prefix_phrases_put_longer_code_first() {
+        let table = |p: &str| -> Vec<String> {
+            match p {
+                "xtxi" => vec!["学习".into()],
+                "xt" => vec!["学".into()],
+                _ => vec![],
+            }
+        };
+        let got = prefix_phrases_with("xtxirfhenwrs", false, 2, table);
+        let spans: Vec<usize> = got.iter().map(|(_, s)| *s).collect();
+        assert_eq!(spans, vec![4, 2], "长码在前：{got:?}");
+    }
 
 
     /// **自造词不再无条件置顶：它和词库候选一起按学习次数排。**

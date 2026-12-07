@@ -483,6 +483,26 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_decodePinyinNative
     env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
 }
 
+/// `NativeEngine.consumedLenNative(code, word)` —— 这条候选上屏时吃掉输入开头多少键。
+///
+/// 直接转 `feihe_core::dict::consumed_len`，**不在这一层判断**：前缀候选该吃几键
+/// 是「词库 + 双拼音节边界」的事，两端必须同一份实现，否则 Windows 选「学」留下
+/// `xirfhenwrs`、Android 选「学」整串没了——那正是用户报的那个 bug 的跨端版本。
+///
+/// 返回值口径来自 core：认不出这条候选的码时返回**输入长度**（整串消耗）。
+/// Kotlin 侧据此判断 `used >= code.length` = 普通候选，走原来的整串上屏。
+#[no_mangle]
+pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_consumedLenNative<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    code: JString<'local>,
+    word: JString<'local>,
+) -> jint {
+    let c = read_string(&mut env, &code);
+    let w = read_string(&mut env, &word);
+    std::panic::catch_unwind(|| feihe_core::dict::consumed_len(&c, &w) as jint).unwrap_or(0)
+}
+
 /// `NativeEngine.segmentNative(code, limit, bySyllable)` —— 按需给一串码分段。
 ///
 /// ## 为什么不能复用 `lookup_input` 带回来的 segments

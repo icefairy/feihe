@@ -214,6 +214,8 @@ class FeiheIme : InputMethodService() {
 
     /** 录音波形，显示在候选条位置。空闲时应为 GONE。 */
     private var voiceWave: com.feihe.ime.voice.VoiceWaveView? = null
+    /** 流式识别的实时文字面板（与 voiceWave 同槽，最多一个可见）。 */
+    private var voiceLiveText: com.feihe.ime.voice.VoiceLiveText? = null
 
     /** 英文单词建议（系统拼写检查器给的）。只在英文组合态非空。 */
     private var englishWords: List<String> = emptyList()
@@ -391,6 +393,10 @@ class FeiheIme : InputMethodService() {
             // 音量回调在录音线程，必须切主线程再动 View
             onLevel = { lv ->
                 voiceUiHandler.post { voiceWave?.push(lv) }
+            },
+            // 流式中间结果（后台线程）→ 主线程刷新实时文字面板
+            onPartial = { partial ->
+                voiceUiHandler.post { voiceLiveText?.setPartial(partial) }
             },
         )
         // 英文建议器：懒连接系统拼写检查服务，第一次用英文输入时才建
@@ -1167,6 +1173,20 @@ class FeiheIme : InputMethodService() {
         }
         root.addView(voiceWave, waveLp)
 
+        // 流式识别的实时文字面板：和波形占同一个槽位，两者最多一个可见。
+        // 说话时把中间结果显示在这里（不写输入框——聚焦时外部 setText 刷不出来）。
+        voiceLiveText = com.feihe.ime.voice.VoiceLiveText(this).apply {
+            visibility = View.GONE
+            setPadding(dp(10f).toInt(), dp(6f).toInt(), dp(10f).toInt(), dp(6f).toInt())
+        }
+        root.addView(
+            voiceLiveText,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(CANDIDATE_ROW_DP),
+            ),
+        )
+
         // 数字选词行：夹在候选条和键盘之间。没候选时整行 GONE（高度 0），
         // 所以它不占字母键的高度——这是 A2「不挤掉字母高度」的落点。
         numberRowKey = Int.MIN_VALUE
@@ -1445,10 +1465,13 @@ class FeiheIme : InputMethodService() {
             busy -> "…"
             else -> "🎤"
         }
-        // 波形只在这三态下露头：正在收音/正在识别/加载模型。
-        // 其余状态（空闲、报错、没权限）藏起来，让候选条回到正常位置——
-        // 一直挂着一条静止的波形会让用户以为还在听。
-        voiceWave?.visibility = if (busy) View.VISIBLE else View.GONE
+        // 波形/实时文字只在这三态下露头：正在收音/正在识别/加载模型。
+        // 其余状态藏起来，让候选条回到正常位置。
+        // 流式模式显示实时文字面板（边说边出字），离线模式显示波形。
+        val streaming = UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM
+        voiceWave?.visibility = if (busy && !streaming) View.VISIBLE else View.GONE
+        voiceLiveText?.visibility = if (busy && streaming) View.VISIBLE else View.GONE
+        if (!busy) voiceLiveText?.clear()
         // 录音时不显示候选：候选条和波形是同一个高度槽位，同时出现会叠在一起。
         // 这里的 visibility 会被 updateTopSlot 覆盖，所以 updateTopSlot 里也要认
         // 「正在录音」这个条件（见那里的注释）。
@@ -3796,12 +3819,94 @@ class FeiheIme : InputMethodService() {
         NativeEngine.encodePhrase(ch).ifEmpty { ch }
 
     /**
+     * 前缀候选：只吃掉它对应的那段码，剩下的拼音留在组合串里继续打。
+     *
+     * ## 这是 Rime 的 `Candidate::end()` 语义（和 Windows 端同一套）
+     *
+     * librime 每条候选都记着自己在输入里**结束于哪一键**（`Phrase(start_, end_, ...)`），
+     * 选中只消耗到那个位置，`engine.cc` 的 `OnSelect` 里 `seg.end != input.length()`
+     * 就继续 composition。所以打 `nihao` 点「你」留 `hao`、点「你好」才收工。
+     *
+     * 飞鹤之前的候选只有整串一条，选哪个都是整串上屏，没有这个语义也没人发现；
+     * 一旦把**前缀词**列进候选轴（`dict::prefix_phrases`：`xtxirfhenwrs` →
+     * 「学习任何内容 / 学习 / 学」），点「学」就必须只吃两键，否则症状正是
+     * 用户报的「选了一个字，其他拼音全没了」。
+     *
+     * ## 吃几键由 core 算，这里不重算
+     *
+     * [NativeEngine.consumedLen] → `feihe_core::dict::consumed_len`，和 Windows
+     * `FeiheTextService::start_segments_from_prefix` 同一个函数。壳里再写一份估算
+     * 必然和桌面端漂（`search` 是前缀匹配，长词会混进短前缀档，按字数估会多吃）。
+     *
+     * ## Android 为什么是「上屏 + 余码重新组合」，Windows 那边却是逐段态
+     *
+     * 桌面端的组合串是 TSF 的文档区间，中途往里插字只能结束它，所以那边把「已选段 +
+     * 待选段」塞进既有的逐段态。Android 的 `setComposingText` 本来就可以先
+     * `commitText` 再重新起一段组合区，一条 `pushComposing()` 就够，不需要新状态机。
+     * **用户看到的行为两端一致**：点了「学」，「学」立刻变正文，`xirfhenwrs` 还在
+     * 组合区里接着选；余码切不开时就是原样字母，按退格照常一个字一个字删。
+     *
+     * @return true = 已接管（候选/组合区/状态条都刷过了），调用方不要再整串上屏
+     */
+    private fun commitPrefixCandidate(word: String): Boolean {
+        val ic = currentInputConnection ?: return false
+        // 逐段态有自己的确认流程（`commitSegmentIfActive` 传进来的是**整句**，
+        // 不是某一段）；形码态筛的是整串；快捷输入的码是 `/rq`，不参与拼音切分。
+        if (!chinese || quickMode || segmentState != null || assistActive) return false
+        // 全拼模式的码不是双拼码，`consumed_len` 查的是双拼索引，问不出答案。
+        // 和 Windows `start_segments_from_prefix` 的第一道闸门保持一致。
+        if (pinyinMode) return false
+        if (code.isEmpty() || pending.isEmpty()) return false
+        // 码和键必须一一对齐才能按「键数」截 `pending`。形码、分隔符、大写锁定
+        // 都会让两者错位，那时宁可退回整串上屏，也不能截错——截错比不做更糟。
+        if (code.length != pending.length) return false
+        val used = NativeEngine.consumedLen(code, word)
+        // 吃掉整串（普通候选，绝大多数）或者认不出（自造词、错音提示词）→ 返回 false，
+        // 让调用方走原来的整串上屏。这道判断是回归保险：只有真·前缀候选才走新路。
+        if (used <= 0 || used >= code.length) return false
+
+        val eaten = code.substring(0, used)
+        // 只把上屏的字转繁体，learn / rememberPhraseIfNew 仍用简体原文（同 commitWord）
+        ic.commitText(NativeEngine.convert(word), 1)
+        // 这一次选择同样要学：`learn` 给「码 → 词」加次数，`rememberPhraseIfNew`
+        // 把词库里没有的组合记成自造词。码取**吃掉的那段**，不是整串——
+        // 拿整串记会把「学」挂到 `xtxirfhenwrs` 上，下次打这串时它反而排到整句前面。
+        NativeEngine.learn(eaten, word)
+        rememberPhraseIfNew(eaten, word)
+
+        // 余码回到组合串：用户接着选下一个词，或者直接按空格要第一候选。
+        pending.delete(0, used)
+        code = code.substring(used)
+        // 组合区已经换了内容，分页/懒加载/横向滚动全部从零开始（同 refreshCandidates）
+        candPage = 0
+        expandedLoaded = 0
+        assistKeys.setLength(0)
+        // 联想链从这次上屏的**词**接着往下走；候选区不能弹联想——手上还有半串拼音
+        // 没打完，此刻弹「时间 / 安排」是噪音。
+        prevWord = word
+        suggestions = emptyList()
+        candidateScroll?.post { candidateScroll?.scrollTo(0, 0) }
+        // setComposingText(余码) + 重查候选 + 刷状态条，一条既有路径解决。
+        pushComposing()
+        return true
+    }
+
+    /**
      * 上屏一个候选词，结束这次组合。
      *
      * `thenSuggest = false` 只有一个调用点：标点键在粘标点之前的那次上屏。
      * 那时如果还去查联想，`→` 一排会紧跟在一个逗号后面冒出来，纯噪音。
      */
     private fun commitWord(word: String, thenSuggest: Boolean = true) {
+        // 前缀候选先来一刀：只吃它那段码，剩下的留在组合串里（见 [commitPrefixCandidate]）。
+        //
+        // 放在这里、而不是在各个调用点分别加，是因为上屏路径有六七条（数字键、点候选、
+        // 空格、上档临时英文、标点收尾……），漏一条就是一类新 bug。
+        //
+        // `thenSuggest = false` 的调用点都是「这串拼音必须收干净」：标点/字符之前的
+        // 收尾、逐段整句上屏。那些地方留半串余码会让宿主接着收到一个还在组合中的串，
+        // 所以它们整串上屏，不进前缀分支。
+        if (thenSuggest && commitPrefixCandidate(word)) return
         val ic = currentInputConnection ?: return
         // commitText 会替换掉正在组合的区域，不需要先 finishComposingText；
         // 先 finish 再 commit 在部分宿主里会多出一次光标移动。

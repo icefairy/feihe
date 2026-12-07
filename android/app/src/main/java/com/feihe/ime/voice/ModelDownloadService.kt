@@ -44,6 +44,12 @@ class ModelDownloadService : Service() {
         const val ACTION_START = "com.feihe.ime.MODEL_DOWNLOAD_START"
         const val ACTION_CANCEL = "com.feihe.ime.MODEL_DOWNLOAD_CANCEL"
 
+        /**
+         * 要下哪个流式档位（BASE/HQ）。不传 = 下离线 paraformer。
+         * 见 [StreamModelDownloader.Tier]。
+         */
+        const val EXTRA_TIER = "tier"
+
         /** 下载状态广播（只给本应用内部用，SettingsActivity 订阅着刷新 UI）。 */
         const val ACTION_PROGRESS = "com.feihe.ime.MODEL_DOWNLOAD_PROGRESS"
         const val EXTRA_DONE = "done"
@@ -61,8 +67,10 @@ class ModelDownloadService : Service() {
         var running: Boolean = false
             private set
 
-        fun start(ctx: Context) {
+        /** @param tier 流式档位名（BASE/HQ），null = 下离线模型。 */
+        fun start(ctx: Context, tier: String? = null) {
             val i = Intent(ctx, ModelDownloadService::class.java).setAction(ACTION_START)
+            if (tier != null) i.putExtra(EXTRA_TIER, tier)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 ctx.startForegroundService(i)
             } else {
@@ -78,6 +86,14 @@ class ModelDownloadService : Service() {
     private val cancelled = AtomicBoolean(false)
     private var thread: Thread? = null
 
+    /** 本次下载的流式档位，null = 离线模型。 */
+    @Volatile
+    private var tier: StreamModelDownloader.Tier? = null
+
+    /** 当前任务的总字节（离线或流式）。 */
+    private val taskTotal: Long
+        get() = tier?.let { StreamModelDownloader.totalBytes(it) } ?: ModelDownloader.totalBytes
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -88,6 +104,7 @@ class ModelDownloadService : Service() {
             }
             ACTION_START -> {
                 if (running) return START_NOT_STICKY
+                tier = intent.getStringExtra(EXTRA_TIER)?.let { runCatching { StreamModelDownloader.Tier.valueOf(it) }.getOrNull() }
                 // **进前台失败就必须放弃下载。**
                 //
                 // 系统对 `startForegroundService()` 有 5 秒倒计时：到点没调到
@@ -129,7 +146,7 @@ class ModelDownloadService : Service() {
                     )
                 }
             }
-            startForeground(NOTIF_ID, buildNotification(0, ModelDownloader.totalBytes, "准备下载…"))
+            startForeground(NOTIF_ID, buildNotification(0, taskTotal, "准备下载…"))
             true
         } catch (e: Throwable) {
             // 常见原因：漏声明 FOREGROUND_SERVICE 权限、Android 12+ 从后台启动、
@@ -195,24 +212,38 @@ class ModelDownloadService : Service() {
     private fun begin() {
         running = true
         thread = Thread {
-            val err = ModelDownloader.downloadAll(
-                this,
-                onProgress = { done, total, name -> notifyProgress(done, total, name) },
-                isCancelled = { cancelled.get() },
-            )
+            val currentTier = tier
+            val err = if (currentTier != null) {
+                StreamModelDownloader.download(
+                    this, currentTier,
+                    onProgress = { done, total, name -> notifyProgress(done, total, name) },
+                    isCancelled = { cancelled.get() },
+                )
+            } else {
+                ModelDownloader.downloadAll(
+                    this,
+                    onProgress = { done, total, name -> notifyProgress(done, total, name) },
+                    isCancelled = { cancelled.get() },
+                )
+            }
             running = false
             val state = when {
                 cancelled.get() -> STATE_CANCELLED
                 err == null -> STATE_OK
                 else -> STATE_FAIL
             }
+            val doneFinal = if (currentTier != null) {
+                if (StreamModelDownloader.isComplete(this, currentTier)) StreamModelDownloader.totalBytes(currentTier) else 0L
+            } else {
+                ModelDownloader.presentFiles(this).sumOf { it.bytes }
+            }
             sendBroadcast(
                 Intent(ACTION_PROGRESS)
                     .setPackage(packageName)
                     .putExtra(EXTRA_STATE, state)
                     .putExtra(EXTRA_NAME, err ?: "")
-                    .putExtra(EXTRA_DONE, ModelDownloader.presentFiles(this).sumOf { it.bytes })
-                    .putExtra(EXTRA_TOTAL, ModelDownloader.totalBytes),
+                    .putExtra(EXTRA_DONE, doneFinal)
+                    .putExtra(EXTRA_TOTAL, taskTotal),
             )
             if (err != null) Log.w(TAG, "下载失败：$err")
             // 成功时留一条「已完成」再退，用户能在通知栏确认结果；
@@ -222,7 +253,7 @@ class ModelDownloadService : Service() {
                 runCatching {
                     nm?.notify(
                         NOTIF_ID,
-                        buildNotification(ModelDownloader.totalBytes, ModelDownloader.totalBytes, "已完成")
+                        buildNotification(taskTotal, taskTotal, "已完成")
                             .let {
                                 // 完成态去掉取消按钮和 ongoing，让用户能划掉
                                 Notification.Builder(this, CHANNEL_ID)

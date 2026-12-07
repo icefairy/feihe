@@ -21,6 +21,7 @@ import android.widget.Toast
 import com.feihe.ime.engine.NativeEngine
 import com.feihe.ime.voice.ModelDownloadService
 import com.feihe.ime.voice.ModelDownloader
+import com.feihe.ime.voice.StreamModelDownloader
 import com.feihe.ime.voice.VoiceEngine
 import java.io.File
 
@@ -270,6 +271,46 @@ class SettingsActivity : Activity() {
                     alwaysEnabled = true,
                 ) { UiPrefs.setVoiceCorrect(this, it) },
                 actionRow("语音模型", voiceModelSummary()) { showVoiceInfo() },
+                // 识别模式：离线=松手整段识别；流式=边说边出字。
+                choiceRow(
+                    "语音模式：离线（松手整段识别）",
+                    UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.OFFLINE,
+                    enabled = true,
+                ) {
+                    UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.OFFLINE)
+                    VoiceEngine.releaseStream()
+                    setContentView(buildUi())
+                },
+                choiceRow(
+                    "语音模式：流式（边说边出字）",
+                    UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM,
+                    enabled = true,
+                ) {
+                    UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.STREAM)
+                    setContentView(buildUi())
+                },
+                // 流式档位：两个模型都保留在手机上，可随时切换。
+                choiceRow(
+                    "流式模型：基础版（26 MB）",
+                    UiPrefs.streamTier(this) == UiPrefs.StreamTier.BASE,
+                    enabled = true,
+                    desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.BASE)) "已下载" else "点下方下载",
+                ) {
+                    UiPrefs.setStreamTier(this, UiPrefs.StreamTier.BASE)
+                    VoiceEngine.releaseStream()
+                    setContentView(buildUi())
+                },
+                choiceRow(
+                    "流式模型：高质量版（162 MB）",
+                    UiPrefs.streamTier(this) == UiPrefs.StreamTier.HQ,
+                    enabled = true,
+                    desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.HQ)) "已下载" else "点下方下载",
+                ) {
+                    UiPrefs.setStreamTier(this, UiPrefs.StreamTier.HQ)
+                    VoiceEngine.releaseStream()
+                    setContentView(buildUi())
+                },
+                actionRow("下载当前流式模型", streamModelSummary()) { downloadCurrentStream() },
             ),
         )
 
@@ -920,6 +961,32 @@ class SettingsActivity : Activity() {
         }
         if (!VoiceEngine.modelReady(this)) return "未下载，点此下载（约 81 MB）"
         return if (VoiceEngine.fromDownload(this)) "已就绪（已下载）" else "已就绪（内置）"
+    }
+
+    /** 当前流式档位的下载状态。 */
+    private fun streamModelSummary(): String {
+        val tier = when (UiPrefs.streamTier(this)) {
+            UiPrefs.StreamTier.BASE -> StreamModelDownloader.Tier.BASE
+            UiPrefs.StreamTier.HQ -> StreamModelDownloader.Tier.HQ
+        }
+        val size = StreamModelDownloader.totalBytes(tier) / (1024 * 1024)
+        if (ModelDownloadService.running) return "下载中…（看通知栏）"
+        if (VoiceEngine.streamReady(this, tier)) return "已就绪（${tier.label}）"
+        return "未下载，点此下载（约 $size MB）"
+    }
+
+    /** 下载当前选中的流式档位（走前台服务，带进度/断点续传）。 */
+    private fun downloadCurrentStream() {
+        val tier = when (UiPrefs.streamTier(this)) {
+            UiPrefs.StreamTier.BASE -> StreamModelDownloader.Tier.BASE
+            UiPrefs.StreamTier.HQ -> StreamModelDownloader.Tier.HQ
+        }
+        if (ModelDownloadService.running) {
+            toast("已有下载在进行中")
+            return
+        }
+        ModelDownloadService.start(this, tier.name)
+        toast("开始下载${tier.label}，可在通知栏看进度")
     }
 
     private fun showVoiceInfo() {
