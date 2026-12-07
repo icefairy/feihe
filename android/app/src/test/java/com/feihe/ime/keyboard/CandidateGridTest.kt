@@ -15,11 +15,12 @@ class CandidateGridTest {
 
     @Test
     fun `不足一屏时按实际个数换行`() {
+        val per = CandidateGrid.PER_ROW
         assertEquals(0, CandidateGrid.rows(0))
         assertEquals(1, CandidateGrid.rows(1))
-        assertEquals(1, CandidateGrid.rows(6))
-        assertEquals(2, CandidateGrid.rows(7))
-        assertEquals(3, CandidateGrid.rows(18))
+        assertEquals(1, CandidateGrid.rows(per))
+        assertEquals(2, CandidateGrid.rows(per + 1))
+        assertEquals(3, CandidateGrid.rows(per * 3))
     }
 
     @Test
@@ -36,25 +37,28 @@ class CandidateGridTest {
 
     @Test
     fun `展开态一页是行乘列`() {
-        assertEquals(18, CandidateGrid.pageSize(45, expanded = true, collapseSize = 9))
+        val perPage = CandidateGrid.PER_ROW * CandidateGrid.MAX_ROWS
+        assertEquals(perPage, CandidateGrid.pageSize(45, expanded = true, collapseSize = 9))
         // 只有 4 个候选时，一页就是 4 个——否则 hasNext 会误报「还有下一页」
         assertEquals(4, CandidateGrid.pageSize(4, expanded = true, collapseSize = 9))
     }
 
     @Test
-    fun `展开态窗口取前十八个`() {
+    fun `展开态窗口取满一页`() {
         val all = (1..45).map { "c$it" }
+        val perPage = CandidateGrid.PER_ROW * CandidateGrid.MAX_ROWS
         val w = CandidateGrid.window(all, 0, all.size, expanded = true, collapseSize = 9)
-        assertEquals(18, w.size)
+        assertEquals(perPage, w.size)
         assertEquals("c1", w.first())
-        assertEquals("c18", w.last())
+        assertEquals("c$perPage", w.last())
     }
 
     @Test
-    fun `展开态第二页从第十九个开始`() {
+    fun `展开态第二页紧接第一页`() {
         val all = (1..45).map { "c$it" }
+        val perPage = CandidateGrid.PER_ROW * CandidateGrid.MAX_ROWS
         val w = CandidateGrid.window(all, 1, all.size, expanded = true, collapseSize = 9)
-        assertEquals("c19", w.first())
+        assertEquals("c${perPage + 1}", w.first())
     }
 
     @Test
@@ -78,10 +82,11 @@ class CandidateGridTest {
         assertTrue(CandidateGrid.hasNext(45, 0, expanded = false, collapseSize = 9))
         // 最后一页没有
         assertFalse(CandidateGrid.hasNext(9, 0, expanded = false, collapseSize = 9))
-        // 展开态 45 个 → 18 一页，第 0 页有
+        // 展开态 45 个 → 一页 = 行×列，第 0 页有
         assertTrue(CandidateGrid.hasNext(45, 0, expanded = true, collapseSize = 9))
-        // 展开态 18 个 → 只有一页
-        assertFalse(CandidateGrid.hasNext(18, 0, expanded = true, collapseSize = 9))
+        // 展开态刚好一页 → 没有下一页
+        val perPage = CandidateGrid.PER_ROW * CandidateGrid.MAX_ROWS
+        assertFalse(CandidateGrid.hasNext(perPage, 0, expanded = true, collapseSize = 9))
     }
 
     @Test
@@ -213,5 +218,220 @@ class CandidateGridTest {
             emailSuffixCount = 4,
         )
         assertEquals("4 条邮箱候选要占 1 分隔 + 4 自身 = 5 格", base + 5, withEmail)
+    }
+
+    /**
+     * 候选条首位那个 😊 表情入口也必须计入格子数（2026-11-14 新增）。
+     *
+     * 它和「形」一样是**固定占一格**的按钮，漏算就是 0.3.22 那次 NPE 的翻版。
+     */
+    @Test
+    fun `表情入口占一格`() {
+        val without = CandidateGrid.barSlots(
+            assistChip = false, otp = false, hasPrev = false, candidateCount = 3,
+            hasNext = false, emptyAssist = false, expandToggle = false, suggestionCount = 0,
+        )
+        val with = CandidateGrid.barSlots(
+            assistChip = false, otp = false, hasPrev = false, candidateCount = 3,
+            hasNext = false, emptyAssist = false, expandToggle = false, suggestionCount = 0,
+            emojiChip = true,
+        )
+        assertEquals("😊 入口要正好占一格", without + 1, with)
+    }
+
+    // ── 展开态格子宽度：两字词不能折行 ────────────────────────────────
+    //
+    // 用户报的现象：展开候选后，两字词「智慧」显示成上下两行（上面智、下面慧），
+    // 六个格子各自竖排，整片候选区看起来像乱码，还误以为候选词重复了。
+    //
+    // 根因是每个格子 = 屏宽/6 且左右 padding 各 14dp，可用宽度不够两个字。
+    // 修法是把格内 padding 收到 6dp 并强制单行；这组测试钉住「收完之后装得下」。
+
+    @Test
+    fun `展开态格子宽度要装得下两字词`() {
+        // 360dp 屏 - 容器左右各 8dp(共16) = 344 可用 / 4 列 = 86dp，
+        // 再扣格内左右各 6dp(共12) = 74dp 给文字。
+        assertEquals(
+            "344/4=86，减 12 → 74dp",
+            74,
+            CandidateGrid.cellWidthDp(screenWidthDp = 360, horizontalPaddingDp = 16, cellPaddingDp = 12),
+        )
+    }
+
+    @Test
+    fun `两字词在 360dp 屏上不折行`() {
+        // 只放真正的两字词（vihv 的实际候选里两字的是这四个）
+        val words = listOf("只会", "智慧", "指挥", "知会")
+        assertFalse(
+            "两字词 40dp < 74dp 可用，不应折行",
+            CandidateGrid.willTruncate(words, screenWidthDp = 360),
+        )
+    }
+
+    @Test
+    fun `vihv 的完整候选里最长三字词只省略不折行`() {
+        // 真实候选：只会/智慧/指挥/知会/指挥官/指挥部/智慧的/指挥员/指挥下/止回阀
+        val real = listOf(
+            "只会", "智慧", "指挥", "知会", "指挥官",
+            "指挥部", "智慧的", "指挥员", "指挥下", "止回阀",
+        )
+        // 4 列后三字词也装得下，整组候选都不该被截断
+        assertFalse(
+            "vihv 的全部候选（最长三字）都应完整显示，不该省略",
+            CandidateGrid.willTruncate(real, screenWidthDp = 360),
+        )
+    }
+
+    @Test
+    fun `三字词在 360dp 屏上完整显示不被截断`() {
+        // 这是把 PER_ROW 从 6 改成 4 的直接原因：6 列时三字词被截成「指…」
+        assertFalse(
+            "三字词 60dp < 74dp 可用，必须完整显示",
+            CandidateGrid.willTruncate(listOf("指挥官", "止回阀", "智慧的"), screenWidthDp = 360),
+        )
+    }
+
+    @Test
+    fun `旧的 14dp 格内内边距会挤坏两字词`() {
+        // 回归防线：如果谁把格内 padding 改回 28dp（左右各 14），这条会红
+        assertTrue(
+            "格内 28dp 时可用只有 58dp，两字词能装下；但三字词 60dp 装不下",
+            CandidateGrid.willTruncate(
+                listOf("指挥官"),
+                screenWidthDp = 360,
+                cellPaddingDp = 28,
+            ),
+        )
+    }
+
+    // ── 收起态分页：修「打字卡顿」的核心契约 ──────────────────────
+
+    @Test
+    fun `收起态一屏放得下的个数按屏宽算`() {
+        // 392dp：两字词 40dp + padding 12dp = 52dp 一格 → 7 格，
+        // 但要留 2 格给「展开」「›」操作键 → 5 个候选，夹在 3~5 内
+        assertEquals(5, CandidateGrid.collapseSlotCount(screenWidthDp = 392))
+        // 360dp：6 格 − 2 = 4
+        assertEquals(4, CandidateGrid.collapseSlotCount(screenWidthDp = 360))
+        // 320dp：6 格 − 2 = 4
+        assertEquals(4, CandidateGrid.collapseSlotCount(screenWidthDp = 320))
+    }
+
+    @Test
+    fun `收起态格子数有上下限`() {
+        // 极窄屏不能只显示 1 个候选
+        assertEquals(3, CandidateGrid.collapseSlotCount(screenWidthDp = 60))
+        // 宽屏也不铺太多：收起态只是「快速挑一个」，全量交给展开
+        assertEquals(5, CandidateGrid.collapseSlotCount(screenWidthDp = 2000))
+        // 非法输入也要给个能用的值
+        assertEquals(3, CandidateGrid.collapseSlotCount(screenWidthDp = 0))
+    }
+
+    @Test
+    fun `系统字号放大时收起态格子数减少`() {
+        // 字号 1.5 倍：一格 (20*1.5)*2 + 12 = 72dp → 360/72 = 5
+        val big = CandidateGrid.collapseSlotCount(screenWidthDp = 360, textSizeDp = 30f)
+        val normal = CandidateGrid.collapseSlotCount(screenWidthDp = 360, textSizeDp = 20f)
+        assertTrue("字号放大后格子数应变少（$normal → $big）", big < normal)
+    }
+
+    /**
+     * **卡顿修复的核心断言**：281 个候选，收起态一次只能渲染一页的量，
+     * 绝不能因为「候选很多」就把 281 个 View 全建出来。
+     */
+    @Test
+    fun `281 个候选收起态只渲染一页`() {
+        val many = (1..281).map { "候选$it" }
+        val slots = CandidateGrid.collapseSlotCount(screenWidthDp = 392)
+        val w = CandidateGrid.window(many, 0, many.size, expanded = false, collapseSize = slots)
+        assertEquals("一页最多渲染 $slots 个", slots, w.size)
+        assertTrue("绝不能把 281 个全渲染出来（那是 170ms 卡顿的根因）", w.size < 20)
+    }
+
+    /** 候选总数不受影响：还能翻到最后一页的最后一个。 */
+    @Test
+    fun `无限候选靠翻页仍能全部取到`() {
+        val many = (1..281).map { "候选$it" }
+        val slots = CandidateGrid.collapseSlotCount(screenWidthDp = 392)
+        val lastPage = (many.size - 1) / slots
+        val last = CandidateGrid.window(many, lastPage, many.size, expanded = false, collapseSize = slots)
+        assertEquals("最后一页的最后一个必须是第 281 个", "候选281", last.last())
+        assertTrue("281 个候选确实有 $lastPage 页，翻页是必需的", lastPage >= 30)
+    }
+
+    /** 翻页不能漏也不能重：把所有页拼起来必须等于原列表。 */
+    @Test
+    fun `翻页拼接后与原始候选完全一致`() {
+        val many = (1..281).map { "候选$it" }
+        val slots = CandidateGrid.collapseSlotCount(screenWidthDp = 360)
+        val pages = (many.size + slots - 1) / slots
+        val rebuilt = (0 until pages).flatMap { p ->
+            CandidateGrid.window(many, p, many.size, expanded = false, collapseSize = slots)
+        }
+        assertEquals("翻完所有页应还原出全部 281 个，不能漏或重", many, rebuilt)
+    }
+
+    /** hasNext 必须跟着新页大小走，否则「›」会消失或点了没反应。 */
+    @Test
+    fun `收起态 281 个候选有下一页`() {
+        val slots = CandidateGrid.collapseSlotCount(screenWidthDp = 392)
+        assertTrue(CandidateGrid.hasNext(281, 0, expanded = false, collapseSize = slots))
+        val lastPage = (281 - 1) / slots
+        assertFalse("最后一页不该再有下一页", CandidateGrid.hasNext(281, lastPage, expanded = false, collapseSize = slots))
+    }
+
+    // ── 列数自适应：换屏 / 系统字号都不能把三字词挤掉 ──────────────
+
+    @Test
+    fun `360dp 屏算 4 列`() {
+        // 344 可用 / 72 每格 = 4.7 → 4 列。6 列时三字词会被截成「指…」
+        assertEquals(4, CandidateGrid.columnsFor(screenWidthDp = 360))
+    }
+
+    @Test
+    fun `窄屏 320dp 也算 4 列而不是挤成 3 列`() {
+        // 304 / 72 = 4.2 → 4。每格 76dp，三字词 72dp 刚好
+        assertEquals(4, CandidateGrid.columnsFor(screenWidthDp = 320))
+    }
+
+    @Test
+    fun `大屏平板自动加列`() {
+        // 800 - 16 = 784 / 72 = 10.8 → 夹到 MAX_COLS=6
+        assertEquals(6, CandidateGrid.columnsFor(screenWidthDp = 800))
+        // 500 - 16 = 484 / 72 = 6.7 → 仍夹到 6
+        assertEquals(6, CandidateGrid.columnsFor(screenWidthDp = 500))
+    }
+
+    @Test
+    fun `超小屏也至少排 2 列`() {
+        assertEquals(2, CandidateGrid.columnsFor(screenWidthDp = 120))
+        assertEquals(2, CandidateGrid.columnsFor(screenWidthDp = 0))
+    }
+
+    @Test
+    fun `系统字号放大后列数要减少`() {
+        // 字号 1.3 倍时三字词需 78dp+12=90dp，344/90 = 3.8 → 3 列
+        assertEquals(3, CandidateGrid.columnsFor(screenWidthDp = 360, fontScale = 1.3f))
+        // 字号 1.5 倍：344/102 = 3.4 → 3
+        assertEquals(3, CandidateGrid.columnsFor(screenWidthDp = 360, fontScale = 1.5f))
+        // 字号 2.0（超大）：344/132 = 2.6 → 2
+        assertEquals(2, CandidateGrid.columnsFor(screenWidthDp = 360, fontScale = 2.0f))
+    }
+
+    @Test
+    fun `算出的列数必须保证三字词装得下`() {
+        // 不变式：任何屏宽 / 任何字号下，按算出的列数分格都要装得下三字词
+        for (w in listOf(320, 360, 400, 480, 600, 800)) {
+            for (fs in listOf(1.0f, 1.15f, 1.3f, 1.5f)) {
+                val cols = CandidateGrid.columnsFor(w, fontScale = fs)
+                val cell = CandidateGrid.cellWidthDp(w, cellPaddingDp = CandidateGrid.CELL_PADDING_DP)
+                val perCell = (w - CandidateGrid.CONTAINER_PADDING_DP) / cols - CandidateGrid.CELL_PADDING_DP
+                val triple = (20f * 3f * fs).toInt()
+                assertTrue(
+                    "width=$w fontScale=$fs cols=$cols 每格 ${perCell}dp 装不下三字词 ${triple}dp（cellWidthDp=$cell）",
+                    perCell >= triple,
+                )
+            }
+        }
     }
 }

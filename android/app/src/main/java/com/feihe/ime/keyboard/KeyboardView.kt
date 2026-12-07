@@ -39,6 +39,16 @@ object KeyboardView {
 private const val VOICE_HOLD_MS = 400L
 
 /**
+ * 字母键长按多久算「要输大写」。
+ *
+ * 用户 2026-11-14 反馈：英文模式下长按字母应直接输入该键大写。字母键带
+ * 上滑手势（withSwipe 自己接管触摸、消费全部事件），系统 setOnLongClickListener
+ * 收不到 DOWN→ 定时器不会触发，所以这里得自己 postDelayed 判长持。
+ * 略长于系统默认长按，避免和「想上滑但手慢了」混淆。
+ */
+private const val CHAR_LONG_PRESS_MS = 450L
+
+/**
  * 手指移动超过这个距离（dp）就取消语音判定。
  *
  * 打字时手指常带一点滑动，尤其空格这种大键。不判移动的话「手一歪」
@@ -67,6 +77,8 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         rowHeightDp: Float = KEY_HEIGHT_DP,
         onLongKey: (Key) -> Unit = {},
         onVoiceUp: () -> Unit = {},
+        /** 形码方案：非空表示当前处于形码态，按键要显示形码提示（见 [makeAssistKey]）。 */
+        assistMode: String? = null,
         onKey: (Key) -> Unit,
     ): View {
         val p = Palette.of(ctx)
@@ -86,20 +98,158 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
                 // 空格键就和字母键一样宽了。
                 weightSum = row.sumOf { it.weight.toDouble() }.toFloat()
             }
+            // 每行可自带高度（[Key.rowHeightDp]）：顶排数字行 36dp 矮一档，
+            // 其余字母行用容器 [rowHeightDp]（46dp）。取本行第一个键的覆盖值。
+            val rh = row.firstOrNull()?.rowHeightDp ?: rowHeightDp
             val lp = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(ctx, rowHeightDp),
+                dp(ctx, rh),
             ).apply { bottomMargin = dp(ctx, GAP_DP) }
 
             for (key in row) {
-                rowView.addView(
-                    makeKey(ctx, key, shift, onLongKey, onVoiceUp, onKey),
-                    keyParams(ctx, key),
-                )
+                // 形码态：字母键换成「字母小字 + 形码大字」的双层布局，
+                // 让用户照着键面点，不用背部首表。
+                val hint = if (assistMode != null && key.kind == KeyKind.CHAR) {
+                    AssistKeyHints.hintFor(key.code.firstOrNull() ?: ' ', assistMode)
+                } else ""
+                val v = if (hint.isNotEmpty()) {
+                    makeAssistKey(ctx, key, hint, assistMode, onLongKey, onKey)
+                } else {
+                    makeKey(ctx, key, shift, onLongKey, onVoiceUp, onKey)
+                }
+                rowView.addView(v, keyParams(ctx, key))
             }
             root.addView(rowView, lp)
         }
         return root
+    }
+
+    /**
+     * 形码态下的按键：上排小字字母（淡化），下排大字形码提示。
+     *
+     * ## 为什么不是「隐藏字母、只显示部首」
+     *
+     * 用户明确要求「原来按键的标点与字母可以暂时隐藏」，但**字母必须留一点痕迹**：
+     * 形码本质还是按字母键，完全抹掉字母后，用户按下 `s` 却看不到 `s`，
+     * 会怀疑自己点错了键。所以做成「字母缩小淡化 + 部首放大」的主次关系，
+     * 既突出形码又不让人失去坐标感。
+     *
+     * ## 为什么用 FrameLayout 而不是两个 LinearLayout 子项
+     *
+     * 键高只有 46dp，两行文字垂直居中分布时，中间不留空隙会让两行挤在一起。
+     * FrameLayout + 上下两个 gravity 能各自贴边，中间的留白由键高自然分配，
+     * 并且**不改变按键本身的点击区域**（整个 FrameLayout 就是一个可点区域）。
+     *
+     * ## 长按提示
+     *
+     * 键面只放得下两个字（`s` → 手水），但 `s` 实际对应 25 个部首。长按弹气泡
+     * 把完整列表摊开——「用多了自然会」，但在会之前得有一条查得到的路。
+     */
+    private fun makeAssistKey(
+        ctx: Context,
+        key: Key,
+        hint: String,
+        mode: String?,
+        onLongKey: (Key) -> Unit,
+        onKey: (Key) -> Unit,
+    ): View {
+        val p = Palette.of(ctx)
+        val sizeScale = UiPrefs.keyScale(ctx)
+        val base = keyTextSizeSp(key) * sizeScale
+
+        // 上层：字母，缩小淡化，只作方位参考。形码态键面信息量比普通键大
+        // （字母 + 两个部件），两行都按普通键字号会挤，所以字母压到 45%。
+        val letter = TextView(ctx).apply {
+            text = key.label
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, base * ASSIST_LETTER_SCALE)
+            setTextColor(p.fnText)
+            alpha = 0.55f
+            isClickable = false
+            isFocusable = false
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL }
+        }
+        // 下层：形码提示。用户原话「可以用小一些的字号」——0.82 太大，
+        // 两个汉字摊在 36dp 键宽里发胀。压到 0.60（20sp 基值 → 12sp），
+        // 仍清晰但不抢字母、不撑键帽。
+        val hintView = TextView(ctx).apply {
+            text = hint
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, base * ASSIST_HINT_SCALE)
+            setTextColor(p.keyText)
+            isClickable = false
+            isFocusable = false
+            // 部件提示可能有 1~2 个字，统一单行显示，不给它换行把键撑高的机会
+            isSingleLine = true
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL }
+        }
+
+        val box = FrameLayout(ctx).apply {
+            // 背景跟普通键一致：形码态只是「换了键上的字」，不该让整个键盘变样
+            background = keyBackground(ctx, key, ShiftState.OFF)
+            isClickable = true
+            setPadding(dp(ctx, 2f), dp(ctx, 3f), dp(ctx, 2f), dp(ctx, 3f))
+            contentDescription = "${key.label}，形码 ${hint}"
+            addView(letter)
+            addView(hintView)
+            setOnClickListener { onKey(key) }
+            // 长按：走通用的 onLongKey（去掉键/切页等），同时弹形码完整提示。
+            // 两个动作不冲突——长按弹气泡是「看看这个键有什么」，不改变输入。
+            setOnLongClickListener {
+                showAssistBubble(ctx, this, key, mode)
+                onLongKey(key)
+                true
+            }
+        }
+        return box
+    }
+
+    /**
+     * 长按某个字母键时弹出该键的**全部**部首/部件。
+     *
+     * 用 PopupWindow 而不是 Toast：气泡要贴着被按的那颗键、并且用户想看清楚时
+     * 可以盯着不放（Toast 会自己消失）。
+     *
+     * 锚点是**被长按的那颗键自己**（`anchor` 传进来），不是 DecorView：
+     * 输入法窗口的 DecorView 覆盖整个键盘，拿它当锚点会把气泡弹到屏幕角落。
+     */
+    private fun showAssistBubble(ctx: Context, anchor: View, key: Key, mode: String?) {
+        val all = AssistKeyHints.fullHint(key.code.firstOrNull() ?: ' ', mode ?: "")
+        if (all.isEmpty()) return
+        val p = Palette.of(ctx)
+        val title = if (mode == "xiaohe") "小鹤音形" else "自然码"
+        val tv = TextView(ctx).apply {
+            text = "${key.label.uppercase()} · $title\n$all"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setTextColor(p.keyText)
+            setPadding(dp(ctx, 12f), dp(ctx, 8f), dp(ctx, 12f), dp(ctx, 8f))
+            // 部首列表可能很长（s 键 25 个），限制宽度让它自动换行而不是拉成一长条
+            maxWidth = dp(ctx, 240f)
+            background = GradientDrawable().apply {
+                setColor(p.keyboardBg)
+                setStroke(dp(ctx, 1f), p.chipStroke)
+                cornerRadius = dp(ctx, 8f).toFloat()
+            }
+        }
+        val pop = android.widget.PopupWindow(
+            tv,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            true,
+        ).apply {
+            isOutsideTouchable = true
+            // 点气泡外任意位置关闭——输入法窗口里没有别的关闭途径
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0x00000000))
+        }
+        // 向上弹（负偏移）：气泡出现在按键上方，不挡住用户正在看的键面
+        runCatching { pop.showAsDropDown(anchor, 0, -dp(ctx, 72f)) }
+            .onFailure { pop.dismiss() } // 拿不到锚点就不弹，绝不因为提示功能崩掉输入法
     }
 
     private fun keyParams(ctx: Context, key: Key) = LinearLayout.LayoutParams(
@@ -210,20 +360,86 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         // 中/英键要能在切模式时就地改字（中 ⇄ 英），所以打上标记。
         if (key.kind == KeyKind.MODE) view.tag = MODE_TAG
 
-        // 删除键长按连续删。手感和搜狗对齐：先删一个，然后约 50ms 一个。
-        // 用 setOnLongClickListener 而不是自己算触摸时长——输入法窗口里
-        // 手算时长会和宿主的触摸分发打架。
+        // 退格键：**短按删一个 / 长按连续删 / 上滑清空整个输入框**，三手势共存。
+        //
+        // 为什么不用 setOnLongClickListener：它拿不到「手指往哪滑」，上滑判定得自己
+        // 接管触摸（DOWN 记 y、MOVE 判位移、UP 定夺），同 SPACE 键的自接管模式。
+        // 接管后连删要自己 postDelayed 维持（350ms 后每 50ms 一个，手感对齐搜狗）。
         if (key.kind == KeyKind.DELETE) {
-            view.setOnLongClickListener {
-                view.postDelayed(object : Runnable {
-                    override fun run() {
-                        if (!view.isPressed) return
-                        onKey(key)
-                        view.postDelayed(this, 50)
-                    }
-                }, 350)
-                true
+            val hint = TextView(ctx).apply {
+                text = "清空"
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+                setTextColor(p.sub)
+                setPadding(dp(ctx, 4f), dp(ctx, 1f), dp(ctx, 4f), 0)
+                isClickable = false
             }
+            val holder = FrameLayout(ctx).apply {
+                isClickable = true
+                addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                addView(
+                    hint,
+                    FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END),
+                )
+                contentDescription = "按键 退格：短按删除，长按连续删除，上滑清空输入框"
+            }
+            var downY = 0f
+            var swiped = false
+            var repeated = false
+            val threshold = dp(ctx, 14f).toFloat()
+            // 连删：350ms 后每 50ms 删一个。上滑（swiped）或松手即停。
+            val repeat = object : Runnable {
+                override fun run() {
+                    if (!view.isPressed || swiped) {
+                        repeated = false
+                        return
+                    }
+                    repeated = true
+                    onKey(key)
+                    view.postDelayed(this, 50)
+                }
+            }
+            view.setOnTouchListener { v, ev ->
+                when (ev.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        view.isPressed = true
+                        downY = ev.rawY
+                        swiped = false
+                        repeated = false
+                        v.postDelayed(repeat, 350)
+                        true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        // 明显向上（>14dp）= 上滑清空；一旦成立立即取消连删。
+                        if (!swiped && downY - ev.rawY > threshold) {
+                            swiped = true
+                            v.removeCallbacks(repeat)
+                            view.isPressed = false
+                        }
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        v.removeCallbacks(repeat)
+                        view.isPressed = false
+                        when {
+                            swiped -> onKey(Key("", KeyKind.CLEAR, "")) // 上滑 → 清空输入框
+                            repeated -> { /* 已连删，不补删 */ }
+                            else -> v.performClick() // 短按 → OnClickListener 删一个
+                        }
+                        swiped = false
+                        repeated = false
+                        true
+                    }
+                    MotionEvent.ACTION_CANCEL -> {
+                        v.removeCallbacks(repeat)
+                        view.isPressed = false
+                        swiped = false
+                        repeated = false
+                        true
+                    }
+                    else -> false
+                }
+            }
+            return holder
         }
 
         // 空格键：**普通点击 + 长按说话**，两套手势共存。
@@ -309,7 +525,7 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         // 有上滑字符的键要包一层：键帽右上角画小字，并接管触摸判方向。
         // 长按类（⌫/⇧）没有上滑，两套手势不会撞。
         if (key.swipe != null) {
-            return withSwipe(ctx, view, key, onKey)
+            return withSwipe(ctx, view, key, onKey, onLongKey)
         }
         return view
     }
@@ -329,6 +545,7 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         keyView: TextView,
         key: Key,
         onKey: (Key) -> Unit,
+        onLongKey: (Key) -> Unit,
     ): View {
         val p = Palette.of(ctx)
         val hint = TextView(ctx).apply {
@@ -378,6 +595,17 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         val threshold = dp(ctx, 14f).toFloat()
         var downY = 0f
         var swiped = false
+        var longHandled = false
+        // 英文态长按字母键输大写。只对 CHAR 键判定：底排 PUNCT 键也有上滑，
+        // 但长按它们没有语义，不该抢走「点一下上滑」的手感。
+        // 系统 LongClick 定时器在这套自接管触摸里收不到 DOWN，所以自己 postDelayed。
+        val longRunnable = Runnable {
+            if (!swiped && keyView.isPressed) {
+                longHandled = true
+                keyView.isPressed = false
+                onLongKey(key)          // FeiheIme.onLongKey：英文态 CHAR → 输大写
+            }
+        }
         // **监听必须挂在键本身**：事件先派给可点的子 View，挂在外层 FrameLayout 上
         // 永远收不到 DOWN（被 keyView 吃掉了），表现就是「上滑完全没反应」。
         keyView.setOnTouchListener { v, e ->
@@ -385,23 +613,32 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
                 MotionEvent.ACTION_DOWN -> {
                     downY = e.rawY
                     swiped = false
+                    longHandled = false
                     keyView.isPressed = true
+                    if (key.kind == KeyKind.CHAR) {
+                        v.postDelayed(longRunnable, CHAR_LONG_PRESS_MS)
+                    }
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
                     // 只认「明显向上」：横向抖动和轻微下滑都不算，否则点一下字母
-                    // 手抖几个像素就变成打数字了
+                    // 手抖几个像素就变成打数字了。上滑一旦成立，长按判定作废。
                     if (!swiped && downY - e.rawY > threshold) {
                         swiped = true
+                        v.removeCallbacks(longRunnable)
                         keyView.isPressed = false
                         preview(true)
                     }
                     true
                 }
                 MotionEvent.ACTION_UP -> {
+                    v.removeCallbacks(longRunnable)
                     keyView.isPressed = false
                     preview(false)
-                    if (swiped) {
+                    if (longHandled) {
+                        // 长按已输出大写，不再补一次点击（否则又打个小写在后面）。
+                        longHandled = false
+                    } else if (swiped) {
                         // 上滑字符的 kind **跟随原键**，不能一律当 TEXT。
                         //
                         // TEXT 是「直接上屏、不碰候选」，而 PUNCT 是「先把候选上屏
@@ -420,9 +657,11 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
+                    v.removeCallbacks(longRunnable)
                     keyView.isPressed = false
                     preview(false)
                     swiped = false
+                    longHandled = false
                     false
                 }
                 else -> false
@@ -493,6 +732,7 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
     private fun accessibilityLabel(key: Key, shift: ShiftState = ShiftState.OFF): String = when (key.kind) {
         KeyKind.CHAR, KeyKind.TEXT -> key.label.ifEmpty { "空白键" }
         KeyKind.DELETE -> "删除"
+        KeyKind.CLEAR -> "清空"
         KeyKind.SHIFT -> shiftAccessibilityLabel(shift)
         KeyKind.SPACE -> "空格"
         KeyKind.ENTER -> "换行"
@@ -564,3 +804,13 @@ internal fun keyTextSizeSp(key: Key): Float = when (key.kind) {
     KeyKind.ENTER -> 26f
     else -> 16f
 }
+
+/**
+ * 形码态键帽两行文字相对 [keyTextSizeSp] 基值的缩放。
+ *
+ * 用户原话「可以用小一些的字号」：旧值形码 0.82 / 字母 0.55，两个汉字摊在
+ * 约 36dp 宽的键上发胀。整体压一档到 0.60 / 0.45（20sp 基值 → 12sp / 9sp），
+ * 仍清晰但不撑键帽。测试 `AssistKeyFaceTest` 钉死这两个值和「提示必须比字母大」。
+ */
+internal const val ASSIST_HINT_SCALE = 0.60f
+internal const val ASSIST_LETTER_SCALE = 0.45f

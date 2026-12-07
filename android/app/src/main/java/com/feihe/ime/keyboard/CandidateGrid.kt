@@ -28,8 +28,67 @@ object CandidateGrid {
      */
     const val MAX_ROWS = 3
 
-    /** 展开态每行几个。12 个字的宽度在 1080p 竖屏上正好铺满，不用横滑。 */
-    const val PER_ROW = 6
+    /**
+     * 展开态每行几个。**运行时按屏幕宽度自适应**（见 [columnsFor]）。
+     *
+     * 以前是 `const val = 6`，导致 360dp 屏上每格只有 57dp、扣掉格内 padding
+     * 剩 45dp，三字词（指挥官 / 止回阀 / 智慧的，20sp 需 60dp）被截成「指…」。
+     * 改成 4 又会在平板/大屏上浪费一整排空间 —— 写死任何数字都不对，
+     * 因为用户的屏宽、系统字号都可能不同。
+     *
+     * 现在由 [FeiheIme.updateColumns] 在创建输入视图和配置变化时按真实屏宽算，
+     * 保证「三字词一定装得下」这个不变式在各种屏幕上成立。
+     *
+     * **只在主线程读写**（输入视图只有一份，渲染与配置回调都在主线程）。
+     */
+    @Volatile
+    var PER_ROW = 4
+
+    /** 折叠态/展开态共用的最小列数（再窄也要能并排看两个候选）。 */
+    const val MIN_COLS = 2
+
+    /** 最大列数：再宽也不铺太多，一行超过 6 个手指点不准。 */
+    const val MAX_COLS = 6
+
+    /**
+     * 一个格子至少要留多少宽度（dp），才能完整显示「三字候选词」。
+     *
+     * 三字 × 20sp = 60dp 文字 + 格内左右 padding 12dp = 72dp。
+     * 低于这个宽度就必须靠 ellipsize 截断，用户看到「指…」等于没有候选。
+     */
+    const val MIN_CELL_DP = 72
+
+    /**
+     * 按屏幕宽度算出该用几列。
+     *
+     * 不变式：每格可用宽度 >= 三字词宽度（默认 60dp），这样最常见的三字候选
+     * 一定能完整显示；同时列数夹在 [MIN_COLS]..[MAX_COLS] 之间，窄屏不至于
+     * 挤成一列，宽屏也不至于一行铺七八个点到隔壁。
+     *
+     * @param screenWidthDp 屏幕可用宽度（dp，已扣系统栏）
+     * @param fontScale 系统字号缩放（`scaledDensity / density`）；用户把字号
+     *   调大时汉字实际占宽同步变大，列数必须跟着减，否则又会被截断
+     * @param textSizeDp 候选字号（默认 20sp）
+     * @param containerPaddingDp 候选行容器的左右内边距之和
+     * @param cellPaddingDp 单个格子的左右内边距之和
+     */
+    fun columnsFor(
+        screenWidthDp: Int,
+        fontScale: Float = 1f,
+        textSizeDp: Float = 20f,
+        containerPaddingDp: Int = CONTAINER_PADDING_DP,
+        cellPaddingDp: Int = CELL_PADDING_DP,
+    ): Int {
+        if (screenWidthDp <= 0) return MIN_COLS
+        val usable = screenWidthDp - containerPaddingDp
+        if (usable <= 0) return MIN_COLS
+        // 三字词在系统字号放大后需要的实际宽度
+        val scale = if (fontScale > 0f) fontScale else 1f
+        val triple = (textSizeDp * 3f * scale + cellPaddingDp).toInt()
+        val need = maxOf(triple, MIN_CELL_DP)
+        val cols = usable / need
+        return cols.coerceIn(MIN_COLS, MAX_COLS)
+    }
 
     /**
      * 展开后要显示多少候选。
@@ -110,6 +169,124 @@ object CandidateGrid {
         (page + 1) * pageSize(total, expanded, collapseSize, maxRows) < total
 
     /**
+     * 展开态每个格子能分到多少宽度（dp）。
+     *
+     * 用来判断「最长的候选词能不能装进一格」。装不进就会折行——两字词竖着
+     * 排成上下两行，整片候选区看起来像乱码（用户报的「两字词汇展开候选显示有问题」）。
+     *
+     * ## 为什么 cellPaddingDp 默认值要跟渲染代码绑定
+     *
+     * 默认值就是 `bindCandidateView` 里 `setPadding(dp(x),0,dp(x),0)` 的 x×2。
+     * 两处必须一致，否则测试会「绿着但线上折行」——那正是这个 bug 逃过测试的原因。
+     * 改渲染 padding 时这里必须同步，测试里有断言盯着这个等式。
+     */
+    const val CELL_PADDING_DP = 12  // = bindCandidateView 的 6dp × 2
+    const val CONTAINER_PADDING_DP = 16  // = 行容器 setPadding(dp(8f)) × 2
+
+    fun cellWidthDp(
+        screenWidthDp: Int,
+        horizontalPaddingDp: Int = CONTAINER_PADDING_DP,
+        cellPaddingDp: Int = CELL_PADDING_DP,
+    ): Int {
+        if (screenWidthDp <= 0) return 0
+        val usable = screenWidthDp - horizontalPaddingDp
+        if (usable <= 0) return 0
+        return (usable / PER_ROW) - cellPaddingDp
+    }
+
+    /**
+     * 这组候选在展开态会不会折行（即最长那个词装不进一格）。
+     *
+     * 汉字宽度约等于字号（20sp ≈ 20dp），所以「字数 × 20dp」就是它需要的宽度。
+     * 只在测试和诊断用——正式渲染靠 `maxLines=1` 硬保证不折行，
+     * 但这个判据能提前告诉我们「格子太窄，字会被省略成 智… 而不是正常显示」。
+     */
+    fun willTruncate(
+        words: List<String>,
+        screenWidthDp: Int,
+        textSizeDp: Int = 20,
+        horizontalPaddingDp: Int = CONTAINER_PADDING_DP,
+        cellPaddingDp: Int = CELL_PADDING_DP,
+    ): Boolean {
+        if (words.isEmpty()) return false
+        val avail = cellWidthDp(screenWidthDp, horizontalPaddingDp, cellPaddingDp)
+        if (avail <= 0) return true
+        val worst = words.maxOf { w -> w.codePointCount(0, w.length) * textSizeDp }
+        return worst > avail
+    }
+
+    /**
+     * 收起态（单行横滑）一屏实际能放几个候选。
+     *
+     * ## 为什么收起态也要分页——这曾经是「打字卡顿」的根因
+     *
+     * 收起态原先传 `collapseSize = Int.MAX_VALUE`，意思是「全部候选都交给横滑」。
+     * 但横滑并不会省掉渲染：`window()` 返回全部候选，`renderCandidates` 就为
+     * 每一个建一个 TextView 并 bind。实测按一下 `l`（281 个候选）要 170ms，
+     * 其中 168ms 全在建 View —— 按键肉眼可见地卡。
+     *
+     * 正确的做法是**渲染只处理一屏的量**，候选总数依然不设上限（还是全在
+     * `candidates` 里，翻页/滑动都能拿到）。所以这里算出「一屏能放几个」，
+     * 让分页真正生效。
+     *
+     * ## 一屏几个怎么算
+     *
+     * 收起态是横向滚动，屏宽能并排几个「两字词宽度的格子」就放几个，再多留
+     * 一个作为「还有更多」的视觉提示（用户看到右边缘半截候选才知道能滑/翻页）。
+     *
+     * @param screenWidthDp 屏幕可用宽度
+     * @param textSizeDp 候选字号
+     * @param cellPaddingDp 单格左右 padding 之和
+     * @param minSlots 最少给几个（极窄屏也不能只显示 1 个）
+     * @param maxSlots 最多给几个：一屏放太多会挤成一片，翻页反而更清楚
+     */
+    fun collapseSlotCount(
+        screenWidthDp: Int,
+        textSizeDp: Float = 20f,
+        cellPaddingDp: Int = CELL_PADDING_DP,
+        minSlots: Int = 3,
+        maxSlots: Int = 5,
+    ): Int {
+        if (screenWidthDp <= 0) return minSlots
+        // 收起态一格按「两字词」算宽度：两字最常见，也保证单字不会被浪费太多空间
+        val cellDp = textSizeDp * 2 + cellPaddingDp
+        if (cellDp <= 0f) return minSlots
+        val fit = (screenWidthDp / cellDp).toInt()
+        // **故意留出余量**：候选条右边还要放「展开」箭头和「›」翻页键，
+        // 它们也占格子。按屏宽算满会让候选把箭头挤出可视区，用户根本点不到。
+        // 所以按算出来的个数再减 1~2 个，把位置让给操作键。
+        val forCandidates = fit - 2
+        return forCandidates.coerceIn(minSlots, maxSlots)
+    }
+
+    /** 展开态每屏至少渲染这么多，滚动到底再追加一批（懒加载的批大小）。 */
+    const val EXPAND_BATCH = 60
+
+    /**
+     * 展开态一次渲染多少个候选。**不是分页，是懒加载的批大小。**
+     *
+     * ## 为什么要分批而不是一次全渲染
+     *
+     * 一个字最多 565 个候选（实测 l=565）。一次性建 565 个 View 会卡 170ms
+     * 以上——用户点开展开就白屏一下。实测建 View 的成本约 0.3ms/个，所以
+     * 60 个约 18ms（一帧内），滑到底再追加 60 个，体验连续不卡。
+     *
+     * ## 为什么不是分页
+     *
+     * 展开的语义是「我要看到全部候选」。一屏 40 个、565 个要翻 14 页，
+     * 翻页比重度滚动还累。整片放进 ScrollView 连续滚，符合用户对
+     * 「展开＝摊开看」的直觉。
+     *
+     * @param total 候选总数
+     * @param loaded 已经渲染了多少
+     */
+    fun expandedLoaded(total: Int, loaded: Int): Int {
+        if (total <= 0) return 0
+        if (loaded <= 0) return minOf(total, EXPAND_BATCH)
+        return minOf(total, maxOf(loaded, EXPAND_BATCH))
+    }
+
+    /**
      * 收起态候选条里一共有几个格子。
      *
      * 这个数必须和 `FeiheIme.renderCandidates()` 里实际绑定的顺序**逐项对齐**，
@@ -119,7 +296,15 @@ object CandidateGrid {
      * 抽成纯函数就是为了让这条容易漏的条件链能被单测盯住——它散在渲染代码里，
      * 加一种新格子忘了同步 total，崩的是整个输入法。
      *
-     * 绑定顺序（和 renderCandidates 一致）：形 → 验证码 → ‹ → 空提示 → 候选 → › → 箭头 → 分隔符 → 联想
+     * 绑定顺序（和 renderCandidates 一致）：形 → 验证码 → 表情 → 箭头 → ‹ → 空提示
+     * → 候选 → › → 分隔符 → 联想 → 邮箱后缀
+     *
+     * 「形」和验证码必须压在表情前面——它们是有状态的状态位（形码筛选态、验证码
+     * 提示），挤到后面用户会以为按钮没了。
+     *
+     * @param emojiChip 候选条靠左是否放「😊 表情」入口（形/验证码之后）。默认 false（老调用点不变），
+     *   renderCandidates 会传 true——因为字母页底排的 😊 键已移到状态条，而状态条
+     *   在**有候选时是隐藏的**，打字过程中必须另有入口（见 FeiheIme.updateTopSlot）。
      */
     fun barSlots(
         assistChip: Boolean,
@@ -131,8 +316,10 @@ object CandidateGrid {
         expandToggle: Boolean,
         suggestionCount: Int,
         emailSuffixCount: Int = 0,
+        emojiChip: Boolean = false,
     ): Int =
-        (if (assistChip) 1 else 0) +
+        (if (emojiChip) 1 else 0) +
+            (if (assistChip) 1 else 0) +
             (if (otp) 1 else 0) +
             (if (hasPrev) 1 else 0) +
             candidateCount +

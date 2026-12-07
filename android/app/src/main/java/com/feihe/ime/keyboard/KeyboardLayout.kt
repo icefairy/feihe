@@ -23,6 +23,11 @@ data class Key(
      * 长按（连删、锁定），两套手势叠在一起必然互相抢。
      */
     val swipe: String? = null,
+    /**
+     * 本行高度（dp）。默认 null 跟容器 [rowHeightDp]（46dp 字母行）。
+     * 顶排数字行设为 36——加一排数字不能把整块键盘顶出屏，矮一档最稳。
+     */
+    val rowHeightDp: Float? = null,
 )
 
 /** 键盘页。切页只换容器里的行，不重建 InputView。 */
@@ -51,6 +56,9 @@ enum class KeyKind {
 
     /** 删除：短按删一个 char，长按连续删 */
     DELETE,
+
+    /** 清空整个输入框（退格键上滑手势触发）：删除光标前后所有宿主文本，并清组合区/候选。 */
+    CLEAR,
 
     /** 上档（一次性）：按一下点亮，下一个字母大写，打完自动落下；双击锁定 */
     SHIFT,
@@ -128,83 +136,92 @@ object QwertyLayout {
      * **只在这一张表里改**：键帽小字、上滑动作、单测三处都读它。
      */
     val SWIPE: Map<Char, String> = mapOf(
-        // 第一排：数字 1-0（和豆包一致）
-        'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
-        'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
-        // 第二排：**照豆包**的 `- / : ; ( ) ~ “ ”`。
-        //
-        // 原来是 `@ # ¥ % & * - ( /`——一排里塞了 ¥ % & * 四个低频符号，
-        // 而 `: ; ( ) ~` 和中文双引号反而一个都没有，打网址/代码/引用时要
-        // 反复进符号页。豆包这排是「程序员常用 + 中文引号」的组合，覆盖面
-        // 明显更好，且用户明确说这套用惯了。
-        'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
-        'h' to ")", 'j' to "~", 'k' to "“", 'l' to "”",
-        // 第三排：中文态保留**中文标点**（这是中文打字的刚需，豆包在这排放
-        // 的是 `@ . # 、` 这类半角符号，我们已在符号页覆盖）。
-        // 英文态见 SWIPE_EN——那里换成豆包的半角组合。
-        // **`c` / `v` 上的 `，` `。` 已让位给底排独立标点键**（用户要求），
-        // 换成中文里同样高频、但键盘上没地方直接打的两个：
-        //   `c` → `《`  书名号左半。写书名/文章名是刚需，符号页里要翻两页
-        //   `v` → `》`  和 `c` 成对，同一排相邻，肌肉记忆好记
-        // 选它们不选 `「」`：中文正文里《》出现频率更高（书籍、影视、文件名）。
+        // 第一排：顶排数字行（[digitsRow]）上线后，数字 1-0 有了专属直按排，
+        // 这排上滑腾出来放**高频符号**——用户痛点是英文模式下找 `@` 要切好几次
+        // 键盘（邮箱/账号/网址场景），所以 @ 放 q（最左、左手拇指自然落点）。
+        // 中英第一排**同符号**（@ # $ % & + = ! ? *），避免切模式肌肉记忆作废。
+        'q' to "@", 'w' to "#", 'e' to "$", 'r' to "%", 't' to "&",
+        'y' to "+", 'u' to "=", 'i' to "!", 'o' to "?", 'p' to "*",
+        // 第二排 a..l：中英**精确同键**，只换全角/半角（见 SWIPE_EN）。
+        'a' to "—", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
+        'h' to "）", 'j' to "~", 'k' to "“", 'l' to "”",
+        // 第三排 z..m：中文放中文专属标点，键位与英文严格对应。
+        //   z=！ x=？ c=《 v=》 b=、 n=… m=——（长破折）
         'z' to "！", 'x' to "？", 'c' to "《", 'v' to "》",
-        'b' to "：", 'n' to "；", 'm' to "、",
+        'b' to "、", 'n' to "…", 'm' to "——",
     )
 
     /**
-     * 英文模式的上滑标点。
+     * 英文模式的上滑标点：**与中文逐键同位置**（2026-11-14 用户要求）。
      *
-     * ## 三层不重复原则（推倒重排过两次）
+     * ## 为什么要「同键同位」
      *
-     * 英文态能打标点的地方有三处：**字母键上滑**、**底排标点键**、**符号页**。
-     * 以前三处各排各的，结果 `,` 和 `.` 各出现 **3 次**，`! " ' ( ) - / : ; ?`
-     * 各出现 2 次——用户切到英文要打某个标点，同一条命在三个地方都能摸到，
-     * 真正缺的（`@ # $ & * + = [ ] { } \ | ` ~`）却要去符号页翻。
+     * 以前中文 `z=！ x=？`、英文 `z=? x=!`，`c v b n m` 两套更是完全错位
+     * （中文 `《》：；、` vs 英文 `@#$*…`）。同一个问号，中文在 x、英文在 z，
+     * 切模式后肌肉记忆全部作废——用户明确要求：**同一个/同类标点必须落在同一个键**。
      *
-     * 而且中文表里 K/L 是弯引号 `“ ”`（中文排版用），英文必须换成直引号 `' "`；
-     * 这和第三排的全角/半角是同一类问题——弯引号进代码、JSON、命令行都是非法字符。
+     * ## 现在的对应关系（键位固定，只换全角→半角）
      *
-     * ## 现在的分工
+     * | 键 | 中文 | 英文 |
+     * |---|---|---|
+     * | a | — | - |
+     * | s | / | / |
+     * | d | ： | : |
+     * | f | ； | ; |
+     * | g | （ | ( |
+     * | h | ） | ) |
+     * | j | ~ | ~ |
+     * | k | “ | ' |
+     * | l | ” | \" |
+     * | z | ！ | ! |
+     * | x | ？ | ? |
+     * | c | 《 | < |
+     * | v | 》 | > |
+     * | b | 、 | _ |
+     * | n | … | & |
+     * | m | —— | * |
      *
-     * - **底排标点键**：`,` 上滑 `.`。这两个是英文写作频率最高的，给独立键。
-     * - **第二排 `a s d f g h j k l`**：`- / : ; ( ) ~ ' "`（豆包实测同款）。
-     * - **第三排 `z x c v b n m`**：补上"键盘上根本打不出来"的程序员符号。
-     *
-     * 第三排重排的依据：这些符号以前**只能进符号页**打，而写代码/命令行天天用；
-     * 反过来 `,` `.` 已经占了底排独立键，`? !` 在符号页第一屏就能点到，不该重复占位。
+     * `_`（下划线）落到 `b` 键上滑——它是编程/邮箱/文件名高频字符，用户实测痛点，
+     * 这里给它**字母区一级路径**；符号页主键另有一份（双路径）。
+     * `@` 等退到英文符号页主键可达。
      */
-    val SWIPE_EN: Map<Char, String> = SWIPE + mapOf(
-        // 第二排：只换两个引号，其余（- / : ; ( ) ~）本来就是半角，直接沿用。
-        // 注意这里 `-` `/` `:` `;` `(` `)` 与符号页有重叠，但它们是**不同键位上的
-        // 同族符号**，属于刻意保留的高频冗余（手在字母区时不必跳页），
-        // 与"同一符号在同一个手势层重复"是两回事。
-        'k' to "'", 'l' to "\"",
-        // 第三排：字母区原本打不到、且英文写作/写代码高频的半角符号。
-        //
-        //   `?` `!` `~`     英文标点和家目录，**必保**（原来就在，不该白丢）
-        //   `@` `#` `$`     邮箱/井号/CSS颜色/变量
-        //   `*` `…`         通配/省略号（`…` 是英文排版里的三连点，不能丢）
-        'z' to "?", 'x' to "!", 'c' to "@",
-        'v' to "#", 'b' to "$", 'n' to "*",
-        'm' to "…", 'j' to "~",
-        // 让位说明：`&` `%` `_` 从字母区退到符号页。
-        // 26 个字母键是固定槽位，符号永远放不全；这里按**使用频率**取舍：
-        // `? ! ~` 是句子级刚需（问句、感叹、家目录），而 `& % _` 有替代路径
-        // （符号页第一屏、或 `,`/`.` 键的上滑）。
-        // 紧邻 `n`（`*`）和 `m`（`=`）的 `&` `_` 反而更该在实际打字里让位。
+    val SWIPE_EN: Map<Char, String> = mapOf(
+        // 第一排与中文同符号（见 SWIPE 注释）：@ 在 q，邮箱场景一步到位。
+        'q' to "@", 'w' to "#", 'e' to "$", 'r' to "%", 't' to "&",
+        'y' to "+", 'u' to "=", 'i' to "!", 'o' to "?", 'p' to "*",
+        'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
+        'h' to ")", 'j' to "~", 'k' to "'", 'l' to "\"",
+        'z' to "!", 'x' to "?", 'c' to "<", 'v' to ">",
+        'b' to "_", 'n' to "&", 'm' to "*",
     )
 
     /** 按中英模式取上滑表。英文用半角，中文用全角。 */
     fun swipeMap(chinese: Boolean): Map<Char, String> =
         if (chinese) SWIPE else SWIPE_EN
 
-        private fun ch(c: Char, chinese: Boolean = true) =
+        private fun ch(c: Char, chinese: Boolean = true, weight: Float = 1f) =
         Key(
             c.uppercaseChar().toString(),
             KeyKind.CHAR,
             c.toString(),
+            // 第三排字母键会带一个 >1 的权重：⇧/⌫ 缩窄后把腾出的宽度摊给
+            // zxcvbnm，让字母区整体左移又不破坏「第三排合计 = 第一排」的键宽对齐。
+            weight = weight,
             swipe = swipeMap(chinese)[c],
         )
+
+    /**
+     * 第三排 ⇧ / ⌫ 的权重。
+     *
+     * 用户 2026-11-14 反馈：「第三行的上档键宽度缩小一点，让 zxc 那些按键整体
+     * 左移一点，不然容易误触」。原来 1.5，⇧ 太宽把 zxc 推到偏右、拇指够着费劲。
+     * 缩到 1.2（↓20%），两端**一起缩**保持对称，腾出的 0.6 全摊给 7 个字母键
+     * （见 [THIRD_LETTER_WEIGHT]），于是字母区起点左移、且第三排合计仍 = 10
+     * —— 字母键宽和第一排一致，换页不会跳宽。
+     */
+    private const val THIRD_EDGE_WEIGHT = 1.2f
+    /** 第三排每个字母键权重：(10 - 2×1.2) / 7，保证合计严格 = 第一排的 10。 */
+    private const val THIRD_LETTER_WEIGHT = (10f - 2f * THIRD_EDGE_WEIGHT) / 7f
 
     private val CHINESE_ROWS: List<List<Key>> = listOf(
         // 第一排 10 键
@@ -219,18 +236,12 @@ object QwertyLayout {
         // 关于底排标点键：`，` `、` `。` 原来在这里占三个位置（夹在空格两边），已按
         // 用户要求**全部去掉**，改由 `c`/`m`/`v` 上滑输入。空格两侧现在只有功能键，
         // 拇指盲按时不会再蹭到标点。
-        listOf(Key("⇧", KeyKind.SHIFT, weight = 1.5f)) +
-            listOf('z', 'x', 'c', 'v', 'b', 'n', 'm').map{ ch(it, true) } +
-            // **退格回到 1.5，和 ⇧ 对称**。
-            //
-            // 曾经想把它压到 1、把回车抬到 1.5，但那样第三排合计变成 9.5，
-            // 和第一/四排的 10 差 0.5，Z 排每个字母键会比 Q 排窄 1.5%——
-            // 换页时键宽会跳，看着像没对齐。
-            //
-            // 所以两个键各占各的：退格管第三排右端（和左侧 ⇧ 对称，
-            // 视觉平衡），回车管第四排右端（1.5，比原来 1 宽一半）。
-            // 两排都是 10，键宽全键盘一致。
-            listOf(Key("⌫", KeyKind.DELETE, weight = 1.5f)),
+        //
+        // ⇧ / ⌫ 各 1.2（原 1.5），缩出来的 0.6 摊进 zxcvbnm：字母区整体左移、
+        // 键宽还和第一排对齐（合计恒 10）。见 [THIRD_EDGE_WEIGHT]。
+        listOf(Key("⇧", KeyKind.SHIFT, weight = THIRD_EDGE_WEIGHT)) +
+            listOf('z', 'x', 'c', 'v', 'b', 'n', 'm').map{ ch(it, true, THIRD_LETTER_WEIGHT) } +
+            listOf(Key("⌫", KeyKind.DELETE, weight = THIRD_EDGE_WEIGHT)),
 
         // 第四排：数字页 / 中英 / 表情 / 控制 / 空格 / 回车
         //
@@ -275,10 +286,14 @@ object QwertyLayout {
     private fun functionRow(chinese: Boolean): List<Key> = listOf(
         Key("123", KeyKind.PAGE, "digits", weight = 1f),
         punctKey(chinese),
-        Key("😊", KeyKind.PAGE, "emoji", weight = 0.7f),
-        Key("", KeyKind.SPACE, weight = 3.9f),
-        Key("中", KeyKind.MODE, weight = 1f),
+        // **表情入口已移到状态条**（2026-11-14 用户要求）：这里不再有 😊 键。
+        // 原来它在 123 和空格之间占 0.7。现在把 ⌘（导航）顶到它原来的位置、
+        // 挡在标点键和空格之间——**空格两侧必须只挨功能键**（标点紧贴空格会被
+        // 拇指盲按蹭到，见 QwertyLayoutTest.空格两侧只留功能键）。腾出的 0.7
+        // 并给空格（3.9→4.6），空格更宽对盲按更友好，底排总权重仍是 10.1。
         Key("⌘", KeyKind.PAGE, "nav", weight = 0.7f),
+        Key("", KeyKind.SPACE, weight = 4.6f),
+        Key("中", KeyKind.MODE, weight = 1f),
         Key("↵", KeyKind.ENTER, weight = 1.8f),
     )
 
@@ -286,17 +301,32 @@ object QwertyLayout {
     private val ENGLISH_ROWS: List<List<Key>> = listOf(
         listOf('q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p').map{ ch(it, false) },
         listOf('a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l').map{ ch(it, false) },
-        listOf(Key("⇧", KeyKind.SHIFT, weight = 1.5f)) +
-            listOf('z', 'x', 'c', 'v', 'b', 'n', 'm').map{ ch(it, false) } +
-            listOf(Key("⌫", KeyKind.DELETE, weight = 1.5f)),
+        // 和中文态同一套第三排权重：⇧/⌫ 缩窄、zxcvbnm 摊宽，键宽对齐不跳。
+        listOf(Key("⇧", KeyKind.SHIFT, weight = THIRD_EDGE_WEIGHT)) +
+            listOf('z', 'x', 'c', 'v', 'b', 'n', 'm').map{ ch(it, false, THIRD_LETTER_WEIGHT) } +
+            listOf(Key("⌫", KeyKind.DELETE, weight = THIRD_EDGE_WEIGHT)),
         functionRow(false),
     )
 
     val rows: List<List<Key>> get() = CHINESE_ROWS
 
-    /** 按中英模式取行数据。中英切换要重建键盘才能换掉键帽小字和上滑内容。 */
-    fun rowsOf(chinese: Boolean): List<List<Key>> =
-        if (chinese) CHINESE_ROWS else ENGLISH_ROWS
+    /**
+     * 顶排数字行：1-0 直按输入（[KeyKind.TEXT] 直接上屏，数字场景一步到位），
+     * 高度 36dp（比字母行 46 矮一档）——加一排不能把整块键盘顶出屏。
+     * 上滑留给 QWERTY 第一排（高频符号 @ 等），这里专注数字。
+     */
+    private val DIGIT_ROW: List<Key> =
+        "1234567890".toCharArray().map { c ->
+            Key(c.toString(), KeyKind.TEXT, c.toString(), weight = 1f, rowHeightDp = 36f)
+        }
+
+    /**
+     * 按中英模式 + 是否显示顶排数字行取行数据。
+     * 中英切换 / 数字行开关切换都要重建键盘（键帽小字和上滑内容跟着变）。
+     */
+    fun rowsOf(chinese: Boolean, digitsRow: Boolean = true): List<List<Key>> =
+        (if (digitsRow) listOf(DIGIT_ROW) else emptyList()) +
+            (if (chinese) CHINESE_ROWS else ENGLISH_ROWS)
 
     /** 所有字母键的 code。测试用：必须是 26 个互不相同的小写字母。 */
     val letterCodes: List<String>
@@ -436,38 +466,54 @@ object NumericLayout {
 object SymbolLayout {
 
     /**
-     * 符号键的上滑字符：**同族的下一个**。
+     * 符号键的上滑字符：**同族的下一个 / 补上放不进主键的同类**。
      *
-     * 符号页的每一格已经放了三列最常用的标点，上滑补的是「同一个键位上、稍微少用
-     * 一点但一旦要用就必须找到」的那些：书名号、方括号、花括号、斜杠反斜杠、引号。
+     * 主键按**实测频次**排（见 `docs/标点布局-频次依据与重排方案.md`）：
+     * 中文 `，` 39.7% > `。` 22.7% > `“` `”` 各 9.2% > `：` 4.2% > `！` 4.1%
+     * > `？` 3.1% > `…` 1.4% > `、` 1.3% > `—` 0.29% > `（）` 0.18%。
+     * 双引号原来只藏在上滑里，是「常用符号难找」的典型，这次提为主键。
      *
-     * 为什么不直接把它们铺成第 6 行：紧凑页的高度是按「5 行 × 36dp ≈ 字母页 4 行」
-     * 算死的（见 [NumericLayout] 的注释），加一行会让切页时输入框往上跳。
+     * 紧凑页高度按「5 行 × 36dp ≈ 字母页 4 行」算死（见 [NumericLayout] 注释），
+     * 不能加第 6 行，所以 `；·‘’《》` 这些低频符号只能走上滑。
      */
     val SWIPE: Map<String, String> = mapOf(
-        "，" to "<", "。" to ">", "、" to "|",
-        "！" to "“", "？" to "”", "：" to "‘",
-        "；" to "’", "（" to "《", "）" to "》",
-        "…" to "[", "—" to "]", "·" to "\\",
+        // 主键放高频（，。、“”：！？…—（）），上滑兜住**不能丢的既有符号**：
+        // `；·‘’《》` + 小角括号 `<>` + 方括号 `[]` + 竖线/反斜杠。
+        "，" to "；", "。" to "·", "、" to "|",
+        "“" to "‘", "”" to "’", "：" to "[",
+        "！" to "]", "？" to "<", "…" to ">",
+        "—" to "\\", "（" to "《", "）" to "》",
     )
 
     private fun txt(s: String) = Key(s, KeyKind.TEXT, s, weight = 2f, swipe = SWIPE[s])
 
-    /** 英文符号页：半角标点。以前整张符号页全是全角，英文输入找不到句号/逗号。 */
+    /**
+     * 英文符号页的上滑：补上第一屏放不下、但代码/写作仍要用的半角符号。
+     *
+     * 主键按英文频次排：`.` 65.3 > `,` 61.6 > `"` 26.7 > `'` 24.3 > `-` 15.3
+     * > `_`（编程高频，用户痛点，**提为主键**）> `?` 5.6 > `:` 3.4 > `!` 3.3
+     * > `;` 3.2 > `(` `)`。
+     */
     private val EN_SWIPE: Map<String, String> = mapOf(
-        "," to "<", "." to ">", ";" to "|", "!" to "\"",
-        "?" to "'", ":" to "~", "'" to "`", "\"" to "\\",
-        "(" to "{", ")" to "}", "[" to "<", "]" to ">",
-        "-" to "_", "_" to "=", "/" to "|", "+" to "*",
+        "," to "@", "." to "#", "'" to "…",
+        "\"" to "[", "-" to "]", "_" to "=",
+        "?" to "{", ":" to "}", "!" to "\\",
+        // `;` 给 `$`：美元符号原来挂在字母区 `b` 的上滑，重排后 `b` 让给了下划线 `_`，
+        // 这里必须补一条路径，否则**英文态再也打不出 `$`**（曾真丢过，见 QwertyLayoutTest
+        // 的「英文态基准符号一个都不能少」）。`|` 挪到 `_` 的上滑，它本来就低频。
+        ";" to "$", "_" to "|",
+        // `+` 不放这里：数字页 `1` 的上滑已有 `+`，这里腾给反引号（代码/markdown 刚需）。
+        "(" to "`", ")" to "%",
     )
 
     private val CHINESE_ROWS: List<List<Key>> = listOf(
-        // 顿号跟逗号、句号放一排：它们是同一类「断句」标点，列举报菜名用得最多。
-        // 以前它夹在「！：」中间，找的时候要逐格扫一遍。
+        // 断句三件套（39.7 / 22.7 / 1.27）
         listOf("，", "。", "、").map(::txt),
-        listOf("！", "？", "：").map(::txt),
-        listOf("；", "（", "）").map(::txt),
-        listOf("…", "—", "·").map(::txt),
+        // 双引号提为主键（各 9.2%，原排第 3/4 却只藏在上滑）+ 冒号
+        listOf("“", "”", "：").map(::txt),
+        listOf("！", "？", "…").map(::txt),
+        // 破折号 + 括号
+        listOf("—", "（", "）").map(::txt),
         compactFunctionRow(listOf(NAV_LETTERS, NAV_DIGITS, NAV_EMOJI)),
     )
 
@@ -477,14 +523,14 @@ object SymbolLayout {
      * 结构照抄中文页（5 行、每行 3 个、最后一行功能键）——**行数和行高必须一致**，
      * 否则中英切换时键盘高度会跳，输入框跟着上下蹿。只把内容换成半角。
      *
-     * 这里必须有 `.` 和 `,`：用户反馈英文模式下整个键盘（连通符号页）找不到句号，
-     * QQ 邮箱地址写不完。字母页上滑也补了半角句号，两条路都能打到。
+     * **`_` 必须是主键**：用户实测「下划线特别难找」，它原来只是 `-` 的上滑、
+     * 字母区又被移出。现在符号页第一屏直接点得到（`b` 键上滑另有一条路）。
      */
     private val ENGLISH_ROWS: List<List<Key>> = listOf(
-        listOf(",", ".", ";").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
-        listOf("!", "?", ":").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
-        listOf("'", "(", ")").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
-        listOf("\"", "-", "/").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
+        listOf(",", ".", "'").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
+        listOf("\"", "-", "_").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
+        listOf("?", ":", "!").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
+        listOf(";", "(", ")").map { Key(it, KeyKind.TEXT, it, weight = 2f, swipe = EN_SWIPE[it]) },
         compactFunctionRow(listOf(NAV_LETTERS, NAV_DIGITS, NAV_EMOJI)),
     )
 
@@ -624,9 +670,10 @@ object KeyboardPages {
      *
      * 只有字母页/数字页/符号页区分中英——表情和控制页没有标点，不参与。
      * 中英切换时壳会调 `showPage` 重建键盘，所以这里只要保证"同一模式同一份数据"。
+     * [digitsRow] 控制字母页顶排数字行（可设置开关）。
      */
-    fun rows(page: Page, chinese: Boolean): List<List<Key>> = when (page) {
-        Page.LETTERS -> QwertyLayout.rowsOf(chinese)
+    fun rows(page: Page, chinese: Boolean, digitsRow: Boolean = true): List<List<Key>> = when (page) {
+        Page.LETTERS -> QwertyLayout.rowsOf(chinese, digitsRow)
         Page.DIGITS -> NumericLayout.rowsOf(chinese)
         Page.SYMBOLS -> SymbolLayout.rowsOf(chinese)
         Page.EMOJI -> EmojiLayout.rows

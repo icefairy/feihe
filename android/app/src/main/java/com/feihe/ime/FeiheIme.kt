@@ -50,6 +50,7 @@ import com.feihe.ime.keyboard.NumberSelectLayout
 import com.feihe.ime.keyboard.Page
 import com.feihe.ime.keyboard.ShiftMachine
 import com.feihe.ime.keyboard.ShiftState
+import com.feihe.ime.keyboard.AssistExit
 import java.io.File
 
 /**
@@ -191,6 +192,8 @@ class FeiheIme : InputMethodService() {
 
     /** 「数字选词行」开关。设置页可关；关掉后这行连组合态都不出现。 */
     private var showNumberRow = true
+    /** 顶排数字行（1-0 直按）当前显示状态；设置切换时读回，变了就重建键盘。 */
+    private var showQwertyDigitsRow = true
 
 
     private var statusText: TextView? = null
@@ -243,8 +246,16 @@ class FeiheIme : InputMethodService() {
     /** 顶部那一行（状态栏 / 候选条共用），固定高度见 [TOP_SLOT_DP]。 */
     private var topSlot: FrameLayout? = null
 
-    /** 展开态翻到第几页（0 起）。收起态不分页（一次给全部），见 [visibleCandidates]。 */
+    /** 展开态翻到第几页（0 起）。收起态按屏宽分页，见 [visibleCandidates]。 */
     private var candPage = 0
+
+    /**
+     * 展开态已经渲染了多少个候选（懒加载的游标）。
+     *
+     * 展开时先给 [CandidateGrid.EXPAND_BATCH] 个，滑到底再追加一批。
+     * 候选变化（新的一次查询）时必须归零，否则新候选会沿用旧的高度。
+     */
+    private var expandedLoaded = 0
 
     /**
      * 数字选词行的容器。**和键盘分开**：它是候选条下方一个可以 `GONE` 的独立容器，
@@ -330,8 +341,18 @@ class FeiheIme : InputMethodService() {
     private var clipButton: TextView? = null
     private var clipOpen = false
 
+    /**
+     * 状态条上的「表情」按钮。
+     *
+     * 2026-11-14 用户要求：把表情入口从字母页底排搬到状态条（和齿轮/剪贴板/
+     * 麦克风同一排），这样**任何时候**（字母页/数字页/符号页）都能一键进表情页，
+     * 而且不占键盘底排的位置（腾出来的宽度给空格）。
+     */
+    private var emojiButton: TextView? = null
+
     /** 状态条上的「收起键盘」按钮。 */
     private var hideButton: TextView? = null
+
 
     /** 上次读剪贴板的时间（毫秒）。onStartInputView 和 onWindowShown 常常连着来，别读两遍。 */
     private var lastClipReadAt = 0L
@@ -344,6 +365,7 @@ class FeiheIme : InputMethodService() {
 
     override fun onCreate() {
         super.onCreate()
+
         // 数据目录用 filesDir：输入法进程随时可能被杀，配置和词频都必须落盘到
         // 应用私有目录（不是缓存目录——缓存会被系统清掉）。
         NativeEngine.init(filesDir.absolutePath)
@@ -411,6 +433,13 @@ class FeiheIme : InputMethodService() {
      */
     private fun readUiPrefs() {
         showNumberRow = UiPrefs.showNumberRow(this)
+        // 顶排数字行在键盘内部（rowsOf 生成），开关变了要重建键盘才生效——
+        // 跟「数字选词行」（独立 host，只改高度不销毁视图）是两码事。
+        val wantDigitsRow = UiPrefs.showQwertyDigitsRow(this)
+        if (wantDigitsRow != showQwertyDigitsRow) {
+            showQwertyDigitsRow = wantDigitsRow
+            rebuildKeyboard()
+        }
         voiceEnabled = UiPrefs.voiceEnabled(this)
         // 数字行开关只改高度，不销毁视图：高度恒定是「不触发宿主 resize」的前提
         numberRowHost?.layoutParams = numberRowHost?.layoutParams?.apply {
@@ -423,6 +452,7 @@ class FeiheIme : InputMethodService() {
     }
 
     private fun modeLabel(): String = if (pinyinMode) "全拼" else "双拼"
+
 
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         super.onStartInput(info, restarting)
@@ -586,11 +616,27 @@ class FeiheIme : InputMethodService() {
      *
      * 打开这一刻**强制再读一次**剪贴板：用户点了这个按钮，多半是刚复制了什么，
      * 而系统不允许我们在后台监听剪贴板（Android 10+），这里就是最接近「实时」的时机。
+     *
+     * 面板高度 = 键盘区原本的高度（keyboardHost 此刻还 VISIBLE、能读到实测值）。
+     * 这样面板最多占输入法原来那块，条目多了走内部 ScrollView 纵向滚，
+     * 不会像 weight=1 那样把多条历史撑到全屏。读不到（尚未 measure）就退回
+     * 「顶槽 + 4 行字母键」的估算，量级一致。
      */
     private fun openClipboard() {
         readClipboard(force = true)
+        // 先把面板高度钉成键盘原高度，再藏键盘：顺序反了 keyboardHost.height 会变 0。
+        val kh = keyboardHost
+        val khH = kh?.height ?: 0
+        val panelH = if (khH > 0) khH else {
+            // 字母页 4 行 × 46dp + 顶槽兜底，和 KeyboardView 的行高量级一致
+            dp(46f) * 4 + dp(TOP_SLOT_DP)
+        }
+        clipPanel?.layoutParams?.let { lp ->
+            lp.height = panelH
+            clipPanel?.layoutParams = lp
+        }
         clipOpen = true
-        keyboardHost?.visibility = View.GONE
+        kh?.visibility = View.GONE
         clipPanel?.visibility = View.VISIBLE
         clipButton?.setTextColor(Palette.of(this).accent)
         renderClipboard()
@@ -601,8 +647,22 @@ class FeiheIme : InputMethodService() {
         clipPanel?.visibility = View.GONE
         keyboardHost?.visibility = View.VISIBLE
         clipButton?.setTextColor(Palette.of(this).sub)
-    }    private fun renderClipboard() {
+    }
+
+    /** 清空全部历史（含写盘）。面板里那个「清空」小按钮走这里。 */
+    private fun clearAllClips() {
+        if (clipEntries.isEmpty()) return
+        clipEntries = emptyList()
+        persistClips()
+        renderClipboard()
+        Toast.makeText(this, "剪贴板历史已清空", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun renderClipboard() {
         val list = clipList ?: return
+        // 「清空」按钮只在有历史时可点/可见，空面板不摆一个没用的按钮。
+        clipPanel?.findViewWithTag<View>("clipClear")?.visibility =
+            if (clipEntries.isEmpty()) View.GONE else View.VISIBLE
         list.removeAllViews()
         val p = Palette.of(this)
         if (clipEntries.isEmpty()) {
@@ -827,7 +887,28 @@ class FeiheIme : InputMethodService() {
      */
     override fun onEvaluateFullscreenMode(): Boolean = false
 
+    /**
+     * 返回键：剪贴板面板展开时**先收面板，再收键盘**（用户 2026-11-14 反馈）。
+     *
+     * InputMethodService 默认会把 KEYCODE_BACK 交给系统去隐藏输入法。这里只在
+     * clipOpen 时抢先拦截一次：closeClipboard() 把键盘还回来、面板 GONE，消费掉
+     * 这次按键（return true），系统不会连着把整个键盘也收掉。用户再按第二次，
+     * clipOpen 已是 false，走 super → 正常收起输入法。
+     *
+     * 其它键、其它面板态一律不动，避免改掉系统对该键的既有行为。
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK && clipOpen) {
+            closeClipboard()
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     override fun onCreateInputView(): View {
+        // 展开列的列数按真实屏宽算（换手机、折叠屏展开、系统字号变大都要重算）。
+        // 放在建视图之前：后面所有 PER_ROW 的使用都依赖它已经是正确值。
+        updateColumns()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             // **根视图必须有不透明背景。**
@@ -866,25 +947,37 @@ class FeiheIme : InputMethodService() {
         // 用户第一次装完根本不知道去哪调方案。
         // Palette 只在这里取一次：apply{} 里的  是 TextView，不是 Context
         val statusPalette = Palette.of(this)
-        val gear = TextView(this).apply {
-            text = "⚙"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-            gravity = Gravity.CENTER
-            setTextColor(statusPalette.sub)
-            setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
-            contentDescription = "输入法设置"
+
+        // 状态条上全是图标按钮（齿轮/剪贴板/麦克风/收起）。**必须统一带框**：
+        // 没框的图标和候选文字混在一起时，用户分不清哪个能点。
+        // 这几个原来全是裸 emoji/字符，用户反馈「收起键盘的小按钮也没有边框」——
+        // 其实四个都没有，只是那个最刺眼。统一走这个工厂，别各写一份。
+        fun iconButton(text0: String, desc: String, sizeSp: Float = 18f): TextView =
+            TextView(this).apply {
+                text = text0
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
+                gravity = Gravity.CENTER
+                setPadding(0, 0, 0, 0)
+                setTextColor(statusPalette.sub)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(statusPalette.chipBg)
+                    setStroke(dp(CHIP_STROKE_DP), statusPalette.chipStroke)
+                    cornerRadius = dp(4f).toFloat()
+                }
+                // 显式尺寸：minWidth 在按内容测量的场景下不可靠（实测过 w=0）。
+                layoutParams = LinearLayout.LayoutParams(dp(44f), dp(30f)).apply {
+                    marginStart = dp(4f)
+                }
+                contentDescription = desc
+            }
+
+        val gear = iconButton("⚙", "输入法设置").apply {
             setOnClickListener { openSettings() }
         }
 
         // 剪贴板历史入口。放在状态条上而不是候选条里：候选条只在有候选项时才有意义，
         // 而剪贴板随时可能要用（复制了链接、地址、验证码之后）。
-        clipButton = TextView(this).apply {
-            text = "📋"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-            gravity = Gravity.CENTER
-            setTextColor(statusPalette.sub)
-            setPadding(dp(12f), dp(6f), dp(12f), dp(6f))
-            contentDescription = "剪贴板历史"
+        clipButton = iconButton("📋", "剪贴板历史", 17f).apply {
             setOnClickListener { toggleClipboard() }
         }
 
@@ -893,12 +986,7 @@ class FeiheIme : InputMethodService() {
         // 以前是按住说话（OnTouch DOWN 开录 / UP 停录），但状态条上的按钮离
         // 屏幕底边很近，长按容易滑出去触发 ACTION_CANCEL；而且用户腾不出另一只手
         // 去点「结束」。改成两态开关后，录多久都行，状态条会显示「正在录音」。
-        micButton = TextView(this).apply {
-            text = "🎤"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-            gravity = Gravity.CENTER
-            setPadding(dp(12f), dp(6f), dp(12f), dp(6f))
-            contentDescription = "语音输入"
+        micButton = iconButton("🎤", "语音输入", 17f).apply {
             visibility = if (voiceEnabled) View.VISIBLE else View.GONE
             setOnClickListener { toggleVoice() }
             // 长按 = 撤销上一次语音纠错。
@@ -917,18 +1005,30 @@ class FeiheIme : InputMethodService() {
             }
         }
 
+        // 表情入口。原来在字母页底排（123 和空格之间），用户要求搬到状态条：
+        // 底排那个位置太窄、又只在字母页可见；放进状态条后任何页都能点，
+        // 且底排腾出的宽度还给了空格（盲按更不容易误触）。
+        //
+        // **点一下展开、再点一下收起**（用户 2026-11-14 反馈）：状态条在打字时
+        // 让位给候选栏（GONE），只有「没在输入」时才露出来——正好和剪贴板按钮
+        // 同一套显隐逻辑。所以这个表情入口天然就是「无字母输入时可见」，
+        // 候选栏里那个打字时烦人的 emojiChip 已在 renderCandidates 里删掉。
+        emojiButton = iconButton("😊", "表情", 17f).apply {
+            setOnClickListener { toggleEmojiPage() }
+        }
+
         // 收起键盘。放在最右边（拇指最远但按一次就消失，不需要高频）。
         //
         // 系统键盘底部有自己的收起按钮，但它是**系统手势条**上的小箭头，
         // 各家 ROM 位置和样式不一致，有的还藏起来。自带一个更可靠：
         // 尤其在候选条展开、键盘被 GONE 掉的时候，这是唯一的退路。
-        hideButton = TextView(this).apply {
-            text = "⌄"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+        //
+        // 字符用 ▾ 而不是 ⌄：⌄(U+2304) 的墨量压在基线下沿，放在 30dp 高的框里
+        // 即使 gravity=CENTER 也看着偏下（用户 2026-11-14 反馈「收起键盘按钮应该
+        // 纵向居中」）。▾(U+25BE) 是实心下三角，字形本身上下对称，配合 CENTER
+        // 才真正落在框的垂直中线上。
+        hideButton = iconButton("▾", "收起键盘").apply {
             gravity = Gravity.CENTER
-            setTextColor(statusPalette.sub)
-            setPadding(dp(12f), dp(6f), dp(14f), dp(6f))
-            contentDescription = "收起键盘"
             setOnClickListener { requestHideSelf(0) }
         }
 
@@ -941,6 +1041,7 @@ class FeiheIme : InputMethodService() {
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
             )
             addView(clipButton)
+            addView(emojiButton)
             addView(micButton)
             addView(gear)
             addView(hideButton)
@@ -1005,6 +1106,31 @@ class FeiheIme : InputMethodService() {
             // 滚到边界时不要多出蓝色光晕，输入法窗口里那个效果很跳
             overScrollMode = View.OVER_SCROLL_NEVER
             visibility = View.GONE
+            // **滚到底部自动追加下一批。**
+            //
+            // 展开态是懒加载：先渲染 60 个（约 18ms，一帧内），用户滑到底时
+            // 再追加 60 个。不这么做就只有两种选择——一次渲染 565 个（卡 170ms），
+            // 或者分 14 页让用户翻（比滚动累得多）。
+            //
+            // 判据用「还剩不到两行就追加」而不是「精确到底」：精确到底时用户
+            // 已经看到空白了，追加完再跳一下，观感是「卡了一下」。提前一个
+            // 生产批次，滚动是连续的。
+            setOnScrollChangeListener { _, _, scrollY, _, _ ->
+                val col = expandedColumn ?: return@setOnScrollChangeListener
+                val contentBottom = col.height
+                val viewBottom = scrollY + height
+                val nearBottom = contentBottom - viewBottom < dp(CANDIDATE_ROW_DP) * 2
+                if (nearBottom && expandedLoaded < candidates.size) {
+                    expandedLoaded = (expandedLoaded + CandidateGrid.EXPAND_BATCH)
+                        .coerceAtMost(candidates.size)
+                    // 追加批次时**不能**把滚动位置归零，否则用户滑到底就被打回顶部，
+                    // 永远看不完后面的候选。这里直接重渲染展开区（不走 renderCandidates，
+                    // 免得把展开的 chrome/键盘状态又重算一遍）。
+                    expandedColumn?.let { c ->
+                        renderExpandedRows(c, visibleCandidates(), resetScrollHere = false)
+                    }
+                }
+            }
             addView(
                 expandedColumn,
                 // FrameLayout.LayoutParams：ScrollView 是 FrameLayout 的子类，
@@ -1036,13 +1162,16 @@ class FeiheIme : InputMethodService() {
             setPadding(dp(10f).toInt(), dp(6f).toInt(), dp(10f).toInt(), dp(6f).toInt())
             setTint(Palette.of(this@FeiheIme).accent)
         }
-        root.addView(
-            voiceWave,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(CANDIDATE_ROW_DP),
-            ),
-        )
+        // 波形只在候选框**中间**画一条，宽度约屏宽的三分之一
+        // （用户 2026-11-14 反馈「只在候选框中间显示就行，宽度大约三分之一」）。
+        // 原来 MATCH_PARENT 铺满整行，看着像一整条进度条占掉整个候选区。
+        // root 是 VERTICAL LinearLayout，子 View 的水平位置由 layoutParams.gravity
+        // 决定；给固定宽度 + CENTER_HORIZONTAL 即居中，不用多套一层容器。
+        val waveW = resources.displayMetrics.widthPixels / 3
+        val waveLp = LinearLayout.LayoutParams(waveW, dp(CANDIDATE_ROW_DP)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        root.addView(voiceWave, waveLp)
 
         // 流式识别的实时文字面板：和波形占同一个槽位，两者最多一个可见。
         // 说话时把中间结果显示在这里（不写输入框——聚焦时外部 setText 刷不出来）。
@@ -1080,7 +1209,9 @@ class FeiheIme : InputMethodService() {
             // 内容居中：条本身是整宽（点哪儿都能收），但**胶囊框**跟着文字走。
             gravity = Gravity.CENTER
             visibility = View.GONE
-            setPadding(dp(8f), dp(6f), dp(8f), dp(6f))
+            // 垂直不留 padding：高度由外层 LayoutParams 钉成 CANDIDATE_ROW_DP，
+            // 这里再加 6dp 的话实际是 52dp，药丸就跟候选行对不齐了。
+            setPadding(dp(8f), 0, dp(8f), 0)
             setOnClickListener {
                 candidateExpanded = false
                 renderCandidates()
@@ -1105,14 +1236,25 @@ class FeiheIme : InputMethodService() {
                 val pal = Palette.of(this@FeiheIme)
                 background = android.graphics.drawable.GradientDrawable().apply {
                     cornerRadius = dp(15f).toFloat()
-                    setColor(android.graphics.Color.TRANSPARENT)
-                    setStroke(dp(1f), pal.stroke)
+                    // **不调 setColor(TRANSPARENT)。**
+                    //
+                    // 这里是「收起按钮没有边框」的真正原因：GradientDrawable
+                    // 不设 color 时本来就是透明填充，显式设一个全透明色会在部分
+                    // Android 版本上让整张 shape 的绘制被跳过，描边跟着一起消失。
+                    // 框不是「太淡看不见」，是**根本没画出来**。
+                    //
+                    // 顺带把描边色从 stroke(0xFF9AA0A8) 换成 chipStroke：
+                    // 前者是分隔线用的亮灰，画在键盘底色上对比度不够；
+                    // 后者是给小控件准备的，深一档。
+                    setStroke(dp(CHIP_STROKE_DP), pal.chipStroke)
                 }
-                // 左右留白比上下大：药丸需要横向余量才像按钮
-                setPadding(dp(16f), dp(7f), dp(16f), dp(7f))
+                // 左右留白比上下大：药丸需要横向余量才像按钮。
+                // 垂直方向要撑满整行高度（见下面 collapseBar 的 40dp），
+                // 只靠 7dp padding 的话实际高度约 33dp，手指点着发虚。
+                setPadding(dp(16f), 0, dp(16f), 0)
                 addView(TextView(this@FeiheIme).apply {
                     text = "▴ 收起候选"
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                     gravity = Gravity.CENTER
                     setTextColor(pal.sub)
                 })
@@ -1120,9 +1262,10 @@ class FeiheIme : InputMethodService() {
         }
         root.addView(
             collapseBar,
+            // 高度钉成一行候选的高度：药丸跟着撑满，点哪都能收。
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
+                dp(CANDIDATE_ROW_DP),
             ),
         )
 
@@ -1145,7 +1288,7 @@ class FeiheIme : InputMethodService() {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
             setBackgroundColor(Palette.of(this@FeiheIme).bg)
-            // 顶部一行「剪贴板」标题 + 关闭，下面才是列表
+            // 顶部一行「剪贴板」标题 + 清空 + 关闭，下面才是列表
             addView(
                 LinearLayout(this@FeiheIme).apply {
                     orientation = LinearLayout.HORIZONTAL
@@ -1158,6 +1301,23 @@ class FeiheIme : InputMethodService() {
                             setTextColor(Palette.of(this@FeiheIme).sub)
                         },
                         LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
+                    )
+                    // 「清空历史」小按钮：长按能逐条删，但想一次性清掉时得有个总入口。
+                    // 只在有历史时显示（renderClipboard 里按条目数设显隐），空面板点了没意义。
+                    addView(
+                        TextView(this@FeiheIme).apply {
+                            text = "清空"
+                            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                            setTextColor(Palette.of(this@FeiheIme).sub)
+                            setPadding(dp(10f), dp(4f), dp(10f), dp(4f))
+                            contentDescription = "清空剪贴板历史"
+                            tag = "clipClear"
+                            setOnClickListener { clearAllClips() }
+                        },
+                        LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                        ),
                     )
                     addView(
                         TextView(this@FeiheIme).apply {
@@ -1175,8 +1335,8 @@ class FeiheIme : InputMethodService() {
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                 ),
             )
-            // 列表本体。长了好歹能滚：条数上限是 ClipHistory.LIMIT，但每条可能是
-            // 多行文本压成一行，屏小的时候仍然会顶出去。
+            // 列表本体：面板高度被钉死成键盘原高度（见 openClipboard），条目多了
+            // 由这层 ScrollView 纵向滚动，绝不把面板撑到全屏。
             addView(
                 android.widget.ScrollView(this@FeiheIme).apply {
                     isFillViewport = true
@@ -1193,8 +1353,11 @@ class FeiheIme : InputMethodService() {
             clipPanel,
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
+                // 0 是占位：真正高度在 openClipboard() 里按 keyboardHost 的实测高度
+                // 写入（= 输入法键盘原来那块）。**不可以用 weight=1**——root 是
+                // WRAP_CONTENT 测量，weight 会把面板撑到吃掉整个输入法窗口，
+                // 多条历史时直接铺满全屏（用户 2026-11-14 反馈）。
                 0,
-                1f,
             ),
         )
         showPage(Page.LETTERS)
@@ -1224,9 +1387,13 @@ class FeiheIme : InputMethodService() {
         host.addView(
             KeyboardView.build(
                 this,
-                KeyboardPages.rows(target, chinese),
+                KeyboardPages.rows(target, chinese, UiPrefs.showQwertyDigitsRow(this)),
                 shiftState,
                 KeyboardPages.rowHeightDp(target) * UiPrefs.keyScale(this),
+                // **形码态才传方案名**：非 null 时按键换成「字母小字 + 形码提示大字」，
+                // 并且标点/字母退居次要位置。退出形码态（assistActive=false）传 null，
+                // 键盘立刻恢复原样——这也是「退出形码就还原」的实现点。
+                assistMode = if (assistActive && assistMode != "off") assistMode else null,
                 onLongKey = { onLongKey(it) },
                 // 空格键松手：如果这次长按已经进了语音，抬起就结束录音。
                 //
@@ -1246,6 +1413,17 @@ class FeiheIme : InputMethodService() {
         // 建完就把中/英键的字刷成当前模式：换页重建后不能又变回「中」
         KeyboardView.applyModeState(host, chinese)
         refreshStatus()
+    }
+
+    /**
+     * 表情入口开关（用户 2026-11-14 反馈「点一下展开，再点一下收起」）。
+     *
+     * 当前就在表情页 → 回字母页收起；否则 → 打开表情页。直接用 [page] 判断，
+     * 不另开布尔状态：布尔会和 showPage 的其它调用点（底排 NAV_EMOJI、
+     * 状态条其它入口）漂移，`page` 才是真相源。
+     */
+    private fun toggleEmojiPage() {
+        showPage(if (page == Page.EMOJI) Page.LETTERS else Page.EMOJI)
     }
 
     private fun openSettings() {
@@ -1340,8 +1518,9 @@ class FeiheIme : InputMethodService() {
         if (!UiPrefs.voiceCorrect(this)) return unchanged
         if (text.isEmpty()) return unchanged
         // 自造词库就是「用户天天用的词」，ASR 最容易认错的正是它们
+        // third = phrases.txt 里的使用次数，喂给纠错器做同音同长时的优先级
         val phrases = NativeEngine.phrases().map {
-            com.feihe.ime.voice.VoiceCorrect.Phrase(it.first, it.second)
+            com.feihe.ime.voice.VoiceCorrect.Phrase(it.first, it.second, it.third)
         }
         if (phrases.isEmpty()) return unchanged
         // 逐字读音**只查一次**：把原文里所有汉字一次交给引擎批量反查，
@@ -1493,6 +1672,20 @@ class FeiheIme : InputMethodService() {
                 pushComposing()
             }
 
+            KeyKind.CLEAR -> {
+                // 退格键上滑手势：清空整个输入框。
+                // deleteSurroundingText(前, 后) 相对光标删前后——前后都给一个大数，
+                // 宿主会 clamp 到实际长度，等价于清空整个输入框。
+                // 同时清 IME 内部态（组合区/候选/分段），否则残留拼音会重新弹候选。
+                val ic = currentInputConnection ?: return
+                pending.setLength(0)
+                segmentState = null
+                englishWords = emptyList()
+                ic.deleteSurroundingText(100_000, 100_000)
+                refreshCandidates()
+                refreshStatus()
+            }
+
             KeyKind.DELETE -> {
                 // **英文组合态：退格删掉未确认的最后一个字母。**
                 //
@@ -1524,7 +1717,10 @@ class FeiheIme : InputMethodService() {
                     if (assistKeys.isNotEmpty()) {
                         assistKeys.deleteCharAt(assistKeys.length - 1)
                     } else {
-                        assistActive = false
+                        // 形码删空后退出形码态 → 键盘要还原成正常字母/标点。
+                        // 走 resetAssist()：它统一负责「退出就重建键盘」，别在这里
+                        // 再手写一遍 assistActive=false + rebuildKeyboard（两套会漂）。
+                        resetAssist()
                     }
                     refreshAssist()
                     return
@@ -1649,13 +1845,8 @@ class FeiheIme : InputMethodService() {
                 // 拼音和标点混在一起的串。
                 // `thenSuggest = false`：标点之后不联想（「你好，」后面接什么都对，
                 // 联想只会给出噪音），Windows 端也是这么定的。
-                if (!commitSegmentIfActive()) {
-                    if (chinese && candidates.isNotEmpty()) {
-                        commitWord(candidates.first(), thenSuggest = false)
-                    } else {
-                        commitPending()
-                    }
-                }
+                // 统一收尾：中文态提交拼音/候选，英文态只清账本（不回打已上屏字母）
+                flushBeforeLiteral()
                 commitText(key.code)
                 forgetContext()
             }
@@ -1772,13 +1963,8 @@ class FeiheIme : InputMethodService() {
                 }
                 // 和标点同一套：先把手上半截拼音（或分段整句）处理掉，再打这个字符。
                 // 不这么做的话「nihao」+「1」会变成「nihao1」还在组合态里。
-                if (!commitSegmentIfActive()) {
-                    if (chinese && candidates.isNotEmpty()) {
-                        commitWord(candidates.first(), thenSuggest = false)
-                    } else {
-                        commitPending()
-                    }
-                }
+                // 统一收尾：中文态提交拼音/候选，英文态只清账本（不回打已上屏字母）
+                flushBeforeLiteral()
                 commitText(key.code)
                 forgetContext()
             }
@@ -1796,9 +1982,9 @@ class FeiheIme : InputMethodService() {
             }
 
             KeyKind.NAV -> {
-                // 光标/编辑控制。先把手上的组合串收尾，否则移动光标时那串拼音
-                // 还挂在输入框里，宿主会把它当成一次新的编辑。
-                if (!commitSegmentIfActive()) commitPending()
+                // 光标/编辑控制。先把手上的组合串收尾（英文态只清账本），否则移动光标时
+                // 那串拼音还挂在输入框里，宿主会把它当成一次新的编辑。
+                flushBeforeLiteral()
                 NavAction.of(key.code)?.let { performNav(it) }
             }
         }
@@ -1806,6 +1992,15 @@ class FeiheIme : InputMethodService() {
 
     /** 长按回调。⇧ 切锁定态；空格键长按说话（松手上屏）。⌫ 的连删在 KeyboardView 内部消化了。 */
     private fun onLongKey(key: Key) {
+        // 用户 2026-11-14 反馈：英文模式下长按字母键直接输入该键大写。
+        // 字母键的长持由 KeyboardView.withSwipe 自己判定（系统的 LongClick 在
+        // 那套自接管触摸里收不到 DOWN），到点回调到这里。中文态不做任何事：
+        // 中文拼音里长按字母没有「大写」语义，且 assist 态字母归形码，别误触。
+        if (key.kind == KeyKind.CHAR && !chinese) {
+            commitText(key.code.uppercase())
+            forgetContext()
+            return
+        }
         if (key.kind == KeyKind.SPACE) {
             // 长按空格 = 按住说话。这是「手里已经在打字，突然想说一句」的最短路径：
             // 不用抬手去够状态条上的麦克风。
@@ -1994,10 +2189,29 @@ class FeiheIme : InputMethodService() {
         assistMaxKeys() > 0 && chinese && !quickMode &&
             (pending.isNotEmpty() || (segmentState?.focus ?: -1) >= 0)
 
+    /**
+     * 退出形码态并清掉已打的形码。
+     *
+     * ## 为什么这里要重建键盘
+     *
+     * 形码态的按键是「字母小字 + 部件提示大字」的双层 FrameLayout，跟普通字母键
+     * **不是同一个 View 结构**。只把 [assistActive] 置 false，键帽不会自己变回去——
+     * 用户原话：「形码开启后 选了确定下来的字后 键盘上的形码还在 应该要自动收掉，
+     * 回归之前字母和标点符号的键盘布局」。
+     *
+     * 收敛到这一个函数，是因为退出形码态有八条路径：选词上屏（commitWord）、联想词、
+     * 原样上屏、切中英、英文态早退、回 chip 视图、分段选完……散落着补「重建」必漏。
+     * 判据见 [AssistExit.shouldRebuildKeyboard]：**只在 true→false 这一次跳变**重建，
+     * 普通选词（本来就 false）不重建，避免每选一个词都抖一下。
+     */
     private fun resetAssist() {
+        val wasActive = assistActive
         assistActive = false
         assistKeys.setLength(0)
         assistWords = emptyList()
+        if (AssistExit.shouldRebuildKeyboard(wasActive)) {
+            rebuildKeyboard()
+        }
     }
 
     /** 点「形」：进/出形码态。进出都清空已打的形码——上一次的筛选不该带过来。 */
@@ -2006,7 +2220,21 @@ class FeiheIme : InputMethodService() {
         assistActive = !assistActive
         assistKeys.setLength(0)
         assistWords = emptyList()
+        // **必须重建键盘**：形码态要把按键换成「字母小字 + 形码大字」，
+        // 那是另一个 View 结构（FrameLayout 双层），不是就地改字能变的。
+        //
+        // 只在切页/切模式时才重建键盘的老习惯在这里不适用——那个「不重建」
+        // 是为了防止候选条抖动，而进出形码态本来就是用户主动的一次模式切换，
+        // 抖一下是可接受的，看不到提示才是真问题。
+        rebuildKeyboard()
         refreshAssist()
+    }
+
+    /** 重建当前键盘页（只换键盘区，不动候选条/InputView）。 */
+    private fun rebuildKeyboard() {
+        val host = keyboardHost ?: return
+        host.removeAllViews()
+        showPage(page)
     }
 
     /**
@@ -2030,8 +2258,9 @@ class FeiheIme : InputMethodService() {
             pinyinMode,
             assistKeys.toString(),
         )
-        // 形码一变，候选整批换掉：回到第一页
+        // 形码一变，候选整批换掉：回到第一页，展开态的懒加载也要从头来
         candPage = 0
+        expandedLoaded = 0
         renderCandidates()
     }
 
@@ -2083,8 +2312,14 @@ class FeiheIme : InputMethodService() {
             code = lookup.code
             candidates = lookup.words
             pendingSegments = lookup.segments
-            // 新的一次查询 = 从第一页开始看
+            // 新的一次查询 = 从第一页开始看，展开态懒加载从头加载
+            //
+            // **expandedLoaded 必须归零**：它是「已渲染多少个」的游标。不归零的话，
+            // 用户先在 l（565 个）滑到底加载了 300 个，再按退格变成 li（281 个），
+            // 游标还停在 300 —— subList(0, 281) 会越界，或者新候选一展开就是
+            // 一大片，把懒加载的意义完全抵消。
             candPage = 0
+            expandedLoaded = 0
             // **横向滚动位置也要归零。**
             //
             // 单行候选条是 HorizontalScrollView，用户滑到右边挑完一个字之后，
@@ -2114,7 +2349,12 @@ class FeiheIme : InputMethodService() {
         segmentStateCode = pending.toString()
         // 换段清形码：留着会把下一段的候选筛空
         assistKeys.setLength(0)
-        if (next.focus < 0) assistActive = false
+        if (next.focus < 0 && assistActive) {
+            // **选完字自动退出形码态**（用户要求：选择了字之后退出这个模式）。
+            // 走 resetAssist()：统一负责清状态 + 重建键盘回字母/标点布局，
+            // 别在这里手写 assistActive=false + rebuildKeyboard（会和上屏路径漂）。
+            resetAssist()
+        }
         updateAssistWords()
         // **最后一段选完 = 整句齐了，直接上屏。**
         // 否则用户选完最后一个字还得再按空格，而候选条上已经没有任何提示了。
@@ -2427,6 +2667,18 @@ class FeiheIme : InputMethodService() {
         // 多绑一格而容器没扩容，getChildAt 返回 null，`as TextView` 直接 NPE 闪退
         // （现象就是按第一个键正常、按第二个键必崩）。
         val expandToggle = candidates.size > 1
+        // **候选条里不再放 😊 表情入口**（用户 2026-11-14 反馈：「在输入过程中
+        // 候选栏不用显示表情图标，在没有任何字母输入的时候显示，和剪贴板按钮的
+        // 显隐逻辑一样」）。
+        //
+        // 表情入口统一收敛到状态条上的 emojiButton：状态条在「正在打字/有候选」时
+        // 是 GONE（TOP_SLOT_DP 那个槽位让给候选），只有没有任何字母输入时才露出来
+        // ——这正是剪贴板按钮的显隐逻辑，两者同槽同进退。候选栏是打字时才出现的，
+        // 在这里放表情等于每次打字都多一个用不上的图标，用户明确嫌它烦。
+        //
+        // 状态条那个入口点一下展开表情页、再点一下收起（见 toggleEmojiPage）。
+        // barSlots 的 emojiChip 参数保持显式 false，让格子数和绑定顺序都不多算一格。
+        val emojiChip = false
         val total = CandidateGrid.barSlots(
             assistChip = assistChip,
             otp = otp != null,
@@ -2437,6 +2689,7 @@ class FeiheIme : InputMethodService() {
             expandToggle = expandToggle,
             suggestionCount = suggestions.size,
             emailSuffixCount = emailSuffixes.size,
+            emojiChip = emojiChip,
         )
         while (bar.childCount > total) bar.removeViewAt(bar.childCount - 1)
         while (bar.childCount < total) bar.addView(TextView(this))
@@ -2449,8 +2702,10 @@ class FeiheIme : InputMethodService() {
         // 以前放在最末尾：候选一多（比如 45 个），它就排到要横滑到最右边才看得见，
         // 等于把入口藏起来了。收起态候选条是横滑的，左边永远默认可见，放这才找得到。
         //
-        // 注意要排在 assistChip/otp 之后：那两个是「形码筛选」「验证码提示」这种
-        // 状态位，必须压在最左，箭头挤到它们前面会让人以为筛选按钮没了。
+        // **绑定顺序：形码筛选 → 验证码 → 展开箭头 → 候选…**
+        //
+        // 形码筛选 / 验证码是**状态位**，必须压在最左，不能让别的东西挤到前面。
+        // 表情入口已移到状态条（见上），候选栏不再占这一格。
         if (assistChip) nextSlot()?.let { bindAssistView(it) }
         if (otp != null) nextSlot()?.let { bindOtpView(it, otp) }
         if (expandToggle) nextSlot()?.let { bindExpandToggle(it) }
@@ -2590,6 +2845,11 @@ class FeiheIme : InputMethodService() {
                 text = "‹ 返回"
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
                 setTextColor(Palette.of(this@FeiheIme).sub)
+                // 高度跟候选行对齐，别让操作行比候选格矮一截（点不准）
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    dp(CANDIDATE_ROW_DP),
+                )
                 setPadding(dp(10f), 0, dp(14f), 0)
                 setOnClickListener {
                     // 回 chip 视图：没有「当前段」了，形码态一起退掉
@@ -2650,7 +2910,7 @@ class FeiheIme : InputMethodService() {
     }
 
 
-    private fun renderExpandedRows(col: LinearLayout, window: List<String>) {
+    private fun renderExpandedRows(col: LinearLayout, window: List<String>, resetScrollHere: Boolean = true) {
         // **内容容器自己必须是 VISIBLE。**
         //
         // expandedColumn 在 onCreateInputView 里初始化为 GONE（那时还没展开），
@@ -2658,7 +2918,17 @@ class FeiheIme : InputMethodService() {
         // ScrollView 可见、高度 550、里面 5 行也建好了，但内容容器是 GONE，
         // 用户看到的就是一片空白。日志特征：svH=550 而 colH=0 row0H=0。
         col.visibility = View.VISIBLE
-        val rows = CandidateGrid.rows(window.size, expandedRows())
+        // **行数按实际要渲染的候选算，不做「最多几屏」截断。**
+        //
+        // 以前用 CandidateGrid.rows(window.size, expandedRows())，而它内部是
+        // expandedCount() —— 会把数量截到 maxRows × PER_ROW（一屏的量）。
+        // 展开态改成懒加载后 window 有 60 个，截成 8 行 × 5 列 = 40 格，
+        // 第 41 个候选就找不到行容器 → getChildAt 返回 null → 强转 NPE 崩掉。
+        // （线上表现：点展开直接闪退。）
+        //
+        // 现在按 window.size 算真实行数，配合外面那层 ScrollView 滚动查看，
+        // 不再受屏幕高度限制。
+        val rows = if (window.isEmpty()) 0 else (window.size + CandidateGrid.PER_ROW - 1) / CandidateGrid.PER_ROW
         // 行数变了就补/删行容器。每行固定高度，容器高度 = 行数 × 行高。
         while (col.childCount > rows) col.removeViewAt(col.childCount - 1)
         while (col.childCount < rows) {
@@ -2686,7 +2956,23 @@ class FeiheIme : InputMethodService() {
         // root 还没 measure 完），ScrollView 会接管滚动，用户不会看到半截行。
         expandedScroll?.let { sv ->
             val rowH = dp(CANDIDATE_ROW_DP)
-            val want = rowH * rows
+            // **可视高度取「屏幕给多少」，不是「内容有多高」。**
+            //
+            // 这里原来写的是 `want = rowH * rows`，即 ScrollView 的可视高度
+            // 直接等于内容高度。后果：内容永远刚好塞满可视区 → 永远滚不动，
+            // 而 ScrollView 又会按这个高度向上要空间 → 候选一多就把键盘撑到
+            // 占满整屏。用户看到的「15 行 4 列铺满 70% 屏幕、不是滚动」就是它。
+            //
+            // ScrollView 的正确用法是反过来的：
+            //   可视高度 = min(内容高度, 可用高度)
+            //   - 内容比可用高度少 → 收缩到内容高度，下方不留一大片空白
+            //   - 内容比可用高度多 → 钉在可用高度，内部滚动
+            //
+            // 可用高度来自 expandedUsableHeight()（读屏幕坐标算的，没有负反馈），
+            // 已经在 expandedRows() 里用了同一套，这里只是把上限也取出来。
+            val contentH = rowH * rows
+            val maxVisible = expandedUsableHeight() + rowH  // 补回 expandedRows 扣掉的那一行余量
+            val want = if (maxVisible > 0) minOf(contentH, maxVisible) else contentH
             (sv.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
                 if (lp.height != want || lp.weight != 0f) {
                     lp.height = want
@@ -2726,7 +3012,12 @@ class FeiheIme : InputMethodService() {
             }
             // 高度改完必须重排，否则本帧读到的还是旧值（=0）
             sv.requestLayout()
-            sv.scrollTo(0, 0)
+            // **只在首次展开时归零滚动位置，追加批次时保持不动。**
+            //
+            // 懒加载滚动到底部会追加下一批（expandedLoaded 变大后重新渲染）。
+            // 如果每次都 scrollTo(0,0)，用户滑到底 → 追加 → 被打回顶部 →
+            // 再滑到底 → 又被打回顶部，永远看不完后面的候选。
+            if (resetScrollHere) sv.scrollTo(0, 0)
         }
         window.forEachIndexed { idx, word ->
             val row = col.getChildAt(idx / CandidateGrid.PER_ROW) as LinearLayout
@@ -2734,15 +3025,44 @@ class FeiheIme : InputMethodService() {
             val v = row.getChildAt(slot) as? TextView ?: TextView(this).also {
                 row.addView(it, LinearLayout.LayoutParams(0, dp(CANDIDATE_ROW_DP), 1f))
             }
+            // 复用格子时要把上一轮当成占位格用过的点击态恢复回来
+            v.isClickable = true
+            v.isLongClickable = true
             bindCandidateView(v, word, idx == 0, code)
         }
-        // 每行末尾多余的格子要删掉：上一页这行可能有 6 个，这一页只有 2 个
+        // 每行收尾：真候选不足 6 个的，用不可点的透明格补满。
+        //
+        // 为什么必须补：LinearLayout 的 weight 是在**该行实际有几个子 View**
+        // 之间均分的。第一行 6 个各得 1/6，最后一行只有 4 个就各得 1/4 ——
+        // 最后一行明显比上面宽，整片候选区左右不对齐，看着像排版坏了。
+        // 补满 6 个之后每列宽度一致，行列才对得齐。
         for (r in 0 until rows) {
             val row = col.getChildAt(r) as LinearLayout
             val keep = minOf(CandidateGrid.PER_ROW, window.size - r * CandidateGrid.PER_ROW)
-            while (row.childCount > keep) row.removeViewAt(row.childCount - 1)
+            while (row.childCount > CandidateGrid.PER_ROW) row.removeViewAt(row.childCount - 1)
+            while (row.childCount < CandidateGrid.PER_ROW) row.addView(newPlaceholderCell())
+            // keep 之后的位置都是占位格：清干净，别让上一页的字残留在那儿
+            for (c in keep until row.childCount) {
+                (row.getChildAt(c) as? TextView)?.let { ph ->
+                    ph.text = ""
+                    ph.background = null
+                    ph.isClickable = false
+                    ph.isLongClickable = false
+                    ph.setOnClickListener(null)
+                    ph.setOnLongClickListener(null)
+                }
+            }
         }
     }
+
+    /** 展开态用来把每行补满 6 格的透明占位：只为等宽，不可点、无内容。 */
+    private fun newPlaceholderCell(): TextView =
+        TextView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(0, dp(CANDIDATE_ROW_DP), 1f)
+            isClickable = false
+            isLongClickable = false
+            text = ""
+        }
 
     /**
      * 改候选条容器的高度。
@@ -2805,17 +3125,63 @@ class FeiheIme : InputMethodService() {
 
     /** 展开 / 收起按钮。图标用 ▾ / ▴，点一下切换。 */
     private fun bindExpandToggle(v: TextView) {
-        v.background = null
-        v.text = if (candidateExpanded) "▴" else "▾"
-        v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-        // **点击区要够大**：14sp 的字加 8dp padding 只有约 30dp 宽，
-        // 手指点上去经常落到相邻的候选词上（表现为「点展开没反应」）。
-        // 横向撑到 44dp，是安卓无障碍建议的最小可点尺寸。
-        v.minWidth = dp(44f)
+        // **文案要能表达「还有更多」。**
+        //
+        // 收起态一屏只放三五个候选（这样渲染才不卡），但一个字可能有几百个候选
+        // （实测 l=565、li=281）。只画一个 ▾ 箭头，用户根本不知道点开有多少东西，
+        // 多半以为候选就这么几个、输入法词库不行。
+        //
+        // 所以有剩余候选时显示「▾ 565」，把总数直接摆出来：既说明还有多少，
+        // 也成了「想看全量就往这儿点」的入口。
+        val total = candidates.size
+        v.text = when {
+            candidateExpanded -> "▴ 收起"
+            total > 0 -> "▾ $total"
+            else -> "▾"
+        }
+        v.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (candidateExpanded) 12f else 13f)
+        // **必须画出可见的边框。**
+        //
+        // 用户反馈「展开按钮没有边框，不确定点击范围，容易点不到」。原先
+        // `background = null` + 撑 minWidth，实际是**一块看不见的透明区**：
+        // 手指不知道该往哪儿落，点偏一点就落到旁边的候选词上，表现为
+        // 「点展开没反应」（其实是选了隔壁那个字）。
+        //
+        // 描边 + 圆角和分段态的 chip 用同一套（chipStroke / 4dp），
+        // 整个候选条的视觉语言保持统一。
+        // 不调 setColor：默认透明填充。见 bindAssistView 里的说明——
+        // 显式设全透明色会让部分系统版本跳过整张 shape 的绘制。
+        v.background = GradientDrawable().apply {
+            setStroke(dp(CHIP_STROKE_DP), Palette.of(this@FeiheIme).chipStroke)
+            cornerRadius = dp(4f).toFloat()
+        }
+        // **点击区要够大**：13sp 的字加 padding 只有约 30dp 宽，手指点上去
+        // 经常落到相邻的候选词上。横向撑到 44dp，是安卓无障碍建议的最小可点尺寸。
+        //
+        // 注意 minWidth 在 LinearLayout 的 weight 布局里不一定生效（父容器按
+        // weight 分配宽度时会覆盖它），所以真正的保障是下面这行
+        // minimumWidth —— minWidth 管的是 TextView 自己的 measure 建议值，
+        // minimumWidth 才是「无论父容器怎么量，至少这么宽」的硬约束。
+        v.minWidth = dp(48f)
+        v.minimumWidth = dp(48f)
+        // **高度也必须显式给。**
+        //
+        // 父容器是 `bar.addView(TextView(this))` / `head.addView(...)`，
+        // 都没带 LayoutParams，于是 TextView 按 WRAP_CONTENT 量——
+        // 13sp 的字加零垂直 padding 只有约 17dp 高。用户反馈「高度很窄，
+        // 不好点」就是它：宽度撑到了 48dp，高度还是个字高。
+        //
+        // 钉成一行候选的标准行高（CANDIDATE_ROW_DP = 40dp），
+        // 和候选格同高之后整条候选栏的基线才对得齐。
+        v.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            dp(CANDIDATE_ROW_DP),
+        )
         v.gravity = Gravity.CENTER
-        v.setPadding(dp(6f), 0, dp(6f), 0)
+        v.setPadding(dp(10f), 0, dp(10f), 0)
         v.setTextColor(Palette.of(this).sub)
-        v.contentDescription = if (candidateExpanded) "收起候选" else "展开候选，显示更多"
+        v.contentDescription =
+            if (candidateExpanded) "收起候选" else "展开候选，共 $total 个"
         v.setOnClickListener {
             candidateExpanded = !candidateExpanded
             renderCandidates()
@@ -2890,38 +3256,62 @@ class FeiheIme : InputMethodService() {
     }
 
     /**
+     * 收起态一页几个候选。
+     *
+     * **这是「打字卡顿」的修复点。** 原先传 `Int.MAX_VALUE`，等于告诉分页逻辑
+     * 「一页装得下全部候选」，于是 `window()` 返回 281 个，`renderCandidates`
+     * 为每一个建 TextView —— 实测单键 170ms，其中 168ms 在渲染。
+     *
+     * 现在按屏宽算出一屏实际放得下的个数（3~7，见 [CandidateGrid.collapseSlotCount]），
+     * 候选总数仍然不设上限：全部候选都在 `candidates` 里，靠 ‹ › 翻页逐个拿到。
+     * 用户要的「无限候选」和「不卡」在这里并不冲突——卡的是渲染，不是候选数量。
+     */
+    private fun collapsePageSize(): Int {
+        val dm = resources.displayMetrics
+        val widthDp = (dm.widthPixels / dm.density).toInt()
+        val fontScale = if (dm.density > 0f) dm.scaledDensity / dm.density else 1f
+        return CandidateGrid.collapseSlotCount(
+            screenWidthDp = widthDp,
+            textSizeDp = 20f * fontScale,
+        )
+    }
+
+    /**
      * 一页几个候选。收起态单行 + 展开态多行，两种模式的页窗口计算。
      *
-     * **候选不再有数量上限**：`collapseSize` 传 `Int.MAX_VALUE` 时，
-     * 收起态直接给出全部候选（靠横滑看），不再按 5/7/9 分页。
      * 展开态本来就是一屏铺满（行 × 列），继续按实际能放的行数算。
-     *
-     * 以前这里是「一页 = 设置里的候选个数」，用户一屏只能看到 9 个，
-     * 第 10 个起要按 › 翻页。翻页箭头和候选挤在同一行，找起来费劲，
-     * 而且「有多少候选」本来就该由横滑/滚动表达，不需要人来设一个数字。
      */
     private fun pageSize(): Int =
         CandidateGrid.pageSize(
             candidates.size,
             candidateExpanded,
-            if (candidateExpanded) 1 else Int.MAX_VALUE,
+            collapsePageSize(),
             expandedRows(),
         )
 
     /**
-     * 当前页的候选。
+     * 当前要渲染的候选。
      *
-     * 收起态返回**全部**（横滑看），展开态返回一屏能放下的那些。
+     * - **收起态**：按屏宽分页，一次只给一屏（3~5 个）。这是不卡的关键——
+     *   原先给全部，一个字 565 个候选就要建 565 个 View，卡 170ms。
+     * - **展开态**：从第一个开始给「已加载」那么多（懒加载，初始 60 个），
+     *   整片放进 ScrollView 连续滚，滑到底再追加。展开的语义是「摊开看全部」，
+     *   所以不分页——565 个分 14 页翻比滚动更累。
      */
-    private fun visibleCandidates(): List<String> =
-        CandidateGrid.window(
+    private fun visibleCandidates(): List<String> {
+        if (candidateExpanded) {
+            val n = CandidateGrid.expandedLoaded(candidates.size, expandedLoaded)
+            return if (n <= 0) emptyList() else candidates.subList(0, n)
+        }
+        return CandidateGrid.window(
             candidates,
             candPage,
             candidates.size,
-            candidateExpanded,
-            if (candidateExpanded) 1 else Int.MAX_VALUE,
-            expandedRows(),
+            expanded = false,
+            collapseSize = collapsePageSize(),
+            maxRows = expandedRows(),
         )
+    }
 
     /** 翻页箭头。`delta` = -1 上一页 / +1 下一页。 */
     private fun bindPageView(v: TextView, label: String, delta: Int) {
@@ -2988,7 +3378,29 @@ class FeiheIme : InputMethodService() {
         v.background = null
         v.text = word
         v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-        v.setPadding(dp(14f), 0, dp(14f), 0)
+        // **候选词绝不允许折行。**
+        //
+        // 展开态每个格子宽度 = 屏宽 / 6（约 60dp），而两字词「智慧」在 20sp 下
+        // 约需 44dp，加上左右各 14dp 的 padding 就是 72dp —— 超了，TextView 会
+        // 把第二个字折到下一行。用户看到的就是「两字词竖着排成两行」：
+        // 上面「智」下面「慧」，六个格子各占一格，整片候选区像乱码。
+        //
+        // 这是去掉候选上限、候选变多之后的连带问题：以前一页只有 5~9 个，
+        // 单行横滑时格子宽度按内容自适应，两字词不会被挤；改成 6 列固定等分后
+        // 才暴露。修法是**单行 + 省略号 + 收紧 padding**，三件事缺一不可：
+        // 只加单行不收紧 padding，字会被省略成「智…」；只收紧不给单行，
+        // 宽度一不够又折行。
+        v.maxLines = 1
+        v.isSingleLine = true
+        v.ellipsize = android.text.TextUtils.TruncateAt.END
+        // 展开态 6 列时左右各 14dp 太挤（168dp 全被 padding 吃掉），收到 6dp。
+        // 单行横滑时格子是按内容 WRAP_CONTENT 的，6dp 也足够透气。
+        //
+        // **必须用 CandidateGrid.CELL_PADDING_DP / 2**：候选格子宽度的判据
+        // （`willTruncate`）读的是同一个常量。两边各写一个数字的话，测试会
+        // 绿着而线上折行 —— 这个 bug 就是这么逃过去的。
+        val cellPad = CandidateGrid.CELL_PADDING_DP / 2
+        v.setPadding(dp(cellPad.toFloat()), 0, dp(cellPad.toFloat()), 0)
         // 第一个候选高亮：它对应空格，得让人看出来
         val p = Palette.of(this)
         v.setTextColor(if (first) p.accent else p.text)
@@ -3066,7 +3478,6 @@ class FeiheIme : InputMethodService() {
      * 只亮一个按钮的话，用户不知道刚才那两个键到底吃进去没有。
      */
     private fun bindAssistView(v: TextView) {
-        v.background = null
         val p = Palette.of(this)
         v.text = when {
             !assistActive -> "形"
@@ -3074,8 +3485,43 @@ class FeiheIme : InputMethodService() {
             else -> "形 $assistKeys"
         }
         v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        // **给「形」一个看得见的框。**
+        //
+        // 它是进/出形码态的开关，但原先 `background = null`——在候选条一排字里
+        // 和候选词长得一模一样，用户根本分不清「哪个是能点的按钮、哪个是候选字」。
+        // 点偏一格就选了隔壁那个字。
+        //
+        // 描边和展开按钮、「收起候选」胶囊用同一个 chipStroke，三处视觉一致：
+        // 凡是有框的都是控件，没框的都是候选文字。
+        // **不要调 setColor**：GradientDrawable 默认就是透明填充，
+        // 显式 setColor(0x00000000)（全透明）在部分 Android 版本上会让整张
+        // shape 的绘制被跳过——描边跟着一起消失，表现就是「设了边框但看不见」。
+        // 分段态那批 chip 一直可见，正是因为它们从来没设过 color。
+        // **填充 + 描边双保险。**
+        //
+        // 只画 1.5dp 描边在 440dpi 屏上只有 4px，混在一排文字里几乎看不出边界
+        // （实测截图放大到 4 倍才能辨认）。所以再给一层很浅的填充色，
+        // 让「这是一个控件」这件事在正常观看距离下就能感知到。
+        //
+        // 填充用 chipStroke 的极淡版本：肉眼能看到色块，又不会抢候选词的注意力。
+        v.background = GradientDrawable().apply {
+            setColor(if (assistActive) p.accentBg else p.chipBg)
+            setStroke(dp(CHIP_STROKE_DP), if (assistActive) p.accent else p.chipStroke)
+            cornerRadius = dp(4f).toFloat()
+        }
+        // **必须显式给 LayoutParams 一个固定宽度。**
+        //
+        // 日志实测 bind 时 `w=0`，点击坐标落在按钮上看不到任何反应——
+        // 说明它不是「还没 measure」，而是**真的被量成了 0 宽**。
+        // minWidth/minimumWidth 对 WRAP_CONTENT 的 TextView 只是「建议值」，
+        // 父容器 HorizontalScrollView 里的 LinearLayout 在分配时不一定采纳。
+        //
+        // 所以直接把宽度钉死：48dp 是安卓无障碍建议的最小可点尺寸。
+        v.gravity = Gravity.CENTER
         v.setPadding(dp(10f), 0, dp(10f), 0)
+        v.layoutParams = LinearLayout.LayoutParams(dp(48f), dp(CANDIDATE_ROW_DP))
         v.setTextColor(if (assistActive) p.accent else p.sub)
+        v.contentDescription = if (assistActive) "退出形码" else "进入形码"
         v.setOnClickListener { toggleAssist() }
     }
 
@@ -3382,7 +3828,10 @@ class FeiheIme : InputMethodService() {
         val ic = currentInputConnection ?: return
         // commitText 会替换掉正在组合的区域，不需要先 finishComposingText；
         // 先 finish 再 commit 在部分宿主里会多出一次光标移动。
-        ic.commitText(word, 1)
+        // **只在上屏这一刻过繁体转换**：下面的 record / learn / rememberPhraseIfNew
+        // 全部仍用简体原文 word（词库、freq、自造词按简体索引，转成繁体再学
+        // 等于学了个查不到的词）。繁体只是「写进文档的样子」，不是数据口径。
+        ic.commitText(NativeEngine.convert(word), 1)
 
         val prev = prevWord
         prevWord = if (thenSuggest) word else ""
@@ -3456,7 +3905,8 @@ class FeiheIme : InputMethodService() {
     /** 点了联想词：上屏，并把联想链接着往下续（「北京 → 时间 → 安排」）。 */
     private fun commitSuggestion(word: String) {
         val ic = currentInputConnection ?: return
-        ic.commitText(word, 1)
+        // 同 commitWord：只把上屏的字转繁体，record 仍用简体原文 word
+        ic.commitText(NativeEngine.convert(word), 1)
 
         val prev = prevWord
         prevWord = word
@@ -3484,7 +3934,8 @@ class FeiheIme : InputMethodService() {
      */
     private fun commitQuick(word: String) {
         val ic = currentInputConnection ?: return
-        ic.commitText(word, 1)
+        // 快捷结果（/rq 日期等）同样按繁体开关上屏
+        ic.commitText(NativeEngine.convert(word), 1)
         quickMode = false
         quickWords = emptyList()
         pending.setLength(0)
@@ -3530,6 +3981,28 @@ class FeiheIme : InputMethodService() {
         // 原样上屏的是一串字母（或英文），不是中文词，不能拿它当联想上下文
         prevWord = ""
         clearComposing()
+    }
+
+    /**
+     * 上屏「字面字符」（标点 / 符号 / 数字 / 光标跳转）之前，把手上残留的输入收尾。
+     *
+     * 中文态：分段整句 → 候选首词 → 直接上屏那串拼音。此时 `commitPending()` 的语义是
+     * 真的有一串拼音还没进宿主，必须提交。
+     *
+     * 英文态：**绝不能走 `commitPending()`**。英文是逐字母真上屏
+     * （[pushComposingEnglish] → `commitText(takeLast(1))`），`pending` 只是
+     * 「已经进了宿主的那串字母」的账本，不是待提交的组合串。再 commit 一次就是
+     * 把这串重打一遍——打 `m` 再上滑逗号出点，得到 `mm.`。英文态只清账本，
+     * 一个字符都不要提交（[commitEnglishComposing]）。
+     */
+    private fun flushBeforeLiteral() {
+        if (commitSegmentIfActive()) return
+        if (!chinese) {
+            commitEnglishComposing()
+            return
+        }
+        if (candidates.isNotEmpty()) commitWord(candidates.first(), thenSuggest = false)
+        else commitPending()
     }
 
     private fun clearComposing() {
@@ -3621,6 +4094,52 @@ class FeiheIme : InputMethodService() {
 
     private fun dp(v: Float): Int = (v * resources.displayMetrics.density + 0.5f).toInt()
 
+    /**
+     * 按当前屏幕宽度和系统字号，重算展开态每行几列。
+     *
+     * ## 为什么必须自适应，不能写死
+     *
+     * 展开候选的格子是「屏宽 ÷ 列数」等分出来的。列数写死 6 时，窄屏（360dp）
+     * 每格只有 57dp，扣掉格内 padding 剩 45dp，三字词「指挥官」需要 60dp
+     * → 被 ellipsize 截成「指…」，等于候选废了。写死 4 又会在平板/大屏上
+     * 每格宽到离谱、一行只放 4 个，浪费一半横向空间。
+     *
+     * 换手机、折叠屏展开/折叠、用户把系统字号调大 —— 这几种情况屏宽或字宽都会变，
+     * 所以列数必须在**每次创建输入视图**和**配置变化**时重算。
+     *
+     * 判据见 [CandidateGrid.columnsFor]：每格至少放得下三字词。
+     */
+    private fun updateColumns() {
+        val dm = resources.displayMetrics
+        val widthDp = (dm.widthPixels / dm.density).toInt()
+        // 系统字号缩放：用户调大字号时汉字实际占宽同步变大，列数要跟着减
+        val fontScale = if (dm.density > 0f) dm.scaledDensity / dm.density else 1f
+        val cols = CandidateGrid.columnsFor(widthDp, fontScale)
+        if (cols != CandidateGrid.PER_ROW) {
+            CandidateGrid.PER_ROW = cols
+            // 列数变了，已铺好的网格全部作废，下一次 renderCandidates 重建
+            expandedColumn?.removeAllViews()
+            candidateExpanded = false
+        }
+    }
+
+    /**
+     * 配置变化（换屏、旋转、系统字号改、深色模式切换）后重算列数并重绘。
+     *
+     * 不重算的后果：用户在设置里把字号从「小」调到「超大」，回来打字时列数
+     * 还是按旧字号算的，三字词立刻被截断——而且这个 bug 会一直持续到输入法
+     * 进程被重启。
+     */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val before = CandidateGrid.PER_ROW
+        updateColumns()
+        if (before != CandidateGrid.PER_ROW || candidateExpanded) {
+            renderCandidates()
+        }
+    }
+
+
     companion object {
         private const val TAG = "FeiheIme"
 
@@ -3636,8 +4155,30 @@ class FeiheIme : InputMethodService() {
         /** 顶部那一行的高度（dp）。状态栏和候选条轮流用，所以取两者较高的那个。 */
         private const val TOP_SLOT_DP = 44f
 
-/** 候选条每一行的高度。展开态是「行数 × 这个值」。 */
-private const val CANDIDATE_ROW_DP = 40f
+        /**
+         * 候选条每一行的高度（dp）。展开态是「行数 × 这个值」。
+         *
+         * 固定 40dp 是按 20sp 候选字算的（字高约 27dp + 上下留白），经 `dp()`
+         * 按屏幕密度缩放，不是像素死值。
+         *
+         * **已知边界**：它不随系统字号（fontScale）放大。用户把字号调到 2.0 倍时
+         * 20sp 实际占 40dp，会贴满整行高度。没改成自适应是因为 20 处使用点都在
+         * 高度计算里（行高×行数、容器高度、ScrollView 可视区），一动就要重新
+         * 验证整套纵向布局；而列数自适应（[CandidateGrid.columnsFor]）已经解决了
+         * 「字被截断/折行」这个用户实际遇到的问题，大字号下的贴边属于观感问题。
+         */
+        private const val CANDIDATE_ROW_DP = 40f
+
+        /**
+         * 控件描边宽度。
+         *
+         * 1dp 而不是 1.5dp：440dpi 屏上 1dp≈2.75px、1.5dp≈4px，4px 的框在
+         * 一排候选文字里显得笨重，用户反馈「那几个功能按钮边框有点粗」。
+         * 1dp 仍然清晰可辨（配合 chipBg 浅底），但不会抢候选词的视觉重心。
+         *
+         * **不要低于 1dp**：再细在低密度屏上会被抗锯齿吃掉，框又会变回「看不见」。
+         */
+        private const val CHIP_STROKE_DP = 1f
 
         /** 数字选词行的高度（dp）。恒定占位，不随候选有无伸缩。 */
         private const val NUM_ROW_DP = 36f
