@@ -434,4 +434,38 @@ class CandidateGridTest {
             }
         }
     }
+
+    // ── 展开候选区可视高度：不能占满屏幕 ──────────────────────────
+
+    @Test
+    fun `内容再多也封顶到面板高度，绝不撑满屏幕`() {
+        val rowH = 110  // 40dp @ 2.75 密度
+        val panelH = 550  // 键盘区原高度 ≈ 5 行
+        // 懒加载 60 候选 = 12 行 = 1320px，远超面板 550px
+        val contentH = rowH * 12
+        assertEquals(panelH, CandidateGrid.visibleHeight(contentH, panelH, rowH))
+    }
+
+    @Test
+    fun `内容比面板矮时收缩到内容高度，不留大片空白`() {
+        val contentH = 220
+        assertEquals(contentH, CandidateGrid.visibleHeight(contentH, 550, 110))
+    }
+
+    @Test
+    fun `面板高度没量到时退回一行行高，不放宽到内容高度`() {
+        // rootView 还没 measure → panelH=0。绝不能退回 contentH（那等于没上限、屏幕又被撑满）
+        assertEquals(110, CandidateGrid.visibleHeight(1320, 0, 110))
+    }
+
+    @Test
+    fun `可视高度永远不超过内容高度也不超过面板高度`() {
+        for (contentH in listOf(0, 110, 550, 1320, 5000)) {
+            for (panelH in listOf(0, 110, 550, 2200)) {
+                val h = CandidateGrid.visibleHeight(contentH, panelH, 110)
+                assertTrue("content=$contentH panel=$panelH → $h 超过内容高度", h <= contentH)
+                assertTrue("content=$contentH panel=$panelH → $h 超过面板上限", h <= maxOf(panelH, 110))
+            }
+        }
+    }
 }

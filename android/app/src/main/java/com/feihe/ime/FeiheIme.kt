@@ -270,6 +270,15 @@ class FeiheIme : InputMethodService() {
     private var keyboardHost: LinearLayout? = null
 
     /**
+     * 键盘面板原高度（像素），在展开把键盘 GONE 之前缓存。
+     *
+     * 展开候选区的可视高度必须封顶到这个值（跟剪贴板面板 openClipboard 一致），
+     * 否则 root(WRAP_CONTENT) 会被懒加载的全部候选撑到接近全屏——用户报的
+     * 「展开候选把屏幕占满了」。0 表示还没 measure 到，退回一行行高。
+     */
+    private var expandedPanelHeightPx = 0
+
+    /**
      * 展开态专用的「收起」横条。
      *
      * 展开时候选区把键盘整块盖掉了，字母页上那个 ▾ 跟着一起消失——没有这条，
@@ -2968,11 +2977,20 @@ class FeiheIme : InputMethodService() {
             //   - 内容比可用高度少 → 收缩到内容高度，下方不留一大片空白
             //   - 内容比可用高度多 → 钉在可用高度，内部滚动
             //
-            // 可用高度来自 expandedUsableHeight()（读屏幕坐标算的，没有负反馈），
-            // 已经在 expandedRows() 里用了同一套，这里只是把上限也取出来。
+            // 可用高度 = 键盘面板原高度（展开前缓存，见 expandedPanelHeightPx），
+            // 已经在 applyExpandedChrome 里量好，这里只是把上限传给纯函数。
             val contentH = rowH * rows
-            val maxVisible = expandedUsableHeight() + rowH  // 补回 expandedRows 扣掉的那一行余量
-            val want = if (maxVisible > 0) minOf(contentH, maxVisible) else contentH
+            // **可视高度封顶到面板原高度**（=键盘区那块），跟剪贴板面板一致。
+            //
+            // 这里原来是 `maxVisible = expandedUsableHeight() + rowH`，
+            // expandedUsableHeight 用 getWindowVisibleDisplayFrame().bottom 当键盘顶——
+            // 但输入法窗口自身 view 拿到的 bottom 常常是**屏幕底部**，于是 maxVisible
+            // ≈ 全屏，min 形同虚设，want = contentH（懒加载 60 候选 = 十几行），
+            // 把 root 撑满屏幕。用户报的「展开候选把屏幕占满」就是这个。
+            //
+            // 正解：上限 = 键盘面板原高度（展开前缓存），内容少则收缩、多则内部滚动。
+            // panel 高度为 0（还没 measure）时纯函数退回一行行高，绝不放宽到 contentH。
+            val want = CandidateGrid.visibleHeight(contentH, expandedPanelHeightPx, rowH)
             (sv.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
                 if (lp.height != want || lp.weight != 0f) {
                     lp.height = want
@@ -3113,6 +3131,10 @@ class FeiheIme : InputMethodService() {
         val nr = numberRowHost
         collapseBar?.visibility = if (expanded) View.VISIBLE else View.GONE
         if (expanded) {
+            // **先量后藏**：keyboardHost GONE 之后 height 会变 0，面板高度就丢了。
+            // 展开候选区的可视高度要封顶到这个值，不能让 contentH 把 root 撑满屏。
+            // 读不到（尚未 measure）就保持 0，渲染时退回一行行高。
+            if (kh.height > 0) expandedPanelHeightPx = kh.height
             kh.visibility = View.GONE
             nr?.visibility = View.GONE
         } else {
@@ -3189,59 +3211,30 @@ class FeiheIme : InputMethodService() {
     }
 
     /**
-     * 一页几个候选。
+     * 展开态能放几行 —— 由**面板原高度**算，不再读屏幕坐标。
      *
-     * 收起态 = 设置里的「候选个数」（5/7/9）；展开态 = 行 × 列（见 [CandidateGrid]）。
-     * 两个模式都从这里取，保证展开/收起切换时窗口计算一致。
-     */
-    /**
-     * 展开态能放几行。
+     * 面板高度 = 键盘区那块（用户要的「展开只占原来输入法面板区域」）。
      *
      * ## 为什么不能拿「当前 root 高度」算（这是「展开只有三行」的根因）
      *
      * root 是 `LinearLayout(VERTICAL)` 且没钉高度——系统按内容 WRAP_CONTENT 测量。
-     * 展开后键盘是 GONE 的，root 高度 ≈ `expandedScroll.want + 状态条 + 收起条`，
-     * 而 `want = rowH × rows`。于是：
+     * 展开后键盘是 GONE 的，root 高度 ≈ `expandedScroll.height + 状态条 + 收起条`，
+     * 若再拿 root 高度反推行数就成负反馈：每渲染一次少一行，一路跌到 1。
      *
-     * ```
-     * rows = f(root)      root = rowH*rows + chrome
-     * => usable = rowH*(rows-1) - chrome  =>  rows' = rows - 1
-     * ```
+     * ## 为什么不用 getWindowVisibleDisplayFrame().bottom
      *
-     * **每渲染一次就少一行**，一路跌到 1 才停。模拟器上因为某次 measure 时机不同
-     * 停在 5 行，真机上停在 3 行——同一份代码两种表现，全靠运气。
+     * 老实现拿那个 bottom 当「键盘顶部」，但输入法窗口自身的 view 拿到的
+     * bottom 常常是**屏幕底部**（而不是键盘顶），算出来的可用高度≈全屏。
+     * 行数会虚高到 8，配合懒加载把 contentH 撑大——正是「展开占满屏幕」的帮凶。
      *
-     * 解法：不读 root，读**屏幕坐标**。键盘顶部的位置（`windowVisibleDisplayFrame`
-     * 的 bottom）是系统给的，和我们内部怎么排版完全无关，因此没有反馈回路。
+     * 面板高度还没量到时退回 CandidateGrid.MAX_ROWS（保守，不多渲染）。
      */
     private fun expandedRows(): Int {
         val rowH = dp(CANDIDATE_ROW_DP)
         if (rowH <= 0) return CandidateGrid.MAX_ROWS
-        val usable = expandedUsableHeight()
-        if (usable <= 0) return CandidateGrid.MAX_ROWS
-        return (usable / rowH).coerceIn(1, 8)
-    }
-
-    /**
-     * 展开态真正能铺候选的像素高度。
-     *
-     * = 键盘顶部以上的可用区 − 状态条 − 收起条 − 一行余量（免得最后一行裁半截）。
-     */
-    private fun expandedUsableHeight(): Int {
-        val rowH = dp(CANDIDATE_ROW_DP)
-        val screenH = resources.displayMetrics.heightPixels
-        // 键盘顶部的 y 坐标 = 系统「可见显示区」的下边界。
-        // 拿不到（未 attach / 全屏沉浸）就退回屏幕高度的 55% 估算——
-        // 键盘一般占屏幕 45%~55%，这是老代码就在用的兜底值。
-        val keyboardTop = runCatching {
-            val r = android.graphics.Rect()
-            candidateScroll?.rootView?.getWindowVisibleDisplayFrame(r)
-            if (r.bottom > 0 && r.bottom < screenH) r.bottom else 0
-        }.getOrDefault(0).takeIf { it > 0 } ?: (screenH * 0.55f).toInt()
-        var chrome = 0
-        statusBar?.let { if (it.height > 0) chrome += it.height else chrome += dp(34f) }
-        chrome += dp(30f) // 收起条自己
-        return keyboardTop - chrome - rowH
+        val panelH = expandedPanelHeightPx
+        if (panelH <= 0) return CandidateGrid.MAX_ROWS
+        return (panelH / rowH).coerceIn(1, 8)
     }
 
     /**

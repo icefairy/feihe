@@ -328,4 +328,33 @@ object CandidateGrid {
             (if (expandToggle) 1 else 0) +
             (if (suggestionCount > 0) 1 + suggestionCount else 0) +
             (if (emailSuffixCount > 0) 1 + emailSuffixCount else 0)
+
+    /**
+     * 展开候选区 ScrollView 的**可视高度**（像素）。
+     *
+     * ## 这个函数的存在就是为了防止「展开候选占满屏幕」
+     *
+     * 展开态把键盘整块 GONE，root 是 WRAP_CONTENT，于是：
+     *
+     * ```
+     * root 高度 = 状态条 + expandedScroll.height + 收起条
+     * ```
+     *
+     * `expandedScroll.height` 如果设成「内容有多高」（懒加载 60 候选 = 十几行），
+     * 整个输入法窗口就被撑到接近全屏——用户看到的就是「展开候选把屏幕占满了，
+     * 应该只占原来输入法面板那块」。而且内容永远塞满可视区，滚都滚不动。
+     *
+     * 正解和剪贴板面板一致：**可视高度封顶到面板原高度**（键盘区那块）。
+     * 内容少就收缩到内容高度（不留白），内容多就钉在面板高度、内部滚动。
+     *
+     * - [contentHeightPx]：内容真实高度 = 行数 × 行高。
+     * - [panelHeightPx]：面板原高度（键盘区实测高度）。<=0 表示还没 measure 到，
+     *   退回一行行高，绝不能退回内容高度——那等于没有上限，屏幕又被撑满。
+     *
+     * 判据：**可视高度绝不能等于内容高度**，必须 min 到一个外部给的上限。
+     */
+    fun visibleHeight(contentHeightPx: Int, panelHeightPx: Int, rowHeightPx: Int): Int {
+        val cap = if (panelHeightPx > 0) panelHeightPx else rowHeightPx.coerceAtLeast(0)
+        return minOf(contentHeightPx.coerceAtLeast(0), cap)
+    }
 }
