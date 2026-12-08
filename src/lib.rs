@@ -102,6 +102,10 @@ extern "system" fn DllMain(
         feihe_core::fancha::set_clipboard_reader(clipboard::text);
         // panic 现场落盘（只登记，不做 I/O；真正写盘发生在 panic 那一刻）
         install_panic_hook();
+        // 本地时间来源（只登记函数指针，不做 I/O）。没有这一条，core 的
+        // `clock::now()` 会一直返回 UTC：快捷输入的 `{hour}` 差 8 小时，
+        // 日志也打不出本地时间戳。
+        feihe_core::clock::set_provider(diag::local_now);
     }
     BOOL::from(true)
 }

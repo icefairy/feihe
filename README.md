@@ -1194,7 +1194,8 @@ COM / TSF 注册和键盘列表（几秒钟，**不动任何文件**，不碰词
 一个字都不写；有缺项才动手，并把缺了哪些打进日志。所以它同时是个能自证「现在到底
 正不正常」的体检工具，而不是安装包的弱化版。
 
-**出问题时先看 `feihe.log`**：安装目录里会自动生成这个文件（上限 256 KB，只记激活 /
+**出问题时先看 `feihe.log`**：安装目录里会自动生成这个文件（单文件上限 256 KB，写满就轮转成
+`feihe.log.1`，只记激活 /
 反激活 / 按键被谁拒掉这几类事件，不上传任何东西，随时可以删，删了会重建）。它是
 排查「输入法没反应」最快的一条线索：
 
@@ -1292,7 +1293,7 @@ core/build.rs         生成 base.bin（词库预编码成三段码数组）
 core/src/lib.rs       模块表 + VERSION
 core/src/paths.rs     数据目录注入（放哪由壳决定，core 只存）
 core/src/config.rs    配置读写（数据目录下 config.ini）
-core/src/log.rs       诊断日志（feihe.log，256 KB 上限）
+core/src/log.rs       诊断日志（feihe.log，带本地时间戳，256 KB 轮转）
 core/src/clock.rs     本地时间（自定义短语的 {year}/{hour}/{weekday}）
 core/src/shuangpin.rs 小鹤双拼编码（全拼→两键码）+ 全拼串切分（split_pinyin）
 core/src/dict.rs      词库查询（静态二进制 + 运行时覆盖层，二分前缀扫描）
