@@ -1,0 +1,733 @@
+# 自动生成的补充词表（dajia_tcm_acupoint_db）
+# 由 tools/gen_extra.py 从 tools/wordlists/dajia_tcm_acupoint_db*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+三焦俞	san jiao yu
+三阳络	san yang luo
+三阴交	san yin jiao
+上关	shang guan
+上巨虚	shang ju xu
+上廉	shang lian
+上星	shang xing
+上脘	shang wan
+上迎香	exhn
+上髎	shang liao
+下关	xia guan
+下巨虚	xia ju xu
+下廉	xia lian
+下极俞	exb
+下脘	xia wan
+下髎	xia liao
+丘墟	qiu xu
+丝竹空	si zhu kong
+中冲	zhong chong
+中封	zhong feng
+中府	zhong fu
+中庭	zhong ting
+中极	zhong ji
+中泉	exue
+中注	zhong zhu
+中渎	zhong du
+中渚	zhong zhu
+中脘	zhong wan
+中膂俞	zhong lv yu
+中都	zhong du
+中髎	zhong liao
+中魁	exue
+丰隆	feng long
+乳中	ru zhong
+乳根	ru gen
+二白	exue
+二间	er jian
+云门	yun men
+五处	wu chu
+五枢	wu shu
+交信	jiao xin
+京门	jing men
+京骨	jing gu
+人迎	ren ying
+仆参	pu can
+伏兔	fu tu
+会宗	hui zong
+会阳	hui yang
+侠溪	xia xi
+侠白	xia bai
+俞府	yu fu
+偏历	pian li
+兑端	dui duan
+八邪	exue
+八风	exle
+关元俞	guan yuan yu
+关元	guan yuan
+关冲	guan chong
+内关	nei guan
+内庭	nei ting
+内膝眼	exle
+内踝尖	exle
+内迎香	exhn
+冲门	chong men
+冲阳	chong yang
+列缺	lie que
+前谷	qian gu
+前顶	qian ding
+劳宫	lao gong
+十七椎	exb
+十宣	exue
+华盖	hua gai
+印堂	gv
+厉兑	li dui
+厥阴俞	jue yin yu
+口禾髎	kou he liao
+合谷	he gu
+合阳	he yang
+后溪	hou xi
+后顶	hou ding
+听会	ting hui
+听宫	ting gong
+周荣	zhou rong
+命门	ming men
+哑门	ya men
+商曲	shang qu
+商阳	shang yang
+四渎	si du
+四满	si man
+四白	si bai
+四神聪	exhn
+四缝	exue
+囟会	xin hui
+地五会	di wu hui
+地仓	di cang
+地机	di ji
+复溜	fu liu
+外丘	wai qiu
+外关	wai guan
+外劳宫	exue
+外踝尖	exle
+外陵	wai ling
+大巨	da ju
+大敦	da dun
+大杼	da zhu
+大椎	da chui
+大横	da heng
+大肠俞	da chang yu
+大赫	da he
+大迎	da ying
+大钟	da zhong
+大陵	da ling
+大骨空	exue
+天冲	tian chong
+天宗	tian zong
+天容	tian rong
+天府	tian fu
+天枢	tian shu
+天泉	tian quan
+天溪	tian xi
+天牖	tian you
+天突	tian tu
+天髎	tian liao
+天鼎	tian ding
+太乙	tai yi
+太冲	tai chong
+太渊	tai yuan
+太溪	tai xi
+头临泣	tou lin qi
+头窍阴	tou qiao yin
+头维	tou wei
+夹脊	exb
+委中	wei zhong
+委阳	wei yang
+孔最	kong zui
+安眠	an mian
+完骨	wan gu
+定喘	exb
+小海	xiao hai
+小肠俞	xiao chang yu
+小骨空	exue
+少冲	shao chong
+少商	shao shang
+少府	shao fu
+少泽	shao ze
+少海	shao hai
+尺泽	chi ze
+居髎	ju liao
+屋翳	wu yi
+巨阙	ju que
+巨骨	ju gu
+巨髎	ju liao
+带脉	dai mai
+幽门	you men
+府舍	fu she
+廉泉	lian quan
+建里	jian li
+强间	qiang jian
+当阳	exhn
+彧中	yu zhong
+心俞	xin yu
+志室	zhi shi
+急脉	ji mai
+悬厘	xuan li
+悬枢	xuan shu
+悬钟	xuan zhong
+悬颅	xuan lu
+意舍	yi she
+手三里	shou san li
+手五里	shou wu li
+扶突	fu tu
+承光	cheng guang
+承山	cheng shan
+承扶	cheng fu
+承泣	cheng qi
+承浆	cheng jiang
+承满	cheng man
+承灵	cheng ling
+承筋	cheng jin
+接脊	jie ji
+提托	ti tuo
+攒竹	zan zhu
+支正	zhi zheng
+支沟	zhi gou
+曲垣	qu yuan
+曲差	qu cha
+曲池	qu chi
+曲泉	qu quan
+曲泽	qu ze
+曲骨	qu gu
+曲鬓	qu bin
+期门	qi men
+本神	ben shen
+束骨	shu gu
+条口	tiao kou
+极泉	ji quan
+梁丘	liang qiu
+梁门	liang men
+横骨	heng gu
+次髎	ci liao
+正营	zheng ying
+步廊	bu lang
+殷门	yin men
+气冲	qi chong
+气户	qi hu
+气海俞	qi hai yu
+气海	qi hai
+气穴	qi xue
+气端	exle
+气舍	qi she
+水泉	shui quan
+水突	shui tu
+浮白	fu bai
+浮郄	fu qie
+海泉	exhn
+消泺	xiao luo
+涌泉	yong quan
+液门	ye men
+清冷渊	qing leng yuan
+渊腋	yuan ye
+温溜	wen liu
+滑肉门	hua rou men
+漏谷	lou gu
+灵台	ling tai
+灵墟	ling xu
+灵道	ling dao
+然谷	ran gu
+照海	zhao hai
+牵正	qian zheng
+犊鼻	du bi
+独阴	exle
+率谷	lv gu
+玉堂	yu tang
+玉枕	yu zhen
+玉液	exhn
+环跳	huan tiao
+球后	exhn
+申脉	shen mai
+痞根	exb
+白环俞	bai huan yu
+百会	bai hui
+百虫窝	exle
+目窗	mu chuang
+眉冲	mei chong
+睛明	jing ming
+督俞	du yu
+瞳子髎	tong zi liao
+石关	shi guan
+神堂	shen tang
+神封	shen feng
+神庭	shen ting
+神藏	shen cang
+神道	shen dao
+神门	shen men
+神阙	shen que
+秉风	bing feng
+秩边	zhi bian
+章门	zhang men
+筋缩	jin suo
+筑宾	zhu bin
+箕门	ji men
+素髎	su liao
+紫宫	zi gong
+经渠	jing qu
+络却	luo que
+维道	wei dao
+缺盆	que pen
+翳明	exhn
+翳风	yi feng
+耳和髎	er he liao
+耳尖	exhn
+耳门	er men
+聚泉	exhn
+肓俞	huang yu
+肓门	huang men
+肘尖	exue
+肘髎	zhou liao
+肝俞	gan yu
+肩中俞	jian zhong yu
+肩井	jian jing
+肩前	jian qian
+肩外俞	jian wai yu
+肩贞	jian zhen
+肩髃	jian yu
+肩髎	jian liao
+肺俞	fei yu
+肾俞	shen yu
+胃仓	wei cang
+胃俞	wei yu
+胃脘下俞	exb
+胆俞	dan yu
+胞肓	bao huang
+胸乡	xiong xiang
+脊中	ji zhong
+脑户	nao hu
+脑空	nao kong
+脾俞	pi yu
+腕骨	wan gu
+腰俞	yao yu
+腰奇	exb
+腰宜	exb
+腰痛点	exue
+腰眼	exb
+腰阳关	yao yang guan
+腹哀	fu ai
+腹结	fu jie
+腹通谷	fu tong gu
+膀胱俞	pang guang yu
+膈俞	ge yu
+膈关	ge guan
+膏肓	gao huang
+膝关	xi guan
+膝阳关	xi yang guan
+膺窗	ying chuang
+膻中	dan zhong
+臂臑	bi nao
+臑会	nao hui
+臑俞	nao yu
+至阳	zhi yang
+至阴	zhi yin
+蠡沟	li gou
+血压点	xue ya dian
+血海	xue hai
+行间	hang jian
+角孙	jiao sun
+解溪	jie xi
+足三里	zu san li
+足临泣	zu lin qi
+足五里	zu wu li
+足窍阴	zu qiao yin
+足通谷	zu tong gu
+跗阳	fu yang
+身柱	shen zhu
+辄筋	zhe jin
+迎香	ying xiang
+通里	tong li
+郄门	qie men
+里内庭	li nei ting
+金津	exhn
+长强	zhang qiang
+间使	jian shi
+阑尾	exle
+阳交	yang jiao
+阳池	yang chi
+阳溪	yang xi
+阳白	yang bai
+阳纲	yang gang
+阳谷	yang gu
+阳辅	yang fu
+阳陵泉	yang ling quan
+阴交	yin jiao
+阴包	yin bao
+阴市	yin shi
+阴廉	yin lian
+阴谷	yin gu
+阴郄	yin qie
+阴都	yin dou
+阴陵泉	yin ling quan
+附分	fu fen
+陶道	tao dao
+陷谷	xian gu
+隐白	yin bai
+青灵	qing ling
+颅息	lu xi
+颈百劳	exhn
+颊车	jia che
+颔厌	han yan
+颧髎	quan liao
+风市	feng shi
+风府	feng fu
+风池	feng chi
+风门	feng men
+食窦	shi dou
+髀关	bi guan
+髋骨	exle
+魂门	hun men
+魄户	po hu
+鱼腰	exhn
+鱼际	yu ji
+鸠尾	jiu wei
+鹤顶	exle
+龈交	ken jiao
+大间穴	da jian xue
+小间穴	xiao jian xue
+浮间穴	fu jian xue
+外间穴	wai jian xue
+中间穴	zhong jian xue
+木穴	mu xue
+脾肿穴	pi zhong xue
+心常穴	xin chang xue
+三眼穴	san yan xue
+复原穴	fu yuan xue
+木炎穴	mu yan xue
+还巢穴	huan chao xue
+眼黄穴	yan huang xue
+火膝穴	huo xi xue
+指肾穴	zhi shen xue
+指三重穴	zhi san chong xue
+胆穴	dan xue
+二角明穴	er jiao ming xue
+心膝穴	xin xi xue
+肺心穴	fei xin xue
+木火穴	mu huo xue
+指五金穴	zhi wu jin xue
+指千金穴	zhi qian jin xue
+指驷马穴	zhi si ma xue
+妇科穴	fu ke xue
+制污穴	zhi wu xue
+止涎穴	zhi xian xue
+五虎穴	wu hu xue
+夜盲穴	ye mang xue
+正筋穴	zheng jin xue
+正宗穴	zheng zong xue
+正士穴	zheng shi xue
+搏球穴	bo qiu xue
+一重穴	yi chong xue
+二重穴	er chong xue
+三重穴	san chong xue
+四花上穴	si hua shang xue
+四花中穴	si hua zhong xue
+四花副穴	si hua fu xue
+四花下穴	si hua xia xue
+腑肠穴	fu chang xue
+四花里穴	si hua li xue
+四花外穴	si hua wai xue
+上唇穴	shang chun xue
+下唇穴	xia chun xue
+天皇穴	tian huang xue
+天皇副穴	tian huang fu xue
+地皇穴	di huang xue
+四肢穴	si zhi xue
+人皇穴	ren huang xue
+侧三里穴	ce san li xue
+侧下三里穴	ce xia san li xue
+足千金穴	zu qian jin xue
+足五金穴	zu wu jin xue
+七虎穴	qi hu xue
+外三关穴	wai san guan xue
+光明穴	guang ming xue
+其门穴	qi men xue
+其角穴	qi jiao xue
+其正穴	qi zheng xue
+火串穴	huo chuan xue
+火陵穴	huo ling xue
+火山穴	huo shan xue
+火腑海穴	huo fu hai xue
+手五金穴	shou wu jin xue
+手千金穴	shou qian jin xue
+肠门穴	chang men xue
+肝门穴	gan men xue
+心门穴	xin men xue
+人士穴	ren shi xue
+地士穴	di shi xue
+天士穴	tian shi xue
+曲陵穴	qu ling xue
+耳环穴	er huan xue
+木耳穴	mu er xue
+火耳穴	huo er xue
+土耳穴	tu er xue
+金耳穴	jin er xue
+水耳穴	shui er xue
+耳背穴	er bei xue
+耳三穴	er san xue
+重子穴	chong zi xue
+重仙穴	zhong xian xue
+上白穴	shang bai xue
+大白穴	da bai xue
+灵骨穴	ling gu xue
+中白穴	zhong bai xue
+下白穴	xia bai xue
+腕顺一穴	wan shun yi xue
+腕顺二穴	wan shun er xue
+手解穴	shou jie xue
+土水穴	tu shui xue
+小节穴	xiao jie xue
+火包穴	huo bao xue
+上瘤穴	shang liu xue
+海豹穴	hai bao xue
+木妇穴	mu fu xue
+通关穴	tong guan xue
+通山穴	tong shan xue
+通天穴	tong tian xue
+姐妹一穴	jie mei yi xue
+姐妹二穴	jie mei er xue
+姐妹三穴	jie mei san xue
+感冒一穴	gan mao yi xue
+感冒二穴	gan mao er xue
+通肾穴	tong shen xue
+通胃穴	tong wei xue
+通背穴	tong bei xue
+明黄穴	ming huang xue
+天黄穴	tian huang xue
+其黄穴	qi huang xue
+火枝穴	huo zhi xue
+火全穴	huo quan xue
+驷马中穴	si ma zhong xue
+驷马上穴	si ma shang xue
+驷马下穴	si ma xia xue
+下泉穴	xia quan xue
+中泉穴	zhong quan xue
+上泉穴	shang quan xue
+金前下穴	jin qian xia xue
+金前上穴	jin qian shang xue
+中九里穴	zhong jiu li xue
+上九里穴	shang jiu li xue
+下九里穴	xia jiu li xue
+解穴	jie xue
+内通关穴	nei tong guan xue
+内通山穴	nei tong shan xue
+内通天穴	nei tong tian xue
+失音穴	shi yin xue
+火硬穴	huo ying xue
+火主穴	huo zhu xue
+门金穴	men jin xue
+木斗穴	mu dou xue
+木留穴	mu liu xue
+六完穴	liu wan xue
+水曲穴	shui qu xue
+火连穴	huo lian xue
+火菊穴	huo ju xue
+火散穴	huo san xue
+水相穴	shui xiang xue
+水仙穴	shui xian xue
+水晶穴	shui jing xue
+花骨一穴	hua gu yi xue
+花骨二穴	hua gu er xue
+花骨三穴	hua gu san xue
+花骨四穴	hua gu si xue
+正会穴	zheng hui xue
+州圆穴	zhou yuan xue
+州仑穴	zhou lun xue
+州昆穴	zhou kun xue
+前会穴	qian hui xue
+后会穴	hou hui xue
+总枢穴	zong shu xue
+镇静穴	zhen jing xue
+上里穴	shang li xue
+四腑二穴	si fu er xue
+四腑一穴	si fu yi xue
+正本穴	zheng ben xue
+马金水穴	ma jin shui xue
+马快水穴	ma kuai shui xue
+腑快穴	fu kuai xue
+六快穴	liu kuai xue
+七快穴	qi kuai xue
+木枝穴	mu zhi xue
+水通穴	shui tong xue
+水金穴	shui jin xue
+玉火穴	yu huo xue
+鼻翼穴	bi yi xue
+州火穴	zhou huo xue
+州金穴	zhou jin xue
+州水穴	zhou shui xue
+分金穴	fen jin xue
+后椎穴	hou zhui xue
+首英穴	shou ying xue
+富顶穴	fu ding xue
+后枝穴	hou zhi xue
+肩中穴	jian zhong xue
+背面穴	bei mian xue
+人宗穴	ren zong xue
+地宗穴	di zong xue
+天宗穴	tian zong xue
+云白穴	yun bai xue
+李白穴	li bai xue
+支通穴	zhi tong xue
+落通穴	luo tong xue
+下曲穴	xia qu xue
+上曲穴	shang qu xue
+水愈穴	shui yu xue
+分枝上穴	fen zhi shang xue
+分枝下穴	fen zhi xia xue
+七星穴	qi xing xue
+五岭穴	wu ling xue
+双凤穴	shuang feng xue
+九猴穴	jiu hou xue
+三金穴	san jin xue
+精枝穴	jing zhi xue
+金林穴	jin lin xue
+顶柱穴	ding zhu xue
+后心穴	hou xin xue
+感冒三穴	gan mao san xue
+水中穴	shui zhong xue
+水腑穴	shui fu xue
+三江穴	san jiang xue
+双河穴	shuang he xue
+冲霄穴	chong xiao xue
+喉蛾九穴	hou e jiu xue
+十二猴穴	shi er hou xue
+金五穴	jin wu xue
+胃毛七穴	wei mao qi xue
+腑巢二十三穴	fu chao er shi san xue
+手指麻	shou zhi ma
+食指痛	shi zhi tong
+手酸	shou suan
+指关节痛	zhi guan jie tong
+腕关节痛	wan guan jie tong
+腱鞘炎	jian qiao yan
+手臂不能举	shou bi bu neng ju
+手痛不能握物	shou tong bu neng wo wu
+肩关节扭伤	jian guan jie niu shang
+上臂痛	shang bi tong
+肩痛	jian tong
+肘关节痛	zhou guan jie tong
+手抽筋	shou chou jin
+两手拘挛	liang shou ju luan
+坐骨神经痛	zuo gu shen jing tong
+大腿痛	da tui tong
+脚抽筋	jiao chou jin
+足跟痛	zu gen tong
+足酸难行	zu suan nan xing
+脚麻	jiao ma
+趾麻	zhi ma
+腿冷痛	tui leng tong
+膝盖冷痛	xi gai leng tong
+膝盖痛	xi gai tong
+踝扭伤	huai niu shang
+脚痛不能履地	jiao tong bu neng lv di
+下腿风湿痛	xia tui feng shi tong
+脚痛	jiao tong
+大趾生瘤	da zhi sheng liu
+两腿酸	liang tui suan
+脚趾痛	jiao zhi tong
+中风舌强不语	zhong feng she qiang bu yu
+中风手拘挛	zhong feng shou ju luan
+睾丸炎	gao wan yan
+尿意频数	niao yi pin shuo
+淋浊	lin zhuo
+小便出血	xiao bian chu xie
+尿道痛	niao dao tong
+小便癃闭	xiao bian long bi
+龟头炎	gui tou yan
+阳萎早泄	yang wei zao xie
+口眼歪斜	kou yan wai xie
+舌下肿	she xia zhong
+口内生瘤	kou nei sheng liu
+牙痛	ya tong
+鱼骨刺喉	yu gu ci hou
+喉痛	hou tong
+急性肠炎	ji xing chang yan
+小腹胀	xiao fu zhang
+肠出血	chang chu xie
+小肠疝气	xiao chang shan qi
+盲肠炎	mang chang yan
+偏头痛	pian tou tong
+后头痛	hou tou tong
+前头痛	qian tou tong
+脑神经不清	nao shen jing bu qing
+脑膜炎	nao mo yan
+脑瘤	nao liu
+脑骨肿大	nao gu zhong da
+脑积水	nao ji shui
+子宫痛	zi gong tong
+输卵管闭塞	shu luan guan bi se
+赤白带	chi bai dai
+阴肿	yin zhong
+子宫病	zi gong bing
+久年不孕	jiu nian bu yun
+心下胀	xin xia zhang
+心跳过速	xin tiao guo su
+心脏麻痹	xin zang ma bi
+心肌炎	xin ji yan
+偷针眼	tou zhen yan
+目干涩	mu gan se
+两眼睁不开	liang yan zheng bu kai
+沙眼	sha yan
+散光	san guang
+眼球歪斜	yan qiu wai xie
+眉棱骨痛	mei leng gu tong
+夜盲	ye mang
+见风流泪	jian feng liu lei
+眼跳	yan tiao
+中耳炎	zhong er yan
+耳痛	er tong
+耳内胀	er nei zhang
+聋哑	long ya
+胆囊炎	dan nang yan
+胆石痛	dan shi tong
+肾结石	shen jie shi
+膀胱结石	pang guang jie shi
+胸膜炎	xiong mo yan
+小腹侧痛	xiao fu ce tong
+少腹痛	shao fu tong
+肚脐周围痛及腰痛	du qi zhou wei tong ji yao tong
+大肠部胀痛	da chang bu zhang tong
+胸部打伤	xiong bu da shang
+胸腹部任脉线上痛	xiong fu bu ren mai xian shang tong
+胸连背痛	xiong lian bei tong
+脾肿大	pi zhong da
+胃酸过多	wei suan guo duo
+急性胃痛	ji xing wei tong
+翻胃	fan wei
+十二指肠溃疡	shi er zhi chang kui yang
+背痛	bei tong
+背连下腿痛	bei lian xia tui tong
+肩背痛	jian bei tong
+背脊畸形	bei ji ji xing
+脊椎长骨刺	ji zhui zhang gu ci
+脊椎压痛	ji zhui ya tong
+脊椎闪痛	ji zhui shan tong
+肾虚腰痛	shen xu yao tong
+闪腰岔气	shan yao cha qi
+脊椎正中线痛	ji zhui zheng zhong xian tong
+尾椎痛	wei chui tong
+高血压	gao xue ya
+黄疸	huang dan
+四肢浮肿	si zhi fu zhong
+风疹	feng zhen
+解晕针	jie yun zhen
+解经血错乱	jie jing xue cuo luan
+失音	shi yin
+霍乱抽筋	huo luan chou jin
+脂肪瘤	zhi fang liu
+静脉瘤	jing mai liu
+血管硬化	xue guan ying hua
+白血球过少	bai xue qiu guo shao
+白血球过多	bai xue qiu guo duo
+睡中咬牙	shui zhong yao ya
+精神疲劳	jing shen pi lao
+皮肤敏感	pi fu min gan
+大颈泡	da jing pao
+甲状腺眼突	jia zhuang xian yan tu
+颈项皮肤病	jing xiang pi fu bing
+肩颈痛	jian jing tong
+落枕	lao zhen
+颜面神经抽掣	yan mian shen jing chou che
+面麻	mian ma
+颧骨疼痛	quan gu teng tong
+三叉神经痛	san cha shen jing tong
+鼻干	bi gan

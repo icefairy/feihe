@@ -115,6 +115,9 @@
 情绪消费	qing xu xiao fei
 新消费	xin xiao fei
 大语言模型	da yu yan mo xing
+生成式	sheng cheng shi
+智能体	zhi neng ti
+算力	suan li
 算力中心	suan li zhong xin
 新质生产力	xin zhi sheng chan li
 低空经济	di kong jing ji
@@ -122,7 +125,10 @@
 世界模型	shi jie mo xing
 端侧模型	duan ce mo xing
 深度思考	shen du si kao
+投毒	tou du
+参数量	can shu liang
 长文本	zhang wen ben
+多智能体	duo zhi neng ti
 自主智能	zi zhu zhi neng
 自动驾驶	zi dong jia shi
 智能座舱	zhi neng zuo cang
@@ -140,6 +146,7 @@
 算力网络	suan li wang luo
 预训练	yu xun lian
 训练数据	xun lian shu ju
+开源模型	kai yuan mo xing
 闭源	bi yuan
 轻量化	qing liang hua
 剪枝	jian zhi
@@ -151,6 +158,7 @@
 生成式搜索	sheng cheng shi sou suo
 视频号	shi pin hao
 微短剧	wei duan ju
+短剧	duan ju
 中视频	zhong shi pin
 新能源汽车	xin neng yuan qi che
 充电桩	chong dian zhuang
@@ -168,8 +176,10 @@
 数字化转型	shu zi hua zhuan xing
 数智化	shu zhi hua
 线上化	xian shang hua
+服务外包	fu wu wai bao
 灵活就业	ling huo jiu ye
 双减	shuang jian
+课后服务	ke hou fu wu
 职教高考	zhi jiao gao kao
 强基计划	qiang ji ji hua
 人工智能通识	ren gong zhi neng tong shi

@@ -26,6 +26,7 @@
 恶心感	e xin gan
 信任感	xin ren gan
 打击感	da ji gan
+好转	hao zhuan
 转院	zhuan yuan
 拆线	chai xian
 验血	yan xue
@@ -130,6 +131,7 @@
 结拜	jie bai
 搭伙	da huo
 老员工	lao yuan gong
+采购	cai gou
 同窗	tong chuang
 学弟	xue di
 学妹	xue mei
@@ -156,6 +158,7 @@
 套话	tao hua
 口碑好	kou bei hao
 风评	feng ping
+靠谱	kao pu
 忠厚	zhong hou
 合群	he qun
 倔脾气	jue pi qi
@@ -233,7 +236,6 @@
 牛肚	niu du
 羊腿	yang tui
 鸡爪	ji zhao
-兔肉	tu rou
 鲈鱼	lu yu
 基围虾	ji wei xia
 小龙虾	xiao long xia
@@ -276,6 +278,7 @@
 熬汤	ao tang
 熬粥	ao zhou
 煮面	zhu mian
+蒸鱼	zheng yu
 爆炒	bao chao
 干煸	gan bian
 水煮	shui zhu
@@ -402,6 +405,7 @@
 空调费	kong tiao fei
 师傅上门	shi fu shang men
 擦地	ca di
+拖地	tuo di
 除螨	chu man
 除味	chu wei
 熨平	yun ping
@@ -428,6 +432,7 @@
 保鲜袋	bao xian dai
 锡纸	xi zhi
 垃圾篓	la ji lou
+纸篓	zhi lou
 拖把桶	tuo ba tong
 晾衣架	liang yi jia
 粘钩	zhan gou
@@ -459,6 +464,7 @@
 共享汽车	gong xiang qi che
 婴儿车	ying er che
 城铁	cheng tie
+动车	dong che
 普通列车	pu tong lie che
 绿皮车	lv pi che
 候车厅	hou che ting
@@ -700,7 +706,9 @@
 擦汗	ca han
 哈欠	ha qian
 伸懒腰	shen lan yao
+早上好	zao shang hao
 闹翻	nao fan
+获得	huo de
 盼望已久	pan wang yi jiu
 借入	jie ru
 取钱	qu qian
@@ -712,8 +720,11 @@
 断网	duan wang
 满格	man ge
 弱信号	ruo xin hao
+重连	zhong lian
 登陆	deng lu
 粉丝团	fen si tuan
+群聊	qun liao
+建群	jian qun
 退群	tui qun
 群公告	qun gong gao
 拉群	la qun
@@ -769,6 +780,7 @@
 刷脸	shua lian
 支付密码	zhi fu mi ma
 去电	qu dian
+小组件	xiao zu jian
 快充	kuai chong
 无线充	wu xian chong
 移动电源	yi dong dian yuan
@@ -790,6 +802,7 @@
 直播平台	zhi bo ping tai
 更新补丁	geng xin bu ding
 陪玩	pei wan
+抽卡	chou ka
 闯关	chuang guan
 读档	du dang
 存档点	cun dang dian
@@ -799,6 +812,7 @@
 热歌	re ge
 歌单	ge dan
 随机播放	sui ji bo fang
+单曲循环	dan qu xun huan
 排片	pai pian
 追剧	zhui ju
 季播	ji bo
@@ -812,6 +826,7 @@
 滑冰	hua bing
 私教	si jiao
 瑜伽垫	yu jia dian
+今日	jin ri
 整点	zheng dian
 分秒	fen miao
 月末	yue mo
@@ -836,11 +851,13 @@
 规划图	gui hua tu
 反馈机制	fan kui ji zhi
 专注力	zhuan zhu li
+记忆力	ji yi li
 理解力	li jie li
 沟通力	gou tong li
 才干	cai gan
 格局大	ge ju da
 研究法	yan jiu fa
+社会	she hui
 出生证	chu sheng zheng
 离婚证	li hun zheng
 死亡证	si wang zheng
@@ -897,6 +914,7 @@
 封箱	feng xiang
 贴标	tie biao
 物流园	wu liu yuan
+中转站	zhong zhuan zhan
 钻床	zuan chuang
 冲床	chong chuang
 气动	qi dong
@@ -936,6 +954,7 @@
 组态	zu tai
 防护罩	fang hu zhao
 安全帽	an quan mao
+标识	biao shi
 警示牌	jing shi pai
 工伤事故	gong shang shi gu
 复产	fu chan
@@ -1057,6 +1076,7 @@
 挽联	wan lian
 黑纱	hei sha
 孝服	xiao fu
+守灵	shou ling
 出殡	chu bin
 头七	tou qi
 百天	bai tian
@@ -1067,10 +1087,12 @@
 销户	xiao hu
 整存整取	zheng cun zheng qu
 转账汇款	zhuan zhang hui kuan
+密码器	mi ma qi
 短信提醒	duan xin ti xing
 余额宝	yu e bao
 止盈	zhi ying
 割肉	ge rou
+分红	fen hong
 派息	pai xi
 除权	chu quan
 打新	da xin
@@ -1081,6 +1103,7 @@
 免赔	mian pei
 报销比例	bao xiao bi li
 医疗险	yi liao xian
+重疾险	zhong ji xian
 养老险	yang lao xian
 商业险	shang ye xian
 财产险	cai chan xian
@@ -1091,6 +1114,7 @@
 还款日	hai kuan ri
 等额本息	deng e ben xi
 等额本金	deng e ben jin
+年化	nian hua
 首付	shou fu
 提前还款	ti qian hai kuan
 看房团	kan fang tuan
@@ -1186,6 +1210,7 @@
 锤打	chui da
 钉入	ding ru
 锯开	ju kai
+补漏	bu lou
 堵漏	du lou
 通下水	tong xia shui
 换灯泡	huan deng pao
@@ -1271,7 +1296,6 @@
 发热待查	fa re dai cha
 呕吐物	ou tu wu
 黑便	hei bian
-背痛	bei tong
 关节痛	guan jie tong
 肌肉痛	ji rou tong
 喘憋	chuan bie
@@ -1342,6 +1366,7 @@
 划水	hua shui
 吊打	diao da
 碾压	nian ya
+降维打击	jiang wei da ji
 组合拳	zu he quan
 护城河	hu cheng he
 势能	shi neng
@@ -1367,6 +1392,7 @@
 设计感	she ji gan
 科技感	ke ji gan
 仪式感	yi shi gan
+全链路	quan lian lu
 闭环思维	bi huan si wei
 复盘会	fu pan hui
 周会	zhou hui
@@ -1375,10 +1401,12 @@
 任务拆解	ren wu chai jie
 排优先级	pai you xian ji
 排期表	pai qi biao
+时间线	shi jian xian
 交付物	jiao fu wu
 验收标准	yan shou biao zhun
 上线单	shang xian dan
 变更单	bian geng dan
+工单	gong dan
 需求池	xu qiu chi
 需求评审	xu qiu ping shen
 灰度验证	hui du yan zheng
@@ -1388,7 +1416,11 @@
 值班表	zhi ban biao
 轮值	lun zhi
 容量规划	rong liang gui hua
+技术选型	ji shu xuan xing
+架构设计	jia gou she ji
 接口定义	jie kou ding yi
+代码审查	dai ma shen cha
+版本发布	ban ben fa bu
 发布计划	fa bu ji hua
 发布窗口	fa bu chuang kou
 回滚方案	hui gun fang an
@@ -1531,6 +1563,7 @@
 预订	yu ding
 入住登记	ru zhu deng ji
 押金单	ya jin dan
+房卡	fang ka
 前台登记	qian tai deng ji
 早餐券	zao can quan
 客房服务	ke fang fu wu
@@ -1691,6 +1724,7 @@
 挖耳勺	wa er shao
 粉扑	fen pu
 棉签	mian qian
+牙线	ya xian
 剃须刀片	ti xu dao pian
 剃须膏	ti xu gao
 吹风机架	chui feng ji jia
@@ -1784,6 +1818,7 @@
 总结一下	zong jie yi xia
 补充一点	bu chong yi dian
 澄清一下	cheng qing yi xia
+强调一下	qiang diao yi xia
 提醒一下	ti xing yi xia
 顺便说	shun bian shuo
 另外一提	ling wai yi ti
@@ -1920,11 +1955,13 @@
 交付节点	jiao fu jie dian
 验收单	yan shou dan
 确认单	que ren dan
+申请单	shen qing dan
 报销单	bao xiao dan
 请假单	qing jia dan
 加班单	jia ban dan
 出差单	chu chai dan
 用印申请	yong yin shen qing
+采购申请	cai gou shen qing
 付款申请	fu kuan shen qing
 公函	gong han
 请示件	qing shi jian
@@ -1942,6 +1979,7 @@
 数据透视	shu ju tou shi
 条件格式	tiao jian ge shi
 打印预览	da yin yu lan
+导出文件	dao chu wen jian
 解压码	jie ya ma
 共享盘	gong xiang pan
 网盘链接	wang pan lian jie
@@ -1955,9 +1993,11 @@
 状态更新	zhuang tai geng xin
 进度同步	jin du tong bu
 信息同步	xin xi tong bu
+同步一下	tong bu yi xia
 对齐一下	dui qi yi xia
 拉个群	la ge qun
 建个群	jian ge qun
+群里说	qun li shuo
 私下聊	si xia liao
 单独沟通	dan du gou tong
 抄送人	chao song ren
@@ -2047,6 +2087,7 @@
 影视公司	ying shi gong si
 游戏公司	you xi gong si
 科技公司	ke ji gong si
+中专	zhong zhuan
 兴趣班	xing qu ban
 水族馆	shui zu guan
 海洋馆	hai yang guan
@@ -2297,8 +2338,11 @@
 铲屎	chan shi
 流浪猫	liu lang mao
 流浪狗	liu lang gou
+弄好	nong hao
+弄完	nong wan
 归置	gui zhi
 腾地	teng di
+倒腾	dao teng
 鼓捣	gu dao
 捣鼓	dao gu
 拨弄	bo nong
@@ -2457,6 +2501,7 @@
 分药盒	fen yao he
 服药提醒	fu yao ti xing
 底盘	di pan
+仪表盘	yi biao pan
 转速表	zhuan su biao
 时速表	shi su biao
 里程表	li cheng biao
@@ -2604,6 +2649,7 @@
 非承重墙	fei cheng zhong qiang
 防水层	fang shui ceng
 闭水试验	bi shui shi yan
+回填	hui tian
 包管	bao guan
 走线	zou xian
 开槽	kai cao
@@ -2718,6 +2764,7 @@
 因时而变	yin shi er bian
 稀里糊涂	xi li hu tu
 不明就里	bu ming jiu li
+云里雾里	yun li wu li
 有底	you di
 没底	mei di
 志在必得	zhi zai bi dei
@@ -2782,6 +2829,7 @@
 转化率	zhuan hua lv
 复购率	fu gou lv
 连带率	lian dai lv
+动销	dong xiao
 尾货	wei huo
 断码	duan ma
 补货单	bu huo dan
@@ -2989,7 +3037,9 @@
 赶过去	gan guo qu
 路上堵	lu shang du
 马上到	ma shang dao
+到了	dao le
 喝杯茶	he bei cha
+吃点东西	chi dian dong xi
 别客气	bie ke qi
 随便坐	sui bian zuo
 不用送	bu yong song
@@ -3031,6 +3081,7 @@
 不提了	bu ti le
 别说了	bie shuo le
 就这样吧	jiu zhe yang ba
+先这样	xian zhe yang
 回头聊	hui tou liao
 下次再说	xia ci zai shuo
 阿爸父	a ba fu
@@ -4277,7 +4328,6 @@
 败家仔	bai jia zai
 白建良	bai jian liang
 白江波	bai jiang bo
-白僵蚕	bai jiang can
 白将军	bai jiang jun
 白桔梗	bai jie geng
 白洁传	bai jie chuan
@@ -15713,7 +15763,6 @@
 地锅鸡	di guo ji
 地虎侠	di hu xia
 迪化府	di hua fu
-地黄丸	di huang wan
 递回来	di hui lai
 递回去	di hui qu
 诋毁组	di hui zu
@@ -21332,7 +21381,6 @@
 敢得罪	gan de zui
 干灯盏	gan deng zhan
 干弟弟	gan di di
-干地黄	gan di huang
 赶地铁	gan di tie
 肝地图	gan di tu
 甘地传	gan di chuan
@@ -30826,7 +30874,6 @@
 饺子榜	jiao zi bang
 饺子钱	jiao zi qian
 焦作人	jiao zuo ren
-洁白丸	jie bai wan
 结伴行	jie ban xing
 接棒人	jie bang ren
 借宝地	jie bao di
@@ -32564,7 +32611,6 @@
 拒人于	ju ren yu
 巨人传	ju ren chuan
 枸溶率	gou rong lv
-菊三七	ju san qi
 橘色的	ju se de
 橘色调	ju se diao
 橘色系	ju se xi
@@ -38676,7 +38722,6 @@
 罗伯逊	luo bo xun
 萝卜叶	luo bo ye
 萝卜章	luo bo zhang
-萝卜汁	luo bo zhi
 萝卜中	luo bo zhong
 萝卜子	luo bo zi
 萝卜籽	luo bo zi
@@ -46286,7 +46331,6 @@
 七八万	qi ba wan
 七八月	qi ba yue
 七百分	qi bai fen
-七白膏	qi bai gao
 起白头	qi bai tou
 七百兆	qi bai zhao
 七宝刀	qi bao dao
@@ -46824,7 +46868,6 @@
 茜草属	qian cao shu
 千层饼	qian ceng bing
 千层面	qian ceng mian
-千层塔	qian ceng ta
 签长约	qian zhang yue
 浅尝者	qian chang zhe
 牵扯出	qian che chu
@@ -49026,7 +49069,6 @@
 人参片	ren shen pian
 人参榕	ren shen rong
 人参属	ren shen shu
-人参汤	ren shen tang
 人参味	ren shen wei
 人生的	ren sheng de
 人胜节	ren sheng jie
@@ -61733,7 +61775,6 @@
 西福斯	xi fu si
 惜福镇	xi fu zhen
 膝盖疼	xi gai teng
-膝盖痛	xi gai tong
 膝盖响	xi gai xiang
 吸干了	xi gan le
 西港乡	xi gang xiang

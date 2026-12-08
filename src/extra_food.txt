@@ -57,7 +57,6 @@
 香槟酒	xiang bin jiu
 鲁菜	lu cai
 家庭版	jia ting ban
-明矾	ming fan
 白葡萄酒	bai pu tao jiu
 蛋卷	dan juan
 冰糖葫芦	bing tang hu lu
@@ -102,7 +101,6 @@
 花生仁	hua sheng ren
 绿豆芽	lv dou ya
 曲酒	qu jiu
-青果	qing guo
 肠粉	chang fen
 通心粉	tong xin fen
 古井贡	gu jing gong
@@ -1345,7 +1343,6 @@
 粉蒸排骨	fen zheng pai gu
 干烧鱼	gan shao yu
 干炒牛河	gan chao niu he
-红薯粥	hong shu zhou
 烤大虾	kao da xia
 青岛纯生	qing dao chun sheng
 蒙古烤肉	meng gu kao rou

@@ -59,6 +59,7 @@
 干支纪月	gan zhi ji yue
 干支纪日	gan zhi ji ri
 干支纪时	gan zhi ji shi
+六十甲子	liu shi jia zi
 六十花甲	liu shi hua jia
 花甲之年	hua jia zhi nian
 旬空	xun kong

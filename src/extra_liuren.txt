@@ -1,6 +1,7 @@
 # 自动生成的补充词表（liuren）
 # 由 tools/gen_extra.py 从 tools/wordlists/liuren*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+大六壬	da liu ren
 六壬	liu ren
 六壬神课	liu ren shen ke
 四课	si ke

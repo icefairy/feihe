@@ -1,10 +1,14 @@
 # 自动生成的补充词表（it）
 # 由 tools/gen_extra.py 从 tools/wordlists/it*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+机械硬盘	ji xie ying pan
 哈希	ha xi
+反向代理	fan xiang dai li
 集群部署	ji qun bu shu
+容器化	rong qi hua
 蓝绿	lan lv
 缩容	suo rong
+兜底	dou di
 竞态	jing tai
 栈溢出	zhan yi chu
 空指针	kong zhi zhen
@@ -12,7 +16,11 @@
 告警	gao jing
 链路	lian lu
 看板	kan ban
+报表	bao biao
+接口文档	jie kou wen dang
+公钥	gong yao
 私钥	si yao
+会话	hui hua
 登录态	deng lu tai
 租户	zu hu
 双因素	shuang yin su
@@ -51,6 +59,7 @@
 端到端	duan dao duan
 断言失败	duan yan shi bai
 版本控制	ban ben kong zhi
+拉取	la qu
 发布分支	fa bu fen zhi
 代码评审	dai ma ping shen
 技术债	ji shu zhai
@@ -65,10 +74,13 @@
 首屏	shou ping
 白屏	bai ping
 骨架屏	gu jia ping
+懒加载	lan jia zai
 预加载	yu jia zai
 按需加载	an xu jia zai
 锁文件	suo wen jian
+镜像仓库	jing xiang cang ku
 制品库	zhi pin ku
+定时任务	ding shi ren wu
 守护进程	shou hu jin cheng
 服务注册	fu wu zhu ce
 服务发现	fu wu fa xian
@@ -76,6 +88,7 @@
 通配符	tong pei fu
 软链接	ruan lian jie
 硬链接	ying lian jie
+挂载	gua zai
 权限位	quan xian wei
 读写执行	du xie zhi xing
 覆盖写	fu gai xie
@@ -89,6 +102,7 @@
 散列	san lie
 夏令时	xia ling shi
 字重	zi zhong
+行高	xing gao
 边距	bian ju
 内边距	nei bian ju
 外边距	wai bian ju
@@ -97,6 +111,7 @@
 色域	se yu
 帧率	zhen lv
 重绘	zhong hui
+重排	zhong pai
 事件循环	shi jian xun huan
 微任务	wei ren wu
 宏任务	hong ren wu
@@ -114,6 +129,7 @@
 拆箱	chai xiang
 结构体	jie gou ti
 位域	wei yu
+流式	liu shi
 偏移分页	pian yi fen ye
 虚拟列表	xu ni lie biao
 无限滚动	wu xian gun dong
@@ -146,12 +162,16 @@
 主备	zhu bei
 两地三中心	liang di san zhong xin
 容灾	rong zai
+备份	bei fen
 复现	fu xian
 热修	re xiu
 语义化	yu yi hua
 预发布	yu fa bu
+测试环境	ce shi huan jing
 预发环境	yu fa huan jing
+沙箱	sha xiang
 隔离环境	ge li huan jing
+白名单	bai ming dan
 灰度名单	hui du ming dan
 兜底值	dou di zhi
 校验规则	jiao yan gui ze
@@ -161,8 +181,10 @@
 索引失效	suo yin shi xiao
 全表扫描	quan biao sao miao
 指标口径	zhi biao kou jing
+去重	qu zhong
 下钻	xia zuan
 上卷	shang juan
+补全	bu quan
 去噪	qu zao
 标注数据	biao zhu shu ju
 超参	chao can
@@ -173,7 +195,10 @@
 召回率	zhao hui lv
 精确率	jing que lv
 混淆矩阵	hun xiao ju zhen
+大模型	da mo xing
+提示词	ti shi ci
 检索增强	jian suo zeng qiang
+多模态	duo mo tai
 机器翻译	ji qi fan yi
 推荐系统	tui jian xi tong
 协同过滤	xie tong guo lv
@@ -187,10 +212,12 @@
 任务队列	ren wu dui lie
 定时调度	ding shi diao du
 依赖编排	yi lai bian pai
+数据同步	shu ju tong bu
 数据订阅	shu ju ding yue
 数据血缘	shu ju xue yuan
 元数据中心	yuan shu ju zhong xin
 数据质量	shu ju zhi liang
+数据治理	shu ju zhi li
 数据资产	shu ju zi chan
 数据目录	shu ju mu lu
 权限管控	quan xian guan kong

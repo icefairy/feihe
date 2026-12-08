@@ -1,0 +1,646 @@
+# 自动生成的补充词表（dajia_tcm_herb_db）
+# 由 tools/gen_extra.py 从 tools/wordlists/dajia_tcm_herb_db*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+八角茴香	ba jiao hui xiang
+冰片	bing pian
+北沙参	bei sha shen
+博落回	bo luo hui
+巴戟天	ba ji tian
+巴豆	ba dou
+斑蝥	ban mao
+柏子仁	bai zi ren
+槟榔	bing lang
+白僵蚕	bai jiang can
+白前	bai qian
+白及	bai ji
+白头翁	bai tou weng
+白扁豆	bai bian dou
+白术	bai zhu
+白果	bai guo
+白石英	bai shi ying
+白矾	bai fan
+白花蛇	bai hua she
+白芷	bai zhi
+白茅根	bai mao gen
+白菖	bai chang
+白蔹	bai lian
+白薇	bai wei
+白附子	bai fu zi
+白鲜皮	bai xian pi
+百部	bai bu
+碧桃干	bi tao gan
+荜澄茄	bi cheng qie
+荜茇	bi ba
+萹蓄	bian xu
+蓖麻子	bi ma zi
+蚌泪	bang lei
+蚌粉	bang fen
+蚌肉	bang rou
+补骨脂	bu gu zhi
+豹骨	bao gu
+贝子	bei zi
+败酱	bai jiang
+鳖甲	bie jia
+侧柏叶	ce bai ye
+刺三甲	ci san jia
+刺猬皮	ci wei pi
+川乌	chuan wu
+川木通	chuan mu tong
+川木香	chuan mu xiang
+川楝子	chuan lian zi
+川牛膝	chuan niu xi
+川芎	chuan xiong
+川贝母	chuan bei mu
+常山	chang shan
+曾青	ceng qing
+椿皮	chun pi
+楮实子	chu shi zi
+磁石	ci shi
+穿山甲	chuan shan jia
+苍术	cang zhu
+苍耳子	cang er zi
+茺蔚子	chong wei zi
+草乌	cao wu
+草乌头	cao wu tou
+草果	cao guo
+草豆蔻	cao dou kou
+葱白	cong bai
+蝉蜕	chan tui
+蟾蜍	chan chu
+蟾酥	chan su
+赤小豆	chi xiao dou
+赤石脂	chi shi zhi
+赤芍	chi shao
+赤芍药	chi shao yao
+车前子	che qian zi
+重楼	chong lou
+雌黄	ci huang
+冬瓜子	dong gua zi
+冬葵子	dong kui zi
+地柏枝	di bai zhi
+地榆	di yu
+地耳草	di er cao
+地肤子	di fu zi
+地胆	di dan
+地骨皮	di gu pi
+地龙	di long
+大叶金花草	da ye jin hua cao
+大腹皮	da fu pi
+大蓟	da ji
+大血藤	da xue teng
+大豆黄卷	da dou huang juan
+大金钱草	da jin qian cao
+大青叶	da qing ye
+大青盐	da qing yan
+对虾	dui xia
+对虾壳	dui xia ke
+杜若	du ruo
+淡竹叶	dan zhu ye
+淡菜	dan cai
+淡豆豉	dan dou chi
+灯心草	deng xin cao
+独活	du huo
+胆矾	dan fan
+豆蔻	dou kou
+榧子	fei zi
+浮萍	fu ping
+粉葛	fen ge
+茯神	fu shen
+蜚虻	fei meng
+覆盆子	fu pen zi
+防己	fang ji
+附子	fu zi
+鳆鱼	fu yu
+关白附	guan bai fu
+关黄柏	guan huang bo
+干地黄	gan di huang
+干姜	gan jiang
+干漆	gan qi
+广东金钱草	guang dong jin qian cao
+广藿香	guang huo xiang
+狗脊	gou ji
+瓜蒂	gua di
+瓜蒌	gua lou
+瓜蒌子	gua lou zi
+甘遂	gan sui
+藁本	gao ben
+蛤壳	ge qiao
+蛤蚧	ge jie
+谷精草	gu jing cao
+谷芽	gu ya
+贯众	guan zhong
+过坛龙	guo tan long
+钩吻	gou wen
+钩藤	gou teng
+骨碎补	gu sui bu
+高良姜	gao liang jiang
+鬼臼	gui jiu
+龟甲	gui jia
+何首乌	he shou wu
+化橘红	hua ju hong
+厚朴	hou po
+合欢皮	he huan pi
+合欢花	he huan hua
+寒水石	han shui shi
+旱莲草	han lian cao
+昏鸡头	hun ji tou
+槐花	huai hua
+槐角	huai jiao
+河豚	he tun
+海狗肾	hai gou shen
+海胆	hai dan
+海芋	hai yu
+海螵蛸	hai piao xiao
+海金沙	hai jin sha
+海金沙草	hai jin sha cao
+滑石	hua shi
+火麻仁	huo ma ren
+红升丹	hong sheng dan
+红大戟	hong da ji
+红娘子	hong niang zi
+红景天	hong jing tian
+红豆蔻	hong dou kou
+胡芦巴	hu lu ba
+胡黄连	hu huang lian
+花蝴蝶根	hua hu die gen
+虎刺	hu ci
+虎掌草	hu zhang cao
+虎骨	hu gu
+虾蟆	ha ma
+诃子	he zi
+黄柏	huang bo
+黄精	huang jing
+黑脂麻	hei zhi ma
+黑芝麻	hei zhi ma
+九节茶	jiu jie cha
+京大戟	jing da ji
+决明子	jue ming zi
+卷柏	juan bai
+姜黄	jiang huang
+桔梗	jie geng
+橘红	ju hong
+芥子	jie zi
+荆三棱	jing san leng
+荆芥	jing jie
+菊三七	ju san qi
+蒟蒻	ju ruo
+蒺藜	ji li
+金樱子	jin ying zi
+金箔	jin bo
+降香	jiang xiang
+鸡内金	ji nei jin
+昆布	kun bu
+昆明山海棠	kun ming shan hai tang
+款冬花	kuan dong hua
+空青	kong qing
+苦参	ku shen
+苦杏仁	ku xing ren
+苦瓠	ku hu
+苦菜	ku cai
+凌霄花	ling xiao hua
+刘寄奴	liu ji nu
+漏芦	lou lu
+炉甘石	lu gan shi
+狼毒	lang du
+狼牙	lang ya
+络石藤	luo shi teng
+羚羊角	ling yang jiao
+芦根	lu gen
+莨菪	lang dang
+莱菔子	lai fu zi
+莲子	lian zi
+藜芦	li lu
+蝼蛄	lou gu
+连翘	lian qiao
+铃茵陈	ling yin chen
+雷丸	lei wan
+露蜂房	lu feng fang
+鹿衔草	lu xian cao
+鹿角	lu jiao
+鹿角胶	lu jiao jiao
+龙眼肉	long yan rou
+龙胆	long dan
+龙齿	long chi
+密蒙花	mi meng hua
+密陀僧	mi tuo seng
+明党参	ming dang shen
+明矾	ming fan
+木芙蓉花	mu fu rong hua
+木贼	mu zei
+木通	mu tong
+木香	mu xiang
+没药	mo yao
+牡丹皮	mu dan pi
+牡荆子	mu jing zi
+牡蛎肉	mu li rou
+绵萆薢	mian bi xie
+芒硝	mang xiao
+莽草	mang cao
+蔓荆子	man jing zi
+蜜蜡	mi la
+马兜铃	ma dou ling
+马刀	ma dao
+马勃	ma bo
+马钱子	ma qian zi
+马陆	ma lu
+麦门冬	mai men dong
+麻黄	ma huang
+麻黄根	ma huang gen
+南五味子	nan wu wei zi
+南沙参	nan sha shen
+女贞子	nv zhen zi
+牛膝	niu xi
+牛蒡子	niu bang zi
+牛黄	niu huang
+闹羊花	nao yang hua
+佩兰	pei lan
+平贝母	ping bei mu
+朴消	pu xiao
+枇杷叶	pi pa ye
+瓶尔小草	ping er xiao cao
+砒霜	pi shuang
+硼砂	peng sha
+蒲黄	pu huang
+铺地蜈蚣	pu di wu gong
+全蝎	quan xie
+前胡	qian hu
+千层塔	qian ceng ta
+千金子	qian jin zi
+牵牛子	qian niu zi
+瞿麦	qu mai
+秦皮	qin pi
+秦艽	qin jiao
+羌活	qiang huo
+芡实	qian shi
+茜草	qian cao
+蕲蛇	qi she
+蛴螬	qi cao
+蜣螂	qiang lang
+轻粉	qing fen
+铅丹	qian dan
+铅粉	qian fen
+青果	qing guo
+青皮	qing pi
+青礞石	qing meng shi
+青葙子	qing xiang zi
+青蒿	qing hao
+青黛	qing dai
+乳汁	ru zhi
+乳香	ru xiang
+人尿	ren niao
+忍冬藤	ren dong teng
+肉苁蓉	rou cong rong
+肉豆蔻	rou dou kou
+蕤仁	rui ren
+三叶青	san ye qing
+三棱	san leng
+丝瓜络	si gua luo
+使君子	shi jun zi
+升麻	sheng ma
+商陆	shang lu
+山慈姑	shan ci gu
+山茱萸	shan zhu yu
+山豆根	shan dou gen
+山银柴胡	shan yin chai hu
+山银花	shan yin hua
+山麦冬	shan mai dong
+松节	song jie
+柿蒂	shi di
+桑叶	sang ye
+桑寄生	sang ji sheng
+桑枝	sang zhi
+桑椹	sang shen
+桑白皮	sang bai pi
+桑螵蛸	sang piao xiao
+水蛭	shui zhi
+沙参	sha shen
+沙苑子	sha yuan zi
+熟地黄	shu di huang
+石决明	shi jue ming
+石南	shi nan
+石南叶	shi nan ye
+石斛	shi hu
+石榴皮	shi liu pi
+石菖蒲	shi chang pu
+石韦	shi wei
+石香葇	shi xiang rou
+石龙子	shi long zi
+砂仁	sha ren
+神曲	shen qu
+苏合香	su he xiang
+苏木	su mu
+蒴藋	shuo diao
+蛇床子	she chuang zi
+蛇蜕	she tui
+蜀漆	shu qi
+酸枣仁	suan zao ren
+锁阳	suo yang
+食茱萸	shi zhu yu
+麝香	she xiang
+鼠妇	shu fu
+兔头骨	tu tou gu
+兔皮毛	tu pi mao
+兔肉	tu rou
+兔肝	tu gan
+兔脑	tu nao
+兔血	tu xue
+兔骨	tu gu
+土木香	tu mu xiang
+土白蔹	tu bai lian
+土茯苓	tu fu ling
+土贝母	tu bei mu
+土鳖虫	tu bie chong
+天仙子	tian xian zi
+天南星	tian nan xing
+天名精	tian ming jing
+天竺黄	tian zhu huang
+天花粉	tian hua fen
+天荞麦根	tian qiao mai gen
+天门冬	tian men dong
+天雄	tian xiong
+天麻	tian ma
+桃仁	tao ren
+甜瓜蒂	tian gua di
+菟丝子	tu si zi
+菾菜根	tian cai gen
+葶苈子	ting li zi
+藤黄	teng huang
+通草	tong cao
+铁丝灵仙	tie si ling xian
+铁落	tie luo
+万年青根	wan nian qing gen
+乌梅	wu mei
+乌梢蛇	wu shao she
+乌药	wu yao
+乌蛇	wu she
+乌贼鱼肉	wu zei yu rou
+乌骨鸡	wu gu ji
+五倍子	wu bei zi
+五加皮	wu jia pi
+五灵脂	wu ling zhi
+吴茱萸	wu zhu yu
+威灵仙	wei ling xian
+文蛤	wen ha
+无爷藤	wu ye teng
+王不留行	wang bu liu xing
+王瓜根	wang gua gen
+芜荑	wu yi
+仙茅	xian mao
+夏枯草	xia ku cao
+小茴香	xiao hui xiang
+小蓟	xiao ji
+徐长卿	xu chang qing
+旋覆花	xuan fu hua
+旋鸡尾	xuan ji wei
+星宿菜	xing xiu cai
+熊胆	xiong dan
+熊脂	xiong zhi
+犀角	xi jiao
+玄参	xuan shen
+硝石	xiao shi
+细辛	xi xin
+续断	xu duan
+苋实	xian shi
+薤白	xie bai
+血余	xue yu
+血竭	xue jie
+豨莶草	xi xian cao
+辛夷	xin yi
+雄黄	xiong huang
+香蒲	xiang pu
+香薷	xiang ru
+香附	xiang fu
+一年蓬	yi nian peng
+云实	yun shi
+云母	yun mu
+兖州卷柏	yan zhou juan bai
+原蚕沙	yuan can sha
+夜明砂	ye ming sha
+射干	she gan
+延胡索	yan hu suo
+榆白皮	yu bai pi
+淫羊藿	yin yang huo
+玉竹	yu zhu
+益母草	yi mu cao
+礜石	yu shi
+禹余粮	yu yu liang
+禹州漏芦	yu zhou lou lu
+芫花	yuan hua
+茵陈	yin chen
+薏苡仁	yi yi ren
+远志	yuan zhi
+郁李仁	yu li ren
+郁金	yu jin
+银朱	yin zhu
+银箔	yin bo
+阳起石	yang qi shi
+阴地蕨	yin di jue
+饴糖	yi tang
+鱼脑石	yu nao shi
+鸢根	yuan gen
+朱砂	zhu sha
+枳壳	zhi qiao
+枳实	zhi shi
+梓白皮	zi bai pi
+泽兰	ze lan
+泽泻	ze xie
+泽漆	ze qi
+浙贝母	zhe bei mu
+灶中黄土	zao zhong huang tu
+猪牙皂	zhu ya zao
+猪苓	zhu ling
+珍珠母	zhen zhu mu
+皂荚子	zao jia zi
+皂角刺	zao jiao ci
+知母	zhi mu
+竹沥	zhu li
+竹节三七	zhu jie san qi
+竹茹	zhu ru
+紫参	zi shen
+紫河车	zi he che
+紫石英	zi shi ying
+紫苏叶	zi su ye
+紫苏子	zi su zi
+紫草	zi cao
+紫菀	zi wan
+紫贝	zi bei
+紫金牛	zi jin niu
+自然铜	zi ran tong
+蚱蝉	zha chan
+蜇虫	zhe chong
+赭石	zhe shi
+酢浆草	zuo jiang cao
+钟乳石	zhong ru shi
+安息香	an xi xiang
+艾叶	ai ye
+莪术	e zhu
+阿魏	a wei
+鹅掌金星草	e zhang jin xing cao
+丁香油	ding xiang you
+两面针	liang mian zhen
+亚麻仁	ya ma ren
+亚麻子	ya ma zi
+人中白	ren zhong bai
+人中黄	ren zhong huang
+人乳	ren ru
+人发	ren fa
+人指甲	ren zhi jia
+仙鹤草	xian he cao
+代赭石	dai zhe shi
+佛手	fo shou
+僵蚕	jiang can
+儿茶	er cha
+八角枫	ba jiao feng
+千年健	qian nian jian
+半枝莲	ban zhi lian
+半边莲	ban bian lian
+南瓜子	nan gua zi
+土木鳖	tu mu bie
+土荆皮	tu jing pi
+地浆	di jiang
+地锦草	di jin cao
+地骷髅	di ku lou
+墨旱莲	mo han lian
+夜交藤	ye jiao teng
+大戟	da ji
+大风子	da feng zi
+天冬	tian dong
+太子参	tai zi shen
+夹竹桃	jia zhu tao
+委陵菜	wei ling cai
+姜汁	jiang zhi
+姜皮	jiang pi
+守宫	shou gong
+小蒜	xiao suan
+山慈菇	shan ci gu
+山柰	shan nai
+山楂核	shan zha he
+慈姑	ci gu
+方解石	fang jie shi
+月季花	yue ji hua
+望月砂	wang yue sha
+望江南	wang jiang nan
+木槿皮	mu jin pi
+木鳖子	mu bie zi
+杜仲叶	du zhong ye
+松节油	song jie you
+板蓝根	ban lan gen
+柚核	you he
+柿霜	shi shuang
+桂子	gui zi
+桂皮	gui pi
+桂皮油	gui pi you
+桉叶油	an ye you
+桐油	tong you
+棕榈炭	zong lv tan
+椒目	jiao mu
+橘叶	ju ye
+橘核	ju he
+橘络	ju luo
+橘饼	ju bing
+橙皮	cheng pi
+洋地黄	yang di huang
+洋金花	yang jin hua
+浮小麦	fu xiao mai
+海浮石	hai fu shi
+海蛤壳	hai ha ke
+海风藤	hai feng teng
+火麻油	huo ma you
+炮姜	pao jiang
+牛胆	niu dan
+牛骨	niu gu
+狗骨	gou gu
+猪胰	zhu yi
+猪骨	zhu gu
+瓦楞子	wa leng zi
+生地黄	sheng di huang
+番泻叶	fan xie ye
+番石榴叶	fan shi liu ye
+白胶香	bai jiao xiang
+白花蛇舌草	bai hua she she cao
+白豆蔻	bai dou kou
+白贝齿	bai bei chi
+益智仁	yi zhi ren
+石淋通	shi lin tong
+石燕	shi yan
+石蟹	shi xie
+礞石	meng shi
+秋石	qiu shi
+穿心莲	chuan xin lian
+童便	tong bian
+糯稻根	nuo dao gen
+紫梢花	zi shao hua
+紫花地丁	zi hua di ding
+紫苏	zi su
+紫贝齿	zi bei chi
+绵马贯众	mian ma guan zhong
+绿萼梅	lv e mei
+罗布麻	luo bu ma
+羊胆	yang dan
+翻白草	fan bai cao
+胡麻仁	hu ma ren
+良姜	liang jiang
+芥菜	jie cai
+花蕊石	hua rui shi
+苦丁茶	ku ding cha
+苦楝子	ku lian zi
+苦楝皮	ku lian pi
+茶油	cha you
+荔枝核	li zhi he
+荷梗	he geng
+荸荠	bi qi
+莱菔叶	lai fu ye
+莲心	lian xin
+莲房	lian fang
+萆薢	bi xie
+葎草	lv cao
+蓖麻油	bi ma you
+薄荷脑	bo he nao
+藕节	ou jie
+藿香	huo xiang
+虎杖	hu zhang
+虻虫	meng chong
+蚕砂	can sha
+蚕蜕	can tui
+蛇胆	she dan
+蛤蟆油	ha ma you
+蟾皮	chan pi
+血余炭	xue yu tan
+西洋参	xi yang shen
+象牙屑	xiang ya xie
+贝母	bei mu
+败酱草	bai jiang cao
+金汁	jin zhi
+金钱白花蛇	jin qian bai hua she
+金钱草	jin qian cao
+铁苋菜	tie xian cai
+银杏叶	yin xing ye
+银柴胡	yin chai hu
+阴起石	yin qi shi
+雪上一枝蒿	xue shang yi zhi hao
+雪水	xue shui
+雷公藤	lei gong teng
+青娘子	qing niang zi
+韭子	jiu zi
+韭汁	jiu zhi
+香橼	xiang yuan
+马槟榔	ma bing lang
+马齿苋	ma chi xian
+鱼腥草	yu xing cao
+鸡矢藤	ji shi teng
+鸡苦胆	ji ku dan
+鸡血藤	ji xue teng
+鸭内金	ya nei jin
+鸭跖草	ya zhi cao
+鹅内金	e nei jin
+鹤草芽	he cao ya
+鹤虱	he shi
+鹿尾	lu wei
+鹿筋	lu jin
+鹿肾	lu shen
+鹿胎	lu tai
+鹿血	lu xue
+鹿角霜	lu jiao shuang
+鹿鞭	lu bian
+黄药子	huang yao zi
+龙胆草	long dan cao

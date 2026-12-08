@@ -582,6 +582,7 @@
 白细胞介素	bai xi bao jie su
 促红素	cu hong su
 血凝酶	xue ning mei
+碘伏	dian fu
 聚维酮碘	ju wei tong dian
 过氧化氢	guo yang hua qing
 高锰酸钾	gao meng suan jia

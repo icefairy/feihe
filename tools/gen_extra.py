@@ -44,6 +44,13 @@ OVERRIDES = os.path.join(ROOT, "tools", "pinyin_overrides.txt")
 # 顺序即优先级：专有名词分类在前，`common` 最后捡剩下的。
 # 同一个词只进一个文件（先到先得），否则 `服务器` 会同时出现在 it 和 common 里。
 CATS = {
+    # 中医宝典 db 导入（tools/import_tcm_db.py 提取），读音多数由
+    # _overrides_tcm_db.txt 钉死（db 自带拼音转无声调，比 pypinyin 猜生僻字可靠）。
+    # 放最前面：db 词优先用 db 读音，且同一词不进旧分类。
+    "dajia_tcm_herb_db": ("src/extra_dajia_herb.txt", 2, 12),
+    "dajia_tcm_patent_db": ("src/extra_dajia_patent.txt", 2, 12),
+    "dajia_tcm_formula_db": ("src/extra_dajia_formula.txt", 2, 12),
+    "dajia_tcm_acupoint_db": ("src/extra_dajia_acupoint.txt", 2, 12),
     "tcm_herb": ("src/extra_tcm_herb.txt", 2, 5),
     "tcm_patent": ("src/extra_tcm_patent.txt", 3, 6),
     "drug": ("src/extra_drug.txt", 2, 8),

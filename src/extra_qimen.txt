@@ -1,6 +1,8 @@
 # 自动生成的补充词表（qimen）
 # 由 tools/gen_extra.py 从 tools/wordlists/qimen*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+奇门遁甲	qi men dun jia
+奇门	qi men
 遁甲	dun jia
 九宫	jiu gong
 八宫	ba gong

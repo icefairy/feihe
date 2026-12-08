@@ -1,0 +1,1084 @@
+# 自动生成的补充词表（dajia_tcm_formula_db）
+# 由 tools/gen_extra.py 从 tools/wordlists/dajia_tcm_formula_db*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+肾着汤	shen zhe tang
+茯苓饮	fu ling yin
+真人养脏汤	zhen ren yang zang tang
+茯苓丸	fu ling wan
+秫米半夏汤	shu mi ban xia tang
+一甲复脉汤	yi jia fu mai tang
+一贯煎	yi guan jian
+一阴煎	yi yin jian
+丁香柿蒂汤	ding xiang shi di tang
+七味白术散	qi wei bai zhu san
+七宝美髯丹	qi bao mei ran dan
+七白膏	qi bai gao
+七福饮	qi fu yin
+三仁汤	san ren tang
+三仙散火汤	san xian san huo tang
+三化汤	san hua tang
+三品一条枪	san pin yi tiao qiang
+三子养亲汤	san zi yang qin tang
+三才封髓丹	san cai feng sui dan
+三才汤	san cai tang
+三拗汤	san ao tang
+三物白散	san wu bai san
+三物黄芩汤	san wu huang qin tang
+三甲复脉汤	san jia fu mai tang
+三甲散	san jia san
+三豆饮子	san dou yin zi
+三豆饮	san dou yin
+三阴煎	san yin jian
+三黄汤	san huang tang
+三黄泻心汤	san huang xie xin tang
+上下相资汤	shang xia xiang zi tang
+上中下痛风方	shang zhong xia tong feng fang
+上中下通用痛风丸	shang zhong xia tong yong tong feng wan
+下气橘皮汤	xia qi ju pi tang
+下气汤	xia qi tang
+下瘀血汤	xia yu xue tang
+东垣升阳益胃汤	dong yuan sheng yang yi wei tang
+东垣半夏白术天麻汤	dong yuan ban xia bai zhu tian ma tang
+东垣清暑益气汤	dong yuan qing shu yi qi tang
+两地汤	liang di tang
+中满分消丸	zhong man fen xiao wan
+中满分消汤	zhong man fen xiao tang
+丹参酒	dan shen jiu
+丹参饮	dan shen yin
+丹栀逍遥散	dan zhi xiao yao san
+丹溪主上中下通用痛风方	dan xi zhu shang zhong xia tong yong tong feng fang
+举元煎	ju yuan jian
+乌头桂枝汤	wu tou gui zhi tang
+乌头汤	wu tou tang
+乌头赤石脂丸	wu tou chi shi zhi wan
+乌梅汤	wu mei tang
+乌梅豉汤	wu mei chi tang
+乌梅饮子方	wu mei yin zi fang
+乌梅饮	wu mei yin
+乌梅黄连散	wu mei huang lian san
+乌药汤	wu yao tang
+乌须还少丹	wu xu hai shao dan
+九味羌活汤	jiu wei qiang huo tang
+九种咳嗽百病方	jiu zhong ke sou bai bing fang
+二仙四物汤	er xian si wu tang
+二仙汤	er xian tang
+二加龙牡汤	er jia long mu tang
+二加龙骨汤	er jia long gu tang
+二味参苏饮	er wei can su yin
+二妙地黄丸	er miao di huang wan
+二妙散	er miao san
+二妙汤	er miao tang
+二甲复脉汤	er jia fu mai tang
+二陈平胃散	er chen ping wei san
+二陈平胃汤	er chen ping wei tang
+二陈汤	er chen tang
+五仁丸	wu ren wan
+五仁润肠丸	wu ren run chang wan
+五味子汤	wu wei zi tang
+五味异功散	wu wei yi gong san
+五味消毒饮	wu wei xiao du yin
+五柴胡饮	wu chai hu yin
+五皮饮	wu pi yin
+五磨饮子	wu mo yin zi
+五积丸	wu ji wan
+五积散	wu ji san
+五苓散加防己桂枝薏仁	wu ling san jia fang ji gui zhi yi ren
+五虎汤	wu hu tang
+交泰丸	jiao tai wan
+交泰散	jiao tai san
+人参乌梅汤	ren shen wu mei tang
+人参五味子汤	ren shen wu wei zi tang
+人参养荣汤	ren shen yang rong tang
+人参汤	ren shen tang
+人参败毒散	ren shen bai du san
+人参黄芪汤	ren shen huang qi tang
+从龙汤	cong long tang
+仓廪汤	cang lin tang
+仙方活命饮	xian fang huo ming yin
+代赭旋覆花汤	dai zhe xuan fu hua tang
+仲景当归四逆汤	zhong jing dang gui si ni tang
+仲景旋复代赭石汤	zhong jing xuan fu dai zhe shi tang
+伏梁丸	fu liang wan
+会厌逐瘀汤	hui yan zhu yu tang
+侧柏叶汤	ce bai ye tang
+侯氏黑散	hou shi hei san
+保元汤	bao yuan tang
+保胎资生丸	bao tai zi sheng wan
+保阴煎	bao yin jian
+健固汤	jian gu tang
+健脾人参丸	jian pi ren shen wan
+健脾资生丸	jian pi zi sheng wan
+全生至宝丹	quan sheng zhi bao dan
+全真一气汤	quan zhen yi qi tang
+八仙长寿丸	ba xian chang shou wan
+八味肾气丸	ba wei shen qi wan
+八正散	ba zheng san
+八珍汤	ba zhen tang
+六一散	liu yi san
+六合散	liu he san
+六君子汤	liu jun zi tang
+六味地黄丸加黄柏知母方	liu wei di huang wan jia huang bai zhi mu fang
+六味地黄汤	liu wei di huang tang
+六安煎	liu an jian
+六磨汤	liu mo tang
+六磨饮子	liu mo yin zi
+六神丸	liu shen wan
+养心丹	yang xin dan
+养心汤	yang xin tang
+养目汤	yang mu tang
+养筋汤	yang jin tang
+养精种玉汤	yang jing zhong yu tang
+养胃汤	yang wei tang
+养荣生化汤	yang rong sheng hua tang
+养阴清肺汤	yang yin qing fei tang
+内消瘰疬丸	nei xiao luo li wan
+内补当归建中汤	nei bu dang gui jian zhong tang
+内补黄芪汤	nei bu huang qi tang
+再造散	zai zao san
+凉膈散	liang ge san
+凉血清肺饮	liang xue qing fei yin
+凉隔散	liang ge san
+利湿清热方	li shi qing re fang
+前列腺汤	qian lie xian tang
+加减一阴煎	jia jian yi yin jian
+加减丹栀逍遥散	jia jian dan zhi xiao yao san
+加减五苓散	jia jian wu ling san
+加减四物汤	jia jian si wu tang
+加减复脉汤	jia jian fu mai tang
+加减当归补血汤	jia jian dang gui bu xue tang
+加减济生肾气丸	jia jian ji sheng shen qi wan
+加减葳蕤汤	jia jian wei rui tang
+加减逍遥散	jia jian xiao yao san
+加减银翘散	jia jian yin qiao san
+加减除湿胃苓汤	jia jian chu shi wei ling tang
+加减龙胆泻肝汤	jia jian long dan xie gan tang
+加味三才封髓丹	jia wei san cai feng sui dan
+加味二陈汤	jia wei er chen tang
+加味八珍汤	jia wei ba zhen tang
+加味养血生发汤	jia wei yang xue sheng fa tang
+加味升降散	jia wei sheng jiang san
+加味参苓白术散	jia wei can ling bai zhu san
+加味四君子汤	jia wei si jun zi tang
+加味坎离丸	jia wei kan li wan
+加味归脾丸	jia wei gui pi wan
+加味归脾汤	jia wei gui pi tang
+加味济川煎	jia wei ji chuan jian
+加味消瘰汤	jia wei xiao luo tang
+加味温胆汤	jia wei wen dan tang
+加味知柏地黄汤	jia wei zhi bai di huang tang
+加味肾气丸	jia wei shen qi wan
+加味逍遥散	jia wei xiao yao san
+加味金匮肾气汤	jia wei jin kui shen qi tang
+化结汤	hua jie tang
+化肝煎	hua gan jian
+化铁丸	hua tie wan
+北芪杞子炖乳鸽	bei qi qi zi dun ru ge
+十二时疟方	shi er shi nve fang
+十全大补汤	shi quan da bu tang
+十全流气饮	shi quan liu qi yin
+十全育真汤	shi quan yu zhen tang
+十全补正汤	shi quan bu zheng tang
+十味参苏散	shi wei can su san
+十味温胆汤	shi wei wen dan tang
+十四味建中汤	shi si wei jian zhong tang
+十枣汤	shi zao tang
+千金苇茎合文蛤汤	qian jin wei jing he wen ge tang
+千金苇茎汤加滑石杏仁汤	qian jin wei jing tang jia hua shi xing ren tang
+千金苇茎汤	qian jin wei jing tang
+升带汤	sheng dai tang
+升阳散火汤	sheng yang san huo tang
+升阳清胃汤	sheng yang qing wei tang
+升阳益胃汤	sheng yang yi wei tang
+升阳胜湿汤	sheng yang sheng shi tang
+升阳除湿汤	sheng yang chu shi tang
+升阳除湿防风汤	sheng yang chu shi fang feng tang
+升降散	sheng jiang san
+升降汤	sheng jiang tang
+升陷汤	sheng xian tang
+升麻葛根汤	sheng ma ge gen tang
+升麻鳖甲汤	sheng ma bie jia tang
+半夏厚朴汤	ban xia hou po tang
+半夏天麻白术汤	ban xia tian ma bai zhu tang
+半夏干姜散	ban xia gan jiang san
+半夏散及汤	ban xia san ji tang
+半夏汤	ban xia tang
+半夏泻心汤	ban xia xie xin tang
+半夏白术天麻汤	ban xia bai zhu tian ma tang
+半夏秫米汤合交泰丸	ban xia shu mi tang he jiao tai wan
+半夏秫米汤	ban xia shu mi tang
+半夏苏子汤	ban xia su zi tang
+半夏麻黄丸	ban xia ma huang wan
+半苓平胃散	ban ling ping wei san
+华盖散	hua gai san
+厚朴七物汤	hou po qi wu tang
+厚朴三物汤	hou po san wu tang
+厚朴大黄汤	hou po da huang tang
+厚朴汤	hou po tang
+厚朴温中汤	hou po wen zhong tang
+厚朴生姜半夏甘草人参汤	hou po sheng jiang ban xia gan cao ren shen tang
+厚朴麻黄汤	hou po ma huang tang
+去杖汤	qu zhang tang
+参苏饮子	can su yin zi
+参苏饮	can su yin
+参苓健脾散	can ling jian pi san
+参苓白术汤	can ling bai zhu tang
+参赭培气汤	can zhe pei qi tang
+参赭镇气汤	can zhe zhen qi tang
+参附汤	can fu tang
+参附龙牡汤	can fu long mu tang
+双合汤	shuang he tang
+变通十味温胆汤	bian tong shi wei wen dan tang
+变通血府通瘀汤	bian tong xue fu tong yu tang
+古方逍遥散	gu fang xiao yao san
+右归饮	you gui yin
+合欢花粥	he huan hua zhou
+启膈散	qi ge san
+吴茱萸汤	wu zhu yu tang
+和阳汤	he yang tang
+咳嗽散	ke sou san
+四七汤	si qi tang
+四君子汤	si jun zi tang
+四味石钟乳散	si wei shi zhong ru san
+四妙勇安汤	si miao yong an tang
+四妙散	si miao san
+四妙汤	si miao tang
+四柴胡饮	si chai hu yin
+四物安神汤	si wu an shen tang
+四物汤	si wu tang
+四生丸	si sheng wan
+四磨汤	si mo tang
+四磨饮子	si mo yin zi
+四磨饮	si mo yin
+四神散	si shen san
+四神煎	si shen jian
+四逆加人参汤	si ni jia ren shen tang
+四逆加猪胆汤	si ni jia zhu dan tang
+四逆散	si ni san
+回阳升陷汤	hui yang sheng xian tang
+固冲汤	gu chong tang
+固本养荣丸	gu ben yang rong wan
+固本止崩汤	gu ben zhi beng tang
+固精封髓丹	gu jing feng sui dan
+固脬方	gu pao fang
+固阴煎	gu yin jian
+固齿方	gu chi fang
+土瓜根散	tu gua gen san
+土茯苓汤	tu fu ling tang
+圣愈汤	sheng yu tang
+地魄汤	di po tang
+地黄丸	di huang wan
+地黄当归汤	di huang dang gui tang
+地黄汤	di huang tang
+地黄饮子	di huang yin zi
+坎气潜龙汤	kan qi qian long tang
+培脾舒肝汤	pei pi shu gan tang
+增液承气汤	zeng ye cheng qi tang
+增液汤	zeng ye tang
+备化汤	bei hua tang
+复元活血汤	fu yuan huo xue tang
+复方大陷胸汤	fu fang da xian xiong tang
+复脉汤	fu mai tang
+夏枯草煲猪肉	xia ku cao bao zhu rou
+夜交藤粥	ye jiao teng zhou
+大乌头煎	da wu tou jian
+大半夏汤	da ban xia tang
+大圆	da yuan
+大定风珠	da ding feng zhu
+大建中汤	da jian zhong tang
+大承气汤	da cheng qi tang
+大柴胡汤	da chai hu tang
+大泻心汤	da xie xin tang
+大泻肝汤	da xie gan tang
+大泻肾汤	da xie shen tang
+大泻脾汤	da xie pi tang
+大温中丸	da wen zhong wan
+大温脾丸	da wen pi wan
+大温脾圆	da wen pi yuan
+大温脾汤	da wen pi tang
+大秦艽汤	da qin jiao tang
+大续命汤方	da xu ming tang fang
+大续命汤	da xu ming tang
+大腾蛇汤	da teng she tang
+大补元煎	da bu yuan jian
+大补心汤	da bu xin tang
+大补肝汤	da bu gan tang
+大补肾汤	da bu shen tang
+大补脾汤	da bu pi tang
+大防风汤	da fang feng tang
+大陷胸丸	da xian xiong wan
+大陷胸汤方	da xian xiong tang fang
+大陷胸汤	da xian xiong tang
+大青龙汤	da qing long tang
+大黄丸	da huang wan
+大黄牡丹汤	da huang mu dan tang
+大黄甘草汤	da huang gan cao tang
+大黄甘遂汤	da huang gan sui tang
+大黄硝石汤	da huang xiao shi tang
+大黄附子汤	da huang fu zi tang
+大黄黄连泻心汤	da huang huang lian xie xin tang
+天冬汤	tian dong tang
+天台乌药散	tian tai wu yao san
+天王补心丹	tian wang bu xin dan
+天花粉粥	tian hua fen zhou
+天雄散	tian xiong san
+天魂汤	tian hun tang
+天麻半夏汤	tian ma ban xia tang
+天麻汤	tian ma tang
+天麻钩藤汤	tian ma gou teng tang
+天麻钩藤饮	tian ma gou teng yin
+太平丸	tai ping wan
+失笑丸	shi xiao wan
+失笑散	shi xiao san
+奇授藿香丸	qi shou huo xiang wan
+奔豚汤	ben tun tang
+妇女痛经丸	fu nv tong jing wan
+妙香散	miao xiang san
+孔圣枕中丹	kong sheng zhen zhong dan
+孔子大圣枕中方	kong zi da sheng zhen zhong fang
+安中散	an zhong san
+安冲汤	an chong tang
+安神丸	an shen wan
+安神复元汤	an shen fu yuan tang
+安神定志丸	an shen ding zhi wan
+安神止痛汤	an shen zhi tong tang
+安胃汤	an wei tang
+安魂汤	an hun tang
+完带汤	wan dai tang
+定喘汤	ding chuan tang
+定心汤	ding xin tang
+定志丸	ding zhi wan
+定志小丸	ding zhi xiao wan
+定痫丸	ding xian wan
+定神安志丸	ding shen an zhi wan
+定经汤	ding jing tang
+实脾散	shi pi san
+实脾饮	shi pi yin
+宣清导浊汤	xuan qing dao zhuo tang
+宣痹汤	xuan bi tang
+宣白承气汤	xuan bai cheng qi tang
+宣肺散	xuan fei san
+宣郁通经汤	xuan yu tong jing tang
+宽气化痰丸	kuan qi hua tan wan
+寒湿相连汤	han shi xiang lian tang
+导痰汤	dao tan tang
+导赤承气汤	dao chi cheng qi tang
+导赤散	dao chi san
+导赤散合加味虎杖散	dao chi san he jia wei hu zhang san
+导赤清心汤	dao chi qing xin tang
+导赤通气散	dao chi tong qi san
+寿胎丸	shou tai wan
+封髓丹	feng sui dan
+射干麻黄汤	she gan ma huang tang
+小半夏加茯苓汤	xiao ban xia jia fu ling tang
+小半夏汤	xiao ban xia tang
+小半夏茯苓汤	xiao ban xia fu ling tang
+小建中汤	xiao jian zhong tang
+小承气汤	xiao cheng qi tang
+小柴胡加干姜陈皮汤	xiao chai hu jia gan jiang chen pi tang
+小柴胡汤	xiao chai hu tang
+小泻肺汤	xiao xie fei tang
+小泻脾汤	xiao xie pi tang
+小米粥	xiao mi zhou
+小续命汤方	xiao xu ming tang fang
+小续命汤	xiao xu ming tang
+小蓟饮子	xiao ji yin zi
+小补肝汤	xiao bu gan tang
+小补肺汤	xiao bu fei tang
+小补肾汤	xiao bu shen tang
+小陷胸汤	xiao xian xiong tang
+小青龙加石膏汤	xiao qing long jia shi gao tang
+小青龙汤	xiao qing long tang
+少腹逐瘀汤	shao fu zhu yu tang
+局方至宝丹	ju fang zhi bao dan
+川连茯苓汤	chuan lian fu ling tang
+左归丸	zuo gui wan
+左归饮	zuo gui yin
+己椒苈黄丸	ji jiao li huang wan
+巴戟天丸	ba ji tian wan
+干姜人参半夏丸	gan jiang ren shen ban xia wan
+干姜甘草汤	gan jiang gan cao tang
+干姜附子汤	gan jiang fu zi tang
+干姜黄芩黄连人参汤	gan jiang huang qin huang lian ren shen tang
+平胃丸	ping wei wan
+平胃散加减	ping wei san jia jian
+平胃散	ping wei san
+平胃汤	ping wei tang
+建中黄芪汤	jian zhong huang qi tang
+建瓴汤	jian ling tang
+开噤散	kai jin san
+开心散	kai xin san
+开心薯蓣肾气丸	kai xin shu yu shen qi wan
+开郁种玉汤	kai yu zhong yu tang
+异功散	yi gong san
+引火升阴汤	yin huo sheng yin tang
+引火汤	yin huo tang
+引风汤	yin feng tang
+张氏济川煎	zhang shi ji chuan jian
+归肾丸	gui shen wan
+归脾汤	gui pi tang
+归芍六君子汤	gui shao liu jun zi tang
+当归六黄汤	dang gui liu huang tang
+当归养心汤	dang gui yang xin tang
+当归四逆加吴茱萸生姜汤	dang gui si ni jia wu zhu yu sheng jiang tang
+当归四逆汤	dang gui si ni tang
+当归地黄饮	dang gui di huang yin
+当归大黄汤	dang gui da huang tang
+当归建中汤	dang gui jian zhong tang
+当归拈痛汤	dang gui nian tong tang
+当归散	dang gui san
+当归生姜羊肉汤	dang gui sheng jiang yang rou tang
+当归芍药散	dang gui shao yao san
+当归芦荟丸	dang gui lu hui wan
+当归补血汤	dang gui bu xue tang
+当归贝母苦参丸	dang gui bei mu ku shen wan
+当归饮子	dang gui yin zi
+当归饮	dang gui yin
+当归黄芪汤	dang gui huang qi tang
+御寒汤	yu han tang
+心肾两交汤	xin shen liang jiao tang
+愈痛散	yu tong san
+感冒发散汤	gan mao fa san tang
+托里消毒散	tuo li xiao du san
+扶正消毒饮	fu zheng xiao du yin
+承气合小陷胸汤	cheng qi he xiao xian xiong tang
+承气汤	cheng qi tang
+抑肝散	yi gan san
+抵当丸	di dang wan
+抵当乌头桂枝汤	di dang wu tou gui zhi tang
+抵当汤	di dang tang
+抽薪饮	chou xin yin
+拨风云膏	bo feng yun gao
+指迷茯苓丸	zhi mi fu ling wan
+排石汤	pai shi tang
+排脓散	pai nong san
+排脓汤	pai nong tang
+排风汤	pai feng tang
+控涎丹	kong xian dan
+摄血固冲汤	she xue gu chong tang
+救喉汤	jiu hou tang
+救死丹	jiu si dan
+救逆汤	jiu ni tang
+散偏汤	san pian tang
+敷和汤	fu he tang
+文蛤散	wen ge san
+斑龙丸	ban long wan
+新制橘皮竹茹汤	xin zhi ju pi zhu ru tang
+新加汤	xin jia tang
+新加香薷饮	xin jia xiang ru yin
+新加黄龙汤	xin jia huang long tang
+旋复代赭石汤	xuan fu dai zhe shi tang
+旋复花汤	xuan fu hua tang
+旋覆代赭汤	xuan fu dai zhe tang
+旋覆花汤	xuan fu hua tang
+无比山药丸	wu bi shan yao wan
+易黄汤	yi huang tang
+普济消毒饮子	pu ji xiao du yin zi
+普济消毒饮	pu ji xiao du yin
+暖肝煎	nuan gan jian
+曲直汤	qu zhi tang
+更衣丸	geng yi wan
+月华丸	yue hua wan
+木土两平汤	mu tu liang ping tang
+木防己去石膏加茯苓芒硝汤	mu fang ji qu shi gao jia fu ling mang xiao tang
+木防己汤	mu fang ji tang
+木香槟榔丸	mu xiang bin lang wan
+木香流气饮	mu xiang liu qi yin
+木香顺气散	mu xiang shun qi san
+木香顺气汤	mu xiang shun qi tang
+术附汤	shu fu tang
+朱砂安神丸	zhu sha an shen wan
+朱雀汤	zhu que tang
+杏仁饮	xing ren yin
+杏苏散	xing su san
+来复汤	lai fu tang
+杨氏还少丹	yang shi hai shao dan
+枇杷清肺饮	pi pa qing fei yin
+枣膏丸	zao gao wan
+枯矾散	ku fan san
+枳实导滞汤	zhi shi dao zhi tang
+枳实消痞丸	zhi shi xiao pi wan
+枳实芍药散	zhi shi shao yao san
+枳实薤白桂枝汤	zhi shi xie bai gui zhi tang
+枳术汤	zhi shu tang
+枳桔二陈汤	zhi ju er chen tang
+柏叶汤	bai ye tang
+柏子养心丹	bai zi yang xin dan
+柏子养心汤	bai zi yang xin tang
+柴平汤	chai ping tang
+柴胡加芒硝汤	chai hu jia mang xiao tang
+柴胡加龙骨牡蛎汤	chai hu jia long gu mu li tang
+柴胡桂枝干姜汤	chai hu gui zhi gan jiang tang
+柴胡桂枝汤	chai hu gui zhi tang
+柴胡疏肝散	chai hu shu gan san
+柴胡聪耳汤	chai hu cong er tang
+柴胡达原饮	chai hu da yuan yin
+柴胡龙骨牡蛎汤	chai hu long gu mu li tang
+柴葛解肌汤	chai ge jie ji tang
+栀子厚朴汤	zhi zi hou po tang
+栀子大黄汤	zhi zi da huang tang
+栀子干姜汤	zhi zi gan jiang tang
+栀子柏皮汤	zhi zi bai pi tang
+栀子甘草豉汤	zhi zi gan cao chi tang
+栀子豉汤	zhi zi chi tang
+栝楼根汤	gua lou gen tang
+栝楼薤白白酒汤	gua lou xie bai bai jiu tang
+栝蒌桂枝汤	gua lou gui zhi tang
+栝蒌牡蛎散	gua lou mu li san
+栝蒌瞿麦丸	gua lou qu mai wan
+栝蒌薤白半夏汤	gua lou xie bai ban xia tang
+栝蒌薤白白酒汤	gua lou xie bai bai jiu tang
+桂枝二越婢一汤	gui zhi er yue bi yi tang
+桂枝二麻黄一汤	gui zhi er ma huang yi tang
+桂枝人参汤	gui zhi ren shen tang
+桂枝加人参附子汤	gui zhi jia ren shen fu zi tang
+桂枝加厚朴杏子汤	gui zhi jia hou po xing zi tang
+桂枝加大黄汤	gui zhi jia da huang tang
+桂枝加桂汤	gui zhi jia gui tang
+桂枝加芍药汤	gui zhi jia shao yao tang
+桂枝加葛根汤	gui zhi jia ge gen tang
+桂枝加附子汤	gui zhi jia fu zi tang
+桂枝加黄芪汤	gui zhi jia huang qi tang
+桂枝加龙骨牡蛎汤	gui zhi jia long gu mu li tang
+桂枝去桂加白术汤	gui zhi qu gui jia bai zhu tang
+桂枝去桂加茯苓白术汤	gui zhi qu gui jia fu ling bai zhu tang
+桂枝去芍药加附子汤	gui zhi qu shao yao jia fu zi tang
+桂枝去芍药汤	gui zhi qu shao yao tang
+桂枝救逆汤	gui zhi jiu ni tang
+桂枝汤	gui zhi tang
+桂枝瓜蒌根汤	gui zhi gua lou gen tang
+桂枝甘草汤	gui zhi gan cao tang
+桂枝甘草龙骨牡蛎汤	gui zhi gan cao long gu mu li tang
+桂枝生姜枳实汤	gui zhi sheng jiang zhi shi tang
+桂枝芍药知母汤	gui zhi shao yao zhi mu tang
+桂枝附子汤	gui zhi fu zi tang
+桂枝麻黄各半汤	gui zhi ma huang ge ban tang
+桂苓五味甘草汤	gui ling wu wei gan cao tang
+桂苓甘味合附子都气丸	gui ling gan wei he fu zi dou qi wan
+桂苓甘术汤	gui ling gan shu tang
+桂苓甘露饮	gui ling gan lu yin
+桂附八味汤	gui fu ba wei tang
+桂附地黄汤	gui fu di huang tang
+桂附理中汤	gui fu li zhong tang
+桃仁四物汤	tao ren si wu tang
+桃仁承气汤	tao ren cheng qi tang
+桃仁汤	tao ren tang
+桃核承气汤	tao he cheng qi tang
+桃红四物汤	tao hong si wu tang
+桃花汤	tao hua tang
+桑杏汤	sang xing tang
+桑白皮汤方	sang bai pi tang fang
+桑白皮汤	sang bai pi tang
+桑菊饮	sang ju yin
+桑螵蛸散	sang piao shao san
+桑螵蛸汤	sang piao shao tang
+桔梗元参汤	jie geng yuan can tang
+桔梗汤	jie geng tang
+桔梗甘草汤	jie geng gan cao tang
+桔梗白散	jie geng bai san
+槐角圆	huai jiao yuan
+槐角地榆丸	huai jiao di yu wan
+橘枳姜汤	ju zhi jiang tang
+橘核丸	ju he wan
+橘皮汤	ju pi tang
+橘皮竹茹汤	ju pi zhu ru tang
+止嗽散	zhi sou san
+止痛如神汤	zhi tong ru shen tang
+正柴胡饮	zheng chai hu yin
+正气天香散	zheng qi tian xiang san
+正阳汤	zheng yang tang
+毓麟珠	yu lin zhu
+水陆二仙丹	shui lu er xian dan
+永安止痒汤	yong an zhi yang tang
+沙参麦冬汤	sha shen mai dong tang
+河车大造丸	he che da zao wan
+治大便秘	zhi da bian mi
+治折骨断筋方	zhi zhe gu duan jin fang
+治消渴方	zhi xiao ke fang
+治狐臭方	zhi hu chou fang
+治耳鸣水入方	zhi er ming shui ru fang
+治耳鸣聋方	zhi er ming long fang
+治肠痈汤	zhi chang yong tang
+治腰疼方	zhi yao teng fang
+治腰痛方	zhi yao tong fang
+泰山磐石散	tai shan pan shi san
+泻心汤	xie xin tang
+泻毒神丹	xie du shen dan
+泻白散	xie bai san
+泻肝汤	xie gan tang
+泻黄散	xie huang san
+泽泻汤	ze xie tang
+泽漆汤	ze qi tang
+洗发菊花散	xi fa ju hua san
+活命羊肝丸	huo ming yang gan wan
+活络丸	huo luo wan
+活络效灵丹	huo luo xiao ling dan
+济川煎	ji chuan jian
+济阳丸	ji yang wan
+海藻玉壶汤	hai zao yu hu tang
+海蛤散	hai ha san
+海螵蛸散	hai piao shao san
+消瘰丸	xiao luo wan
+消肿利咽汤	xiao zhong li yan tang
+消风散	xiao feng san
+涤痰丸	di tan wan
+涤痰汤	di tan tang
+润喉汤	run hou tang
+润肠丸	run chang wan
+清上蠲痛汤	qing shang juan tong tang
+清上防风汤	qing shang fang feng tang
+清中汤	qing zhong tang
+清宫汤	qing gong tang
+清心凉膈散	qing xin liang ge san
+清心温胆汤	qing xin wen dan tang
+清心莲子饮	qing xin lian zi yin
+清暑益气汤	qing shu yi qi tang
+清燥救肺汤	qing zao jiu fei tang
+清燥汤	qing zao tang
+清瘟败毒饮	qing wen bai du yin
+清神益气汤	qing shen yi qi tang
+清肺泄热饮	qing fei xie re yin
+清肺生脉饮	qing fei sheng mai yin
+清胃散	qing wei san
+清胃汤	qing wei tang
+清营汤	qing ying tang
+清金化痰汤	qing jin hua tan tang
+清降汤	qing jiang tang
+清震汤	qing zhen tang
+清骨散	qing gu san
+清魂散	qing hun san
+温经丸	wen jing wan
+温经摄血汤	wen jing she xue tang
+温经汤	wen jing tang
+温肺止流丹加减	wen fei zhi liu dan jia jian
+温肺止流丹	wen fei zhi liu dan
+温肾汤	wen shen tang
+温胆合酸枣仁汤	wen dan he suan zao ren tang
+温胆汤	wen dan tang
+温脐化湿汤	wen qi hua shi tang
+温脾丸	wen pi wan
+温脾散	wen pi san
+温脾汤	wen pi tang
+溉喉汤	gai hou tang
+滋水清肝饮	zi shui qing gan yin
+滋水补肝汤	zi shui bu gan tang
+滋肾丸	zi shen wan
+滋肾保元汤	zi shen bao yuan tang
+滋肾舒筋健步丸	zi shen shu jin jian bu wan
+滋脾饮	zi pi yin
+滋阴补髓汤	zi yin bu sui tang
+滑石代赭汤	hua shi dai zhe tang
+滑石白鱼散	hua shi bai yu san
+滚痰丸	gun tan wan
+漏芦连翘汤	lou lu lian qiao tang
+潜阳丹	qian yang dan
+潜阳熄风汤	qian yang xi feng tang
+灵乌二仁膏	ling wu er ren gao
+灸疟法	jiu nve fa
+灸诸胀满及结气法	jiu zhu zhang man ji jie qi fa
+炙甘草汤	zhi gan cao tang
+牛膝木瓜汤	niu xi mu gua tang
+牛蒡子汤	niu bang zi tang
+牛蒡甘桔汤	niu bang gan ju tang
+牛黄承气汤	niu huang cheng qi tang
+牛黄清心丸	niu huang qing xin wan
+牡丹大黄汤	mu dan da huang tang
+牡丹皮散	mu dan pi san
+牡蛎散	mu li san
+牡蛎泽泻散	mu li ze xie san
+牵正散	qian zheng san
+牵牛丸	qian niu wan
+犀角地黄汤	xi jiao di huang tang
+独参汤	du can tang
+独活寄生汤	du huo ji sheng tang
+猪肤汤	zhu fu tang
+猪膏发煎	zhu gao fa jian
+猪苓散	zhu ling san
+猪苓汤	zhu ling tang
+玄参解毒汤	xuan can jie du tang
+玄武丹	xuan wu dan
+玉女煎	yu nv jian
+玉屏风散	yu ping feng san
+玉泉丸	yu quan wan
+玉液汤	yu ye tang
+玉竹麦门冬汤	yu zhu mai men dong tang
+玉肌散	yu ji san
+王不留行散	wang bu liu xing san
+理中汤	li zhong tang
+理冲汤	li chong tang
+理厥人参汤	li jue ren shen tang
+理气宽肠汤	li qi kuan chang tang
+理痰汤	li tan tang
+理郁升陷汤	li yu sheng xian tang
+理阴煎	li yin jian
+理饮汤	li yin tang
+瓜蒂散	gua di san
+瓜蒌乳香散	gua lou ru xiang san
+瓜蒌散	gua lou san
+瓜蒌枳壳汤	gua lou zhi ke tang
+瓜蒌枳实汤	gua lou zhi shi tang
+瓜蒌桂枝汤	gua lou gui zhi tang
+甘桔汤	gan ju tang
+甘草干姜汤	gan cao gan jiang tang
+甘草干姜茯苓白术汤	gan cao gan jiang fu ling bai zhu tang
+甘草桔梗射干汤	gan cao jie geng she gan tang
+甘草汤	gan cao tang
+甘草泻心汤	gan cao xie xin tang
+甘草芍药汤	gan cao shao yao tang
+甘草附子汤	gan cao fu zi tang
+甘草麻黄汤	gan cao ma huang tang
+甘遂半夏汤	gan sui ban xia tang
+甘露消毒丹	gan lu xiao du dan
+甘露饮	gan lu yin
+甘麦大枣汤	gan mai da zao tang
+生化汤	sheng hua tang
+生发须膏方	sheng fa xu gao fang
+生姜半夏汤	sheng jiang ban xia tang
+生姜泻心汤	sheng jiang xie xin tang
+生肌散	sheng ji san
+生肌玉红膏	sheng ji yu hong gao
+生脉散	sheng mai san
+疗疟乌梅丸	liao nve wu mei wan
+痔疮方	zhi chuang fang
+痛泻要方	tong xie yao fang
+痛经散	tong jing san
+癫狂梦醒汤	dian kuang meng xing tang
+白头翁汤	bai tou weng tang
+白术厚朴汤	bai zhu hou po tang
+白术散	bai zhu san
+白术附子汤	bai zhu fu zi tang
+白石脂散	bai shi zhi san
+白石脂汤	bai shi zhi tang
+白芥子散	bai jie zi san
+白芨散	bai ji san
+白芨雄黄散	bai ji xiong huang san
+白虎加人参汤	bai hu jia ren shen tang
+白虎加桂枝汤	bai hu jia gui zhi tang
+白虎加苍术汤	bai hu jia cang zhu tang
+白虎汤	bai hu tang
+白通加猪胆汁汤	bai tong jia zhu dan zhi tang
+白通汤	bai tong tang
+百合固金汤	bai he gu jin tang
+百合地黄汤	bai he di huang tang
+百合洗方	bai he xi fang
+百合滑石散	bai he hua shi san
+百合知母汤	bai he zhi mu tang
+百合鸡子汤	bai he ji zi tang
+百部洗方	bai bu xi fang
+皂荚丸	zao jia wan
+益气安神汤	yi qi an shen tang
+益气聪明汤	yi qi cong ming tang
+益经汤	yi jing tang
+益胃升阳汤	yi wei sheng yang tang
+益胃汤	yi wei tang
+益黄散	yi huang san
+真武汤	zhen wu tang
+真火汤	zhen huo tang
+知柏地黄丸加减	zhi bai di huang wan jia jian
+知柏地黄汤	zhi bai di huang tang
+石钟乳丸	shi zhong ru wan
+石韦散	shi wei san
+硝石矾石散	xiao shi fan shi san
+碧玉散	bi yu san
+磁朱丸	ci zhu wan
+神圣复气汤	shen sheng fu qi tang
+神应养真丹	shen ying yang zhen dan
+神效瓜蒌散	shen xiao gua lou san
+神效黄芪汤	shen xiao huang qi tang
+神术散	shen shu san
+禹余粮丸	yu yu liang wan
+秃鸡散	tu ji san
+种子金丹	zhong zi jin dan
+秦艽鳖甲散	qin jiao bie jia san
+竹叶汤	zhu ye tang
+竹叶玉女煎	zhu ye yu nv jian
+竹叶石膏汤	zhu ye shi gao tang
+竹皮大丸	zhu pi da wan
+粉身散	fen shen san
+糯米灵芝粥	nuo mi ling zhi zhou
+紫菀汤	zi wan tang
+紫雪	zi xue
+红花桃仁汤	hong hua tao ren tang
+红花桃仁煎	hong hua tao ren jian
+红薯粥	hong shu zhou
+纯阳真人养脏汤	chun yang zhen ren yang zang tang
+细辛散	xi xin san
+续命汤	xu ming tang
+续命煮散	xu ming zhu san
+续腰汤	xu yao tang
+羊肝丸	yang gan wan
+羌活胜湿汤	qiang huo sheng shi tang
+羚角钩藤汤	ling jiao gou teng tang
+翘荷汤	qiao he tang
+耳鸣或聋渍酒方	er ming huo long zi jiu fang
+耳鸣方	er ming fang
+聚精丸	ju jing wan
+聪明益气汤	cong ming yi qi tang
+聪耳益气汤	cong er yi qi tang
+肝胃气痛散	gan wei qi tong san
+肾气丸	shen qi wan
+肾热汤	shen re tang
+胃关煎	wei guan jian
+胃苓汤	wei ling tang
+胃风汤	wei feng tang
+胆道排石汤	dan dao pai shi tang
+胰腺清化汤	yi xian qing hua tang
+胶艾四物汤	jiao ai si wu tang
+胶艾汤	jiao ai tang
+膈下逐瘀汤	ge xia zhu yu tang
+至宝丹	zhi bao dan
+舒筋汤	shu jin tang
+艾叶洗剂	ai ye xi ji
+芍药枳术丸	shao yao zhi shu wan
+芍药汤	shao yao tang
+芍药甘草汤	shao yao gan cao tang
+芍药甘草附子汤	shao yao gan cao fu zi tang
+芎归胶艾汤	xiong gui jiao ai tang
+芎芷石膏汤	xiong zhi shi gao tang
+芡实茯苓粥	qian shi fu ling zhou
+芦荟丸	lu hui wan
+芳香化湿汤	fang xiang hua shi tang
+芳香饮	fang xiang yin
+苇茎汤	wei jing tang
+苍术丸	cang zhu wan
+苍耳子散加减	cang er zi san jia jian
+苍耳子汁	cang er zi zhi
+苍附六君汤	cang fu liu jun tang
+苍附导痰丸	cang fu dao tan wan
+苍附汤	cang fu tang
+苏叶黄连汤	su ye huang lian tang
+苏子降气汤	su zi jiang qi tang
+苏陈九宝汤	su chen jiu bao tang
+苓姜术桂汤	ling jiang shu gui tang
+苓桂术甘汤	ling gui shu gan tang
+苓甘五味加姜辛半夏杏仁汤	ling gan wu wei jia jiang xin ban xia xing ren tang
+苓甘五味加姜辛半杏大黄汤	ling gan wu wei jia jiang xin ban xing da huang tang
+苓甘五味姜辛汤	ling gan wu wei jiang xin tang
+苦参汤	ku shen tang
+苦酒汤	ku jiu tang
+茯苓四逆汤	fu ling si ni tang
+茯苓戎盐汤	fu ling rong yan tang
+茯苓术散方	fu ling shu san fang
+茯苓杏仁甘草汤	fu ling xing ren gan cao tang
+茯苓桂枝甘草大枣汤	fu ling gui zhi gan cao da zao tang
+茯苓桂枝白术甘草汤	fu ling gui zhi bai zhu gan cao tang
+茯苓汤	fu ling tang
+茯苓泽泻汤	fu ling ze xie tang
+茯苓甘草汤	fu ling gan cao tang
+茱萸汤	zhu yu tang
+茵陈五苓散	yin chen wu ling san
+茵陈术附汤	yin chen shu fu tang
+茵陈蒿五苓散	yin chen hao wu ling san
+茵陈蒿汤	yin chen hao tang
+茸附益肾丸	rong fu yi shen wan
+荆芥汤	jing jie tang
+荆芥连翘汤	jing jie lian qiao tang
+荆防败毒散	jing fang bai du san
+荣卫返魂汤	rong wei fan hun tang
+莲子清心饮	lian zi qing xin yin
+莹肌如玉散	ying ji ru yu san
+菖蒲郁金汤	chang pu yu jin tang
+萆分清饮	bi fen qing yin
+萆薢分清饮	bi xie fen qing yin
+萆薢渗湿汤	bi xie shen shi tang
+萝卜汁	luo bo zhi
+葛根加半夏汤	ge gen jia ban xia tang
+葛根汤	ge gen tang
+葛根芩连汤	ge gen qin lian tang
+葛根饮	ge gen yin
+葛根黄芩黄连汤	ge gen huang qin huang lian tang
+葛根黄连汤	ge gen huang lian tang
+葛花解酲汤	ge hua jie cheng tang
+葱白七味饮	cong bai qi wei yin
+葱豉桔梗汤	cong chi jie geng tang
+葱豉汤	cong chi tang
+葳蕤汤	wei rui tang
+葶苈大枣泻肺汤	ting li da zao xie fei tang
+蒲灰散	pu hui san
+蒿芩清胆汤	hao qin qing dan tang
+薏苡仁汤	yi yi ren tang
+薏苡仁附子败酱散	yi yi ren fu zi bai jiang san
+薏苡附子散	yi yi fu zi san
+薏苡附子败酱散	yi yi fu zi bai jiang san
+薯蓣丸	shu yu wan
+藿朴夏苓汤	huo pu xia ling tang
+藿香正气散	huo xiang zheng qi san
+藿香正气汤	huo xiang zheng qi tang
+虎杖散	hu zhang san
+虎潜丸	hu qian wan
+虚脾丸	xu pi wan
+蛇床子散	she chuang zi san
+蜀漆散	shu qi san
+蜘蛛散	zhi zhu san
+蟠桃丸	pan tao wan
+蠲痹汤	juan bi tang
+蠲饮枳实丸	juan yin zhi shi wan
+血府逐瘀汤	xue fu zhu yu tang
+补中益气汤加半夏方	bu zhong yi qi tang jia ban xia fang
+补中益气汤	bu zhong yi qi tang
+补心汤	bu xin tang
+补气消痰饮	bu qi xiao tan yin
+补火引水汤	bu huo yin shui tang
+补益巴戟天丸	bu yi ba ji tian wan
+补肝汤	bu gan tang
+补肺汤	bu fei tang
+补肺阿胶汤	bu fei e jiao tang
+补脾汤	bu pi tang
+补脾胃汤	bu pi wei tang
+补脾胃泻阴火升阳汤	bu pi wei xie yin huo sheng yang tang
+补阳汤	bu yang tang
+补阳还五汤	bu yang hai wu tang
+补阴益气煎	bu yin yi qi jian
+解毒活血汤	jie du huo xue tang
+解痉散瘀汤	jie jing san yu tang
+解肝煎	jie gan jian
+解语丹	jie yu dan
+诃梨勒散	he li lei san
+调中二陈汤	diao zhong er chen tang
+调中益气汤	diao zhong yi qi tang
+调肝汤	diao gan tang
+调胃承气汤	diao wei cheng qi tang
+调营敛肝饮	diao ying lian gan yin
+贞元饮	zhen yuan yin
+资生丸	zi sheng wan
+资生汤	zi sheng tang
+资生通脉汤	zi sheng tong mai tang
+赞育丹	zan yu dan
+赤小豆当归散	chi xiao dou dang gui san
+赤石脂禹余粮汤	chi shi zhi yu yu liang tang
+越婢加半夏汤	yue bi jia ban xia tang
+越婢加术汤	yue bi jia shu tang
+越婢汤	yue bi tang
+身痛逐瘀汤	shen tong zhu yu tang
+辛夷清肺饮	xin yi qing fei yin
+达原饮	da yuan yin
+还少丹	hai shao dan
+还精补肾丸	hai jing bu shen wan
+进退黄连汤	jin tui huang lian tang
+远志莲粉粥	yuan zhi lian fen zhou
+连朴饮	lian pu yin
+连梅汤	lian mei tang
+连理汤	lian li tang
+连翘散	lian qiao san
+连翘败毒散	lian qiao bai du san
+连翘赤豆饮	lian qiao chi dou yin
+连附六一汤	lian fu liu yi tang
+选奇方	xuan qi fang
+选奇汤	xuan qi tang
+逍遥散	xiao yao san
+逍遥饮	xiao yao yin
+透脓散	tou nong san
+通乳丹	tong ru dan
+通关丸	tong guan wan
+通幽汤	tong you tang
+通气防风汤	tong qi fang feng tang
+通瘀煎	tong yu jian
+通窍活血汤	tong qiao huo xue tang
+通脉四逆加猪胆汤	tong mai si ni jia zhu dan tang
+通脉四逆汤	tong mai si ni tang
+都气丸	dou qi wan
+酒煮当归丸	jiu zhu dang gui wan
+酸枣仁汤	suan zao ren tang
+酸枣汤	suan zao tang
+醒脾升陷汤	xing pi sheng xian tang
+金刚丸	jin gang wan
+金匮肾气丸	jin kui shen qi wan
+金樱子粥	jin ying zi zhou
+金水六君子汤	jin shui liu jun zi tang
+金水六君煎	jin shui liu jun jian
+金沸草散	jin fei cao san
+金海排石汤	jin hai pai shi tang
+金牛排石汤	jin niu pai shi tang
+金铃子散	jin ling zi san
+金锁固精丸	jin suo gu jing wan
+金黄散	jin huang san
+针砂丸	zhen sha wan
+钱氏七味白术散	qian shi qi wei bai zhu san
+银翘汤	yin qiao tang
+银翘马勃散	yin qiao ma bo san
+镇肝熄风汤	zhen gan xi feng tang
+防己地黄汤	fang ji di huang tang
+防己茯苓汤	fang ji fu ling tang
+防己黄芪汤	fang ji huang qi tang
+防风汤	fang feng tang
+防风通圣散	fang feng tong sheng san
+阳和汤	yang he tang
+阳旦汤	yang dan tang
+阴毒升麻鳖甲汤	yin du sheng ma bie jia tang
+阿胶鸡子黄汤	e jiao ji zi huang tang
+附子升降汤	fu zi sheng jiang tang
+附子山茱萸汤	fu zi shan zhu yu tang
+附子汤	fu zi tang
+附子泻心汤	fu zi xie xin tang
+附子理中汤	fu zi li zhong tang
+附子粳米汤	fu zi jing mi tang
+除湿胃苓汤	chu shi wei ling tang
+除风湿羌活汤	chu feng shi qiang huo tang
+青蒿鳖甲汤	qing hao bie jia tang
+面脂	mian zhi
+顺气归脾丸	shun qi gui pi wan
+风引汤	feng yin tang
+风引独活汤	feng yin du huo tang
+香棱丸	xiang leng wan
+香砂六君子丸	xiang sha liu jun zi wan
+香砂六君子汤	xiang sha liu jun zi tang
+香砂养胃汤	xiang sha yang wei tang
+香砂平胃散	xiang sha ping wei san
+香苏散	xiang su san
+香薷饮	xiang ru yin
+香贝养荣汤	xiang bei yang rong tang
+香附旋复花汤	xiang fu xuan fu hua tang
+驻景丸	zhu jing wan
+驻颜益心神丸	zhu yan yi xin shen wan
+骨质增生丸	gu zhi zeng sheng wan
+鲜芹菜汁	xian qin cai zhi
+鳖甲煎丸	bie jia jian wan
+鸡内金散	ji nei jin san
+鸡蛋三味汤	ji dan san wei tang
+鸡蛋油	ji dan you
+鸡鸣散	ji ming san
+鹅不食草	e bu shi cao
+麦门冬汤	mai men dong tang
+麦门冬理中汤	mai men dong li zhong tang
+麻子仁丸	ma zi ren wan
+麻杏甘石汤	ma xing gan shi tang
+麻杏石甘汤	ma xing shi gan tang
+麻杏薏甘汤	ma xing yi gan tang
+麻黄加术汤	ma huang jia shu tang
+麻黄升麻汤	ma huang sheng ma tang
+麻黄杏仁甘草石膏汤	ma huang xing ren gan cao shi gao tang
+麻黄杏仁薏苡甘草汤	ma huang xing ren yi yi gan cao tang
+麻黄桂枝各半汤	ma huang gui zhi ge ban tang
+麻黄汤	ma huang tang
+麻黄细辛附子汤	ma huang xi xin fu zi tang
+麻黄葛根汤	ma huang ge gen tang
+麻黄连翘赤小豆汤	ma huang lian qiao chi xiao dou tang
+麻黄附子汤	ma huang fu zi tang
+麻黄附子甘草汤	ma huang fu zi gan cao tang
+黄土汤	huang tu tang
+黄精丸	huang jing wan
+黄芩汤	huang qin tang
+黄芩滑石汤	huang qin hua shi tang
+黄芪人参汤	huang qi ren shen tang
+黄芪建中汤	huang qi jian zhong tang
+黄芪桂枝五物汤	huang qi gui zhi wu wu tang
+黄芪汤	huang qi tang
+黄芪理中汤	huang qi li zhong tang
+黄芪芍药桂枝苦酒汤	huang qi shao yao gui zhi ku jiu tang
+黄芪赤风汤	huang qi chi feng tang
+黄芽汤	huang ya tang
+黄连汤	huang lian tang
+黄连泻心汤	huang lian xie xin tang
+黄连消毒饮	huang lian xiao du yin
+黄连温胆汤	huang lian wen dan tang
+黄连白芍汤	huang lian bai shao tang
+黄连解毒汤	huang lian jie du tang
+黄连阿胶汤	huang lian e jiao tang
+黄连黄芩汤	huang lian huang qin tang
+黄酒蛋黄羹	huang jiu dan huang geng
+黄鹤丹	huang he dan
+黄龙汤	huang long tang
+黑归脾丸	hei gui pi wan
+黑锡丹	hei xi dan
+鼻炎灵	bi yan ling
+龙胆泻肝汤	long dan xie gan tang
+龟鹿二仙胶	gui lu er xian jiao

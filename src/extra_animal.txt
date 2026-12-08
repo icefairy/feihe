@@ -31,7 +31,6 @@
 毛蟹	mao xie
 鹩哥	liao ge
 喷毒眼镜蛇	pen du yan jing she
-文蛤	wen ge
 斗牛犬	dou niu quan
 野牦牛	ye mao niu
 寄居蟹	ji ju xie
@@ -58,7 +57,6 @@
 中白鹭	zhong bai lu
 卷尾	juan wei
 阴道毛滴虫	yin dao mao di chong
-紫贝	zi bei
 萨摩耶犬	sa mo ye quan
 杜泊羊	du po yang
 滩羊	tan yang
@@ -121,7 +119,6 @@
 樱桃谷鸭	ying tao gu ya
 鱼浆	yu jiang
 迎燕	ying yan
-漏芦	lou lu
 星虫	xing chong
 泉龙	quan long
 毛霉	mao mei
@@ -202,7 +199,6 @@
 英国斗牛犬	ying guo dou niu quan
 雄蚕蛾	xiong can e
 海刺参	hai ci can
-茺蔚子	chong wei zi
 俞君英	yu jun ying
 小杜鹃	xiao du juan
 喹烯酮	kui xi tong
@@ -220,7 +216,6 @@
 中国小鲵	zhong guo xiao ni
 枪猎犬	qiang lie quan
 商品鹅	shang pin e
-鹿衔草	lu xian cao
 眼虫	yan chong
 摇蚊	yao wen
 保洁净	bao jie jing
@@ -415,7 +410,6 @@
 印度星龟	yin du xing gui
 鲈科	lu ke
 鞋树	xie shu
-蜇虫	zhe chong
 为腧	wei shu
 窃蛋龙类	qie dan long lei
 新淮猪	xin huai zhu

@@ -168,6 +168,7 @@
 伊犁	yi li
 塔城	ta cheng
 阿勒泰	a lei tai
+五家渠	wu jia qu
 阿拉尔	a la er
 图木舒克	tu mu shu ke
 昆玉	kun yu
@@ -262,6 +263,7 @@
 水磨沟	shui mo gou
 头屯河	tou tun he
 达坂城	da ban cheng
+米东	mi dong
 珠江	zhu jiang
 海河	hai he
 雅鲁藏布江	ya lu zang bu jiang
@@ -2141,7 +2143,6 @@
 井陉	jing xing
 德胜门	de sheng men
 丹阳市	dan yang shi
-阳谷	yang gu
 偏门	pian men
 大庆路	da qing lu
 潘家园	pan jia yuan
@@ -2416,7 +2417,6 @@
 海曙	hai shu
 春华	chun hua
 沿河路	yan he lu
-合阳	he yang
 宋城	song cheng
 地安门	di an men
 镇雄	zhen xiong

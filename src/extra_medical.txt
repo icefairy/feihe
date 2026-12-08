@@ -3,7 +3,6 @@
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
 防治	fang zhi
 检疫	jian yi
-高血压	gao xue ya
 负荷	fu he
 白血病	bai xue bing
 确诊病例	que zhen bing li
@@ -68,7 +67,6 @@
 疫苗接种	yi miao jie zhong
 复诊	fu zhen
 植物人	zhi wu ren
-聋哑	long ya
 偶发	ou fa
 肺病	fei bing
 二氧化氮	er yang hua dan
@@ -171,7 +169,6 @@
 粘膜	zhan mo
 易感人群	yi gan ren qun
 肌肉萎缩	ji rou wei suo
-肾结石	shen jie shi
 流涕	liu ti
 结肠癌	jie chang ai
 肾移植	shen yi zhi
@@ -219,10 +216,8 @@
 心理科	xin li ke
 心血管内科	xin xue guan nei ke
 痢疾	li ji
-脑膜炎	nao mo yan
 白求恩	bai qiu en
 食源性疾病	shi yuan xing ji bing
-黄疸	huang dan
 憋气	bie qi
 王卫平	wang wei ping
 产前检查	chan qian jian cha
@@ -348,19 +343,15 @@
 血块	xue kuai
 刮痧	gua sha
 辅助生殖技术	fu zhu sheng zhi ji shu
-散光	san guang
 呼吸衰竭	hu xi shuai jie
-常山	chang shan
 物理治疗	wu li zhi liao
 股骨	gu gu
 张琦	zhang qi
 截瘫	jie tan
 结膜炎	jie mo yan
-胆囊炎	dan nang yan
 整形科	zheng xing ke
 皮肤癌	pi fu ai
 骨病	gu bing
-心肌炎	xin ji yan
 骨关节	gu guan jie
 自律性	zi lv xing
 五脏六腑	wu zang liu fu
@@ -377,8 +368,6 @@
 内窥镜	nei kui jing
 脊椎动物	ji zhui dong wu
 发育迟缓	fa yu chi huan
-上星	shang xing
-大钟	da zhong
 听诊器	ting zhen qi
 医学检验	yi xue jian yan
 干咳	gan ke
@@ -386,7 +375,6 @@
 反渗透	fan shen tou
 药酒	yao jiu
 沃森	wo sen
-命门	ming men
 体外循环	ti wai xun huan
 应激	ying ji
 地方病	di fang bing
@@ -403,7 +391,6 @@
 破伤风	po shang feng
 李时珍	li shi zhen
 腹股沟	fu gu gou
-牙痛	ya tong
 水禽	shui qin
 扁豆	bian dou
 腋窝	ye wo
@@ -411,7 +398,6 @@
 椎骨	chui gu
 单发	dan fa
 膨大	peng da
-中耳炎	zhong er yan
 高度近视	gao du jin shi
 肺泡	fei pao
 补液	bu ye
@@ -444,7 +430,6 @@
 自我保健	zi wo bao jian
 合家欢	he jia huan
 现场研究	xian chang yan jiu
-当阳	dang yang
 泌尿科	mi niao ke
 装死	zhuang si
 生长激素	sheng zhang ji su
@@ -488,7 +473,6 @@
 低血压	di xue ya
 内分泌系统	nei fen mi xi tong
 亲缘关系	qin yuan guan xi
-安眠	an mian
 毒液	du ye
 麻疹疫苗	ma zhen yi miao
 疝气	shan qi
@@ -504,7 +488,6 @@
 死胎	si tai
 哨点医院	shao dian yi yuan
 脑梗死	nao geng si
-偏头痛	pian tou tong
 协同作用	xie tong zuo yong
 咽喉炎	yan hou yan
 放血	fang xie
@@ -530,7 +513,6 @@
 沙丁鱼	sha ding yu
 华佗	hua tuo
 头盖骨	tou gai gu
-脑积水	nao ji shui
 外阴	wai yin
 血管瘤	xue guan liu
 白喉	bai hou
@@ -545,7 +527,6 @@
 腹水	fu shui
 虚汗	xu han
 人口学	ren kou xue
-神道	shen dao
 笑靥	xiao ye
 脐带血	qi dai xue
 油彩	you cai
@@ -592,7 +573,6 @@
 智力低下	zhi li di xia
 伊蚊	yi wen
 脾胃虚弱	pi wei xu ruo
-风疹	feng zhen
 交感神经	jiao gan shen jing
 乳腺增生	ru xian zeng sheng
 阻遏	zu e
@@ -686,7 +666,6 @@
 郁结	yu jie
 接种率	jie zhong lv
 胃胀	wei zhang
-小海	xiao hai
 成瘾性	cheng yin xing
 相互交叉	xiang hu jiao cha
 运动强度	yun dong qiang du
@@ -711,12 +690,10 @@
 性腺	xing xian
 耳廓	er kuo
 鼻骨	bi gu
-十滴水	shi di shui
 小儿外科	xiao er wai ke
 适者生存	shi zhe sheng cun
 水平面	shui ping mian
 免疫反应	mian yi fan ying
-蟾蜍	chan chu
 冷藏车	leng cang che
 安慰剂	an wei ji
 硬膜	ying mo
@@ -749,7 +726,6 @@
 肠道病毒	chang dao bing du
 剪接	jian jie
 肛肠科	gang chang ke
-阑尾	lan wei
 再循环	zai xun huan
 急性胰腺炎	ji xing yi xian yan
 孙思邈	sun si miao
@@ -764,7 +740,6 @@
 食肉动物	shi rou dong wu
 紧密连接	jin mi lian jie
 发汗	fa han
-十二指肠溃疡	shi er zhi chang kui yang
 毒蛇咬伤	du she yao shang
 水解蛋白	shui jie dan bai
 出血热	chu xie re
@@ -814,7 +789,6 @@
 补中益气	bu zhong yi qi
 正畸	zheng ji
 湍流	tuan liu
-坐骨神经痛	zuo gu shen jing tong
 异质	yi zhi
 煤尘	mei chen
 溶血	rong xue
@@ -997,7 +971,6 @@
 药物中毒	yao wu zhong du
 心脏破裂	xin zang po lie
 接触性皮炎	jie chu xing pi yan
-沙眼	sha yan
 吸盘	xi pan
 填塞	tian se
 旗人	qi ren
@@ -1146,7 +1119,6 @@
 野菊花	ye ju hua
 汞中毒	gong zhong du
 鱼尾纹	yu wei wen
-中冲	zhong chong
 呕血	ou xue
 幼体	you ti
 反应性	fan ying xing
@@ -1175,7 +1147,6 @@
 同源性	tong yuan xing
 王振义	wang zhen yi
 解郁	jie yu
-云门	yun men
 脂肪细胞	zhi fang xi bao
 血管痉挛	xue guan jing luan
 屏气	bing qi
@@ -1193,7 +1164,6 @@
 免疫程序	mian yi cheng xu
 解热镇痛药	jie re zhen tong yao
 学习障碍	xue xi zhang ai
-赤小豆	chi xiao dou
 先天性白内障	xian tian xing bai nei zhang
 臭虫	chou chong
 房间隔缺损	fang jian ge que sun
@@ -1248,7 +1218,6 @@
 助行器	zhu xing qi
 神经痛	shen jing tong
 细胞免疫	xi bao mian yi
-灵台	ling tai
 救心丸	jiu xin wan
 月经失调	yue jing shi tiao
 神经性耳聋	shen jing xing er long
@@ -1365,7 +1334,6 @@
 无骨	wu gu
 互交	hu jiao
 神农本草经	shen nong ben cao jing
-血海	xue hai
 眼结膜	yan jie mo
 额叶	e ye
 括约肌	kuo yue ji
@@ -1374,7 +1342,6 @@
 抑郁状态	yi yu zhuang tai
 云雀	yun que
 硼酸	peng suan
-髋骨	kuan gu
 金莲花	jin lian hua
 支气管肺炎	zhi qi guan fei yan
 被害妄想	bei hai wang xiang
@@ -1410,10 +1377,8 @@
 胆管癌	dan guan ai
 误吸	wu xi
 最大效能	zui da xiao neng
-落枕	lao zhen
 直接死因	zhi jie si yin
 脑动脉硬化	nao dong mai ying hua
-三叉神经痛	san cha shen jing tong
 免疫预防	mian yi yu fang
 大三阳	da san yang
 糖化	tang hua
@@ -1458,12 +1423,10 @@
 横断	heng duan
 泄泻	xie xie
 血管造影	xue guan zao ying
-乳中	ru zhong
 调经	tiao jing
 暖温带	nuan wen dai
 癔症	yi zheng
 工业粉尘	gong ye fen chen
-委中	wei zhong
 多发性骨折	duo fa xing gu zhe
 金属支架	jin shu zhi jia
 适应证	shi ying zheng
@@ -1480,7 +1443,6 @@
 丽达	li da
 病机	bing ji
 尚佳	shang jia
-红景天	hong jing tian
 胖大海	pang da hai
 产热	chan re
 虫媒传染病	chong mei chuan ran bing
@@ -1500,7 +1462,6 @@
 基因重组	ji yin chong zu
 肩宽	jian kuan
 新生儿肺炎	xin sheng er fei yan
-胃酸过多	wei suan guo duo
 双生	shuang sheng
 无汗	wu han
 皮质醇	pi zhi chun
@@ -1544,7 +1505,6 @@
 慢性腹泻	man xing fu xie
 亚麻酸	ya ma suan
 脑挫伤	nao cuo shang
-胸膜炎	xiong mo yan
 糖尿病前期	tang niao bing qian qi
 视网膜脱离	shi wang mo tuo li
 斑秃	ban tu
@@ -1583,7 +1543,6 @@
 带菌者	dai jun zhe
 总胆固醇	zong dan gu chun
 顺峰	shun feng
-周荣	zhou rong
 克尔	ke er
 中耳	zhong er
 林顺潮	lin shun chao
@@ -1612,7 +1571,6 @@
 低密度脂蛋白	di mi du zhi dan bai
 猴头菇	hou tou gu
 死产	si chan
-上关	shang guan
 地黄	di huang
 偏斜	pian xie
 性征	xing zheng
@@ -1666,7 +1624,6 @@
 剥脱	bao tuo
 骨组织	gu zu zhi
 王忠诚	wang zhong cheng
-风门	feng men
 子代	zi dai
 督脉	du mai
 抗疟药	kang nve yao
@@ -1689,7 +1646,6 @@
 沈祖尧	shen zu yao
 分群	fen qun
 急性酒精中毒	ji xing jiu jing zhong du
-合谷	he gu
 脑血管破裂	nao xue guan po lie
 布病	bu bing
 椎动脉	chui dong mai
@@ -1701,12 +1657,10 @@
 发绀	fa gan
 包皮过长	bao pi guo chang
 小体	xiao ti
-玉堂	yu tang
 修复体	xiu fu ti
 灌洗	guan xi
 黑麦	hei mai
 金属离子	jin shu li zi
-正营	zheng ying
 巨噬细胞	ju shi xi bao
 水痘疫苗	shui dou yi miao
 雪盲	xue mang
@@ -1726,7 +1680,6 @@
 治则	zhi ze
 喉镜	hou jing
 相对数	xiang dui shu
-腱鞘炎	jian qiao yan
 躁狂症	zao kuang zheng
 腮腺	sai xian
 人体解剖	ren ti jie pou
@@ -1756,7 +1709,6 @@
 关节镜	guan jie jing
 月经过多	yue jing guo duo
 尿蛋白	niao dan bai
-赤芍	chi shao
 挤压综合征	ji ya zong he zheng
 卵巢早衰	luan chao zao shuai
 果醋	guo cu
@@ -1774,7 +1726,6 @@
 回肠	hui chang
 无菌操作	wu jun cao zuo
 药事管理	yao shi guan li
-膀胱结石	pang guang jie shi
 病原携带者	bing yuan xie dai zhe
 实验设计	shi yan she ji
 梗死	geng si
@@ -1786,7 +1737,6 @@
 战伤	zhan shang
 形态学	xing tai xue
 亢进	kang jin
-支沟	zhi gou
 芬必得	fen bi dei
 淀粉酶	dian fen mei
 社区护理	she qu hu li
@@ -1799,7 +1749,6 @@
 丙肝抗体	bing gan kang ti
 胆红素	dan hong su
 霍奇金	huo qi jin
-丰隆	feng long
 鼻唇沟	bi chun gou
 平衡器	ping heng qi
 耻骨	chi gu
@@ -1836,7 +1785,6 @@
 睾丸癌	gao wan ai
 清热化痰	qing re hua tan
 远中	yuan zhong
-复方丹参片	fu fang dan shen pian
 毛囊炎	mao nang yan
 髓核	sui he
 颈椎间盘	jing chui jian pan
@@ -1863,7 +1811,6 @@
 面部烧伤	mian bu shao shang
 清热泻火	qing re xie huo
 肝血	gan xue
-白扁豆	bai bian dou
 紫苑	zi yuan
 自身调节	zi shen tiao jie
 钝器伤	dun qi shang
@@ -1959,7 +1906,6 @@
 定量研究	ding liang yan jiu
 恶性疟疾	e xing nve ji
 夜曲	ye qu
-天泉	tian quan
 肌纤维	ji xian wei
 分子遗传学	fen zi yi chuan xue
 肾损伤	shen sun shang
@@ -1981,7 +1927,6 @@
 门静脉	men jing mai
 后叶	hou ye
 安全注射	an quan zhu she
-龙胆	long dan
 表型	biao xing
 药物吸收	yao wu xi shou
 文眉	wen mei
@@ -2019,8 +1964,6 @@
 甲胎蛋白	jia tai dan bai
 硅油	gui you
 脑干损伤	nao gan sun shang
-抗病毒口服液	kang bing du kou fu ye
-耳痛	er tong
 药物化学	yao wu hua xue
 混合痔	hun he zhi
 清热凉血	qing re liang xue
@@ -2061,7 +2004,6 @@
 曲张	qu zhang
 燥湿	zao shi
 恒河猴	heng he hou
-紫苏叶	zi su ye
 素问	su wen
 二尖瓣	er jian ban
 羊胎素	yang tai su
@@ -2080,11 +2022,9 @@
 小便不利	xiao bian bu li
 氟中毒	fu zhong du
 散剂	san ji
-内关	nei guan
 广谱抗生素	guang pu kang sheng su
 维生素缺乏	wei sheng su que fa
 还原剂	huan yuan ji
-脂肪瘤	zhi fang liu
 保守性	bao shou xing
 下颌角	xia he jiao
 整体观念	zheng ti guan nian
@@ -2098,7 +2038,6 @@
 子痫	zi xian
 蜱叮咬	pi ding yao
 基因位点	ji yin wei dian
-幽门	you men
 盐酸伪麻黄碱	yan suan wei ma huang jian
 流脑疫苗	liu nao yi miao
 法医病理学	fa yi bing li xue
@@ -2119,7 +2058,6 @@
 表皮细胞	biao pi xi bao
 硬脂酸	ying zhi suan
 混悬液	hun xuan ye
-三阴交	san yin jiao
 副溶血性弧菌	fu rong xue xing hu jun
 细菌性感染	xi jun xing gan ran
 活体解剖	huo ti jie pou
@@ -2225,7 +2163,6 @@
 呵欠	he qian
 植物状态	zhi wu zhuang tai
 脱敏治疗	tuo min zhi liao
-行间	hang jian
 诺氟沙星胶囊	nuo fu sha xing jiao nang
 氧化应激	yang hua ying ji
 迷走神经	mi zou shen jing
@@ -2249,7 +2186,6 @@
 甲醛溶液	jia quan rong ye
 多胎妊娠	duo tai ren shen
 同步化	tong bu hua
-降香	jiang xiang
 发展心理学	fa zhan xin li xue
 分节	fen jie
 氟哌酸	fu pai suan
@@ -2267,7 +2203,6 @@
 多毛	duo mao
 氰化物中毒	qing hua wu zhong du
 环指	huan zhi
-内庭	nei ting
 组织移植	zu zhi yi zhi
 血管损伤	xue guan sun shang
 甲状腺肿	jia zhuang xian zhong
@@ -2290,7 +2225,6 @@
 冠状动脉造影	guan zhuang dong mai zao ying
 心律紊乱	xin lv wen luan
 复方甘草片	fu fang gan cao pian
-后溪	hou xi
 乙状结肠	yi zhuang jie chang
 男性不育症	nan xing bu yu zheng
 上颌窦	shang he dou
@@ -2303,7 +2237,6 @@
 克罗恩病	ke luo en bing
 小肠结肠炎	xiao chang jie chang yan
 高热惊厥	gao re jing jue
-苦杏仁	ku xing ren
 胸大肌	xiong da ji
 甜叶菊	tian ye ju
 免疫排斥	mian yi pai chi
@@ -2318,14 +2251,12 @@
 颈总动脉	jing zong dong mai
 枇杷膏	pi pa gao
 青少年期	qing shao nian qi
-重楼	zhong lou
 有蹄类	you ti lei
 阿米巴	a mi ba
 病毒载量	bing du zai liang
 咳嗽痰多	ke sou tan duo
 细胞凋亡	xi bao diao wang
 鱼鳞病	yu lin bing
-口眼歪斜	kou yan wai xie
 硫酸钾	liu suan jia
 紫斑	zi ban
 石松	shi song
@@ -2335,14 +2266,12 @@
 烂脚	lan jiao
 泡腾片	pao teng pian
 清热祛湿	qing re qu shi
-水泉	shui quan
 胎毛	tai mao
 碱化	jian hua
 苯丙氨酸	ben bing an suan
 甲卡西酮	jia ka xi tong
 水杨酸	shui yang suan
 浮游动物	fu you dong wu
-睾丸炎	gao wan yan
 断肢再植	duan zhi zai zhi
 宫颈刮片	gong jing gua pian
 丹毒	dan du
@@ -2366,7 +2295,6 @@
 淋球菌	lin qiu jun
 心包填塞	xin bao tian se
 急腹症	ji fu zheng
-京门	jing men
 球茎	qiu jing
 胰腺肿瘤	yi xian zhong liu
 肝阳上亢	gan yang shang kang
@@ -2376,14 +2304,12 @@
 颈静脉	jing jing mai
 右心房	you xin fang
 纵隔	zong ge
-条口	tiao kou
 活络油	huo luo you
 放射性药品	fang she xing yao pin
 男性生殖系统	nan xing sheng zhi xi tong
 消化道传染病	xiao hua dao chuan ran bing
 趾骨	zhi gu
 麦粉	mai fen
-百会	bai hui
 眉弓	mei gong
 菊苣	ju ju
 蚕豆病	can dou bing
@@ -2398,7 +2324,6 @@
 肝肾阴虚	gan shen yin xu
 免疫原性	mian yi yuan xing
 髂骨	qia gu
-神门	shen men
 根毛	gen mao
 支气管痉挛	zhi qi guan jing luan
 疫源地	yi yuan di
@@ -2458,7 +2383,6 @@
 空肠	kong chang
 心电监测	xin dian jian ce
 体癣	ti xuan
-太冲	tai chong
 快克	kuai ke
 静脉推注	jing mai tui zhu
 特级护理	te ji hu li
@@ -2470,7 +2394,6 @@
 四诊	si zhen
 抗原性	kang yuan xing
 系谱	xi pu
-印堂	yin tang
 副交感神经	fu jiao gan shen jing
 凉血止血	liang xue zhi xue
 寄生性	ji sheng xing
@@ -2502,12 +2425,8 @@
 灰质	hui zhi
 全瓷牙	quan ci ya
 解毒作用	jie du zuo yong
-耳尖	er jian
-上廉	shang lian
 维管束	wei guan shu
 鳞状细胞癌	lin zhuang xi bao ai
-足跟痛	zu gen tong
-连花清瘟胶囊	lian hua qing wen jiao nang
 内皮细胞	nei pi xi bao
 甘草片	gan cao pian
 急性结膜炎	ji xing jie mo yan
@@ -2520,7 +2439,6 @@
 血管炎	xue guan yan
 龚仁心	gong ren xin
 传染期	chuan ran qi
-定喘	ding chuan
 纤维性	xian wei xing
 甜茶	tian cha
 穿刺针	chuan ci zhen
@@ -2530,7 +2448,6 @@
 何志平	he zhi ping
 循环障碍	xun huan zhang ai
 输液泵	shu ye beng
-银翘散	yin qiao san
 陆道培	lu dao pei
 芳香植物	fang xiang zhi wu
 慢性鼻窦炎	man xing bi dou yan
@@ -2546,7 +2463,6 @@
 达喜	da xi
 干性皮肤	gan xing pi fu
 慢性胰腺炎	man xing yi xian yan
-牡丹皮	mu dan pi
 滋阴清热	zi yin qing re
 车前草	che qian cao
 霉菌感染	mei jun gan ran
@@ -2581,9 +2497,7 @@
 生石膏	sheng shi gao
 肠系膜	chang xi mo
 九卷	jiu juan
-少海	shao hai
 焦度	jiao du
-青黛	qing dai
 细支气管	xi zhi qi guan
 乳房下垂	ru fang xia chui
 针灸学	zhen jiu xue
@@ -2602,12 +2516,10 @@
 二氯甲烷	er lv jia wan
 基础代谢率	ji chu dai xie lv
 小儿感冒	xiao er gan mao
-四白	si bai
 心身疾病	xin shen ji bing
 表皮生长因子	biao pi sheng zhang yin zi
 螃蟹甲	pang xie jia
 急性鼻炎	ji xing bi yan
-鼻干	bi gan
 淋巴液	lin ba ye
 隐睾	yin gao
 外痔	wai zhi
@@ -2654,7 +2566,6 @@
 羊膜	yang mo
 乐力	le li
 弛缓	chi huan
-太乙	tai yi
 碘酸钾	dian suan jia
 膀胱镜	pang guang jing
 效价	xiao jia
@@ -2674,7 +2585,6 @@
 登革出血热	deng ge chu xie re
 二次结构	er ci jie gou
 孕囊	yun nang
-蒺藜	ji li
 出牙	chu ya
 处方管理办法	chu fang guan li ban fa
 血清抗体	xue qing kang ti
@@ -2695,7 +2605,6 @@
 金霉素	jin mei su
 成纤维细胞	cheng xian wei xi bao
 水凝胶	shui ning jiao
-玉液	yu ye
 乳杆菌	ru gan jun
 轮状病毒疫苗	lun zhuang bing du yi miao
 上腔静脉	shang qiang jing mai
@@ -2709,7 +2618,6 @@
 酒精性肝硬化	jiu jing xing gan ying hua
 药物相互作用	yao wu xiang hu zuo yong
 声带息肉	sheng dai xi rou
-关元	guan yuan
 尿道结石	niao dao jie shi
 神阙穴	shen que xue
 注意增强	zhu yi zeng qiang
@@ -2748,7 +2656,6 @@
 美容术	mei rong shu
 易感者	yi gan zhe
 槲皮素	hu pi su
-八风	ba feng
 指掌	zhi zhang
 雾化吸入	wu hua xi ru
 手足心热	shou zu xin re
@@ -2756,7 +2663,6 @@
 急性咽炎	ji xing yan yan
 自杀企图	zi sha qi tu
 花粉症	hua fen zheng
-胃康灵胶囊	wei kang ling jiao nang
 水中毒	shui zhong du
 肝豆状核变性	gan dou zhuang he bian xing
 食管炎	shi guan yan
@@ -2815,16 +2721,13 @@
 镇咳药	zhen ke yao
 透析液	tou xi ye
 单交	dan jiao
-白虎汤	bai hu tang
 庄辉	zhuang hui
 斯瓦尔巴群岛	si wa er ba qun dao
 丙种球蛋白	bing zhong qiu dan bai
-大椎	da chui
 抢救车	qiang jiu che
 食盐水	shi yan shui
 关节腔	guan jie qiang
 乳膏	ru gao
-腕骨	wan gu
 拮抗	jie kang
 鼻根	bi gen
 胶原纤维	jiao yuan xian wei
@@ -2851,7 +2754,6 @@
 安乃近	an nai jin
 腹部损伤	fu bu sun shang
 肾囊肿	shen nang zhong
-气海	qi hai
 风湿骨痛	feng shi gu tong
 换药室	huan yao shi
 先天性脑积水	xian tian xing nao ji shui
@@ -2884,7 +2786,6 @@
 可立克	ke li ke
 弹性纤维	tan xing xian wei
 体位性低血压	ti wei xing di xue ya
-风池	feng chi
 品行障碍	pin xing zhang ai
 李国章	li guo zhang
 结肠镜检查	jie chang jing jian cha
@@ -2895,7 +2796,6 @@
 碳酸锂	tan suan li
 急性肾衰	ji xing shen shuai
 输卵管炎	shu luan guan yan
-冲门	chong men
 假阴性	jia yin xing
 咬指甲	yao zhi jia
 劈裂	pi lie
@@ -2959,7 +2859,6 @@
 心内膜炎	xin nei mo yan
 三阴	san yin
 既往史	ji wang shi
-天枢	tian shu
 托槽	tuo cao
 林巧稚	lin qiao zhi
 房室	fang shi
@@ -2975,7 +2874,6 @@
 骨髓瘤	gu sui liu
 软骨细胞	ruan gu xi bao
 消耗性疾病	xiao hao xing ji bing
-人迎	ren ying
 疱疹性咽峡炎	pao zhen xing yan xia yan
 毓婷	yu ting
 实热	shi re
@@ -2983,7 +2881,6 @@
 唇炎	chun yan
 天花病毒	tian hua bing du
 森林脑炎	sen lin nao yan
-肾俞	shen yu
 社会康复	she hui kang fu
 杨泮池	yang pan chi
 牙垢	ya gou
@@ -3000,7 +2897,6 @@
 巴比妥	ba bi tuo
 颞骨骨折	nie gu gu zhe
 角膜白斑	jiao mo bai ban
-保济丸	bao ji wan
 自主运动	zi zhu yun dong
 自我训练	zi wo xun lian
 肺静脉	fei jing mai
@@ -3016,7 +2912,6 @@
 卡环	ka huan
 有氧训练	you yang xun lian
 白质	bai zhi
-大迎	da ying
 成长快乐	cheng zhang kuai le
 益气生津	yi qi sheng jin
 急性乳腺炎	ji xing ru xian yan
@@ -3037,7 +2932,6 @@
 末梢血	mo shao xue
 小麦胚芽	xiao mai pei ya
 莱姆病	lai mu bing
-夜盲	ye mang
 立普妥	li pu tuo
 脂肪酶	zhi fang mei
 通便灵胶囊	tong bian ling jiao nang
@@ -3046,14 +2940,12 @@
 新生儿败血症	xin sheng er bai xue zheng
 阴茎海绵体	yin jing hai mian ti
 促性腺激素	cu xing xian ji su
-腰眼	yao yan
 卵母细胞	luan mu xi bao
 保泰松	bao tai song
 单核细胞	dan he xi bao
 薄荷油	bo he you
 羊水过多	yang shui guo duo
 隐性基因	yin xing ji yin
-失音	shi yin
 横纹肌肉瘤	heng wen ji rou liu
 浅二度烧伤	qian er du shao shang
 甲状腺病	jia zhuang xian bing
@@ -3101,7 +2993,6 @@
 头痛病	tou tong bing
 透过性	tou guo xing
 劳宫穴	lao gong xue
-三黄片	san huang pian
 抗病毒胶囊	kang bing du jiao nang
 锈病	xiu bing
 氧化还原	yang hua huan yuan
@@ -3178,7 +3069,6 @@
 个人识别	ge ren shi bie
 下痢	xia li
 梁智鸿	liang zhi hong
-二间	er jian
 软骨发育不全	ruan gu fa yu bu quan
 间歇性跛行	jian xie xing bo xing
 破伤风抗毒素	po shang feng kang du su
@@ -3187,9 +3077,7 @@
 诊断学	zhen duan xue
 横结肠	heng jie chang
 一次性输液器	yi ci xing shu ye qi
-神阙	shen que
 免疫耐受	mian yi nai shou
-中脘	zhong wan
 下肢动脉硬化	xia zhi dong mai ying hua
 切片机	qie pian ji
 愈伤灵胶囊	yu shang ling jiao nang
@@ -3202,7 +3090,6 @@
 乳剂	ru ji
 氟骨症	fu gu zheng
 铁缺乏	tie que fa
-前顶	qian ding
 圆管	yuan guan
 健脾益肾	jian pi yi shen
 肌腱炎	ji jian yan
@@ -3259,13 +3146,11 @@
 皮肤病学	pi fu bing xue
 小样儿	xiao yang er
 坐骨	zuo gu
-鱼际	yu ji
 结肠息肉	jie chang xi rou
 香精油	xiang jing you
 美容医学	mei rong yi xue
 滴虫性阴道炎	di chong xing yin dao yan
 药物分析	yao wu fen xi
-气穴	qi xue
 室间隔	shi jian ge
 聚合酶	ju he mei
 蹦蹦跳	beng beng tiao
@@ -3328,11 +3213,9 @@
 不典型增生	bu dian xing zeng sheng
 胆汁淤积	dan zhi yu ji
 肝功能不全	gan gong neng bu quan
-二白	er bai
 重睑	zhong jian
 泌尿外科学	mi niao wai ke xue
 肾动脉	shen dong mai
-盲肠炎	mang chang yan
 疰夏	zhu xia
 肺源性心脏病	fei yuan xing xin zang bing
 球结膜	qiu jie mo
@@ -3357,7 +3240,6 @@
 白芨	bai ji
 尾管	wei guan
 天花板效应	tian hua ban xiao ying
-曲池	qu chi
 表层结构	biao ceng jie gou
 标准操作程序	biao zhun cao zuo cheng xu
 透析器	tou xi qi
@@ -3430,7 +3312,6 @@
 肠瘘	chang lou
 隆鼻术	long bi shu
 磷酸可待因	lin suan ke dai yin
-肠出血	chang chu xie
 脚汗	jiao han
 心前区疼痛	xin qian qu teng tong
 肝细胞癌	gan xi bao ai
@@ -3451,7 +3332,6 @@
 山里红	shan li hong
 阿胶枣	e jiao zao
 利水渗湿	li shui shen shi
-中注	zhong zhu
 槐米	huai mi
 脑血栓形成	nao xue shuan xing cheng
 咖啡斑	ka fei ban
@@ -3498,7 +3378,6 @@
 尼美舒利颗粒	ni mei shu li ke li
 赵学敏	zhao xue min
 组织库	zu zhi ku
-消渴丸	xiao ke wan
 大隐静脉	da yin jing mai
 异丙醇	yi bing chun
 脱脂棉	tuo zhi mian
@@ -3515,7 +3394,6 @@
 接穗	jie sui
 淋巴结核	lin ba jie he
 信息素	xin xi su
-后顶	hou ding
 药物经济学	yao wu jing ji xue
 固原地区	gu yuan di qu
 失血性贫血	shi xue xing pin xue
@@ -3555,7 +3433,6 @@
 汉坦病毒	han tan bing du
 肛门瘙痒	gang men sao yang
 撞击伤	zhuang ji shang
-至阳	zhi yang
 心脏肥大	xin zang fei da
 眼球突出	yan qiu tu chu
 单细胞生物	dan xi bao sheng wu
@@ -3571,7 +3448,6 @@
 小便频数	xiao bian pin shuo
 继发性感染	ji fa xing gan ran
 透明质酸钠	tou ming zhi suan na
-鹤顶	he ding
 急性喉炎	ji xing hou yan
 癌胚抗原	ai pei kang yuan
 外源基因	wai yuan ji yin
@@ -3594,7 +3470,6 @@
 剖腹探查术	pou fu tan cha shu
 门静脉高压	men jing mai gao ya
 脂肪变性	zhi fang bian xing
-金银花露	jin yin hua lu
 核糖体	he tang ti
 上睑下垂	shang jian xia chui
 多酶片	duo mei pian
@@ -3622,7 +3497,6 @@
 脐疝	qi shan
 排毒养颜胶囊	pai du yang yan jiao nang
 赖和	lai he
-天鼎	tian ding
 中间型	zhong jian xing
 低钠血症	di na xue zheng
 声影	sheng ying
@@ -3677,7 +3551,6 @@
 原核	yuan he
 腹侧	fu ce
 重睑术	zhong jian shu
-熊胆胶囊	xiong dan jiao nang
 回归热	hui gui re
 脑血管瘤	nao xue guan liu
 骨赘	gu zhui
@@ -3731,7 +3604,6 @@
 诱发电位	you fa dian wei
 主动免疫	zhu dong mian yi
 活血祛瘀	huo xue qu yu
-射干	she gan
 突变体	tu bian ti
 自然疫源地	zi ran yi yuan di
 脑脓肿	nao nong zhong
@@ -3740,7 +3612,6 @@
 脉络膜	mai luo mo
 溶质	rong zhi
 子宫畸形	zi gong ji xing
-白鲜皮	bai xian pi
 奥利司他	ao li si ta
 止痛膏	zhi tong gao
 云南白药酊	yun nan bai yao ding
@@ -3780,7 +3651,6 @@
 角膜水肿	jiao mo shui zhong
 慢性扁桃体炎	man xing bian tao ti yan
 足太阳膀胱经	zu tai yang pang guang jing
-中封	zhong feng
 社区保健	she qu bao jian
 慢性阑尾炎	man xing lan wei yan
 内脏神经	nei zang shen jing
@@ -3820,11 +3690,9 @@
 毛发移植	mao fa yi zhi
 沙壤土	sha rang tu
 奥妮	ao ni
-合欢花	he huan hua
 显微外科技术	xian wei wai ke ji shu
 吴祖泽	wu zu ze
 汗孔	han kong
-清开灵注射液	qing kai ling zhu she ye
 脑循环	nao xun huan
 肩井穴	jian jing xue
 喉水肿	hou shui zhong
@@ -3843,7 +3711,6 @@
 阳性体征	yang xing ti zheng
 肝开窍于目	gan kai qiao yu mu
 大鱼际	da yu ji
-牛黄清心丸	niu huang qing xin wan
 闭角型青光眼	bi jiao xing qing guang yan
 漏斗胸	lou dou xiong
 活体检验	huo ti jian yan
@@ -3903,14 +3770,12 @@
 破骨细胞	po gu xi bao
 细菌内毒素	xi jun nei du su
 继发性青光眼	ji fa xing qing guang yan
-地肤子	di fu zi
 浓缩丸	nong suo wan
 大汗腺	da han xian
 肩峰	jian feng
 体循环	ti xun huan
 气血津液	qi xue jin ye
 易性癖	yi xing pi
-广藿香	guang huo xiang
 交感神经系统	jiao gan shen jing xi tong
 肠外营养	chang wai ying yang
 冻干粉针剂	dong gan fen zhen ji
@@ -3923,18 +3788,14 @@
 磷化氢	lin hua qing
 肾区	shen qu
 补血药	bu xue yao
-天冲	tian chong
-小柴胡颗粒	xiao chai hu ke li
 胚胎时期	pei tai shi qi
 咽峡炎	yan xia yan
-大敦	da dun
 血浆蛋白	xue jiang dan bai
 怪笑	guai xiao
 内板	nei ban
 职业性肿瘤	zhi ye xing zhong liu
 多毛症	duo mao zheng
 巨口	ju kou
-金津	jin jin
 椎弓根	chui gong gen
 里急后重	li ji hou zhong
 牙周膜	ya zhou mo
@@ -3949,13 +3810,11 @@
 陈中伟	chen zhong wei
 睾丸疼痛	gao wan teng tong
 神经通路	shen jing tong lu
-天突	tian tu
 汤液	tang ye
 活血调经	huo xue tiao jing
 呋麻滴鼻液	fu ma di bi ye
 肝静脉	gan jing mai
 弹道学	dan dao xue
-麻杏石甘汤	ma xing shi gan tang
 连接体	lian jie ti
 牙挺	ya ting
 膈疝	ge shan
@@ -3967,7 +3826,6 @@
 林格	lin ge
 降钙素	jiang gai su
 木糖	mu tang
-龟头炎	gui tou yan
 胚胎培养	pei tai pei yang
 李树芬	li shu fen
 直肠炎	zhi chang yan
@@ -3979,19 +3837,16 @@
 胸锁乳突肌	xiong suo ru tu ji
 耳屏	er ping
 全瓷冠	quan ci guan
-蔓荆子	man jing zi
 平滑肌瘤	ping hua ji liu
 肺动脉闭锁	fei dong mai bi suo
 肾上腺肿瘤	shen shang xian zhong liu
 六淫	liu yin
 羊水过少	yang shui guo shao
 腹直肌	fu zhi ji
-脾俞	pi yu
 瘢痕体质	ban hen ti zhi
 神经心理学	shen jing xin li xue
 蒿甲醚	hao jia mi
 逆转录	ni zhuan lu
-云南白药胶囊	yun nan bai yao jiao nang
 固定修复	gu ding xiu fu
 创伤愈合	chuang shang yu he
 淋巴母细胞	lin ba mu xi bao
@@ -4018,7 +3873,6 @@
 超声内镜	chao sheng nei jing
 菊粉	ju fen
 性欲亢进	xing yu kang jin
-气户	qi hu
 总胆红素	zong dan hong su
 基底细胞癌	ji di xi bao ai
 肺循环	fei xun huan
@@ -4033,7 +3887,6 @@
 抗蝮蛇毒血清	kang fu she du xue qing
 发作性睡病	fa zuo xing shui bing
 青橄榄	qing gan lan
-通里	tong li
 冷藏包	leng cang bao
 肾性贫血	shen xing pin xue
 肛门出血	gang men chu xie
@@ -4140,10 +3993,8 @@
 老年黄斑变性	lao nian huang ban bian xing
 囊性纤维化	nang xing xian wei hua
 锌缺乏	xin que fa
-丝瓜络	si gua luo
 亚目	ya mu
 夏季热	xia ji re
-肺俞	fei yu
 药物过敏反应	yao wu guo min fan ying
 腺病毒感染	xian bing du gan ran
 双子宫	shuang zi gong
@@ -4188,7 +4039,6 @@
 家庭史	jia ting shi
 结直肠肿瘤	jie zhi chang zhong liu
 室性心律失常	shi xing xin lv shi chang
-水突	shui tu
 窦房结	dou fang jie
 康复评定	kang fu ping ding
 内囊	nei nang
@@ -4204,7 +4054,6 @@
 黄疸型肝炎	huang dan xing gan yan
 月经稀少	yue jing xi shao
 盐酸曲马多片	yan suan qu ma duo pian
-丹参片	dan shen pian
 繁殖行为	fan zhi xing wei
 垂直传播	chui zhi chuan bo
 职业性皮肤病	zhi ye xing pi fu bing
@@ -4219,14 +4068,12 @@
 胆石	dan shi
 本能冲动	ben neng chong dong
 小细胞癌	xiao xi bao ai
-蓖麻子	bi ma zi
 降结肠	jiang jie chang
 足少阴肾经	zu shao yin shen jing
 锁骨下动脉	suo gu xia dong mai
 风湿症	feng shi zheng
 核果	he guo
 底物	di wu
-桂枝汤	gui zhi tang
 口服给药	kou fu gei yao
 组氨酸	zu an suan
 肌内注射	ji nei zhu she
@@ -4259,9 +4106,7 @@
 黑蒙	hei meng
 瓣膜置换术	ban mo zhi huan shu
 秋水仙碱片	qiu shui xian jian pian
-廉泉	lian quan
 痰热清注射液	tan re qing zhu she ye
-补中益气汤	bu zhong yi qi tang
 可乐定	ke le ding
 平均潜伏期	ping jun qian fu qi
 稀盐酸	xi yan suan
@@ -4272,7 +4117,6 @@
 神经冲动	shen jing chong dong
 谷氨酰胺	gu an xian an
 类型学	lei xing xue
-四渎	si du
 口炎	kou yan
 瘢痕组织	ban hen zu zhi
 菌托	jun tuo
@@ -4280,7 +4124,6 @@
 开角型青光眼	kai jiao xing qing guang yan
 寰枢关节	huan shu guan jie
 精神衰退	jing shen shuai tui
-大巨	da ju
 结节性硬化症	jie jie xing ying hua zheng
 喷射性呕吐	pen she xing ou tu
 足背动脉	zu bei dong mai
@@ -4290,7 +4133,6 @@
 高密度影	gao mi du ying
 组织胚胎学	zu zhi pei tai xue
 痔疮膏	zhi chuang gao
-颠茄片	dian jia pian
 命门穴	ming men xue
 直链淀粉	zhi lian dian fen
 组织相容性	zu zhi xiang rong xing
@@ -4298,7 +4140,6 @@
 瓜氨酸	gua an suan
 丙氨酸	bing an suan
 硬脑膜下血肿	ying nao mo xia xue zhong
-内踝尖	nei huai jian
 颠茄	dian jia
 滴眼剂	di yan ji
 海绵窦	hai mian dou
@@ -4317,7 +4158,6 @@
 吸血昆虫	xi xue kun chong
 灭菌技术	mie jun ji shu
 胰岛移植	yi dao yi zhi
-茯神	fu shen
 免疫缺陷病	mian yi que xian bing
 霍乱病	huo luan bing
 热原	re yuan
@@ -4349,7 +4189,6 @@
 风热咳嗽	feng re ke sou
 中华按蚊	zhong hua an wen
 视紫质	shi zi zhi
-玉枕	yu zhen
 素馨花	su xin hua
 选择反应时	xuan ze fan ying shi
 消心痛	xiao xin tong
@@ -4365,7 +4204,6 @@
 方剂学	fang ji xue
 病原生物学	bing yuan sheng wu xue
 肺纹理	fei wen li
-膻中	dan zhong
 抗酸药	kang suan yao
 二氯苯氧乙酸	er lv ben yang yi suan
 坏死性筋膜炎	huai si xing jin mo yan
@@ -4375,7 +4213,6 @@
 外毒素	wai du su
 子座	zi zuo
 眼裂	yan lie
-气冲	qi chong
 聚乙烯醇	ju yi xi chun
 肌病	ji bing
 细胞遗传学	xi bao yi chuan xue
@@ -4388,7 +4225,6 @@
 连续培养	lian xu pei yang
 碱性磷酸酶	jian xing lin suan mei
 制首乌	zhi shou wu
-间使	jian shi
 白垢	bai gou
 表面结构	biao mian jie gou
 全能性	quan neng xing
@@ -4417,7 +4253,6 @@
 会阴穴	hui yin xue
 关系妄想	guan xi wang xiang
 类风湿因子	lei feng shi yin zi
-中府	zhong fu
 白介素	bai jie su
 抗狂犬病血清	kang kuang quan bing xue qing
 妇科用药	fu ke yong yao
@@ -4440,7 +4275,6 @@
 质子泵	zhi zi beng
 蛛网膜囊肿	zhu wang mo nang zhong
 感冒灵颗粒	gan mao ling ke li
-银黄颗粒	yin huang ke li
 复方新诺明	fu fang xin nuo ming
 二尖瓣狭窄	er jian ban xia zhai
 抗体滴度	kang ti di du
@@ -4473,7 +4307,6 @@
 被动运动	bei dong yun dong
 洛赛克	luo sai ke
 腺泡	xian pao
-清开灵口服液	qing kai ling kou fu ye
 植物带	zhi wu dai
 幽门梗阻	you men geng zu
 癫痫持续状态	dian xian chi xu zhuang tai
@@ -4485,7 +4318,6 @@
 芳香化浊	fang xiang hua zhuo
 血清蛋白	xue qing dan bai
 电休克	dian xiu ke
-步廊	bu lang
 病毒载体	bing du zai ti
 角膜移植术	jiao mo yi zhi shu
 生态群	sheng tai qun
@@ -4511,11 +4343,9 @@
 腺鼠疫	xian shu yi
 阿莫西林颗粒	a mo xi lin ke li
 对比敏感度	dui bi min gan du
-小柴胡汤	xiao chai hu tang
 法医精神病学	fa yi jing shen bing xue
 重复序列	chong fu xu lie
 拮抗作用	jie kang zuo yong
-迎香	ying xiang
 漂白粉消毒	piao bai fen xiao du
 荧光染料	ying guang ran liao
 布鲁氏杆菌病	bu lu shi gan jun bing
@@ -4707,7 +4537,6 @@
 单基因病	dan ji yin bing
 慢波睡眠	man bo shui mian
 弱视训练	ruo shi xun lian
-咳特灵胶囊	ke te ling jiao nang
 出血时间	chu xie shi jian
 冷冻剂	leng dong ji
 生物安全柜	sheng wu an quan gui
@@ -4724,7 +4553,6 @@
 木犀草苷	mu xi cao gan
 林可胜	lin ke sheng
 真菌性角膜炎	zhen jun xing jiao mo yan
-太溪	tai xi
 细胞分裂素	xi bao fen lie su
 黑老虎	hei lao hu
 焦山楂	jiao shan zha
@@ -4740,7 +4568,6 @@
 阴道痉挛	yin dao jing luan
 手足皲裂	shou zu jun lie
 多倍体	duo bei ti
-阴陵泉	yin ling quan
 肺动脉瓣	fei dong mai ban
 放线菌	fang xian jun
 原癌基因	yuan ai ji yin
@@ -4832,7 +4659,6 @@
 天人关系	tian ren guan xi
 肿瘤坏死因子	zhong liu huai si yin zi
 琥珀胆碱	hu po dan jian
-藿香正气滴丸	huo xiang zheng qi di wan
 先天性梅毒	xian tian xing mei du
 怀牛膝	huai niu xi
 乳腺囊肿	ru xian nang zhong
@@ -4840,7 +4666,6 @@
 体内平衡	ti nei ping heng
 脊索瘤	ji suo liu
 不应期	bu ying qi
-四神聪	si shen cong
 溶血性黄疸	rong xue xing huang dan
 二甲基甲酰胺	er jia ji jia xian an
 高耀洁	gao yao jie
@@ -4888,18 +4713,14 @@
 肺叶切除术	fei ye qie chu shu
 神经生理学	shen jing sheng li xue
 躯体形式障碍	qu ti xing shi zhang ai
-带脉	dai mai
 过期妊娠	guo qi ren shen
-十宣	shi xuan
 食欲亢进	shi yu kang jin
 固沙植物	gu sha zhi wu
-神堂	shen tang
 皮内注射	pi nei zhu she
 黑色素痣	hei se su zhi
 沈自尹	shen zi yin
 丘疱疹	qiu pao zhen
 鼓音	gu yin
-十全大补汤	shi quan da bu tang
 银翘解毒丸	yin qiao jie du wan
 神经纤维瘤病	shen jing xian wei liu bing
 氨基酸注射液	an ji suan zhu she ye
@@ -4910,7 +4731,6 @@
 氨曲南	an qu nan
 络脉	luo mai
 灰阶	hui jie
-山豆根	shan dou gen
 抗精子抗体	kang jing zi kang ti
 中药药理学	zhong yao yao li xue
 睑板	jian ban
@@ -4995,7 +4815,6 @@
 基础生命支持	ji chu sheng ming zhi chi
 视觉中枢	shi jue zhong shu
 假两性畸形	jia liang xing ji xing
-马勃	ma bo
 肾切除术	shen qie chu shu
 混悬剂	hun xuan ji
 肿瘤进展	zhong liu jin zhan
@@ -5023,7 +4842,6 @@
 介入放射学	jie ru fang she xue
 分类群	fen lei qun
 妊娠水肿	ren shen shui zhong
-地仓	di cang
 肩关节脱位	jian guan jie tuo wei
 流行性脑炎	liu xing xing nao yan
 拜新同	bai xin tong
@@ -5037,7 +4855,6 @@
 词汇学	ci hui xue
 丝氨酸	si an suan
 红皮病	hong pi bing
-至阴	zhi yin
 软骨肉瘤	ruan gu rou liu
 转换区	zhuan huan qu
 湿疣	shi you
@@ -5050,7 +4867,6 @@
 灭菌剂	mie jun ji
 氨咖黄敏胶囊	an ka huang min jiao nang
 乙肝表面抗体	yi gan biao mian kang ti
-肩井	jian jing
 步态分析	bu tai fen xi
 脑颅骨	nao lu gu
 神经营养因子	shen jing ying yang yin zi
@@ -5076,7 +4892,6 @@
 诱变剂	you bian ji
 立体定向手术	li ti ding xiang shou shu
 全口义齿	quan kou yi chi
-桑菊饮	sang ju yin
 美学基础	mei xue ji chu
 光敏性皮炎	guang min xing pi yan
 窦性心动过缓	dou xing xin dong guo huan
@@ -5096,7 +4911,6 @@
 急性肾盂肾炎	ji xing shen yu shen yan
 俞穴	yu xue
 朱丹溪	zhu dan xi
-外关	wai guan
 颈外静脉	jing wai jing mai
 免疫血清	mian yi xue qing
 切口疝	qie kou shan
@@ -5160,7 +4974,6 @@
 双氯芬酸钠	shuang lv fen suan na
 疝囊	shan nang
 多巴胺受体	duo ba an shou ti
-参松养心胶囊	can song yang xin jiao nang
 洗必泰	xi bi tai
 血疱	xue pao
 回盲部	hui mang bu
@@ -5185,7 +4998,6 @@
 复性	fu xing
 肺肾阴虚	fei shen yin xu
 网状组织	wang zhuang zu zhi
-少府	shao fu
 异卵双生	yi luan shuang sheng
 多发性脑梗塞	duo fa xing nao geng se
 布氏杆菌	bu shi gan jun
@@ -5193,7 +5005,6 @@
 食腐动物	shi fu dong wu
 定向障碍	ding xiang zhang ai
 输精管结扎术	shu jing guan jie za shu
-肾气丸	shen qi wan
 醒脾开胃颗粒	xing pi kai wei ke li
 紧张症	jin zhang zheng
 吸虫	xi chong
@@ -5213,7 +5024,6 @@
 三级结构	san ji jie gou
 气性坏疽	qi xing huai ju
 脑膜刺激征	nao mo ci ji zheng
-照海	zhao hai
 白血病病毒	bai xue bing bing du
 调质	diao zhi
 肠系膜上动脉	chang xi mo shang dong mai
@@ -5251,7 +5061,6 @@
 化性	hua xing
 姜半夏	jiang ban xia
 跖趾关节	zhi zhi guan jie
-口炎清颗粒	kou yan qing ke li
 硬胶囊剂	ying jiao nang ji
 红霉素眼膏	hong mei su yan gao
 大力补	da li bu
@@ -5264,14 +5073,11 @@
 骨折不愈合	gu zhe bu yu he
 神经鞘瘤	shen jing qiao liu
 慢性泪囊炎	man xing lei nang yan
-大陵	da ling
-鼻炎康片	bi yan kang pian
 瘤胃	liu wei
 男性尿道	nan xing niao dao
 病毒性肠炎	bing du xing chang yan
 代谢性骨病	dai xie xing gu bing
 枸杞多糖	gou qi duo tang
-藿香正气散	huo xiang zheng qi san
 肺痈	fei yong
 舞蹈病	wu dao bing
 透明层	tou ming ceng
@@ -5280,7 +5086,6 @@
 旱生植物	han sheng zhi wu
 胆道梗阻	dan dao geng zu
 智齿冠周炎	zhi chi guan zhou yan
-石关	shi guan
 医宗金鉴	yi zong jin jian
 婚姻治疗	hun yin zhi liao
 湿症	shi zheng
@@ -5309,7 +5114,6 @@
 骨蒸潮热	gu zheng chao re
 水谷精微	shui gu jing wei
 细菌性肠炎	xi jun xing chang yan
-阳陵泉	yang ling quan
 梅尼埃病	mei ni ai bing
 暗适应	an shi ying
 结构单元	jie gou dan yuan
@@ -5352,7 +5156,6 @@
 多血质	duo xue zhi
 方药中	fang yao zhong
 丹宁酸	dan ning suan
-安神补脑液	an shen bu nao ye
 肺俞穴	fei yu xue
 甲强龙	jia qiang long
 足少阳胆经	zu shao yang dan jing
@@ -5385,14 +5188,12 @@
 间接转移	jian jie zhuan yi
 下肢骨	xia zhi gu
 伸肌	shen ji
-攒竹	zan zhu
 白蒺藜	bai ji li
 灵芝片	ling zhi pian
 返魂草	fan hun cao
 宝宝金水	bao bao jin shui
 健康心理学	jian kang xin li xue
 念珠菌病	nian zhu jun bing
-六一散	liu yi san
 细辛脑注射液	xi xin nao zhu she ye
 锁骨上淋巴结	suo gu shang lin ba jie
 急性会厌炎	ji xing hui yan yan
@@ -5404,11 +5205,9 @@
 海藻糖	hai zao tang
 胰腺移植	yi xian yi zhi
 胸腺五肽	xiong xian wu tai
-环跳	huan tiao
 传导通路	chuan dao tong lu
 郭家麒	guo jia qi
 细菌性结膜炎	xi jun xing jie mo yan
-支正	zhi zheng
 医院药事管理	yi yuan yao shi guan li
 氮质血症	dan zhi xue zheng
 人工牙	ren gong ya
@@ -5477,7 +5276,6 @@
 游戏疗法	you xi liao fa
 核苷酸序列	he gan suan xu lie
 喜阴植物	xi yin zhi wu
-风府	feng fu
 硫喷妥钠	liu pen tuo na
 肤轻松软膏	fu qing song ruan gao
 全身性感染	quan shen xing gan ran
@@ -5490,7 +5288,6 @@
 转化体	zhuan hua ti
 心脏移植术	xin zang yi zhi shu
 癫痫大发作	dian xian da fa zuo
-黄连上清片	huang lian shang qing pian
 灵芝多糖	ling zhi duo tang
 东方田鼠	dong fang tian shu
 硫酸卡那霉素	liu suan ka na mei su
@@ -5509,15 +5306,12 @@
 穿心莲内酯	chuan xin lian nei zhi
 静脉瓣	jing mai ban
 黄体生成素	huang ti sheng cheng su
-通天口服液	tong tian kou fu ye
 生药学	sheng yao xue
 畸形足	ji xing zu
-乌灵胶囊	wu ling jiao nang
 四倍体	si bei ti
 甲状腺囊肿	jia zhuang xian nang zhong
 甲状旁腺激素	jia zhuang pang xian ji su
 肿瘤抗原	zhong liu kang yuan
-逍遥散	xiao yao san
 生薏米	sheng yi mi
 粘菌素	zhan jun su
 股神经	gu shen jing
@@ -5564,7 +5358,6 @@
 缬氨酸	xie an suan
 血型抗原	xue xing kang yuan
 天疱疮	tian pao chuang
-人参健脾丸	ren shen jian pi wan
 黄胸鼠	huang xiong shu
 基膜	ji mo
 脑动静脉畸形	nao dong jing mai ji xing
@@ -5610,22 +5403,18 @@
 手性药物	shou xing yao wu
 肘外翻	zhou wai fan
 牛黄清胃丸	niu huang qing wei wan
-麻黄汤	ma huang tang
 软膏剂	ruan gao ji
 矫形鞋	jiao xing xie
 食团	shi tuan
-鱼腰	yu yao
 支持带	zhi chi dai
 子宫腺肌病	zi gong xian ji bing
 野兔热	ye tu re
 槲寄生	hu ji sheng
-睛明	jing ming
 肝火上炎	gan huo shang yan
 中气下陷	zhong qi xia xian
 绿色果园	lv se guo yuan
 麻醉诱导	ma zui you dao
 当归尾	dang gui wei
-断血流胶囊	duan xue liu jiao nang
 心房间隔缺损	xin fang jian ge que sun
 溶液剂	rong ye ji
 肿瘤免疫学	zhong liu mian yi xue
@@ -5634,7 +5423,6 @@
 蒽醌类	en kun lei
 高碳酸血症	gao tan suan xue zheng
 纤维肉瘤	xian wei rou liu
-归脾汤	gui pi tang
 布洛芬混悬液	bu luo fen hun xuan ye
 局部肥胖	ju bu fei pang
 咳必清	ke bi qing
@@ -5646,7 +5434,6 @@
 纵裂	zong lie
 整合素	zheng he su
 斑鸫	ban dong
-少冲	shao chong
 化皮	hua pi
 印度大麻	yin du da ma
 急性心包炎	ji xing xin bao yan
@@ -5661,7 +5448,6 @@
 志留纪	zhi liu ji
 肘关节脱位	zhou guan jie tuo wei
 洋地黄中毒	yang di huang zhong du
-生脉散	sheng mai san
 外分泌	wai fen mi
 地芬诺酯	di fen nuo zhi
 眼眶肿瘤	yan kuang zhong liu
@@ -5683,7 +5469,6 @@
 眼睑闭合不全	yan jian bi he bu quan
 红光治疗	hong guang zhi liao
 受体蛋白质	shou ti dan bai zhi
-大横	da heng
 高脂血	gao zhi xue
 胃大部切除术	wei da bu qie chu shu
 霰粒肿	xian li zhong
@@ -5699,13 +5484,11 @@
 柘木	zhe mu
 感冒灵胶囊	gan mao ling jiao nang
 尿流中断	niao liu zhong duan
-交信	jiao xin
 季节型	ji jie xing
 阿奇霉素颗粒	a qi mei su ke li
 一年生植物	yi nian sheng zhi wu
 主动脉狭窄	zhu dong mai xia zhai
 外分泌腺	wai fen mi xian
-诃子	he zi
 丹迪	dan di
 尿石症	niao shi zheng
 肝主疏泄	gan zhu shu xie
@@ -5716,14 +5499,12 @@
 视杆细胞	shi gan xi bao
 天然药物化学	tian ran yao wu hua xue
 菜粉蝶	cai fen die
-羚羊清肺丸	ling yang qing fei wan
 身体依赖性	shen ti yi lai xing
 内消	nei xiao
 泪道阻塞	lei dao zu se
 核糖	he tang
 奋乃静	fen nai jing
 复方蒿甲醚	fu fang hao jia mi
-夏桑菊颗粒	xia sang ju ke li
 翁心植	weng xin zhi
 血管内支架	xue guan nei zhi jia
 视神经病变	shi shen jing bing bian
@@ -5749,7 +5530,6 @@
 口腔修复学	kou qiang xiu fu xue
 冬眠灵	dong mian ling
 手指畸形	shou zhi ji xing
-冰硼散	bing peng san
 抗栓胶囊	kang shuan jiao nang
 氯化胆碱	lv hua dan jian
 阿拉伯糖	a la bo tang
@@ -5761,8 +5541,6 @@
 痉挛性瘫痪	jing luan xing tan huan
 肌阵挛	ji zhen luan
 槟榔花	bing lang hua
-土鳖虫	tu bie chong
-心俞	xin yu
 姑息疗法	gu xi liao fa
 萘胺	nai an
 二聚体	er ju ti
@@ -5812,7 +5590,6 @@
 林亿	lin yi
 口含片	kou han pian
 骨髓穿刺术	gu sui chuan ci shu
-胃俞	wei yu
 反流性胃炎	fan liu xing wei yan
 病毒受体	bing du shou ti
 地瓜藤	di gua teng
@@ -5854,7 +5631,6 @@
 免疫监视	mian yi jian shi
 胆南星	dan nan xing
 颈动脉硬化	jing dong mai ying hua
-六味地黄胶囊	liu wei di huang jiao nang
 舌咽神经痛	she yan shen jing tong
 细支气管炎	xi zhi qi guan yan
 热烧伤	re shao shang
@@ -5875,20 +5651,17 @@
 共聚焦显微镜	gong ju jiao xian wei jing
 四方藤	si fang teng
 四乙基铅	si yi ji qian
-三七伤药片	san qi shang yao pian
 扭转痉挛	niu zhuan jing luan
 平衡运动	ping heng yun dong
 交通心肾	jiao tong xin shen
 戊二醛	wu er quan
 氢氧化铝凝胶	qing yang hua lv ning jiao
 食母生	si mu sheng
-银杏叶胶囊	yin xing ye jiao nang
 周期性麻痹	zhou qi xing ma bi
 感冒软胶囊	gan mao ruan jiao nang
 髋关节炎	kuan guan jie yan
 精子发生	jing zi fa sheng
 舌下腺囊肿	she xia xian nang zhong
-血府逐瘀胶囊	xue fu zhu yu jiao nang
 蒸汽浴	zheng qi yu
 星形细胞瘤	xing xing xi bao liu
 甲型肝炎病毒	jia xing gan yan bing du
@@ -5904,7 +5677,6 @@
 冻结肩	dong jie jian
 汤尔和	tang er he
 前列腺结石	qian lie xian jie shi
-川贝枇杷糖浆	chuan bei pi pa tang jiang
 鉴别染色	jian bie ran se
 色素减退	se su jian tui
 栝楼	gua lou
@@ -5935,7 +5707,6 @@
 紫苏油	zi su you
 植入剂	zhi ru ji
 手少阴心经	shou shao yin xin jing
-长强	zhang qiang
 色素脱失	se su tuo shi
 克氏锥虫	ke shi zhui chong
 编码区	bian ma qu
@@ -5951,10 +5722,8 @@
 结核性腹膜炎	jie he xing fu mo yan
 肠炭疽	chang tan ju
 软胶囊剂	ruan jiao nang ji
-卷柏	juan bai
 神经束	shen jing shu
 天麻素	tian ma su
-志室	zhi shi
 中膈	zhong ge
 微晶纤维素	wei jing xian wei su
 功能位	gong neng wei
@@ -5967,7 +5736,6 @@
 美尼尔综合征	mei ni er zong he zheng
 毛细管电泳	mao xi guan dian yong
 二苯乙烯	er ben yi xi
-天容	tian rong
 克仑特罗	ke lun te luo
 莲须	lian xu
 短肠综合征	duan chang zong he zheng
@@ -5980,11 +5748,8 @@
 胞嘧啶	bao mi ding
 情感高涨	qing gan gao zhang
 绦虫病	tao chong bing
-阳池	yang chi
 星形胶质细胞	xing xing jiao zhi xi bao
 吗啉胍	ma lin gua
-悬钟	xuan zhong
-柴胡口服液	chai hu kou fu ye
 脓尿	nong niao
 肠闭锁	chang bi suo
 玫瑰糠疹	mei gui kang zhen
@@ -6045,8 +5810,6 @@
 脑功能成像	nao gong neng cheng xiang
 寒冷性脂膜炎	han leng xing zhi mo yan
 丹溪心法	dan xi xin fa
-腰阳关	yao yang guan
-龙胆泻肝汤	long dan xie gan tang
 吸引管	xi yin guan
 眩晕病	xuan yun bing
 养心宁神丸	yang xin ning shen wan
@@ -6081,12 +5844,10 @@
 厌恶治疗	yan wu zhi liao
 嗜酸性	shi suan xing
 甘草浸膏	gan cao jin gao
-仁青常觉	ren qing chang jue
 对苯二酚	dui ben er fen
 人格心理学	ren ge xin li xue
 肝掌	gan zhang
 反射学	fan she xue
-脑心通胶囊	nao xin tong jiao nang
 碳酸氢钠片	tan suan qing na pian
 肌紧张	ji jin zhang
 贝齿	bei chi
@@ -6100,13 +5861,11 @@
 口腔学	kou qiang xue
 苯佐卡因	ben zuo ka yin
 甲砜霉素胶囊	jia feng mei su jiao nang
-劳宫	lao gong
 肱骨干骨折	gong gu gan gu zhe
 大腿长	da tui zhang
 内侧韧带	nei ce ren dai
 中医护理技术	zhong yi hu li ji shu
 盾片	dun pian
-强间	qiang jian
 知觉障碍	zhi jue zhang ai
 大活络丸	da huo luo wan
 异亮氨酸	yi liang an suan
@@ -6114,13 +5873,11 @@
 急性左心衰竭	ji xing zuo xin shuai jie
 阴虚发热	yin xu fa re
 丁胺卡那霉素	ding an ka na mei su
-益母草颗粒	yi mu cao ke li
 疫源地消毒	yi yuan di xiao du
 辛伐他汀片	xin fa ta ting pian
 中肾	zhong shen
 肺力咳胶囊	fei li ke jiao nang
 消渴降糖胶囊	xiao ke jiang tang jiao nang
-防风通圣丸	fang feng tong sheng wan
 三尖瓣返流	san jian ban fan liu
 绘画疗法	hui hua liao fa
 氟喹诺酮	fu kui nuo tong
@@ -6132,7 +5889,6 @@
 硅化	gui hua
 群体密度	qun ti mi du
 小腿长	xiao tui zhang
-乌蛇	wu she
 腱膜	jian mo
 阴道紧缩术	yin dao jin suo shu
 微泡	wei pao
@@ -6160,7 +5916,6 @@
 络病学	luo bing xue
 高泌乳素血症	gao mi ru su xue zheng
 神经性呕吐	shen jing xing ou tu
-天溪	tian xi
 先天性膈疝	xian tian xing ge shan
 何启	he qi
 葡萄糖酸钠	pu tao tang suan na
@@ -6183,11 +5938,8 @@
 萧道应	xiao dao ying
 伪影	wei ying
 精细胞	jing xi bao
-保济口服液	bao ji kou fu ye
 黄色瘤	huang se liu
-冬瓜子	dong gua zi
 上皮癌	shang pi ai
-妇科千金胶囊	fu ke qian jin jiao nang
 封闭疗法	feng bi liao fa
 甘露糖	gan lu tang
 血栓通注射液	xue shuan tong zhu she ye
@@ -6202,7 +5954,6 @@
 半枫荷	ban feng he
 全肺切除术	quan fei qie chu shu
 病毒性胃肠炎	bing du xing wei chang yan
-锁阳固精丸	suo yang gu jing wan
 百令胶囊	bai ling jiao nang
 脉痹	mai bi
 同病异治	tong bing yi zhi
@@ -6232,7 +5983,6 @@
 漂鸟	piao niao
 正丁醇	zheng ding chun
 皮脂腺囊肿	pi zhi xian nang zhong
-参苓白术丸	can ling bai zhu wan
 舒巴坦	shu ba tan
 药物敏感试验	yao wu min gan shi yan
 仙灵骨葆胶囊	xian ling gu bao jiao nang
@@ -6271,13 +6021,10 @@
 甲状腺毒症	jia zhuang xian du zheng
 输尿管扩张	shu niao guan kuo zhang
 口腔疱疹	kou qiang pao zhen
-心脑康胶囊	xin nao kang jiao nang
 结节病	jie jie bing
-博落回	bo luo hui
 肌膜炎	ji mo yan
 肠系膜上静脉	chang xi mo shang jing mai
 后纵隔	hou zong ge
-章门	zhang men
 微核	wei he
 胚层	pei ceng
 阳脉之海	yang mai zhi hai
@@ -6297,7 +6044,6 @@
 肺野	fei ye
 烯酸	xi suan
 膝内翻	xi nei fan
-消栓通络片	xiao shuan tong luo pian
 心肝火旺	xin gan huo wang
 新生儿低血糖	xin sheng er di xue tang
 光敏物质	guang min wu zhi
@@ -6306,7 +6052,6 @@
 硫酸二甲酯	liu suan er jia zhi
 慢性输卵管炎	man xing shu luan guan yan
 巩膜炎	gong mo yan
-麻仁丸	ma ren wan
 窗位	chuang wei
 锥体外系	zhui ti wai xi
 感冒清片	gan mao qing pian
@@ -6325,9 +6070,7 @@
 人群易感性	ren qun yi gan xing
 咳嗽病	ke sou bing
 分泌蛋白	fen mi dan bai
-鼻炎片	bi yan pian
 第三磨牙	di san mo ya
-列缺	lie que
 先天性肿瘤	xian tian xing zhong liu
 尿崩	niao beng
 山芝麻	shan zhi ma
@@ -6350,19 +6093,16 @@
 精密附着体	jing mi fu zhuo ti
 唇疱疹	chun pao zhen
 着色真菌病	zhuo se zhen jun bing
-肘尖	zhou jian
 肾茶	shen cha
 外台秘要	wai tai mi yao
 肺开窍于鼻	fei kai qiao yu bi
 少商穴	shao shang xue
 淋巴器官	lin ba qi guan
 金樱根	jin ying gen
-羚羊感冒片	ling yang gan mao pian
 谷维素片	gu wei su pian
 基因家族	ji yin jia zu
 肱骨头	gong gu tou
 回音必	hui yin bi
-膈俞	ge yu
 木夹板	mu jia ban
 未分化癌	wei fen hua ai
 氨基酸口服液	an ji suan kou fu ye
@@ -6384,10 +6124,8 @@
 脾俞穴	pi yu xue
 长时记忆	zhang shi ji yi
 肺段切除术	fei duan qie chu shu
-肝俞	gan yu
 人参蜂王浆	ren shen feng wang jiang
 致敏作用	zhi min zuo yong
-大肠俞	da chang yu
 灭滴灵	mie di ling
 磺酸	huang suan
 药物排泄	yao wu pai xie
@@ -6410,7 +6148,6 @@
 麻痹性斜视	ma bi xing xie shi
 手厥阴心包经	shou jue yin xin bao jing
 阴道前庭	yin dao qian ting
-芪苈强心胶囊	qi li qiang xin jiao nang
 胸腺细胞	xiong xian xi bao
 手太阴肺经	shou tai yin fei jing
 关节镜检查	guan jie jing jian cha
@@ -6427,9 +6164,7 @@
 鼻中隔矫正术	bi zhong ge jiao zheng shu
 交界痣	jiao jie zhi
 白喉病	bai hou bing
-耳门	er men
 乳牙滞留	ru ya zhi liu
-承光	cheng guang
 脾寒	pi han
 铬酸盐	ge suan yan
 空肠弯曲菌	kong chang wan qu jun
@@ -6448,7 +6183,6 @@
 肾阳虚证	shen yang xu zheng
 子宫萎缩	zi gong wei suo
 死疫苗	si yi miao
-正柴胡饮	zheng chai hu yin
 伴高血压	ban gao xue ya
 能力分组	neng li fen zu
 人体形态学	ren ti xing tai xue
@@ -6456,8 +6190,6 @@
 自然突变	zi ran tu bian
 王焘	wang dao
 白舒非	bai shu fei
-精制冠心片	jing zhi guan xin pian
-忍冬藤	ren dong teng
 缩窄性心包炎	suo zhai xing xin bao yan
 记忆细胞	ji yi xi bao
 钩虫病	gou chong bing
@@ -6471,7 +6203,6 @@
 酚麻美敏片	fen ma mei min pian
 骨化性肌炎	gu hua xing ji yan
 多形性日光疹	duo xing xing ri guang zhen
-胃苏颗粒	wei su ke li
 过敏性结肠炎	guo min xing jie chang yan
 管状骨	guan zhuang gu
 阴茎畸形	yin jing ji xing
@@ -6482,7 +6213,6 @@
 化学感受器	hua xue gan shou qi
 山栀子	shan zhi zi
 安宫黄体酮	an gong huang ti tong
-郁金银屑片	yu jin yin xie pian
 齿龈出血	chi yin chu xie
 心室肥大	xin shi fei da
 提睾肌	ti gao ji
@@ -6499,8 +6229,6 @@
 许希	xu xi
 野口英世	ye kou ying shi
 擦烂	ca lan
-天宗	tian zong
-二至丸	er zhi wan
 金荞麦	jin qiao mai
 管状腺瘤	guan zhuang xian liu
 显微操作	xian wei cao zuo
@@ -6515,7 +6243,6 @@
 硫柳汞	liu liu gong
 茯苓多糖	fu ling duo tang
 细菌性阴道病	xi jun xing yin dao bing
-小儿止咳糖浆	xiao er zhi ke tang jiang
 止血剂	zhi xue ji
 器械体操	qi xie ti cao
 熊果酸	xiong guo suan
@@ -6568,9 +6295,7 @@
 南板蓝根	nan ban lan gen
 神经刺激器	shen jing ci ji qi
 慢性膀胱炎	man xing pang guang yan
-安神丸	an shen wan
 超微结构	chao wei jie gou
-乳根	ru gen
 肌组织	ji zu zhi
 芦氟沙星	lu fu sha xing
 头孢美唑	tou bao mei zuo
@@ -6581,20 +6306,14 @@
 尿酸性肾病	niao suan xing shen bing
 滤过膜	lv guo mo
 亚属	ya shu
-皂角刺	zao jiao ci
-消咳喘糖浆	xiao ke chuan tang jiang
-明目上清片	ming mu shang qing pian
 砷化氢中毒	shen hua qing zhong du
 西比灵	xi bi ling
 满婷	man ting
 肾透明细胞癌	shen tou ming xi bao ai
 蛋白水解酶	dan bai shui jie mei
-七十味珍珠丸	qi shi wei zhen zhu wan
-槐角	huai jiao
 系统性血管炎	xi tong xing xue guan yan
 洁尔阴	jie er yin
 雌三醇	ci san chun
-胃复春片	wei fu chun pian
 全色盲	quan se mang
 壁细胞	bi xi bao
 猝倒症	cu dao zheng
@@ -6629,7 +6348,6 @@
 脂肪抽吸	zhi fang chou xi
 能量耗散	neng liang hao san
 磷代谢紊乱	lin dai xie wen luan
-金水宝胶囊	jin shui bao jiao nang
 医疗体操	yi liao ti cao
 双尖牙	shuang jian ya
 玻璃膜疣	bo li mo you
@@ -6701,18 +6419,15 @@
 后发性白内障	hou fa xing bai nei zhang
 刮宫术	gua gong shu
 睑腺炎	jian xian yan
-糖尿乐胶囊	tang niao le jiao nang
 颌骨骨髓炎	he gu gu sui yan
 透皮贴剂	tou pi tie ji
 皮瓣移植术	pi ban yi zhi shu
 铁皮枫斗颗粒	tie pi feng dou ke li
-曲泽	qu ze
 可吸收线	ke xi shou xian
 复方丹参	fu fang dan shen
 压电效应	ya dian xiao ying
 公丁香	gong ding xiang
 温经活血	wen jing huo xue
-复方黄连素片	fu fang huang lian su pian
 免疫荧光	mian yi ying guang
 膝外翻	xi wai fan
 和胃止痛	he wei zhi tong
@@ -6748,7 +6463,6 @@
 头风病	tou feng bing
 催眠剂	cui mian ji
 麦迪霉素	mai di mei su
-栀子金花丸	zhi zi jin hua wan
 囊腺瘤	nang xian liu
 双黄连粉针剂	shuang huang lian fen zhen ji
 盐酸氨溴索	yan suan an xiu suo
@@ -6761,7 +6475,6 @@
 蜂蛰伤	feng zhe shang
 护理伦理学	hu li lun li xue
 护理礼仪	hu li li yi
-少商	shao shang
 耐盐性	nai yan xing
 抗血小板药	kang xue xiao ban yao
 前房角	qian fang jiao
@@ -6770,18 +6483,14 @@
 新生儿脐炎	xin sheng er qi yan
 阿仑膦酸钠	a lun lin suan na
 黑桃皇后	hei tao huang hou
-清开灵颗粒	qing kai ling ke li
 细胞生长因子	xi bao sheng zhang yin zi
 语声低微	yu sheng di wei
-人参再造丸	ren shen zai zao wan
 环孢素软胶囊	huan bao su ruan jiao nang
 体液调节	ti ye tiao jie
-完骨	wan gu
 破伤风类毒素	po shang feng lei du su
 皮下出血点	pi xia chu xie dian
 雾化吸入器	wu hua xi ru qi
 双角子宫	shuang jiao zi gong
-黄芩汤	huang qin tang
 神经精神病学	shen jing jing shen bing xue
 尼麦角林	ni mai jiao lin
 筛管	shai guan
@@ -6804,7 +6513,6 @@
 椎间盘脱出	chui jian pan tuo chu
 胰腺脓肿	yi xian nong zhong
 症状性癫痫	zheng zhuang xing dian xian
-风市	feng shi
 髂前上棘	qia qian shang ji
 香草醛	xiang cao quan
 胞浆	bao jiang
@@ -6828,7 +6536,6 @@
 动物群落	dong wu qun luo
 十味黑冰片丸	shi wei hei bing pian wan
 分泌神经	fen mi shen jing
-正柴胡饮颗粒	zheng chai hu yin ke li
 胸椎结核	xiong zhui jie he
 徒手体操	tu shou ti cao
 股疝	gu shan
@@ -6856,21 +6563,18 @@
 大蒜辣素	da suan la su
 荠菜花	ji cai hua
 葫芦巴碱	hu lu ba jian
-前谷	qian gu
 玻璃体液化	bo li ti ye hua
 胎中胎	tai zhong tai
 水杨梅	shui yang mei
 痉挛性截瘫	jing luan xing jie tan
 日光皮炎	ri guang pi yan
 胰岛素瘤	yi dao su liu
-益气聪明汤	yi qi cong ming tang
 安坦	an tan
 金樱首乌汁	jin ying shou wu zhi
 钩吻中毒	gou wen zhong du
 二尖瓣脱垂	er jian ban tuo chui
 丙泊酚注射液	bing po fen zhu she ye
 肉柱	rou zhu
-麻仁润肠丸	ma ren run chang wan
 红痱	hong fei
 前列腺切除术	qian lie xian qie chu shu
 枫糖尿症	feng tang niao zheng
@@ -6880,9 +6584,7 @@
 王叔和	wang shu he
 粘液腺癌	nian ye xian ai
 他唑巴坦钠	ta zuo ba tan na
-西瓜霜润喉片	xi gua shuang run hou pian
 种子年	zhong zi nian
-阳白	yang bai
 呋塞米注射液	fu sai mi zhu she ye
 小针刀疗法	xiao zhen dao liao fa
 檀香油	tan xiang you
@@ -6897,9 +6599,7 @@
 胃必治	wei bi zhi
 焦神曲	jiao shen qu
 筛板	shai ban
-极泉	ji quan
 胸小肌	xiong xiao ji
-腰痹通胶囊	yao bi tong jiao nang
 闭孔神经	bi kong shen jing
 鞭虫	bian chong
 三联体	san lian ti
@@ -6908,11 +6608,9 @@
 骨囊肿	gu nang zhong
 颈部烧伤	jing bu shao shang
 士的宁	shi de ning
-拔毒膏	ba du gao
 安体舒通	an ti shu tong
 法氏囊	fa shi nang
 其他粉尘	qi ta fen chen
-桂林西瓜霜	gui lin xi gua shuang
 刺激素	ci ji su
 医学统计学	yi xue tong ji xue
 高压灭菌器	gao ya mie jun qi
@@ -7015,7 +6713,6 @@
 高干队	gao gan dui
 茵陈五苓丸	yin chen wu ling wan
 小汗腺	xiao han xian
-承山	cheng shan
 后负荷	hou fu he
 膈神经	ge shen jing
 天然冰片	tian ran bing pian
@@ -7025,7 +6722,6 @@
 高压氧疗法	gao ya yang liao fa
 胆囊肿大	dan nang zhong da
 天麻素注射液	tian ma su zhu she ye
-白癜风胶囊	bai dian feng jiao nang
 肾下垂	shen xia chui
 皂刺	zao ci
 胸廓内动脉	xiong kuo nei dong mai
@@ -7036,12 +6732,10 @@
 西沙必利	xi sha bi li
 乙酰胆碱酯酶	yi xian dan jian zhi mei
 新生儿贫血	xin sheng er pin xue
-季德胜蛇药片	ji de sheng she yao pian
 止眩安神颗粒	zhi xuan an shen ke li
 细胞毒素	xi bao du su
 利什曼病	li shen man bing
 代谢性碱中毒	dai xie xing jian zhong du
-柴银口服液	chai yin kou fu ye
 胶体溶液	jiao ti rong ye
 白垩土	bai e tu
 排尿反射	pai niao fan she
@@ -7065,7 +6759,6 @@
 肾乳头坏死	shen ru tou huai si
 额窦炎	e dou yan
 再分化	zai fen hua
-脑心清片	nao xin qing pian
 微丝	wei si
 儿童鼻窦炎	er tong bi dou yan
 溶剂提取	rong ji ti qu
@@ -7107,10 +6800,8 @@
 胃蛋白酶原	wei dan bai mei yuan
 口腔正畸学	kou qiang zheng ji xue
 哌喹	pai kui
-承泣	cheng qi
 水疱疹	shui pao zhen
 风湿性多肌痛	feng shi xing duo ji tong
-活血止痛胶囊	huo xue zhi tong jiao nang
 甲硫氨酸	jia liu an suan
 三日疟	san ri nve
 分蘖节	fen nie jie
@@ -7122,7 +6813,6 @@
 静脉麻醉药	jing mai ma zui yao
 腺性膀胱炎	xian xing pang guang yan
 乙胺嘧啶	yi an mi ding
-建里	jian li
 红参片	hong shen pian
 竹原	zhu yuan
 双顶径	shuang ding jing
@@ -7133,7 +6823,6 @@
 柚皮苷	you pi gan
 隔山消积颗粒	ge shan xiao ji ke li
 肾错构瘤	shen cuo gou liu
-聚泉	ju quan
 动物毒素	dong wu du su
 静心口服液	jing xin kou fu ye
 肱骨外髁骨折	gong gu wai ke gu zhe
@@ -7145,7 +6834,6 @@
 必理通	bi li tong
 耳聋通窍丸	er long tong qiao wan
 白花油麻藤	bai hua you ma teng
-清瘟败毒饮	qing wen bai du yin
 特拉唑嗪	te la zuo qin
 腐食性	fu shi xing
 黄韧带	huang ren dai
@@ -7184,15 +6872,12 @@
 桡骨茎突	rao gu jing tu
 菊花心	ju hua xin
 并指畸形	bing zhi ji xing
-曲泉	qu quan
 抑制基因	yi zhi ji yin
 泪道冲洗	lei dao chong xi
 十宣穴	shi xuan xue
-荆防败毒散	jing fang bai du san
 动物遗传学	dong wu yi chuan xue
 胃小弯	wei xiao wan
 托氟沙星	tuo fu sha xing
-消糜栓	xiao mi shuan
 心房扑动	xin fang pu dong
 火棉胶	huo mian jiao
 制草乌	zhi cao wu
@@ -7243,7 +6928,6 @@
 双红活血胶囊	shuang hong huo xue jiao nang
 肺衰	fei shuai
 皮肤附属器	pi fu fu shu qi
-清开灵软胶囊	qing kai ling ruan jiao nang
 活血解毒	huo xue jie du
 猴枣	hou zao
 氯雷他定片	lv lei ta ding pian
@@ -7278,7 +6962,6 @@
 球囊扩张导管	qiu nang kuo zhang dao guan
 水利尿	shui li niao
 钳刮术	qian gua shu
-颈复康颗粒	jing fu kang ke li
 趋异	qu yi
 短角	duan jiao
 肝脾不和	gan pi bu he
@@ -7289,7 +6972,6 @@
 成人护理	cheng ren hu li
 山楂降压胶囊	shan zha jiang ya jiao nang
 氢吗啡酮	qing ma fei tong
-四满	si man
 诊断性刮宫	zhen duan xing gua gong
 脓血症	nong xue zheng
 肘内翻	zhou nei fan
@@ -7317,13 +6999,11 @@
 血型物质	xue xing wu zhi
 去铁胺	qu tie an
 罗嘉瑞	luo jia rui
-葛根芩连片	ge gen qin lian pian
 易蒙停	yi meng ting
 佐匹克隆片	zuo pi ke long pian
 阿苯达唑	a ben da zuo
 神经胶质	shen jing jiao zhi
 尿瘘	niao lou
-梁门	liang men
 抗体效价	kang ti xiao jia
 管理学基础	guan li xue ji chu
 释放度	shi fang du
@@ -7338,7 +7018,6 @@
 抗冻蛋白	kang dong dan bai
 红细胞膜	hong xi bao mo
 脑室内出血	nao shi nei chu xie
-保妇康栓	bao fu kang shuan
 股深动脉	gu shen dong mai
 伊立替康	yi li ti kang
 注意分配	zhu yi fen pei
