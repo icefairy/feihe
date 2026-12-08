@@ -242,7 +242,7 @@
 <header>
   <div class="wrap hero">
     <span class="tag">Windows + Android · 一份 Rust 引擎 · <b>目标：替换搜狗</b></span>
-    <h1>一个只有几 MB 的<br><span class="thin">开源双拼 / 全拼输入法</span></h1>
+    <h1>一个不到 40 MB 的<br><span class="thin">开源双拼 / 全拼输入法</span></h1>
     <p class="lede">
       飞鹤的目标是把搜狗替下来：同样的日常输入能力，零广告、零联网、零账号、源码全开。
       原生小鹤双拼（一简 26 字 + 二简 370 词）+ 全拼双模，词库在构建期预编码成二进制由系统 mmap 共享。
@@ -255,7 +255,7 @@
 
     <div class="stats">
       <div class="stat"><div class="n">2</div><div class="k">平台（Win + Android）</div></div>
-      <div class="stat"><div class="n">2.65<small>MB</small></div><div class="k">Windows 安装包</div></div>
+      <div class="stat"><div class="n">5.61<small>MB</small></div><div class="k">Windows 安装包</div></div>
       <div class="stat"><div class="n">223863</div><div class="k">词条（两端共用）</div></div>
       <div class="stat"><div class="n">0</div><div class="k">广告 / 联网 / 账号</div></div>
     </div>
@@ -270,8 +270,8 @@
       <p class="sub">
         不靠「功能比搜狗多」取胜，靠的是同样的日常能力、零广告零联网、体积小两个数量级、
         源码全开可改，以及桌面 / 手机共用一份引擎。差距也写在明面上：
-        没有云同步、词库 7.5 万条（vs 数百万）、没有皮肤商店和手写。
-        体积数据本机实测（搜狗 16.3.0.3446 装完 134 MB / 81 个文件；飞鹤两份 DLL + 词库数据约 12.9 MB）。
+        没有云同步、词库 22.4 万条（vs 数百万）、没有皮肤商店和手写。
+        体积数据本机实测（搜狗 16.3.0.3446 装完 134 MB / 81 个文件；飞鹤两份 DLL + 词库数据约 38 MB）。
       </p>
     </div>
 
@@ -281,14 +281,14 @@
           <tr><th>维度</th><th>飞鹤</th><th>搜狗拼音</th><th>微软拼音</th></tr>
         </thead>
         <tbody>
-          <tr><td>安装包</td><td class="me">2.65 MB</td><td>百 MB 量级</td><td>随系统预装</td></tr>
-          <tr><td>装完占用</td><td class="me">约 12.9 MB</td><td>134 MB + 用户数据</td><td>随系统</td></tr>
+          <tr><td>安装包</td><td class="me">5.61 MB</td><td>百 MB 量级</td><td>随系统预装</td></tr>
+          <tr><td>装完占用</td><td class="me">约 38 MB</td><td>134 MB + 用户数据</td><td>随系统</td></tr>
           <tr><td>广告 / 热点推送</td><td class="yes">没有这功能</td><td class="no">有（可关）</td><td class="yes">无</td></tr>
           <tr><td>账号 / 联网</td><td class="yes">完全不需要</td><td class="no">登录后云同步</td><td class="half">账户可选</td></tr>
           <tr><td>开源</td><td class="yes">是，Rust 全文可改</td><td class="no">否</td><td class="no">否</td></tr>
           <tr><td>小鹤双拼</td><td class="yes">原生，不用装方案</td><td class="half">支持</td><td class="half">支持</td></tr>
           <tr><td>一简 / 二简</td><td class="yes">原生 26 + 370 条</td><td class="half">随方案</td><td class="no">无</td></tr>
-          <tr><td>词库规模</td><td class="no">7.5 万条</td><td class="yes">数百万级云词库</td><td class="half">系统词库</td></tr>
+          <tr><td>词库规模</td><td class="no">22.4 万条</td><td class="yes">数百万级云词库</td><td class="half">系统词库</td></tr>
           <tr><td>生僻字</td><td class="yes">GB2312 + 规范字表全收，缺 0</td><td class="yes">全</td><td class="yes">全</td></tr>
           <tr><td>动态词频</td><td class="yes">本地学习</td><td class="yes">云端 + 本地</td><td class="yes">本地</td></tr>
           <tr><td>简繁切换</td><td class="yes">Windows NLS，零体积</td><td class="yes">有</td><td class="yes">有</td></tr>
@@ -349,7 +349,7 @@
     <div class="grid">
       <div class="card">
         <h3>词库零解析</h3>
-        <p>构建期把 6.9 万条预编码成三套码（小鹤 / 微软 / 全拼），连同偏移表写成一个扁平文件，
+        <p>构建期把 22.4 万条预编码成三套码（小鹤 / 微软 / 全拼），连同偏移表写成一个扁平文件，
           用 <code>include_bytes!</code> 嵌进 DLL 的 <code>.rdata</code>。运行时只是「读两个数组 + 二分」。</p>
       </div>
       <div class="card">
