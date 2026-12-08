@@ -18,6 +18,7 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.doOnLayout
 import com.feihe.ime.engine.NativeEngine
 import com.feihe.ime.voice.ModelDownloadService
 import com.feihe.ime.voice.ModelDownloader
@@ -62,6 +63,14 @@ class SettingsActivity : Activity() {
      * 表现就是「设置窗口卡住」。
      */
     private var voiceModelDesc: TextView? = null
+
+    /**
+     * 整页那个 ScrollView 的 id。
+     *
+     * `buildUi()` 每次都新建一棵视图树，重建后要拿滚动位置只能靠 id 去 `findViewById`
+     * ——这是「点一下设置项，页面唰地回到顶部」的修法（见 [rebuildUi]）。
+     */
+    private val scrollViewId = View.generateViewId()
     private var schemeBox: LinearLayout? = null
     private var inputBox: LinearLayout? = null
     private var assistBox: LinearLayout? = null
@@ -73,6 +82,22 @@ class SettingsActivity : Activity() {
         NativeEngine.init(filesDir.absolutePath)
         cfg = NativeEngine.settings()
         setContentView(buildUi())
+    }
+
+    /**
+     * 重建整页（改完设置项要让选中态、描述文字立刻反映出来）。
+     *
+     * **必须把滚动位置带过去。** `setContentView` 换的是整棵树，新的 ScrollView
+     * 从 scrollY=0 开始——以前点一下「语音模式」这种在中段的单选行，页面就「唰」地
+     * 弹回顶部，用户得重新往下翻（他自己都会怀疑是不是列表被清空重填了）。
+     * 现在：重建前记下 scrollY，等新树布局完再滚回去（内容变矮时夹到最大可滚距离）。
+     */
+    private fun rebuildUi() {
+        val prev = findViewById<ScrollView>(scrollViewId)?.scrollY ?: 0
+        setContentView(buildUi())
+        // 布局完成后 `scrollTo` 才会被夹到「内容高度 - 可视高度」以内，
+        // 内容变矮（比如删掉几行）时不会滚出边界，所以这里不用自己算最大位移。
+        findViewById<ScrollView>(scrollViewId)?.doOnLayout { sv -> sv.scrollTo(0, prev) }
     }
 
     /**
@@ -105,15 +130,15 @@ class SettingsActivity : Activity() {
                 ModelDownloadService.STATE_OK -> {
                     VoiceEngine.invalidate()
                     toast("语音模型已就绪")
-                    setContentView(buildUi())
+                    rebuildUi()
                 }
                 ModelDownloadService.STATE_FAIL -> {
                     val msg = intent.getStringExtra(ModelDownloadService.EXTRA_NAME) ?: "未知原因"
                     android.util.Log.w("FeiheSettings", "模型下载失败：$msg")
                     toast("下载失败：$msg")
-                    setContentView(buildUi())
+                    rebuildUi()
                 }
-                ModelDownloadService.STATE_CANCELLED -> setContentView(buildUi())
+                ModelDownloadService.STATE_CANCELLED -> rebuildUi()
             }
         }
     }
@@ -233,20 +258,14 @@ class SettingsActivity : Activity() {
             card(
                 "键盘与语音",
                 switchRow(
-                    "数字选词行",
-                    "有候选时显示 1–9，点数字选词（关掉后不占键盘高度）",
-                    UiPrefs.showNumberRow(this),
-                    alwaysEnabled = true,
-                ) { UiPrefs.setShowNumberRow(this, it) },
-                switchRow(
                     "顶排数字行",
-                    "字母页最上面加一排 1-0 直按输数字（第一排上滑腾出放 @ 等常用符号）",
+                    "字母页最上面加一排 1-0 直按输数字（也是按数字选词的唯一入口）",
                     UiPrefs.showQwertyDigitsRow(this),
                     alwaysEnabled = true,
                 ) { UiPrefs.setShowQwertyDigitsRow(this, it) },
                 switchRow(
                     "语音输入",
-                    "按住状态条上的麦克风说话；关闭后不申请录音权限",
+                    "点状态条上的麦克风说一句、出一句；关闭后不申请录音权限",
                     UiPrefs.voiceEnabled(this),
                     alwaysEnabled = true,
                 ) { on ->
@@ -262,46 +281,50 @@ class SettingsActivity : Activity() {
                     alwaysEnabled = true,
                 ) { UiPrefs.setVoiceCorrect(this, it) },
                 actionRow("语音模型", voiceModelSummary()) { showVoiceInfo() },
-                // 识别模式：离线=松手整段识别；流式=边说边出字。
-                choiceRow(
-                    "语音模式：离线（松手整段识别）",
-                    UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.OFFLINE,
-                    enabled = true,
-                ) {
-                    UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.OFFLINE)
-                    VoiceEngine.releaseStream()
-                    setContentView(buildUi())
-                },
-                choiceRow(
-                    "语音模式：流式（边说边出字）",
-                    UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM,
-                    enabled = true,
-                ) {
-                    UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.STREAM)
-                    setContentView(buildUi())
-                },
-                // 流式档位：两个模型都保留在手机上，可随时切换。
-                choiceRow(
-                    "流式模型：基础版（26 MB）",
-                    UiPrefs.streamTier(this) == UiPrefs.StreamTier.BASE,
-                    enabled = true,
-                    desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.BASE)) "已下载" else "点下方下载",
-                ) {
-                    UiPrefs.setStreamTier(this, UiPrefs.StreamTier.BASE)
-                    VoiceEngine.releaseStream()
-                    setContentView(buildUi())
-                },
-                choiceRow(
-                    "流式模型：高质量版（162 MB）",
-                    UiPrefs.streamTier(this) == UiPrefs.StreamTier.HQ,
-                    enabled = true,
-                    desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.HQ)) "已下载" else "点下方下载",
-                ) {
-                    UiPrefs.setStreamTier(this, UiPrefs.StreamTier.HQ)
-                    VoiceEngine.releaseStream()
-                    setContentView(buildUi())
-                },
-                actionRow("下载当前流式模型", streamModelSummary()) { downloadCurrentStream() },
+                // 流式（边说边出字）暂时停用：入口整个收起来，见 UiPrefs.STREAM_ENABLED。
+                // 留一份 patch 级的开关而不是删代码——调好了改回 true 这些行自动回来。
+                *if (UiPrefs.STREAM_ENABLED) arrayOf<View>(
+                    // 识别模式：离线=说完一句整段识别；流式=边说边出字。
+                    choiceRow(
+                        "语音模式：离线（说完整段识别）",
+                        UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.OFFLINE,
+                        enabled = true,
+                    ) {
+                        UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.OFFLINE)
+                        VoiceEngine.releaseStream()
+                        rebuildUi()
+                    },
+                    choiceRow(
+                        "语音模式：流式（边说边出字）",
+                        UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM,
+                        enabled = true,
+                    ) {
+                        UiPrefs.setVoiceMode(this, UiPrefs.VoiceMode.STREAM)
+                        rebuildUi()
+                    },
+                    // 流式档位：两个模型都保留在手机上，可随时切换。
+                    choiceRow(
+                        "流式模型：基础版（26 MB）",
+                        UiPrefs.streamTier(this) == UiPrefs.StreamTier.BASE,
+                        enabled = true,
+                        desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.BASE)) "已下载" else "点下方下载",
+                    ) {
+                        UiPrefs.setStreamTier(this, UiPrefs.StreamTier.BASE)
+                        VoiceEngine.releaseStream()
+                        rebuildUi()
+                    },
+                    choiceRow(
+                        "流式模型：高质量版（162 MB）",
+                        UiPrefs.streamTier(this) == UiPrefs.StreamTier.HQ,
+                        enabled = true,
+                        desc = if (VoiceEngine.streamReady(this, StreamModelDownloader.Tier.HQ)) "已下载" else "点下方下载",
+                    ) {
+                        UiPrefs.setStreamTier(this, UiPrefs.StreamTier.HQ)
+                        VoiceEngine.releaseStream()
+                        rebuildUi()
+                    },
+                    actionRow("下载当前流式模型", streamModelSummary()) { downloadCurrentStream() },
+                ) else emptyArray(),
             ),
         )
 
@@ -380,7 +403,10 @@ class SettingsActivity : Activity() {
         )
         list.addView(card("个人词库", dictBox))
 
-        val scroll = ScrollView(this).apply { addView(list) }
+        val scroll = ScrollView(this).apply {
+            id = scrollViewId
+            addView(list)
+        }
         root.addView(
             scroll,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f),
@@ -453,7 +479,7 @@ class SettingsActivity : Activity() {
         label: String,
         desc: String,
         checked: Boolean,
-        // 纯界面开关不依赖引擎：引擎没加载时用户也应该能关掉数字选词行。
+        // 纯界面开关不依赖引擎：引擎没加载时用户也应该能关掉顶排数字行。
         alwaysEnabled: Boolean = false,
         onToggle: (Boolean) -> Unit,
     ): View {
@@ -777,7 +803,7 @@ class SettingsActivity : Activity() {
                 // 导入成功就要让「当前：…」那行小字和开关状态跟上
                 if (result.ok) {
                     cfg = NativeEngine.settings()
-                    setContentView(buildUi())
+                    rebuildUi()
                 }
             }
         }.start()
@@ -867,7 +893,7 @@ class SettingsActivity : Activity() {
                 if (result.isSuccess) {
                     // 导入会换掉 config.ini，方案/输入方式可能变了，整页重建一次
                     cfg = NativeEngine.settings()
-                    setContentView(buildUi())
+                    rebuildUi()
                 }
             }
         }.start()
@@ -906,7 +932,7 @@ class SettingsActivity : Activity() {
         UiPrefs.setSmsOtp(this, granted)
         if (!granted) toast("没有短信权限，验证码只能从剪贴板识别")
         // 开关的真实状态取决于授权结果，整页重画一次最省事
-        setContentView(buildUi())
+        rebuildUi()
     }
 
     /**
@@ -1028,7 +1054,7 @@ class SettingsActivity : Activity() {
                 VoiceEngine.invalidate()
                 ModelDownloadService.start(this)
                 // 重新画一遍，让「下载中」的状态显示出来
-                setContentView(buildUi())
+                rebuildUi()
             }
             .setNegativeButton("取消", null)
             .show()
@@ -1042,7 +1068,7 @@ class SettingsActivity : Activity() {
                 ModelDownloader.dir(this).deleteRecursively()
                 VoiceEngine.invalidate()
                 toast("已删除")
-                setContentView(buildUi())
+                rebuildUi()
             }
             .setNegativeButton("取消", null)
             .show()

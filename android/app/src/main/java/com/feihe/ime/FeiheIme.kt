@@ -46,7 +46,6 @@ import com.feihe.ime.keyboard.NavAction
 import com.feihe.ime.keyboard.NavCursor
 import com.feihe.ime.keyboard.BackspaceSplit
 import com.feihe.ime.keyboard.NumberSelect
-import com.feihe.ime.keyboard.NumberSelectLayout
 import com.feihe.ime.keyboard.Page
 import com.feihe.ime.keyboard.ShiftMachine
 import com.feihe.ime.keyboard.ShiftState
@@ -190,8 +189,6 @@ class FeiheIme : InputMethodService() {
      */
     private var candidateExpanded = false
 
-    /** 「数字选词行」开关。设置页可关；关掉后这行连组合态都不出现。 */
-    private var showNumberRow = true
     /** 顶排数字行（1-0 直按）当前显示状态；设置切换时读回，变了就重建键盘。 */
     private var showQwertyDigitsRow = true
 
@@ -256,15 +253,6 @@ class FeiheIme : InputMethodService() {
      * 候选变化（新的一次查询）时必须归零，否则新候选会沿用旧的高度。
      */
     private var expandedLoaded = 0
-
-    /**
-     * 数字选词行的容器。**和键盘分开**：它是候选条下方一个可以 `GONE` 的独立容器，
-     * 没候选时高度为 0，字母键一 dp 不少。见 [NumberSelectLayout]。
-     */
-    private var numberRowHost: LinearLayout? = null
-
-    /** 上次画数字行时的内容键（0 = 隐藏）。输入视图重建时复位成 MIN_VALUE 强制重画。 */
-    private var numberRowKey = Int.MIN_VALUE
 
     /** 键盘容器。字母页和数字页在这里换，**不是**重建整个 InputView。 */
     private var keyboardHost: LinearLayout? = null
@@ -437,23 +425,17 @@ class FeiheIme : InputMethodService() {
      * 界面开关单独放 SharedPreferences，**不进 core 的 config.ini**。
      *
      * `config.ini` 是 Windows / Android 共享的引擎配置（输入方式、词频、联想……），
-     * 而「要不要显示数字选词行」纯粹是手机上的一排按钮，桌面端没有对应概念，
+     * 而「要不要显示顶排数字行」纯粹是手机上的一排按钮，桌面端没有对应概念，
      * 塞进去只会让两边各多一个永远用不到的字段。见 `UiPrefs`。
      */
     private fun readUiPrefs() {
-        showNumberRow = UiPrefs.showNumberRow(this)
-        // 顶排数字行在键盘内部（rowsOf 生成），开关变了要重建键盘才生效——
-        // 跟「数字选词行」（独立 host，只改高度不销毁视图）是两码事。
+        // 顶排数字行在键盘内部（rowsOf 生成），开关变了要重建键盘才生效。
         val wantDigitsRow = UiPrefs.showQwertyDigitsRow(this)
         if (wantDigitsRow != showQwertyDigitsRow) {
             showQwertyDigitsRow = wantDigitsRow
             rebuildKeyboard()
         }
         voiceEnabled = UiPrefs.voiceEnabled(this)
-        // 数字行开关只改高度，不销毁视图：高度恒定是「不触发宿主 resize」的前提
-        numberRowHost?.layoutParams = numberRowHost?.layoutParams?.apply {
-            height = if (showNumberRow) dp(NUM_ROW_DP) else 0
-        }
         smsOtpOn = UiPrefs.smsOtp(this)
         // 用户刚在设置页把短信开关关掉：监听要立刻摘掉，不能等键盘收起
         if (!smsOtpOn) stopSmsObserver()
@@ -1193,21 +1175,6 @@ class FeiheIme : InputMethodService() {
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(CANDIDATE_ROW_DP),
-            ),
-        )
-
-        // 数字选词行：夹在候选条和键盘之间。没候选时整行 GONE（高度 0），
-        // 所以它不占字母键的高度——这是 A2「不挤掉字母高度」的落点。
-        numberRowKey = Int.MIN_VALUE
-        numberRowHost = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            visibility = View.GONE
-        }
-        root.addView(
-            numberRowHost,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
             ),
         )
 
@@ -2510,7 +2477,6 @@ class FeiheIme : InputMethodService() {
 
     private fun renderCandidates() {
         val col = candidateColumn ?: return
-        renderNumberRow()
         // **英文态：只画单词建议，不画中文候选。**
         //
         // 参照豆包：英文输入时候选栏给单词补全（hello/help…），点一下替换掉
@@ -3125,10 +3091,8 @@ class FeiheIme : InputMethodService() {
         if (clipOpen) {
             collapseBar?.visibility = View.GONE
             kh.visibility = View.GONE
-            numberRowHost?.visibility = View.GONE
             return
         }
-        val nr = numberRowHost
         collapseBar?.visibility = if (expanded) View.VISIBLE else View.GONE
         if (expanded) {
             // **先量后藏**：keyboardHost GONE 之后 height 会变 0，面板高度就丢了。
@@ -3136,12 +3100,8 @@ class FeiheIme : InputMethodService() {
             // 读不到（尚未 measure）就保持 0，渲染时退回一行行高。
             if (kh.height > 0) expandedPanelHeightPx = kh.height
             kh.visibility = View.GONE
-            nr?.visibility = View.GONE
         } else {
             kh.visibility = View.VISIBLE
-            // 数字选词行原本就有自己的显隐逻辑（没候选时 GONE），
-            // 这里不能无脑 VISIBLE，否则没候选时会冒出一条空行。
-            nr?.let { it.visibility = if (it.childCount > 0) View.VISIBLE else View.GONE }
         }
     }
 
@@ -3675,43 +3635,6 @@ class FeiheIme : InputMethodService() {
         )
     }
 
-    /**
-     * 画数字选词行。
-     *
-     * 候选变化、上屏、清组合都会走到 `renderCandidates()`，所以这一行跟着一起刷新，
-     * 不需要额外的失效逻辑。**没候选 / 设置里关了 / 正在逐段选择** 时整行 `GONE`，
-     * 高度归零，字母键一 dp 不少。
-     */
-    private fun renderNumberRow() {
-        val host = numberRowHost ?: return
-        // 快捷输入态下数字行要跟着 quickWords 走：只打一个「/」后面排着十几条命令，
-        // 没有数字行就只能用手指一条条点，这是 Windows 端不必忍受的事。
-        val shown = if (quickMode) quickWords.size else visibleCandidates().size
-        val rows = if (showNumberRow && !segmentActive) {
-            NumberSelectLayout.rows(shown)
-        } else {
-            emptyList()
-        }
-        // 内容只由「显示开关 + 候选个数」决定，没变就不重建。打一个词要按五六个键，
-        // 候选个数常常不变，这里省掉的是每次按键 10 来个 View + 9 个 GradientDrawable。
-        val key = if (rows.isEmpty()) 0 else shown + 1
-        if (key == numberRowKey) return
-        numberRowKey = key
-        host.removeAllViews()
-        // **不再 GONE**：高度是固定的（见 [NUM_ROW_DP]），没候选时清空内容即可。
-        // 一 GONE 一 VISIBLE 就是一次窗口高度变化，宿主会跟着重排。
-        if (rows.isEmpty()) {
-            return
-        }
-        host.addView(
-            KeyboardView.build(
-                this,
-                rows,
-                ShiftState.OFF,
-                NumberSelectLayout.ROW_HEIGHT_DP,
-            ) { onKey(it) },
-        )
-    }
 
     /**
      * 退格把「整词」切成「逐字」：判据和 Windows 端 `backspace_splits` 完全一致。
@@ -4254,9 +4177,6 @@ class FeiheIme : InputMethodService() {
          * **不要低于 1dp**：再细在低密度屏上会被抗锯齿吃掉，框又会变回「看不见」。
          */
         private const val CHIP_STROKE_DP = 1f
-
-        /** 数字选词行的高度（dp）。恒定占位，不随候选有无伸缩。 */
-        private const val NUM_ROW_DP = 36f
 
         /**
          * 一次向引擎要多少个候选。**不设上限。**

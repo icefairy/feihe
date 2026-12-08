@@ -8,8 +8,8 @@ import android.content.Context
  * ## 为什么不进 `config.ini`
  *
  * 引擎配置（`core::config`）是 **Windows 和 Android 共用**的：方案、输入方式、繁体、
- * 联想、学习。往里加一个 `number_row` 字段，桌面端就要跟着解析一个自己永远用不到、
- * 也永远不显示的键。而这个开关描述的只是"手机上候选条下面要不要多一排按钮"，
+ * 联想、学习。往里加一个 `qwerty_digits_row` 字段，桌面端就要跟着解析一个自己永远用不到、
+ * 也永远不显示的键。而这个开关描述的只是"手机键盘顶上要不要多一排数字键"，
  * 是壳的呈现方式，不是引擎的行为。
  *
  * 所以边界划在这里：**引擎决定"能打出什么"，壳决定"怎么摆给人看"**。
@@ -18,7 +18,6 @@ import android.content.Context
  */
 object UiPrefs {
     private const val FILE = "feihe_ui"
-    private const val KEY_NUMBER_ROW = "number_row"
     private const val KEY_QWERTY_DIGITS_ROW = "qwerty_digits_row"
     private const val KEY_VOICE = "voice"
     private const val KEY_SMS_OTP = "sms_otp"
@@ -27,8 +26,21 @@ object UiPrefs {
     private const val KEY_VOICE_MODE = "voice_mode"
     private const val KEY_STREAM_TIER = "stream_tier"
 
-    /** 语音识别模式。流式=边说边出字；离线=松手整段识别。 */
+    /** 语音识别模式。流式=边说边出字；离线=说完一句整段识别。 */
     enum class VoiceMode { OFFLINE, STREAM }
+
+    /**
+     * 流式（边说边出字）**当前停用**。
+     *
+     * 流式那条路还有没排查完的问题（边说边出字时首句容易丢、实时文字面板和波形面板
+     * 抢同一个槽位），暂时没空调试，所以先把入口整个封住：设置页不显示模式/档位/
+     * 流式模型下载，[voiceMode] 一律返回 [VoiceMode.OFFLINE]——老用户 SharedPreferences
+     * 里存着 STREAM 也不会走到那条路。
+     *
+     * 代码都留着（`voice/VoiceLiveText.kt`、`StreamModelDownloader`、
+     * `VoiceEngine.streamRecognizer`），调好了把这里改回 `true`，UI 和引擎会自动恢复。
+     */
+    const val STREAM_ENABLED = false
 
     /** 流式模型的档位。两个模型都留在手机上，可随时切换。 */
     enum class StreamTier { BASE, HQ }
@@ -36,22 +48,17 @@ object UiPrefs {
     private fun prefs(ctx: Context) =
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    /** 数字选词行是否显示。默认开——A2 要的是「可隐藏」而不是「默认关掉没人发现」。 */
-    fun showNumberRow(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_NUMBER_ROW, true)
-
     /**
-     * 字母页顶排数字行（1-0 直按输入）是否显示。默认开。
-     * 与 [showNumberRow]（候选区数字选词行）是**两个不同的东西**：
-     * 这个是键盘顶上一排实体数字键，那个是候选条上方按数字选词的行。
+     * 字母页顶排数字行（1-0 直按输入，同时兼数字选词）是否显示。默认开。
+     *
+     * **它现在是唯一的数字键入口**：候选条下方那排独立的「数字选词行」已按要求删除
+     * （点候选就能选词，那排纯属重复占高度）。
      */
     fun showQwertyDigitsRow(ctx: Context): Boolean =
         prefs(ctx).getBoolean(KEY_QWERTY_DIGITS_ROW, true)
 
     fun setShowQwertyDigitsRow(ctx: Context, on: Boolean) =
         prefs(ctx).edit().putBoolean(KEY_QWERTY_DIGITS_ROW, on).apply()
-
-    fun setShowNumberRow(ctx: Context, on: Boolean) =
-        prefs(ctx).edit().putBoolean(KEY_NUMBER_ROW, on).apply()
 
     /**
      * 语音面板开关。默认开；没模型/没授权时面板自己会降级为不可用。
@@ -105,10 +112,16 @@ object UiPrefs {
     /**
      * 当前语音识别模式。默认离线（现有行为不变，流式模型需要单独下载）。
      * 只有流式模型下好且用户手动切到 STREAM 才走边说边出字。
+     *
+     * [STREAM_ENABLED] 为 false 时**永远返回离线**：停用期间哪怕 SharedPreferences
+     * 里还留着 STREAM 也按离线跑，绝不把用户丢进那条已知有问题的路径。
      */
-    fun voiceMode(ctx: Context): VoiceMode = runCatching {
-        VoiceMode.valueOf(prefs(ctx).getString(KEY_VOICE_MODE, "OFFLINE") ?: "OFFLINE")
-    }.getOrDefault(VoiceMode.OFFLINE)
+    fun voiceMode(ctx: Context): VoiceMode {
+        if (!STREAM_ENABLED) return VoiceMode.OFFLINE
+        return runCatching {
+            VoiceMode.valueOf(prefs(ctx).getString(KEY_VOICE_MODE, "OFFLINE") ?: "OFFLINE")
+        }.getOrDefault(VoiceMode.OFFLINE)
+    }
 
     fun setVoiceMode(ctx: Context, mode: VoiceMode) =
         prefs(ctx).edit().putString(KEY_VOICE_MODE, mode.name).apply()
