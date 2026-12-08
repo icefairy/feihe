@@ -1,0 +1,199 @@
+# 自动生成的补充词表（hot）
+# 由 tools/gen_extra.py 从 tools/wordlists/hot*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+内卷	nei juan
+躺平	tang ping
+摆烂	bai lan
+破防	po fang
+绷不住	beng bu zhu
+绝绝子	jue jue zi
+社死	she si
+社恐	she kong
+社牛	she niu
+显眼包	xian yan bao
+松弛感	song chi gan
+搭子	da zi
+饭搭子	fan da zi
+旅游搭子	lv you da zi
+情绪价值	qing xu jia zhi
+班味	ban wei
+偷感	tou gan
+电子榨菜	dian zi zha cai
+嘴替	zui ti
+泼天富贵	po tian fu gui
+小作文	xiao zuo wen
+内耗	nei hao
+躺赢	tang ying
+搞钱	gao qian
+美拉德	mei la de
+谷子经济	gu zi jing ji
+盲盒	mang he
+潮玩	chao wan
+破圈	po quan
+出圈	chu quan
+玩梗	wan geng
+整活	zheng huo
+硬核	ying he
+打工人	da gong ren
+工具人	gong ju ren
+干饭人	gan fan ren
+凡尔赛	fan er sai
+社畜	she chu
+上分	shang fen
+脆皮大学生	cui pi da xue sheng
+窝囊废	wo nang fei
+顶流	ding liu
+塌房	ta fang
+饭圈	fan quan
+私生饭	si sheng fan
+打榜	da bang
+控评	kong ping
+反黑	fan hei
+拉踩	la cai
+爆款	bao kuan
+出片	chu pian
+客单价	ke dan jia
+卷王	juan wang
+卷起来	juan qi lai
+摆烂王	bai lan wang
+摸鱼大师	mo yu da shi
+牛马	niu ma
+天选打工人	tian xuan da gong ren
+脆皮	cui pi
+硬控	ying kong
+毛坯人生	mao pi ren sheng
+情绪稳定	qing xu wen ding
+发疯文学	fa feng wen xue
+废话文学	fei hua wen xue
+去有风的地方	qu you feng de di fang
+特种兵旅游	te zhong bing lv you
+淄博烧烤	zi bo shao kao
+天水麻辣烫	tian shui ma la tang
+南方小土豆	nan fang xiao tu dou
+尔滨	er bin
+探店	tan dian
+飞盘	fei pan
+桨板	jiang ban
+旅居	lv ju
+民宿	min su
+剧本杀	ju ben sha
+密室逃脱	mi shi tao tuo
+演出经济	yan chu jing ji
+演唱会经济	yan chang hui jing ji
+演唱会门票	yan chang hui men piao
+城市漫步	cheng shi man bu
+夜经济	ye jing ji
+地摊经济	di tan jing ji
+预制菜	yu zhi cai
+代糖	dai tang
+低卡	di ka
+零糖	ling tang
+奶茶店	nai cha dian
+自习室	zi xi shi
+共享单车	gong xiang dan che
+直播带货	zhi bo dai huo
+电商直播	dian shang zhi bo
+社区团购	she qu tuan gou
+拼单	pin dan
+百亿补贴	bai yi bu tie
+预售价	yu shou jia
+尾款	wei kuan
+仅退款	jin tui kuan
+运费险	yun fei xian
+私域	si yu
+公域	gong yu
+拔草	ba cao
+开箱	kai xiang
+好物种草	hao wu zhong cao
+品牌方	pin pai fang
+带货主播	dai huo zhu bo
+坑位费	keng wei fei
+返现	fan xian
+以旧换新	yi jiu huan xin
+首发经济	shou fa jing ji
+银发经济	yin fa jing ji
+情绪消费	qing xu xiao fei
+新消费	xin xiao fei
+大语言模型	da yu yan mo xing
+算力中心	suan li zhong xin
+新质生产力	xin zhi sheng chan li
+低空经济	di kong jing ji
+具身智能	ju shen zhi neng
+世界模型	shi jie mo xing
+端侧模型	duan ce mo xing
+深度思考	shen du si kao
+长文本	zhang wen ben
+自主智能	zi zhu zhi neng
+自动驾驶	zi dong jia shi
+智能座舱	zhi neng zuo cang
+智能驾驶	zhi neng jia shi
+数字人	shu zi ren
+虚拟主播	xu ni zhu bo
+元宇宙	yuan yu zhou
+数字孪生	shu zi luan sheng
+去中心化	qu zhong xin hua
+数据要素	shu ju yao su
+东数西算	dong shu xi suan
+信创	xin chuang
+国产替代	guo chan ti dai
+新基建	xin ji jian
+算力网络	suan li wang luo
+预训练	yu xun lian
+训练数据	xun lian shu ju
+闭源	bi yuan
+轻量化	qing liang hua
+剪枝	jian zhi
+推理成本	tui li cheng ben
+算力租赁	suan li zu lin
+飞行汽车	fei xing qi che
+低空飞行	di kong fei xing
+人机协同	ren ji xie tong
+生成式搜索	sheng cheng shi sou suo
+视频号	shi pin hao
+微短剧	wei duan ju
+中视频	zhong shi pin
+新能源汽车	xin neng yuan qi che
+充电桩	chong dian zhuang
+储能	chu neng
+光伏	guang fu
+风电	feng dian
+碳中和	tan zhong he
+碳达峰	tan da feng
+双碳	shuang tan
+绿色低碳	lv se di tan
+城市更新	cheng shi geng xin
+专精特新	zhuan jing te xin
+单项冠军	dan xiang guan jun
+供应链金融	gong ying lian jin rong
+数字化转型	shu zi hua zhuan xing
+数智化	shu zhi hua
+线上化	xian shang hua
+灵活就业	ling huo jiu ye
+双减	shuang jian
+职教高考	zhi jiao gao kao
+强基计划	qiang ji ji hua
+人工智能通识	ren gong zhi neng tong shi
+竞赛保送	jing sai bao song
+考研上岸	kao yan shang an
+考公	kao gong
+秋招	qiu zhao
+秋招季	qiu zhao ji
+内推	nei tui
+群面	qun mian
+实习证明	shi xi zheng ming
+绩点	ji dian
+保研	bao yan
+申博	shen bo
+近视防控	jin shi fang kong
+慢病管理	man bing guan li
+体检报告	ti jian bao gao
+电子处方	dian zi chu fang
+互联网医院	hu lian wang yi yuan
+医保支付	yi bao zhi fu
+集采	ji cai
+创新药	chuang xin yao
+细胞治疗	xi bao zhi liao
+基因检测	ji yin jian ce
+康复训练	kang fu xun lian
+心理健康服务	xin li jian kang fu wu
+生活方式病	sheng huo fang shi bing

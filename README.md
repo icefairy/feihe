@@ -7,7 +7,7 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**Windows 端当前版本 0.3.94** ｜ 安装包 2.65 MB ｜ 装完约 12.9 MB ｜ 单字 8573 ｜ 词条 74869 ｜
+**Windows 端当前版本 0.3.95** ｜ 安装包 5.61 MB ｜ 装完约 38 MB ｜ 单字 8573 ｜ 词条 223863 ｜
 不联网、不弹窗、无账号、密码框不接管 ｜ 425 项 Rust 单测 + 354 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
 > **Android 版**见 [「Android 输入法」](#android-输入法) 一节：26 键键盘、双拼/全拼、逐段选择、
@@ -41,7 +41,8 @@ Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-
 M3 功能补齐 → M4 语音），见 [`docs/Android-方案.md`](docs/Android-方案.md) 的阶段表：
 M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
-逐条的手工验收步骤在 [`docs/验证清单.md`](docs/验证清单.md)。
+逐条的手工验收步骤在 [`docs/验证清单.md`](docs/验证清单.md)，每个版本改了什么见
+[`docs/变更记录.md`](docs/变更记录.md)。
 
 > 关于 librime：它是 C++17 + CMake，与当前的 llvm-mingw/gnullvm 无 MSVC 路线在 C++ 标准库
 > ABI 上摩擦较大。双拼本质是「两键 → 一个全拼音节」的查表映射，纯 Rust 几百行即可跑通，
@@ -61,7 +62,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 | 还差的能力 | 现状 |
 |---|---|
 | 云同步 / 云词库 | 没有，词频学习只在本机（这是「不联网」的代价，不打算补） |
-| 词库规模 | 7.5 万条 vs 数百万级云词库；更生僻的术语、新词、人名地名得靠用户词库补（支持导入搜狗个人词库） |
+| 词库规模 | 22.4 万条 vs 数百万级云词库；更生僻的术语、新词、人名地名得靠用户词库补（支持导入搜狗个人词库） |
 | 皮肤商店 | Windows 3 套内置、Android 1 套；没有在线皮肤 |
 | 手写输入 | 两端都没有 |
 | 候选窗多行展开 | Windows 有；Android 是单行横向滚动 |
@@ -71,14 +72,14 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 | 维度 | 飞鹤 | 搜狗拼音 | 微软拼音 |
 |---|---|---|---|
-| 安装包 | **2.65 MB** | 百 MB 量级 | 随系统预装 |
-| 装完占用 | **约 12.9 MB**（两份 DLL + 词库数据） | 134 MB + 用户数据 | 随系统 |
+| 安装包 | **5.61 MB** | 百 MB 量级 | 随系统预装 |
+| 装完占用 | **约 38 MB**（两份 DLL 各约 18 MB + 词库数据） | 134 MB + 用户数据 | 随系统 |
 | 广告 / 热点推送 | **没有这功能** | 有（可在设置里关） | 无 |
 | 账号 / 联网 | **完全不需要** | 登录后云同步 | 微软账户可选 |
 | 开源 | **是**（Rust，全文可改） | 否 | 否 |
 | 小鹤双拼 | **原生**，不用装方案 | 支持 | 支持 |
 | 一简 / 二简 | **原生**（一简 26 键含次选，二简 370 词） | 随方案 | 无 |
-| 词库规模 | 7.5 万条 | 数百万级云词库 | 系统词库 |
+| 词库规模 | 22.4 万条 | 数百万级云词库 | 系统词库 |
 | 生僻字 | GB2312 + 通用规范汉字表**全收，缺 0** | 全 | 全 |
 | 动态词频 | 本地学习 | 云端 + 本地 | 本地 |
 | 简繁切换 | Windows NLS，零体积 | 有 | 有 |
@@ -94,7 +95,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 - **体积差两个数量级**。词库在构建期预编码成扁平二进制，`include_bytes!` 嵌进 DLL 的
   `.rdata`；PE 加载器 mmap 它，**多个进程共享同一份物理页**。没有运行时解析、没有
-  每进程私有堆，所以 7.5 万条词库也只值 4.8 MB。
+  每进程私有堆，所以 22.4 万条词库（16.4 MB）在所有进程里只占一份物理页。
 - **没有联网代码**。整个 DLL 的导入表里没有任何网络 API，这不是「隐私承诺」，是
   「没写这个功能」。实测 18 个导入 DLL 全是 `kernel32` / `user32` / `ole32` / CRT 这一层，
   没有 `wininet` / `winhttp` / `ws2_32` / `urlmon`。自己验：
@@ -113,7 +114,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 **它明确不如人的地方，也说清楚：**
 
-- **词库差得远**。7.5 万条是「够日常」的量级，不是「什么都有」。专业术语、
+- **词库差得远**。22.4 万条是「够日常」的量级，不是「什么都有」。更生僻的专业术语、
   网络新词、人名地名基本查不到，得靠用户词库补（支持导入搜狗个人词库，
   见后文）。
 - **没有云**。换电脑不同步，词频学习只在本机。
@@ -160,7 +161,7 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 |---|---|
 | 26 键 QWERTY | 程序化布局，键位表可单测；小鹤双拼不改键位（改的是字母怎么解释） |
 | 双拼 / 全拼 | 双拼默认，查不到时自动按全拼再试；全拼模式 `xian` 出「先」 |
-| 真候选 | 7.5 万条词库 + 动态词频 + 置顶 / 降权 / 自造词，与桌面同一份 |
+| 真候选 | 22.4 万条词库 + 动态词频 + 置顶 / 降权 / 自造词，与桌面同一份 |
 | 逐段选择 | 长串打 `vhsjli` 出「张三李」，候选条画 `[张三][李]`，点哪段改哪段 |
 | 辅助码 | 候选条最左边「形」按钮：音码之后打形码把同音字筛掉。**逐段选择时按段筛、跨段保持**，造词不用翻页。设置里选关闭 / 自然码 / 小鹤 |
 | 模糊音 | 9 条（z=zh / n=l / an=ang …），设置页一条一个开关，默认全关；和桌面同一份配置 |
@@ -475,7 +476,7 @@ jj 解决   bt 不同   um 什么   vd 知道   ux 首先   zx 在线
 - **错音容错**：按**默认读音**打也能出，追加在该码正常候选的**末尾**。打 `zhongqing`
   先出「钟情」（它本来就是这个词），翻到最后还有「重庆」。
 
-「易错」的判定是逐字比较：词库读音 ≠ 这个字的默认读音、且该字是多音字。全库 7.5 万条
+「易错」的判定是逐字比较：词库读音 ≠ 这个字的默认读音、且该字是多音字。全库 22.4 万条
 里只有 **753 条**（`重庆`、`弹窗`、`川芎`、`六安`、`水雷屯`…），表在 `core/src/hint.txt`，
 26 KB，随 DLL 发布。其余词的读音没有歧义，不标注也不占宽度。
 
@@ -1158,7 +1159,7 @@ cargo build --target x86_64-pc-windows-msvc --release
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.94.exe
+# 产物：dist\Feihe-Setup-0.3.95.exe
 ```
 
 **为什么必须提权**：输入法的 COM / TSF 注册要写
@@ -1221,7 +1222,7 @@ HKCU（0.3.0–0.3.8）。新版一律注册到 HKLM、装到 `%LOCALAPPDATA%\Fe
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.94.exe
+# 产物：dist\Feihe-Setup-0.3.95.exe
 ```
 
 `build_setup.ps1` 做四件事：
@@ -1241,8 +1242,8 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 | 构建方式 | base.bin | 64 位 DLL |
 | --- | --- | --- |
-| 普通 | 86749 条 / 6.5 MB | 7.0 MB |
-| `-NoUserDict`（发布） | 74869 条 / 4.8 MB | 6.4 MB |
+| 普通（含个人词库） | 274631 条 / 21 MB | 18.3 MB |
+| `-NoUserDict`（发布） | 223863 条 / 16.4 MB | 18.3 MB |
 
 `build_setup.ps1` 还会读 `src\user_dict.txt` 的条数做二次兜底 —— 万一有人用普通构建的
 产物打包，它直接报错退出；确实想带个人词库得显式加 `-AllowPersonalDict`。
@@ -1332,12 +1333,15 @@ src/datadir.rs        数据目录策略（安装目录优先、不可写回落 
 src/diag.rs           诊断日志的平台部分（前台窗口类名）
 src/dict.txt          基础词库（68573 条 / 1.24 MB，gen_dict.py 生成，勿手改）
 src/extra_dict.txt    常用词补充表（183 行，手工维护，只放基础词库里缺的词）
-src/extra_common.txt  日常常用词（4872 条，gen_extra.py 生成，勿手改）
-src/extra_it.txt      IT 行业词汇（353 条，同上）
-src/extra_place.txt   地名（438 条，同上）
-src/extra_drug.txt    通用药品名（611 条，同上）
-src/extra_tcm_herb.txt   中药名（466 条，同上）
-src/extra_tcm_patent.txt 中成药名 / 方剂（327 条，同上）
+src/extra_common.txt  日常常用词（7.7 万条，gen_extra.py 生成，勿手改）
+src/extra_it.txt      IT 行业词汇（1.0 万条，同上）
+src/extra_place.txt   地名（2747 条，同上）
+src/extra_drug.txt    通用药品名（601 条，同上）
+src/extra_tcm_herb.txt   中药名（428 条，同上）
+src/extra_tcm_patent.txt 中成药名 / 方剂（322 条，同上）
+src/extra_idiom.txt      成语（2.99 万条，同上；含常用四字成语）
+src/extra_xiehouyu.txt   歇后语引子（1.27 万条，同上）
+src/extra_hot.txt        近五年网络 / 科技热词（196 条，同上）
 src/user_dict.txt     用户词库（import_sogou.py 生成，可反复重跑；未导入时为空文件）
 tools/wordlists/      上面 12 份词表的源（一行一个词，手工可编辑）
 tools/gen_extra.py    词表 → 拼音 → src/extra_*.txt（拼音用 pypinyin，词库读音校验）
@@ -1472,24 +1476,38 @@ rime-ice 是「书面语料」词表，缺一批日常真的会打的词：电�
 
 | 文件 | 内容 | 条数 |
 |---|---|---|
-| `src/extra_common.txt` | 日常常用词（2~4 字，按饮食/居住/职场/健康等 43 个主题分批写） | 4872 |
-| `src/extra_it.txt` | IT 行业词汇（开发、运维、数据、安全） | 353 |
-| `src/extra_place.txt` | 地名（省市区县、山川湖海） | 438 |
-| `src/extra_drug.txt` | 通用药品名（INN 中文名、剂型） | 611 |
-| `src/extra_tcm_herb.txt` | 中药名 | 466 |
-| `src/extra_tcm_patent.txt` | 中成药名 / 经典方剂 | 327 |
-| `src/extra_ganzhi.txt` | 六十甲子、干支纪年、节气、择日、太岁 | 138 |
-| `src/extra_yijing.txt` | 六十四卦（全名 / 简称 / 「X卦」）、易学通名 | 200 |
-| `src/extra_shensha.txt` | 常用神煞名、择日十二神、黄黑道 | 102 |
-| `src/extra_qimen.txt` | 奇门遁甲（九宫、八门、九星、八神、格局） | 94 |
-| `src/extra_liuren.txt` | 大六壬（四课三传、十二天将、六十课体） | 103 |
-| `src/extra_liuyao.txt` | 六爻纳甲（装卦、六亲六神、用神、卦变） | 45 |
+| `src/extra_common.txt` | 日常常用词（人工按主题分片 + `rime-ice` 扩展词库里的三字词） | 77349 |
+| `src/extra_it.txt` | IT 行业词汇（THUOCL_IT，按语料频次全收） | 10496 |
+| `src/extra_medical.txt` | 医学词汇（THUOCL_medical 前 8000） | 7359 |
+| `src/extra_law.txt` | 法律词汇（THUOCL_law 前 3000） | 2978 |
+| `src/extra_finance.txt` | 财经词汇（THUOCL_caijing） | 2393 |
+| `src/extra_food.txt` | 饮食词汇（THUOCL_food 前 2000） | 1922 |
+| `src/extra_car.txt` | 汽车词汇（THUOCL_car） | 1164 |
+| `src/extra_animal.txt` | 动物词汇（THUOCL_animal 前 2500） | 2470 |
+| `src/extra_person.txt` | 历史名人（THUOCL_lishimingren 前 1500） | 1474 |
+| `src/extra_place.txt` | 地名（人工表 + THUOCL_diming 前 2500） | 2747 |
+| `src/extra_idiom.txt` | 成语（THUOCL_chengyu 全收 + 新华字典库 30895 条成语） | 29929 |
+| `src/extra_xiehouyu.txt` | 歇后语**引子**（新华字典库 14032 条，只收「周瑜打黄盖」那段） | 12712 |
+| `src/extra_hot.txt` | 近年网络 / 科技热词（`tools/wordlists/hot.txt` 手工维护） | 196 |
+| `src/extra_drug.txt` | 通用药品名（INN 中文名、剂型） | 601 |
+| `src/extra_tcm_herb.txt` | 中药名 | 428 |
+| `src/extra_tcm_patent.txt` | 中成药名 / 经典方剂 | 322 |
+| `src/extra_ganzhi.txt` | 六十甲子、干支纪年、节气、择日、太岁 | 122 |
+| `src/extra_yijing.txt` | 六十四卦（全名 / 简称 / 「X卦」）、易学通名 | 189 |
+| `src/extra_shensha.txt` | 常用神煞名、择日十二神、黄黑道 | 100 |
+| `src/extra_qimen.txt` | 奇门遁甲（九宫、八门、九星、八神、格局） | 91 |
+| `src/extra_liuren.txt` | 大六壬（四课三传、十二天将、六十课体） | 100 |
+| `src/extra_liuyao.txt` | 六爻纳甲（装卦、六亲六神、用神、卦变） | 44 |
 
-> 表里最后六份（干支 / 易经 / 神煞 / 奇门 / 六壬 / 六爻）**不进 `base.bin`**，
-> 由 `core/build.rs` 单独编成 `xuanxue.bin`，运行时看 `config::xuanxue()` 这一个
-> 开关扫不扫（默认关）。清单在 `core/src/dictcats.rs`，`build.rs` 和 `dict.rs` 的
-> 测试共用同一份——漏登记的后果是「开关打开也打不出来」，且没有任何报错。
-> 前六份（常用词 / IT / 地名 / 药品 / 中药 / 中成药）留在通用词库里。
+> 现在**所有分类都并进 `base.bin`**。玄学/易学那六类（干支 / 易经 / 神煞 / 奇门 /
+> 六壬 / 六爻）以前单独编成 `xuanxue.bin`、由设置里的开关决定扫不扫；用户要求
+> 「不要开关，直接集成」，于是合并了——那批词一共 600 多条，混进 16 万条的通用词库
+> 对重码的影响可以忽略，而少一个开关就少一条「开关没开所以打不出来」的排查路径。
+>
+> 外部词源的抓取与挑词分两步：`tools/fetch_expand.py` 下载（THUOCL / rime-ice 扩展词库 /
+> 新华字典库成语与歇后语，缓存在 `cache/expand/`），`tools/pick_words.py` 挑词落成
+> `tools/wordlists/*.txt`。词源里已经有的词、以及本次已经进过别的分类的词都会被跳过，
+> 同一批词不会进两份。
 
 一条新词要过四道关才进得去：词库（`dict.txt` + `extra_dict.txt`）里没有、只含汉字、
 长度在分类范围内、拼音能编出双拼码。拼音用 pypinyin 的词级判断（`银行`→`yin hang`），

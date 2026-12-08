@@ -7,8 +7,6 @@
 双鸭山	shuang ya shan
 伊春	yi chun
 七台河	qi tai he
-绥化	sui hua
-黑河	hei he
 邯郸	han dan
 邢台	xing tai
 保定	bao ding
@@ -20,10 +18,7 @@
 晋城	jin cheng
 朔州	shuo zhou
 晋中	jin zhong
-运城	yun cheng
 忻州	xin zhou
-临汾	lin fen
-吕梁	lv liang
 鞍山	an shan
 本溪	ben xi
 锦州	jin zhou
@@ -31,9 +26,6 @@
 阜新	fu xin
 辽阳	liao yang
 盘锦	pan jin
-铁岭	tie ling
-葫芦岛	hu lu dao
-四平	si ping
 辽源	liao yuan
 通化	tong hua
 白山	bai shan
@@ -45,28 +37,22 @@
 淮安	huai an
 盐城	yan cheng
 镇江	zhen jiang
-宿迁	su qian
 嘉兴	jia xing
 湖州	hu zhou
 金华	jin hua
 舟山	zhou shan
 丽水	li shui
 芜湖	wu hu
-铜陵	tong ling
 安庆	an qing
-黄山	huang shan
 滁州	chu zhou
 阜阳	fu yang
-宿州	su zhou
 六安	lu an
 亳州	bo zhou
 池州	chi zhou
-宣城	xuan cheng
 三明	san ming
 漳州	zhang zhou
 南平	nan ping
 龙岩	long yan
-宁德	ning de
 萍乡	ping xiang
 新余	xin yu
 鹰潭	ying tan
@@ -83,31 +69,22 @@
 德州	de zhou
 滨州	bin zhou
 菏泽	he ze
-平顶山	ping ding shan
 安阳	an yang
 鹤壁	he bi
 新乡	xin xiang
 焦作	jiao zuo
 许昌	xu chang
-漯河	ta he
 南阳	nan yang
 信阳	xin yang
-周口	zhou kou
-驻马店	zhu ma dian
 黄石	huang shi
 十堰	shi yan
 宜昌	yi chang
 襄阳	xiang yang
 鄂州	e zhou
-荆门	jing men
-孝感	xiao gan
-黄冈	huang gang
-咸宁	xian ning
 随州	sui zhou
 恩施	en shi
 株洲	zhu zhou
 湘潭	xiang tan
-邵阳	shao yang
 常德	chang de
 益阳	yi yang
 郴州	chen zhou
@@ -121,14 +98,11 @@
 茂名	mao ming
 惠州	hui zhou
 汕尾	shan wei
-阳江	yang jiang
 清远	qing yuan
 潮州	chao zhou
 揭阳	jie yang
-云浮	yun fu
 梧州	wu zhou
 防城港	fang cheng gang
-钦州	qin zhou
 贵港	gui gang
 玉林	yu lin
 百色	bai se
@@ -137,58 +111,39 @@
 崇左	chong zuo
 三沙	san sha
 儋州	dan zhou
-自贡	zi gong
-攀枝花	pan zhi hua
 泸州	lu zhou
 德阳	de yang
-绵阳	mian yang
 广元	guang yuan
-遂宁	sui ning
-内江	nei jiang
 眉山	mei shan
 达州	da zhou
-巴中	ba zhong
 资阳	zi yang
 阿坝	a ba
 甘孜	gan zi
-凉山	liang shan
-六盘水	liu pan shui
 安顺	an shun
 毕节	bi jie
 铜仁	tong ren
 黔西南	qian xi nan
 黔东南	qian dong nan
 黔南	qian nan
-曲靖	qu jing
 玉溪	yu xi
 保山	bao shan
-昭通	zhao tong
-临沧	lin cang
 楚雄	chu xiong
-红河	hong he
 文山	wen shan
 大理	da li
 德宏	de hong
-怒江	nu jiang
 迪庆	di qing
-日喀则	ri ka ze
 昌都	chang dou
 林芝	lin zhi
-山南	shan nan
 那曲	na qu
 铜川	tong chuan
 宝鸡	bao ji
-渭南	wei nan
 汉中	han zhong
 榆林	yu lin
 商洛	shang luo
-嘉峪关	jia yu guan
 金昌	jin chang
 天水	tian shui
 武威	wu wei
 张掖	zhang ye
-平凉	ping liang
-酒泉	jiu quan
 庆阳	qing yang
 定西	ding xi
 陇南	long nan
@@ -205,52 +160,31 @@
 吴忠	wu zhong
 固原	gu yuan
 中卫	zhong wei
-克拉玛依	ke la ma yi
-吐鲁番	tu lu fan
 哈密	ha mi
 昌吉	chang ji
 博尔塔拉	bo er ta la
 巴音郭楞	ba yin guo leng
-阿克苏	a ke su
 克孜勒苏	ke zi lei su
-喀什	ka shi
 伊犁	yi li
 塔城	ta cheng
 阿勒泰	a lei tai
-石河子	shi he zi
-五家渠	wu jia qu
 阿拉尔	a la er
 图木舒克	tu mu shu ke
 昆玉	kun yu
-台中	tai zhong
 台南	tai nan
 新北	xin bei
 基隆	ji long
 新竹	xin zhu
 嘉义	jia yi
-石景山区	shi jing shan qu
-通州区	tong zhou qu
-大兴区	da xing qu
-顺义区	shun yi qu
-房山区	fang shan qu
 门头沟	men tou gou
 平谷	ping gu
-密云	mi yun
-延庆	yan qing
-黄浦	huang pu
 长宁	zhang ning
-静安	jing an
-虹口	hong kou
-杨浦	yang pu
-闵行	min xing
 宝山	bao shan
 嘉定	jia ding
 松江	song jiang
-青浦	qing pu
 奉贤	feng xian
 崇明	chong ming
 河北区	he bei qu
-南开区	nan kai qu
 红桥区	hong qiao qu
 武清	wu qing
 宝坻	bao di
@@ -268,15 +202,11 @@
 滨江	bin jiang
 萧山	xiao shan
 余杭	yu hang
-临平	lin ping
-钱塘	qian tang
 富阳	fu yang
 临安	lin an
 桐庐	tong lu
 淳安	chun an
-建德	jian de
 江宁	jiang ning
-秦淮	qin huai
 建邺	jian ye
 浦口	pu kou
 栖霞	qi xia
@@ -287,7 +217,6 @@
 越秀	yue xiu
 海珠	hai zhu
 荔湾	li wan
-黄埔	huang pu
 番禺	pan yu
 南沙	nan sha
 从化	cong hua
@@ -313,10 +242,8 @@
 青白江	qing bai jiang
 新都	xin dou
 温江	wen jiang
-双流	shuang liu
 郫都	pi dou
 新津	xin jin
-都江堰	du jiang yan
 彭州	peng zhou
 邛崃	qiong lai
 崇州	chong zhou
@@ -324,7 +251,6 @@
 碑林	bei lin
 雁塔	yan ta
 莲湖	lian hu
-未央	wei yang
 灞桥	ba qiao
 高陵	gao ling
 鄠邑	hu yi
@@ -336,46 +262,27 @@
 水磨沟	shui mo gou
 头屯河	tou tun he
 达坂城	da ban cheng
-米东	mi dong
 珠江	zhu jiang
 海河	hai he
-松花江	song hua jiang
-辽河	liao he
 雅鲁藏布江	ya lu zang bu jiang
-澜沧江	lan cang jiang
 汉江	han jiang
 湘江	xiang jiang
 赣江	gan jiang
 闽江	min jiang
 钱塘江	qian tang jiang
-岷江	min jiang
 嘉陵江	jia ling jiang
 乌江	wu jiang
-洞庭湖	dong ting hu
-鄱阳湖	po yang hu
 洪泽湖	hong ze hu
 巢湖	chao hu
-青海湖	qing hai hu
 纳木错	na mu cuo
-滇池	dian chi
-洱海	er hai
-千岛湖	qian dao hu
 泰山	tai shan
-嵩山	song shan
 衡山	heng shan
-恒山	heng shan
-武当山	wu dang shan
 雁荡山	yan dang shan
-昆仑山	kun lun shan
 祁连山	qi lian shan
-秦岭	qin ling
-太行山	tai hang shan
 大别山	da bie shan
 五指山	wu zhi shan
-玉龙雪山	yu long xue shan
 珠穆朗玛峰	zhu mu lang ma feng
 贡嘎山	gong ga shan
-大兴安岭	da xing an ling
 小兴安岭	xiao xing an ling
 阴山	yin shan
 贺兰山	he lan shan
@@ -392,9 +299,6 @@
 罗霄山	luo xiao shan
 天目山	tian mu shan
 莫干山	mo gan shan
-普陀山	pu tuo shan
-九华山	jiu hua shan
-五台山	wu tai shan
 崂山	lao shan
 沂蒙山	yi meng shan
 伏牛山	fu niu shan
@@ -404,7 +308,6 @@
 苗岭	miao ling
 猫儿山	mao er shan
 十万大山	shi wan da shan
-海南岛	hai nan dao
 台湾岛	tai wan dao
 舟山群岛	zhou shan qun dao
 崇明岛	chong ming dao
@@ -416,20 +319,12 @@
 东沙群岛	dong sha qun dao
 赤尾屿	chi wei yu
 黄岩岛	huang yan dao
-北部湾	bei bu wan
 琼州海峡	qiong zhou hai xia
-台湾海峡	tai wan hai xia
 马六甲	ma liu jia
 苏伊士	su yi shi
-巴拿马	ba na ma
-红海	hong hai
 黑海	hei hai
 波罗的海	bo luo di hai
 北冰洋	bei bing yang
-印度洋	yin du yang
-北美洲	bei mei zhou
-南美洲	nan mei zhou
-大洋洲	da yang zhou
 南极洲	nan ji zhou
 西亚	xi ya
 南欧	nan ou
@@ -437,5 +332,2419 @@
 斯堪的纳维亚	si kan de na wei ya
 伊比利亚	yi bi li ya
 阿拉伯半岛	a la bo ban dao
-朝鲜半岛	chao xian ban dao
 中南半岛	zhong nan ban dao
+北川	bei chuan
+南都	nan dou
+上都	shang dou
+海南省	hai nan sheng
+大厦	da sha
+北大	bei da
+印尼	yin ni
+元和	yuan he
+首府	shou fu
+美的	mei de
+卫生厅	wei sheng ting
+厂区	chang qu
+建委	jian wei
+大山	da shan
+一中	yi zhong
+国税局	guo shui ju
+东湖	dong hu
+北站	bei zhan
+儿童医院	er tong yi yuan
+经开区	jing kai qu
+区委常委	qu wei chang wei
+南疆	nan jiang
+芦山	lu shan
+大坝	da ba
+交通大学	jiao tong da xue
+前海	qian hai
+佛罗里达州	fu luo li da zhou
+消防局	xiao fang ju
+丝路	si lu
+公墓	gong mu
+株洲市	zhu zhou shi
+在城镇	zai cheng zhen
+清远市	qing yuan shi
+深港	shen gang
+三区	san qu
+义乌	yi wu
+三市	san shi
+县公安局	xian gong an ju
+扶贫办	fu pin ban
+高雄市	gao xiong shi
+南城	nan cheng
+菜地	cai di
+华润	hua run
+商务局	shang wu ju
+西太平洋	xi tai ping yang
+市检察院	shi jian cha yuan
+特拉维夫	te la wei fu
+雅安市	ya an shi
+自来水公司	zi lai shui gong si
+河堤	he di
+创新中心	chuang xin zhong xin
+省委党校	sheng wei dang xiao
+邵阳市	shao yang shi
+茶园	cha yuan
+二环路	er huan lu
+桥墩	qiao dun
+得克萨斯州	de ke sa si zhou
+张家界市	zhang jia jie shi
+市总工会	shi zong gong hui
+纽约州	niu yue zhou
+泥沙	ni sha
+田里	tian li
+省军区	sheng jun qu
+台中市	tai zhong shi
+省物价局	sheng wu jia ju
+华龙	hua long
+四中	si zhong
+第一医院	di yi yi yuan
+下院	xia yuan
+永州市	yong zhou shi
+衡阳市	heng yang shi
+后曾	hou ceng
+珠江新城	zhu jiang xin cheng
+舟曲	zhou qu
+医疗中心	yi liao zhong xin
+大洲	da zhou
+三环路	san huan lu
+内都	nei dou
+怀化市	huai hua shi
+南坪	nan ping
+边检站	bian jian zhan
+县医院	xian yi yuan
+西郊	xi jiao
+娄底市	lou di shi
+肿瘤医院	zhong liu yi yuan
+高尔夫球场	gao er fu qiu chang
+东北角	dong bei jiao
+榆林市	yu lin shi
+北京西站	bei jing xi zhan
+国防大学	guo fang da xue
+利比里亚	li bi li ya
+宁乡	ning xiang
+宝鸡市	bao ji shi
+北疆	bei jiang
+中澳	zhong ao
+花城	hua cheng
+台南市	tai nan shi
+黄浦江	huang pu jiang
+澳门特区	ao men te qu
+铁路公安处	tie lu gong an chu
+省人民医院	sheng ren min yi yuan
+横琴	heng qin
+政府办	zheng fu ban
+市规划局	shi gui hua ju
+浦东机场	pu dong ji chang
+涪陵	fu ling
+市中	shi zhong
+浏阳市	liu yang shi
+边防支队	bian fang zhi dui
+绿城	lv cheng
+大礼堂	da li tang
+欧洲联盟	ou zhou lian meng
+中心广场	zhong xin guang chang
+华美	hua mei
+西南角	xi nan jiao
+台东	tai dong
+吉林市	ji lin shi
+省市区	sheng shi qu
+第二医院	di er yi yuan
+增城市	zeng cheng shi
+东江	dong jiang
+后应	hou ying
+水口	shui kou
+永川	yong chuan
+建新	jian xin
+韶关市	shao guan shi
+市物价局	shi wu jia ju
+龙湖	long hu
+康复中心	kang fu zhong xin
+屠宰场	tu zai chang
+北郊	bei jiao
+复建	fu jian
+中心城	zhong xin cheng
+紫金山	zi jin shan
+水田	shui tian
+鲁甸	lu dian
+河源市	he yuan shi
+科技城	ke ji cheng
+一公司	yi gong si
+国家公园	guo jia gong yuan
+市气象局	shi qi xiang ju
+花园小区	hua yuan xiao qu
+教育集团	jiao yu ji tuan
+新楼	xin lou
+观音桥	guan yin qiao
+家属院	jia shu yuan
+弗吉尼亚州	fu ji ni ya zhou
+望城	wang cheng
+儿童福利院	er tong fu li yuan
+交警队	jiao jing dui
+塞拉利昂	sai la li ang
+老年公寓	lao nian gong yu
+十二条	shi er tiao
+财源	cai yuan
+琶洲	pa zhou
+梨园	li yuan
+上首	shang shou
+香山	xiang shan
+夫子庙	fu zi miao
+揭阳市	jie yang shi
+新港	xin gang
+昭通市	zhao tong shi
+新泽西州	xin ze xi zhou
+台联	tai lian
+平潭	ping tan
+晋中市	jin zhong shi
+监督电话	jian du dian hua
+三联	san lian
+二大队	er da dui
+几内亚	ji nei ya
+后所	hou suo
+清正	qing zheng
+津巴布韦	jin ba bu wei
+碧桂园	bi gui yuan
+自来水厂	zi lai shui chang
+市法院	shi fa yuan
+广州火车站	guang zhou huo che zhan
+城阳	cheng yang
+温岭	wen ling
+临汾市	lin fen shi
+新区管委会	xin qu guan wei hui
+巴州	ba zhou
+建设路	jian she lu
+金融学院	jin rong xue yuan
+北京南站	bei jing nan zhan
+戒毒所	jie du suo
+野生动物园	ye sheng dong wu yuan
+文化公园	wen hua gong yuan
+遵义市	zun yi shi
+巴士海峡	ba shi hai xia
+小林	xiao lin
+水后	shui hou
+县教育局	xian jiao yu ju
+检测站	jian ce zhan
+滨湖	bin hu
+北部新区	bei bu xin qu
+林中	lin zhong
+益阳市	yi yang shi
+屏东	ping dong
+下河	xia he
+福地	fu di
+金花	jin hua
+村头	cun tou
+双城	shuang cheng
+铁路桥	tie lu qiao
+欢乐谷	huan le gu
+山塘	shan tang
+平顶山市	ping ding shan shi
+长治市	chang zhi shi
+大义	da yi
+三桥	san qiao
+阿坝州	a ba zhou
+中粮集团	zhong liang ji tuan
+奥体中心	ao ti zhong xin
+格力	ge li
+火车站广场	huo che zhan guang chang
+安康市	an kang shi
+造船厂	zao chuan chang
+黄花	huang hua
+发改局	fa gai ju
+商厦	shang sha
+上曾	shang ceng
+上桥	shang qiao
+合川	he chuan
+老屋	lao wu
+从化市	cong hua shi
+宜兰	yi lan
+渭南市	wei nan shi
+后任	hou ren
+开元	kai yuan
+唐人街	tang ren jie
+北二环	bei er huan
+火车北站	huo che bei zhan
+地坛	di tan
+金店	jin dian
+金桥	jin qiao
+油气资源	you qi zi yuan
+甘孜州	gan zi zhou
+雨花	yu hua
+鄂尔多斯市	e er duo si shi
+茂名市	mao ming shi
+血站	xue zhan
+马里兰州	ma li lan zhou
+华府	hua fu
+火车南站	huo che nan zhan
+文昌市	wen chang shi
+花市	hua shi
+曲靖市	qu jing shi
+农大	nong da
+华盛顿州	hua sheng dun zhou
+广元市	guang yuan shi
+运城市	yun cheng shi
+湘西州	xiang xi zhou
+南二环	nan er huan
+华联	hua lian
+下桥	xia qiao
+库尔勒市	ku er lei shi
+加气站	jia qi zhan
+彰化	zhang hua
+计生局	ji sheng ju
+三大队	san da dui
+珀斯	po si
+县委办	xian wei ban
+玄武湖	xuan wu hu
+浦西	pu xi
+辰溪	chen xi
+家世界	jia shi jie
+农办	nong ban
+边境线	bian jing xian
+闸北	zha bei
+妇幼	fu you
+咸宁市	xian ning shi
+湘乡市	xiang xiang shi
+东四	dong si
+房产局	fang chan ju
+东风路	dong feng lu
+晋城市	jin cheng shi
+南川	nan chuan
+东进	dong jin
+深坑	shen keng
+高桥	gao qiao
+上家	shang jia
+武隆	wu long
+吕梁市	lv liang shi
+加力	jia li
+沙田	sha tian
+渭河	wei he
+杨家坪	yang jia ping
+接待中心	jie dai zhong xin
+俄亥俄州	e hai e zhou
+城口	cheng kou
+居民点	ju min dian
+周口市	zhou kou shi
+商洛市	shang luo shi
+公交总公司	gong jiao zong gong si
+新会	xin hui
+钱庄	qian zhuang
+坑里	keng li
+养鸡场	yang ji chang
+板桥	ban qiao
+华阳	hua yang
+新化	xin hua
+向阳	xiang yang
+天和	tian he
+武陵源	wu ling yuan
+葡萄园	pu tao yuan
+下都	xia dou
+自治区政府	zi zhi qu zheng fu
+广安市	guang an shi
+沙湾	sha wan
+省新	sheng xin
+巡警大队	xun jing da dui
+神木	shen mu
+黄兴	huang xing
+军事科学院	jun shi ke xue yuan
+东非	dong fei
+南三环	nan san huan
+澄迈	cheng mai
+刚果	gang guo
+大亚湾	da ya wan
+小山村	xiao shan cun
+城市广场	cheng shi guang chang
+浏阳河	liu yang he
+万新	wan xin
+中山陵	zhong shan ling
+鹏城	peng cheng
+都江堰市	du jiang yan shi
+东二环	dong er huan
+澎湖	peng hu
+吉首市	ji shou shi
+凤凰山	feng huang shan
+人民公园	ren min gong yuan
+亳州市	bo zhou shi
+学研	xue yan
+铜川市	tong chuan shi
+南行	nan xing
+汉中市	han zhong shi
+深井	shen jing
+恩施州	en shi zhou
+门头	men tou
+天水市	tian shui shi
+南投	nan tou
+金城	jin cheng
+兰考	lan kao
+苍南	cang nan
+综合执法局	zong he zhi fa ju
+解放广场	jie fang guang chang
+酉阳	you yang
+农业示范区	nong ye shi fan qu
+瑶族	yao zu
+久治	jiu zhi
+西二环	xi er huan
+柴油车	chai you che
+永嘉	yong jia
+涟源市	lian yuan shi
+国家图书馆	guo jia tu shu guan
+荷塘	he tang
+紫荆	zi jing
+南街	nan jie
+名古屋	ming gu wu
+和平路	he ping lu
+佛教协会	fo jiao xie hui
+新田	xin tian
+八家	ba jia
+大坪	da ping
+忻州市	xin zhou shi
+交警中队	jiao jing zhong dui
+南大门	nan da men
+坑内	keng nei
+下村	xia cun
+华电	hua dian
+虹桥机场	hong qiao ji chang
+攀枝花市	pan zhi hua shi
+鄂州市	e zhou shi
+永乐	yong le
+市交警支队	shi jiao jing zhi dui
+达州市	da zhou shi
+香江	xiang jiang
+密苏里州	mi su li zhou
+金堂	jin tang
+诸暨	zhu ji
+大乐	da le
+芳村	fang cun
+驻马店市	zhu ma dian shi
+东大街	dong da jie
+伊利诺伊州	yi li nuo yi zhou
+二桥	er qiao
+呼伦贝尔市	hu lun bei er shi
+璧山	bi shan
+朝阳医院	zhao yang yi yuan
+西大街	xi da jie
+高速路口	gao su lu kou
+大马路	da ma lu
+砖厂	zhuan chang
+平头	ping tou
+二院	er yuan
+新发地	xin fa di
+定西市	ding xi shi
+维新	wei xin
+国发	guo fa
+长清	zhang qing
+奉节	feng jie
+遂宁市	sui ning shi
+市中心医院	shi zhong xin yi yuan
+正定	zheng ding
+市民中心	shi min zhong xin
+琵琶	pi pa
+洪都拉斯	hong dou la si
+伊尔	yi er
+观澜	guan lan
+赶场	gan chang
+石油资源	shi you zi yuan
+院前	yuan qian
+爱沙尼亚	ai sha ni ya
+交道	jiao dao
+新疆自治区	xin jiang zi zhi qu
+伊宁	yi ning
+西乡	xi xiang
+伊犁州	yi li zhou
+中山医院	zhong shan yi yuan
+川南	chuan nan
+陈家	chen jia
+田头	tian tou
+大港	da gang
+枣庄市	zao zhuang shi
+南车	nan che
+安源	an yuan
+新貌	xin mao
+平江	ping jiang
+阳泉市	yang quan shi
+菏泽市	he ze shi
+一医院	yi yi yuan
+象山	xiang shan
+花园路	hua yuan lu
+西三环	xi san huan
+藤村	teng cun
+特警支队	te jing zhi dui
+客运中心	ke yun zhong xin
+石岩	shi yan
+中山大道	zhong shan da dao
+旺角	wang jiao
+水上乐园	shui shang le yuan
+美食街	mei shi jie
+通辽市	tong liao shi
+商丘市	shang qiu shi
+八宝山	ba bao shan
+艾奥瓦州	ai ao wa zhou
+侨社	qiao she
+岳麓	yue lu
+岳塘	yue tang
+陵水	ling shui
+同济	tong ji
+政法学院	zheng fa xue yuan
+万宁市	wan ning shi
+下沙	xia sha
+监利	jian li
+福冈	fu gang
+仙林	xian lin
+德阳市	de yang shi
+温室大棚	wen shi da peng
+古丝绸之路	gu si chou zhi lu
+南通市	nan tong shi
+名都	ming dou
+大新	da xin
+秦淮河	qin huai he
+外国语学院	wai guo yu xue yuan
+眉山市	mei shan shi
+茶陵	cha ling
+市人民医院	shi ren min yi yuan
+张家口市	zhang jia kou shi
+电视塔	dian shi ta
+北京南	bei jing nan
+市残联	shi can lian
+师大附中	shi da fu zhong
+秀山	xiu shan
+龙湾	long wan
+永康	yong kang
+胶州湾	jiao zhou wan
+盈江	ying jiang
+跃进	yue jin
+丁字路口	ding zi lu kou
+综合市场	zong he shi chang
+布吉	bu ji
+五环路	wu huan lu
+彭州市	peng zhou shi
+独木桥	du mu qiao
+长青	chang qing
+北城	bei cheng
+滨江路	bin jiang lu
+华大	hua da
+过段	guo duan
+朔州市	shuo zhou shi
+文体局	wen ti ju
+李华	li hua
+台子	tai zi
+东口	dong kou
+华夏银行	hua xia yin hang
+铜梁	tong liang
+苗栗	miao li
+生产队	sheng chan dui
+同济医院	tong ji yi yuan
+梧桐	wu tong
+第三医院	di san yi yuan
+火车东站	huo che dong zhan
+云浮市	yun fu shi
+食品市场	shi pin shi chang
+田中	tian zhong
+沙井	sha jing
+二队	er dui
+货场	huo chang
+热力公司	re li gong si
+阳江市	yang jiang shi
+隆回	long hui
+内华达州	nei hua da zhou
+襄樊	xiang fan
+观景台	guan jing tai
+上海南站	shang hai nan zhan
+老楼	lao lou
+平度市	ping du shi
+普洱市	pu er shi
+职高	zhi gao
+黄冈市	huang gang shi
+彝良	yi liang
+沅陵	yuan ling
+平遥	ping yao
+义乌市	yi wu shi
+皇岗	huang gang
+朝天门	chao tian men
+工商学院	gong shang xue yuan
+新塘	xin tang
+章丘市	zhang qiu shi
+趵突泉	bao tu quan
+茶山	cha shan
+西客站	xi ke zhan
+安吉	an ji
+河池市	he chi shi
+明尼苏达州	ming ni su da zhou
+伊宁市	yi ning shi
+华泰	hua tai
+胶州市	jiao zhou shi
+东大门	dong da men
+亚利桑那州	ya li sang na zhou
+古村	gu cun
+彭水	peng shui
+运管处	yun guan chu
+即墨市	ji mo shi
+蓝山	lan shan
+武警医院	wu jing yi yuan
+二医院	er yi yuan
+儋州市	dan zhou shi
+公积金中心	gong ji jin zhong xin
+建筑学院	jian zhu xue yuan
+神农架林区	shen nong jia lin qu
+滨河路	bin he lu
+上建	shang jian
+深沟	shen gou
+九级	jiu ji
+红场	hong chang
+琼海市	qiong hai shi
+北京故宫	bei jing gu gong
+密歇根州	mi xie gen zhou
+大宅	da zhai
+宿州市	su zhou shi
+七中	qi zhong
+水缸	shui gang
+炎陵	yan ling
+内江市	nei jiang shi
+省中医院	sheng zhong yi yuan
+资兴市	zi xing shi
+岳麓山	yue lu shan
+仙台	xian tai
+环卫处	huan wei chu
+汽车南站	qi che nan zhan
+徐林	xu lin
+保通	bao tong
+执法中队	zhi fa zhong dui
+淮北市	huai bei shi
+联华	lian hua
+巴彦淖尔市	ba yan nao er shi
+抚州市	fu zhou shi
+城步	cheng bu
+临高	lin gao
+客运段	ke yun duan
+四大队	si da dui
+潼南	tong nan
+南头	nan tou
+惠东	hui dong
+张丹	zhang dan
+科罗拉多州	ke luo la duo zhou
+胶东	jiao dong
+荣昌	rong chang
+保靖	bao jing
+巴中市	ba zhong shi
+大润发	da run fa
+后海	hou hai
+宜章	yi zhang
+未来世界	wei lai shi jie
+红河州	hong he zhou
+汽修厂	qi xiu chang
+安化	an hua
+东营市	dong ying shi
+宁德市	ning de shi
+后湖	hou hu
+日月潭	ri yue tan
+市北	shi bei
+宣城市	xuan cheng shi
+古田	gu tian
+克拉玛依市	ke la ma yi shi
+乌兰察布市	wu lan cha bu shi
+开新	kai xin
+西安市政府	xi an shi zheng fu
+闸口	zha kou
+四房	si fang
+橘子洲	ju zi zhou
+景山	jing shan
+麻省	ma sheng
+石河子市	shi he zi shi
+醴陵市	li ling shi
+萍乡市	ping xiang shi
+环境学院	huan jing xue yuan
+衡水市	heng shui shi
+西固	xi gu
+转运站	zhuan yun zhan
+胶南市	jiao nan shi
+长丰	zhang feng
+罗沙	luo sha
+迎宾路	ying bin lu
+钓鱼台	diao yu tai
+口腔医院	kou qiang yi yuan
+瑞安市	rui an shi
+玉树县	yu shu xian
+酒泉市	jiu quan shi
+格力电器	ge li dian qi
+劳务市场	lao wu shi chang
+石牌	shi pai
+厚德	hou de
+汽车总站	qi che zong zhan
+东大	dong da
+大广高速	da guang gao su
+三院	san yuan
+市民广场	shi min guang chang
+金石	jin shi
+西延	xi yan
+汉口火车站	han kou huo che zhan
+巷口	xiang kou
+青城山	qing cheng shan
+粤海	yue hai
+京广铁路	jing guang tie lu
+巫溪	wu xi
+春熙路	chun xi lu
+儿童乐园	er tong le yuan
+小商品市场	xiao shang pin shi chang
+环卫局	huan wei ju
+武陵	wu ling
+安顺市	an shun shi
+英德市	ying de shi
+许昌市	xu chang shi
+丰都	feng dou
+文理学院	wen li xue yuan
+张掖市	zhang ye shi
+合建	he jian
+市中医院	shi zhong yi yuan
+承德市	cheng de shi
+县府	xian fu
+拱北	gong bei
+东头	dong tou
+淮海路	huai hai lu
+出租公司	chu zu gong si
+滨州市	bin zhou shi
+永丰	yong feng
+资阳市	zi yang shi
+双流机场	shuang liu ji chang
+青田	qing tian
+劳教所	lao jiao suo
+黄泥	huang ni
+梅县	mei xian
+宁远	ning yuan
+三公里	san gong li
+海盐	hai yan
+迎宾大道	ying bin da dao
+祖庙	zu miao
+红牛	hong niu
+仙桃市	xian tao shi
+美东	mei dong
+火电厂	huo dian chang
+东门外	dong men wai
+保山市	bao shan shi
+崇州市	chong zhou shi
+武昌火车站	wu chang huo che zhan
+陇南市	long nan shi
+绿岛	lv dao
+家电市场	jia dian shi chang
+瑞金医院	rui jin yi yuan
+豫园	yu yuan
+红岩	hong yan
+乐东	le dong
+坂田	ban tian
+东一	dong yi
+红星路	hong xing lu
+红顶	hong ding
+毕节市	bi jie shi
+汉寿	han shou
+广州东站	guang zhou dong zhan
+青石	qing shi
+玉树州	yu shu zhou
+水工	shui gong
+瓯海	ou hai
+西溪	xi xi
+三明市	san ming shi
+交警二大队	jiao jing er da dui
+圣城	sheng cheng
+邛崃市	qiong lai shi
+横岗	heng gang
+靶场	ba chang
+东海海域	dong hai hai yu
+南京东路	nan jing dong lu
+北湖	bei hu
+中山东路	zhong shan dong lu
+世界之窗	shi jie zhi chuang
+白沙洲	bai sha zhou
+工程处	gong cheng chu
+铁桥	tie qiao
+黔东南州	qian dong nan zhou
+天然气资源	tian ran qi zi yuan
+西一	xi yi
+昌吉州	chang ji zhou
+湾仔	wan zai
+王府	wang fu
+海心沙	hai xin sha
+省博物馆	sheng bo wu guan
+蒲江	pu jiang
+大邑	da yi
+俄勒冈州	e lei gang zhou
+经管学院	jing guan xue yuan
+天全	tian quan
+五一广场	wu yi guang chang
+信用联社	xin yong lian she
+白银市	bai yin shi
+山西大学	shan xi da xue
+玉林市	yu lin shi
+大良	da liang
+喀什市	ka shi shi
+迎宾馆	ying bin guan
+玫瑰园	mei gui yuan
+德清	de qing
+商河	shang he
+八一路	ba yi lu
+土坑	tu keng
+天成	tian cheng
+和林	he lin
+临河	lin he
+德宏州	de hong zhou
+栈桥	zhan qiao
+新造	xin zao
+湖北大学	hu bei da xue
+五所	wu suo
+下铺	xia pu
+省立医院	sheng li yi yuan
+什刹海	shen sha hai
+四连	si lian
+基隆市	ji long shi
+绿色家园	lv se jia yuan
+两城	liang cheng
+安乐	an le
+东方市	dong fang shi
+历下	li xia
+清江	qing jiang
+长沙火车站	chang sha huo che zhan
+水果湖	shui guo hu
+妇产医院	fu chan yi yuan
+武威市	wu wei shi
+芷江	zhi jiang
+鲁南	lu nan
+汨罗市	mi luo shi
+红安	hong an
+工人文化宫	gong ren wen hua gong
+五公里	wu gong li
+马王堆	ma wang dui
+孝感市	xiao gan shi
+五连	wu lian
+汽车东站	qi che dong zhan
+吴忠市	wu zhong shi
+黄河路	huang he lu
+创业路	chuang ye lu
+池州市	chi zhou shi
+大排	da pai
+王乐泉	wang le quan
+广西自治区	guang xi zi zhi qu
+芙蓉路	fu rong lu
+西头	xi tou
+钱进	qian jin
+安溪	an xi
+华星	hua xing
+陆丰市	lu feng shi
+朱敏	zhu min
+华山医院	hua shan yi yuan
+同庆	tong qing
+丹东市	dan dong shi
+田纳西州	tian na xi zhou
+友谊医院	you yi yi yuan
+红土	hong tu
+省农科院	sheng nong ke yuan
+外环线	wai huan xian
+弹唱	dan chang
+荷花池	he hua chi
+尖沙咀	jian sha ju
+鱼池	yu chi
+榆中	yu zhong
+乐业	le ye
+世纪大道	shi ji da dao
+安民	an min
+洋浦	yang pu
+养殖小区	yang zhi xiao qu
+济源市	ji yuan shi
+平凉市	ping liang shi
+五一路	wu yi lu
+皇岗口岸	huang gang kou an
+汾河	fen he
+军事博物馆	jun shi bo wu guan
+六盘水市	liu pan shui shi
+中沙	zhong sha
+丽江市	li jiang shi
+华侨大学	hua qiao da xue
+新中	xin zhong
+小洞	xiao dong
+梧州市	wu zhou shi
+阿克苏市	a ke su shi
+小寨	xiao zhai
+永顺	yong shun
+环城路	huan cheng lu
+客运总站	ke yun zong zhan
+溆浦	xu pu
+安仁	an ren
+家属区	jia shu qu
+石桥铺	shi qiao pu
+新密市	xin mi shi
+阎良	yan liang
+燎原	liao yuan
+容桂	rong gui
+泸溪	lu xi
+东平	dong ping
+东单	dong dan
+秀水	xiu shui
+下城	xia cheng
+胜利路	sheng li lu
+黄家	huang jia
+迎泽	ying ze
+乌海市	wu hai shi
+船坞	chuan wu
+琉球	liu qiu
+平遥古城	ping yao gu cheng
+孟加拉湾	meng jia la wan
+来宾市	lai bin shi
+黄江	huang jiang
+江汉路	jiang han lu
+金凤	jin feng
+临湘市	lin xiang shi
+长征路	chang zheng lu
+世纪广场	shi ji guang chang
+罗湖口岸	luo hu kou an
+嘉义市	jia yi shi
+南汇	nan hui
+北仑	bei lun
+崇文	chong wen
+武侯祠	wu hou ci
+汽车西站	qi che xi zhan
+深南大道	shen nan da dao
+松原市	song yuan shi
+成山	cheng shan
+羊圈	yang juan
+黄瑶	huang yao
+大理州	da li zhou
+海安	hai an
+双桥	shuang qiao
+二连	er lian
+零陵	ling ling
+随州市	sui zhou shi
+汽车北站	qi che bei zhan
+江上	jiang shang
+亚欧大陆桥	ya ou da lu qiao
+公交分局	gong jiao fen ju
+浮桥	fu qiao
+水产市场	shui chan shi chang
+岔路口	cha lu kou
+民安	min an
+甲子	jia zi
+慈利	ci li
+千佛山	qian fo shan
+老干部局	lao gan bu ju
+庐江	lu jiang
+建华	jian hua
+汕尾市	shan wei shi
+花卉市场	hua hui shi chang
+中华门	zhong hua men
+下田	xia tian
+卢湾	lu wan
+桂东	gui dong
+三城	san cheng
+复兴路	fu xing lu
+白石	bai shi
+小清河	xiao qing he
+乌苏市	wu su shi
+旅游学院	lv you xue yuan
+江浦	jiang pu
+马军	ma jun
+康涅狄格州	kang nie di ge zhou
+官渡	guan du
+关店	guan dian
+东疆	dong jiang
+中心血站	zhong xin xue zhan
+开福	kai fu
+石嘴山市	shi zui shan shi
+朝阳公园	zhao yang gong yuan
+三队	san dui
+黄花机场	huang hua ji chang
+单店	dan dian
+五角场	wu jiao chang
+儿童公园	er tong gong yuan
+三招	san zhao
+铜仁市	tong ren shi
+友谊路	you yi lu
+横路	heng lu
+大岭山	da ling shan
+纺织厂	fang zhi chang
+门洞	men dong
+藏传	cang chuan
+潜江市	qian jiang shi
+南庄	nan zhuang
+固原市	gu yuan shi
+东岗	dong gang
+华东师大	hua dong shi da
+江桥	jiang qiao
+台儿庄	tai er zhuang
+阿拉山口	a la shan kou
+货运站	huo yun zhan
+漳浦	zhang pu
+桂阳	gui yang
+防城港市	fang cheng gang shi
+电白	dian bai
+保亭	bao ting
+贺州市	he zhou shi
+客运码头	ke yun ma tou
+劲松	jing song
+历城	li cheng
+大雁塔	da yan ta
+新华医院	xin hua yi yuan
+上海火车站	shang hai huo che zhan
+常熟市	chang shu shi
+犹他州	you ta zhou
+河山	he shan
+新竹市	xin zhu shi
+经济开发	jing ji kai fa
+新丝路	xin si lu
+小树林	xiao shu lin
+乐从	le cong
+湖内	hu nei
+三门峡市	san men xia shi
+劳动路	lao dong lu
+大屋	da wu
+连州市	lian zhou shi
+海水浴场	hai shui yu chang
+人防办	ren fang ban
+黔南州	qian nan zhou
+山一	shan yi
+檀香山	tan xiang shan
+槐荫	huai yin
+市国税局	shi guo shui ju
+阿拉斯加州	a la si jia zhou
+省图书馆	sheng tu shu guan
+磁器口	ci qi kou
+青川	qing chuan
+万象城	wan xiang cheng
+中街	zhong jie
+中华路	zhong hua lu
+博罗	bo luo
+林家	lin jia
+克州	ke zhou
+莱西市	lai xi shi
+湘阴	xiang yin
+耒阳市	lei yang shi
+西双版纳州	xi shuang ban na zhou
+钦州市	qin zhou shi
+冷水江市	leng shui jiang shi
+六连	liu lian
+枣园	zao yuan
+干休所	gan xiu suo
+豁口	huo kou
+梅山	mei shan
+岳阳楼	yue yang lou
+苹果园	ping guo yuan
+祁阳	qi yang
+阿肯色州	a ken se zhou
+南滨路	nan bin lu
+航天城	hang tian cheng
+恩施市	en shi shi
+昌吉市	chang ji shi
+朝阳路	zhao yang lu
+万家灯火	wan jia deng huo
+屯昌	tun chang
+南湾	nan wan
+大房	da fang
+博州	bo zhou
+大树下	da shu xia
+楚雄州	chu xiong zhou
+新郑市	xin zheng shi
+新疆大学	xin jiang da xue
+江都	jiang du
+迈皋桥	mai gao qiao
+明辨	ming bian
+琼山	qiong shan
+李庄	li zhuang
+威斯康星州	wei si kang xing zhou
+陈国	chen guo
+大红门	da hong men
+黄村	huang cun
+堪萨斯州	kan sa si zhou
+玉溪市	yu xi shi
+天河路	tian he lu
+幸福路	xing fu lu
+印第安纳州	yin di an na zhou
+陈村	chen cun
+卫生监督局	wei sheng jian du ju
+塞舌尔	sai she er
+北海公园	bei hai gong yuan
+凤阳	feng yang
+月亮湾	yue liang wan
+惠阳	hui yang
+琼中	qiong zhong
+市二医院	shi er yi yuan
+港务局	gang wu ju
+桥北	qiao bei
+中南路	zhong nan lu
+黔西南州	qian xi nan zhou
+临武	lin wu
+主要景点	zhu yao jing dian
+省消防总队	sheng xiao fang zong dui
+六大队	liu da dui
+菜园坝	cai yuan ba
+龙头寺	long tou si
+多米尼加	duo mi ni jia
+菜园子	cai yuan zi
+北苑	bei yuan
+华新	hua xin
+塘边	tang bian
+农发行	nong fa xing
+新厂	xin chang
+赛马场	sai ma chang
+北川县	bei chuan xian
+包场	bao chang
+新地	xin di
+积水潭	ji shui tan
+密云水库	mi yun shui ku
+佐治亚州	zuo zhi ya zhou
+台北县	tai bei xian
+后街	hou jie
+三元里	san yuan li
+城新	cheng xin
+大冶市	da ye shi
+雷达站	lei da zhan
+世纪公园	shi ji gong yuan
+西苑	xi yuan
+邵东	shao dong
+汽配城	qi pei cheng
+肥东	fei dong
+华师大	hua shi da
+高州市	gao zhou shi
+云贵	yun gui
+濮阳市	pu yang shi
+项城市	xiang cheng shi
+市一医院	shi yi yi yuan
+西京医院	xi jing yi yuan
+中山纪念堂	zhong shan ji nian tang
+湖口	hu kou
+本溪市	ben xi shi
+麦地	mai di
+双牌	shuang pai
+经委	jing wei
+麦德龙	mai de long
+林业站	lin ye zhan
+文化城	wen hua cheng
+铁西	tie xi
+西昌市	xi chang shi
+龙灯	long deng
+卫校	wei xiao
+都柏林	dou bo lin
+香河	xiang he
+大好河山	da hao he shan
+集美	ji mei
+两路口	liang lu kou
+下段	xia duan
+天坛公园	tian tan gong yuan
+佛冈	fu gang
+北环路	bei huan lu
+航运公司	hang yun gong si
+茶餐厅	cha can ting
+新庄	xin zhuang
+安贞医院	an zhen yi yuan
+什邡市	shen fang shi
+哈密市	ha mi shi
+土楼	tu lou
+阿尔卑斯山	a er bei si shan
+康桥	kang qiao
+石室	shi shi
+宁夏自治区	ning xia zi zhi qu
+街道口	jie dao kou
+和谐家园	he xie jia yuan
+外环路	wai huan lu
+三新	san xin
+桥东	qiao dong
+较场口	jiao chang kou
+普照	pu zhao
+工程局	gong cheng ju
+沙湖	sha hu
+湖南路	hu nan lu
+苜蓿	mu xu
+九千	jiu qian
+区委办	qu wei ban
+通道县	tong dao xian
+家具市场	jia ju shi chang
+文山州	wen shan zhou
+西南交大	xi nan jiao da
+狮山	shi shan
+华发	hua fa
+圆山	yuan shan
+武进	wu jin
+雪上	xue shang
+湖景	hu jing
+旧货市场	jiu huo shi chang
+石井	shi jing
+沿江大道	yan jiang da dao
+小西湖	xiao xi hu
+汇金	hui jin
+枫林	feng lin
+大塘	da tang
+西丽	xi li
+拱北口岸	gong bei kou an
+连南	lian nan
+天后宫	tian hou gong
+庆阳市	qing yang shi
+天河客运站	tian he ke yun zhan
+沙头角	sha tou jiao
+界河	jie he
+华侨中学	hua qiao zhong xue
+北市	bei shi
+和田市	he tian shi
+海沧	hai cang
+烈士纪念碑	lie shi ji nian bei
+库车	ku che
+莘庄	xin zhuang
+电力局	dian li ju
+凤翔	feng xiang
+红星路二段	hong xing lu er duan
+促进社区	cu jin she qu
+上春	shang chun
+太阳城	tai yang cheng
+农工商	nong gong shang
+一票制	yi piao zhi
+空军部队	kong jun bu dui
+韩城市	han cheng shi
+白头	bai tou
+北滘	bei jiao
+花果山	hua guo shan
+厂门口	chang men kou
+老山	lao shan
+瓦努阿图	wa nu a tu
+体育场路	ti yu chang lu
+盱眙	xu yi
+凯德	kai de
+诸暨市	zhu ji shi
+石坝	shi ba
+科技中心	ke ji zhong xin
+中北	zhong bei
+内环路	nei huan lu
+王家湾	wang jia wan
+裕华路	yu hua lu
+北魏	bei wei
+江北机场	jiang bei ji chang
+朝阳门	zhao yang men
+莲塘	lian tang
+山边	shan bian
+永登	yong deng
+崇文门	chong wen men
+沭阳	shu yang
+新站	xin zhan
+鹿泉市	lu quan shi
+德胜	de sheng
+辽阳市	liao yang shi
+贵港市	gui gang shi
+鹤壁市	he bi shi
+雍和宫	yong he gong
+建国路	jian guo lu
+澳新	ao xin
+中山南路	zhong shan nan lu
+新墨西哥州	xin mo xi ge zhou
+东院	dong yuan
+东湖风景区	dong hu feng jing qu
+景德镇市	jing de zhen shi
+池边	chi bian
+方庄	fang zhuang
+绥宁	sui ning
+北京动物园	bei jing dong wu yuan
+嘉陵	jia ling
+花桥	hua qiao
+密西西比州	mi xi xi bi zhou
+洋山	yang shan
+锦州市	jin zhou shi
+大华	da hua
+如皋市	ru gao shi
+后张	hou zhang
+五里店	wu li dian
+陈家祠	chen jia ci
+万寿路	wan shou lu
+香港中路	xiang gang zhong lu
+秭归	zi gui
+南锣鼓巷	nan luo gu xiang
+桥南	qiao nan
+怀集	huai ji
+绵竹市	mian zhu shi
+洪洞	hong dong
+缅因州	mian yin zhou
+解放西路	jie fang xi lu
+石湾	shi wan
+人民西路	ren min xi lu
+假日酒店	jia ri jiu dian
+河海大学	he hai da xue
+五等	wu deng
+东坝	dong ba
+坑口	keng kou
+交接处	jiao jie chu
+上虞	shang yu
+九洲	jiu zhou
+水库中	shui ku zhong
+白露	bai lu
+前店	qian dian
+东方医院	dong fang yi yuan
+警官学院	jing guan xue yuan
+吊桥	diao qiao
+购书中心	gou shu zhong xin
+金寨路	jin zhai lu
+泰顺	tai shun
+绿都	lv dou
+禹州市	yu zhou shi
+彩虹桥	cai hong qiao
+京山	jing shan
+北关	bei guan
+东方红广场	dong fang hong guang chang
+波多黎各	bo duo li ge
+龙源	long yuan
+长堤	zhang di
+湘东	xiang dong
+通化市	tong hua shi
+上地	shang di
+韶山路	shao shan lu
+五一大道	wu yi da dao
+东河	dong he
+龙门山	long men shan
+南丰	nan feng
+榆次	yu ci
+东华	dong hua
+阜宁	fu ning
+古桥	gu qiao
+移民新村	yi min xin cun
+静安寺	jing an si
+沿江路	yan jiang lu
+矿业大学	kuang ye da xue
+连山	lian shan
+沙溪	sha xi
+罗田	luo tian
+桥口	qiao kou
+南中国	nan zhong guo
+三民	san min
+新河	xin he
+刘建超	liu jian chao
+新建路	xin jian lu
+下完	xia wan
+美法	mei fa
+北园	bei yuan
+建设市场	jian she shi chang
+台山市	tai shan shi
+长路	zhang lu
+益民	yi min
+雷州市	lei zhou shi
+麻阳	ma yang
+新邵	xin shao
+雨湖	yu hu
+北医三院	bei yi san yuan
+环城西路	huan cheng xi lu
+信宜市	xin yi shi
+泰康	tai kang
+韶山市	shao shan shi
+水门	shui men
+中牟	zhong mu
+中原路	zhong yuan lu
+嘉善	jia shan
+商业城	shang ye cheng
+龙溪	long xi
+响水	xiang shui
+钢城	gang cheng
+永辉超市	yong hui chao shi
+东方广场	dong fang guang chang
+南翔	nan xiang
+东塘	dong tang
+客村	ke cun
+彭水县	peng shui xian
+五棵松	wu ke song
+昌平法院	chang ping fa yuan
+钱江新城	qian jiang xin cheng
+福清市	fu qing shi
+德庆	de qing
+淮河路	huai he lu
+歌乐山	ge le shan
+农学院	nong xue yuan
+天门市	tian men shi
+五道口	wu dao kou
+酉阳县	you yang xian
+滨江大道	bin jiang da dao
+中医学院	zhong yi xue yuan
+工业大	gong ye da
+兰新	lan xin
+莱芜市	lai wu shi
+山东路	shan dong lu
+交警三大队	jiao jing san da dui
+凯里市	kai li shi
+大栅栏	da zha lan
+阳新	yang xin
+北京西路	bei jing xi lu
+工业大道	gong ye da dao
+汉中门	han zhong men
+嘉峪关市	jia yu guan shi
+人民北路	ren min bei lu
+华丰	hua feng
+察哈尔	cha ha er
+永康市	yong kang shi
+苏果	su guo
+高路	gao lu
+观音山	guan yin shan
+交通队	jiao tong dui
+卫生学校	wei sheng xue xiao
+望江	wang jiang
+会宁	hui ning
+人民大街	ren min da jie
+潮阳	chao yang
+景洪市	jing hong shi
+长乐路	chang le lu
+车厂	che chang
+安乡	an xiang
+李家沱	li jia tuo
+顾村	gu cun
+建筑设计院	jian zhu she ji yuan
+雪峰	xue feng
+牡丹园	mu dan yuan
+越秀公园	yue xiu gong yuan
+高雄县	gao xiong xian
+华兴	hua xing
+广东台山	guang dong tai shan
+新屋	xin wu
+鱼洞	yu dong
+马拉维	ma la wei
+两河	liang he
+油松	you song
+长江西路	chang jiang xi lu
+一建	yi jian
+蓬江	peng jiang
+解放北路	jie fang bei lu
+所社区	suo she qu
+中环线	zhong huan xian
+南门口	nan men kou
+奎屯市	kui tun shi
+云峰	yun feng
+巷内	xiang nei
+外村	wai cun
+三峡广场	san xia guang chang
+振华	zhen hua
+团结路	tuan jie lu
+体育西路	ti yu xi lu
+林州市	lin zhou shi
+苗家	miao jia
+壕沟	hao gou
+高培	gao pei
+普宁市	pu ning shi
+福星	fu xing
+阿勒泰市	a lei tai shi
+车陂	che bei
+开平市	kai ping shi
+交通中心	jiao tong zhong xin
+烈士公园	lie shi gong yuan
+平安大街	ping an da jie
+邓州市	deng zhou shi
+荥阳市	xing yang shi
+纪念塔	ji nian ta
+宣武	xuan wu
+站前路	zhan qian lu
+上中	shang zhong
+武警支队	wu jing zhi dui
+杨柳青	yang liu qing
+临沧市	lin cang shi
+县中医院	xian zhong yi yuan
+西河	xi he
+金寨	jin zhai
+广渠门	guang qu men
+南关	nan guan
+岭南学院	ling nan xue yuan
+三元桥	san yuan qiao
+晋宁	jin ning
+来凤	lai feng
+中江	zhong jiang
+清新县	qing xin xian
+民俗村	min su cun
+科学馆	ke xue guan
+宣武医院	xuan wu yi yuan
+大润发超市	da run fa chao shi
+塔里木盆地	ta li mu pen di
+沙坑	sha keng
+里水	li shui
+关帝庙	guan di miao
+江油市	jiang you shi
+汤山	tang shan
+东乡	dong xiang
+温泉度假村	wen quan du jia cun
+利川市	li chuan shi
+榕城	rong cheng
+凯恩	kai en
+宝源	bao yuan
+人民中路	ren min zhong lu
+徐强	xu qiang
+市医院	shi yi yuan
+巩义市	gong yi shi
+清水塘	qing shui tang
+大悟	da wu
+永清	yong qing
+管局	guan ju
+城建集团	cheng jian ji tuan
+蕲春	qi chun
+泗洪	si hong
+宝龙	bao long
+成都大学	cheng du da xue
+天津站	tian jin zhan
+通城	tong cheng
+人民东路	ren min dong lu
+新晃	xin huang
+清平	qing ping
+小江	xiao jiang
+朝阳市	zhao yang shi
+北京东路	bei jing dong lu
+新合作	xin he zuo
+福鼎市	fu ding shi
+梅园	mei yuan
+肉夹馍	rou jia mo
+省肿瘤医院	sheng zhong liu yi yuan
+山西路	shan xi lu
+雁栖湖	yan qi hu
+北京植物园	bei jing zhi wu yuan
+电建	dian jian
+海清	hai qing
+华山路	hua shan lu
+惠安	hui an
+东兴市	dong xing shi
+美食城	mei shi cheng
+平坝	ping ba
+香港路	xiang gang lu
+张店	zhang dian
+营盘	ying pan
+麻城市	ma cheng shi
+京东方	jing dong fang
+长岭	zhang ling
+瓦伦西亚	wa lun xi ya
+上塘	shang tang
+富源	fu yuan
+英山	ying shan
+光华路	guang hua lu
+云岩	yun yan
+安塞	an sai
+后占	hou zhan
+仁和	ren he
+变电所	bian dian suo
+花台	hua tai
+南湖路	nan hu lu
+细沙	xi sha
+环城北路	huan cheng bei lu
+岳麓书院	yue lu shu yuan
+出所	chu suo
+冷水滩	leng shui tan
+熊猫基地	xiong mao ji di
+崇左市	chong zuo shi
+塔上	ta shang
+上海路	shang hai lu
+金湖	jin hu
+九华	jiu hua
+羊城晚报社	yang cheng wan bao she
+北京四中	bei jing si zhong
+黄龙洞	huang long dong
+万家丽	wan jia li
+武冈市	wu gang shi
+中河	zhong he
+大理市	da li shi
+百色市	bai se shi
+古塔	gu ta
+交通学院	jiao tong xue yuan
+云台山	yun tai shan
+丹桂	dan gui
+四联	si lian
+外语学院	wai yu xue yuan
+祁连	qi lian
+南坡	nan po
+伊春市	yi chun shi
+铁岭市	tie ling shi
+小分子	xiao fen zi
+村前	cun qian
+陵水县	ling shui xian
+清华园	qing hua yuan
+晓庄	xiao zhuang
+安装公司	an zhuang gong si
+三和	san he
+仙居	xian ju
+同文	tong wen
+阿尔卑斯	a er bei si
+新沂市	xin yi shi
+红旗路	hong qi lu
+东圃	dong pu
+化肥厂	hua fei chang
+红牌楼	hong pai lou
+鹰潭市	ying tan shi
+水龙	shui long
+良渚	liang zhu
+群艺馆	qun yi guan
+中心市场	zhong xin shi chang
+溧水县	li shui xian
+罗阳	luo yang
+第四中学	di si zhong xue
+桐乡市	tong xiang shi
+李东	li dong
+乐昌市	le chang shi
+巴适	ba shi
+青医附院	qing yi fu yuan
+红旗河沟	hong qi he gou
+水电路	shui dian lu
+延边州	yan bian zhou
+福州路	fu zhou lu
+鹿儿岛	lu er dao
+文明路	wen ming lu
+微山湖	wei shan hu
+白山市	bai shan shi
+鸡西市	ji xi shi
+花垣	hua yuan
+清油	qing you
+上海电视台	shang hai dian shi tai
+广安门	guang an men
+长安大学	chang an da xue
+朝天宫	chao tian gong
+三公司	san gong si
+新昌	xin chang
+兰亭	lan ting
+塑料厂	su liao chang
+前院	qian yuan
+紫荆花	zi jing hua
+高东	gao dong
+中北路	zhong bei lu
+重庆路	chong qing lu
+常宁市	chang ning shi
+溧阳市	li yang shi
+长海医院	zhang hai yi yuan
+威远	wei yuan
+兴化市	xing hua shi
+石柱县	shi zhu xian
+滨江公园	bin jiang gong yuan
+三支队	san zhi dui
+维多利亚港	wei duo li ya gang
+新客站	xin ke zhan
+临洮	lin tao
+江滨	jiang bin
+阳春市	yang chun shi
+铜山区	tong shan qu
+仙女山	xian nv shan
+长洲	zhang zhou
+三林	san lin
+土地后	tu di hou
+沙市	sha shi
+胸科医院	xiong ke yi yuan
+安岳	an yue
+中卫市	zhong wei shi
+满洲里市	man zhou li shi
+弹子石	dan zi shi
+大花园	da hua yuan
+经七路	jing qi lu
+沙堆	sha dui
+西祠胡同	xi ci hu tong
+江干	jiang gan
+邳州市	pi zhou shi
+胶州路	jiao zhou lu
+四平市	si ping shi
+化州市	hua zhou shi
+金海	jin hai
+望江路	wang jiang lu
+国际花园	guo ji hua yuan
+海军司令部	hai jun si ling bu
+蒙牛乳业	meng niu ru ye
+威宁	wei ning
+嵩山路	song shan lu
+博爱医院	bo ai yi yuan
+双语学校	shuang yu xue xiao
+迪庆州	di qing zhou
+南沙岛	nan sha dao
+长汀	chang ting
+龙王庙	long wang miao
+上清寺	shang qing si
+西四	xi si
+坡面	po mian
+滕州市	teng zhou shi
+坡下	po xia
+莫愁湖	mo chou hu
+香樟树	xiang zhang shu
+宁夏路	ning xia lu
+前进路	qian jin lu
+绥德	sui de
+凯旋路	kai xuan lu
+东周	dong zhou
+二厂	er chang
+双屿	shuang yu
+陈家坪	chen jia ping
+会泽	hui ze
+特教学校	te jiao xue xiao
+师专	shi zhuan
+民主路	min zhu lu
+广汉市	guang han shi
+石鼓	shi gu
+海星	hai xing
+龙洞	long dong
+千台	qian tai
+鹤山市	he shan shi
+吐鲁番市	tu lu fan shi
+高新园区	gao xin yuan qu
+环城南路	huan cheng nan lu
+永定门	yong ding men
+简阳市	jian yang shi
+嘉园	jia yuan
+林业大学	lin ye da xue
+桐柏路	tong bai lu
+竹园	zhu yuan
+客运中心站	ke yun zhong xin zhan
+彭山	peng shan
+南城区	nan cheng qu
+煤气公司	mei qi gong si
+三河市	san he shi
+兽医站	shou yi zhan
+泰兴市	tai xing shi
+阜康市	fu kang shi
+西岭	xi ling
+蒙城	meng cheng
+高平市	gao ping shi
+鄱阳	po yang
+三孔	san kong
+辽源市	liao yuan shi
+土门	tu men
+直属库	zhi shu ku
+固安	gu an
+市三医院	shi san yi yuan
+龙海市	long hai shi
+宣武门	xuan wu men
+北新	bei xin
+汝州市	ru zhou shi
+寿光市	shou guang shi
+良乡	liang xiang
+海丰	hai feng
+射阳	she yang
+宅子	zhai zi
+望城县	wang cheng xian
+宋家庄	song jia zhuang
+发展大道	fa zhan da dao
+和平村	he ping cun
+海宁市	hai ning shi
+小坑	xiao keng
+稻香村	dao xiang cun
+盘锦市	pan jin shi
+藁城市	gao cheng shi
+坝坝	ba ba
+马鞍山路	ma an shan lu
+敦煌莫高窟	dun huang mo gao ku
+蒲城	pu cheng
+五指山市	wu zhi shan shi
+宋庄	song zhuang
+梅江	mei jiang
+遂昌	sui chang
+江南大学	jiang nan da xue
+燕子矶	yan zi ji
+北环大道	bei huan da dao
+亚拉巴马州	ya la ba ma zhou
+仓山	cang shan
+南园	nan yuan
+商州	shang zhou
+南小岛	nan xiao dao
+双新	shuang xin
+万宝	wan bao
+中南医院	zhong nan yi yuan
+首都图书馆	shou du tu shu guan
+紫阳	zi yang
+四队	si dui
+长征医院	chang zheng yi yuan
+长安路	chang an lu
+漠河	mo he
+黄山路	huang shan lu
+正阳	zheng yang
+龟山	gui shan
+曲阜市	qu fu shi
+金叶	jin ye
+府谷	fu gu
+江苏路	jiang su lu
+齐河	qi he
+民生路	min sheng lu
+玉渊潭公园	yu yuan tan gong yuan
+啤酒厂	pi jiu chang
+江山市	jiang shan shi
+平邑	ping yi
+廉江市	lian jiang shi
+公园路	gong yuan lu
+季华路	ji hua lu
+长途车站	chang tu che zhan
+大庙	da miao
+西环路	xi huan lu
+乐山大佛	le shan da fu
+解放南路	jie fang nan lu
+文峰	wen feng
+旅游委员会	lv you wei yuan hui
+月湖	yue hu
+宝安机场	bao an ji chang
+县交警大队	xian jiao jing da dui
+西宝	xi bao
+路桥公司	lu qiao gong si
+五峰	wu feng
+香山公园	xiang shan gong yuan
+舒城	shu cheng
+王城	wang cheng
+阜平	fu ping
+肉联厂	rou lian chang
+甘南州	gan nan zhou
+上海图书馆	shang hai tu shu guan
+石山	shi shan
+三乡	san xiang
+百花园	bai hua yuan
+天保	tian bao
+大佛寺	da fo si
+武安市	wu an shi
+洪湖市	hong hu shi
+尖峰	jian feng
+锦里	jin li
+悉尼歌剧院	xi ni ge ju yuan
+九中	jiu zhong
+桑树	sang shu
+移民村	yi min cun
+营盘路	ying pan lu
+雕塑公园	diao su gong yuan
+敦煌市	dun huang shi
+广宁	guang ning
+电业	dian ye
+阿尔及尔	a er ji er
+邻水	lin shui
+沂水	yi shui
+体育路	ti yu lu
+洗车场	xi che chang
+金茂大厦	jin mao da sha
+东二	dong er
+仁济医院	ren ji yi yuan
+面粉厂	mian fen chang
+阿图什市	a tu shen shi
+茶场	cha chang
+福克兰群岛	fu ke lan qun dao
+临安市	lin an shi
+小港	xiao gang
+武胜路	wu sheng lu
+二马路	er ma lu
+沙坪	sha ping
+南湖公园	nan hu gong yuan
+岗顶	gang ding
+长寿路	chang shou lu
+检验站	jian yan zhan
+安宁市	an ning shi
+橘子洲头	ju zi zhou tou
+香蜜湖	xiang mi hu
+陆港	lu gang
+东正教	dong zheng jiao
+琉璃厂	liu li chang
+葫芦岛市	hu lu dao shi
+明珠广场	ming zhu guang chang
+沈阳站	shen yang zhan
+东岳	dong yue
+杏坛	xing tan
+徽州大道	hui zhou da dao
+八里庄	ba li zhuang
+滨河大道	bin he da dao
+月坛	yue tan
+职工医院	zhi gong yi yuan
+东关	dong guan
+菖蒲	chang pu
+玉渊潭	yu yuan tan
+书院路	shu yuan lu
+黑龙江路	hei long jiang lu
+靖边	jing bian
+河渠	he qu
+融水	rong shui
+水上公园	shui shang gong yuan
+火焰山	huo yan shan
+呼家楼	hu jia lou
+美亚	mei ya
+仪征市	yi zheng shi
+内环线	nei huan xian
+枣阳市	zao yang shi
+井陉	jing xing
+德胜门	de sheng men
+丹阳市	dan yang shi
+阳谷	yang gu
+偏门	pian men
+大庆路	da qing lu
+潘家园	pan jia yuan
+萨摩亚	sa mo ya
+东湖路	dong hu lu
+泉城路	quan cheng lu
+华城	hua cheng
+吉隆	ji long
+大英	da ying
+如东	ru dong
+市辖	shi xia
+武夷山市	wu yi shan shi
+天主教堂	tian zhu jiao tang
+双井	shuang jing
+国子监	guo zi jian
+井边	jing bian
+衡南	heng nan
+高密市	gao mi shi
+白城市	bai cheng shi
+涟水	lian shui
+启智	qi zhi
+句容市	ju rong shi
+睢宁	sui ning
+宜都市	yi du shi
+中创	zhong chuang
+科技路	ke ji lu
+市政府大楼	shi zheng fu da lou
+东涌	dong yong
+上杭	shang hang
+孙家	sun jia
+陶然亭公园	tao ran ting gong yuan
+西樵山	xi qiao shan
+理工大	li gong da
+杏花村	xing hua cun
+唐都医院	tang dou yi yuan
+市运管处	shi yun guan chu
+荥经	xing jing
+通山	tong shan
+数码广场	shu ma guang chang
+渝西	yu xi
+奇台	qi tai
+灵隐	ling yin
+阳明山	yang ming shan
+日喀则市	ri ka ze shi
+璧山县	bi shan xian
+半坡	ban po
+新官	xin guan
+武林广场	wu lin guang chang
+宝丰	bao feng
+靖江市	jing jiang shi
+大唐芙蓉园	da tang fu rong yuan
+西门口	xi men kou
+缙云	jin yun
+祁东	qi dong
+温州大学	wen zhou da xue
+三岔路口	san cha lu kou
+兴宁市	xing ning shi
+岔口	cha kou
+货运市场	huo yun shi chang
+公园前	gong yuan qian
+介休市	jie xiu shi
+西华门	xi hua men
+国际商学院	guo ji shang xue yuan
+罗村	luo cun
+万柏林	wan bo lin
+曙光路	shu guang lu
+叙永	xu yong
+塔中	ta zhong
+砀山	dang shan
+建设大街	jian she da jie
+金鼎	jin ding
+武义	wu yi
+栾城	luan cheng
+泗阳	si yang
+体育大街	ti yu da jie
+民和	min he
+永城市	yong cheng shi
+九堡	jiu bao
+草滩	cao tan
+临澧	lin li
+周浦	zhou pu
+棠下	tang xia
+绥化市	sui hua shi
+聂拉木	nie la mu
+龙门石窟	long men shi ku
+环城东路	huan cheng dong lu
+玉泉路	yu quan lu
+临淄	lin zi
+饶平	rao ping
+吉大	ji da
+龙岗区政府	long gang qu zheng fu
+胜利街	sheng li jie
+钟家村	zhong jia cun
+对达	dui da
+川北	chuan bei
+南浦大桥	nan pu da qiao
+礼泉	li quan
+北运河	bei yun he
+海门市	hai men shi
+西园	xi yuan
+清源	qing yuan
+荣成市	rong cheng shi
+皇姑	huang gu
+茶店子	cha dian zi
+上南路	shang nan lu
+浠水	xi shui
+农展馆	nong zhan guan
+军区总医院	jun qu zong yi yuan
+达县	da xian
+南市	nan shi
+蒙大拿州	meng da na zhou
+西塔	xi ta
+霍山	huo shan
+上海植物园	shang hai zhi wu yuan
+饲料厂	si liao chang
+东里	dong li
+中间地带	zhong jian di dai
+并州	bing zhou
+嵩明	song ming
+渑池	mian chi
+重庆南路	chong qing nan lu
+龙门阵	long men zhen
+栾川	luan chuan
+莲花池	lian hua chi
+车站路	che zhan lu
+大东门	da dong men
+封开	feng kai
+叶城	ye cheng
+兴义市	xing yi shi
+德化	de hua
+延吉市	yan ji shi
+平武	ping wu
+恒安	heng an
+西里	xi li
+安定门	an ding men
+中环路	zhong huan lu
+临夏州	lin xia zhou
+瓮安	weng an
+临泉	lin quan
+都心	dou xin
+太阳岛	tai yang dao
+安下	an xia
+当铺	dang pu
+随县	sui xian
+坪石	ping shi
+东坑	dong keng
+南昌路	nan chang lu
+西院	xi yuan
+铝厂	lv chang
+洪江市	hong jiang shi
+光明路	guang ming lu
+翔安	xiang an
+街心公园	jie xin gong yuan
+化工学院	hua gong xue yuan
+黄州	huang zhou
+锦屏	jin ping
+光明村	guang ming cun
+佛蒙特州	fu meng te zhou
+高淳县	gao chun xian
+广河	guang he
+航空路	hang kong lu
+公主坟	gong zhu fen
+陶然亭	tao ran ting
+工人体育馆	gong ren ti yu guan
+土桥	tu qiao
+矿坑	kuang keng
+张北	zhang bei
+东胜	dong sheng
+靖远	jing yuan
+河湾	he wan
+田螺	tian luo
+玻璃厂	bo li chang
+前山	qian shan
+捞刀河	lao dao he
+姜堰	jiang yan
+清凉山	qing liang shan
+洞头	dong tou
+金昌市	jin chang shi
+辉县市	hui xian shi
+九阳	jiu yang
+彭美	peng mei
+南河	nan he
+创业大街	chuang ye da jie
+黑河市	hei he shi
+陶瓷厂	tao ci chang
+曲阳	qu yang
+盐都	yan dou
+辽中	liao zhong
+温馨家园	wen xin jia yuan
+海滨公园	hai bin gong yuan
+毕节地区	bi jie di qu
+工人宿舍	gong ren su she
+教师公寓	jiao shi gong yu
+潜山	qian shan
+海淀区政府	hai dian qu zheng fu
+铜梁县	tong liang xian
+若羌	ruo qiang
+刘公岛	liu gong dao
+市博物馆	shi bo wu guan
+皋兰	gao lan
+前花	qian hua
+十里铺	shi li pu
+吉庆	ji qing
+四厂	si chang
+梧桐山	wu tong shan
+修水	xiu shui
+罗湖区委	luo hu qu wei
+振兴路	zhen xing lu
+横琴岛	heng qin dao
+上口	shang kou
+瑞丽市	rui li shi
+沅江市	yuan jiang shi
+高坡	gao po
+上海动物园	shang hai dong wu yuan
+华阴市	hua yin shi
+汉中路	han zhong lu
+电子商城	dian zi shang cheng
+杜家坎	du jia kan
+恩平市	en ping shi
+河滨	he bin
+学府路	xue fu lu
+茶都	cha dou
+清水湾	qing shui wan
+沁阳市	qin yang shi
+车公庄	che gong zhuang
+洛川	luo chuan
+宿松	su song
+中山四路	zhong shan si lu
+岘港	xian gang
+双楠	shuang nan
+十里河	shi li he
+二环西路	er huan xi lu
+北滨路	bei bin lu
+大溪	da xi
+纬一路	wei yi lu
+金都	jin dou
+南雄市	nan xiong shi
+光和	guang he
+附院	fu yuan
+中港	zhong gang
+东校区	dong xiao qu
+塔高	ta gao
+古蔺	gu lin
+华中科大	hua zhong ke da
+华源	hua yuan
+平川	ping chuan
+北港	bei gang
+伊川	yi chuan
+榆树市	yu shu shi
+清徐	qing xu
+松阳	song yang
+翠微	cui wei
+中山门	zhong shan men
+高科技园区	gao ke ji yuan qu
+射击场	she ji chang
+塔下	ta xia
+原平市	yuan ping shi
+一德路	yi de lu
+电白县	dian bai xian
+丹江口市	dan jiang kou shi
+东陵	dong ling
+宜良	yi liang
+坪塘	ping tang
+奉化市	feng hua shi
+新海	xin hai
+含光路	han guang lu
+崇礼	chong li
+苏澳	su ao
+荒岛	huang dao
+谷城	gu cheng
+麓谷	lu gu
+海曙	hai shu
+春华	chun hua
+沿河路	yan he lu
+合阳	he yang
+宋城	song cheng
+地安门	di an men
+镇雄	zhen xiong
+崇阳	chong yang
+复兴门	fu xing men
+四合	si he
+乐东县	le dong xian
+芙蓉南路	fu rong nan lu
+福寿	fu shou
+高家	gao jia
+冶炼厂	ye lian chang
+赤岗	chi gang
+衡东	heng dong
+四川北路	si chuan bei lu
+塔城市	ta cheng shi
+临泉路	lin quan lu
+酒仙桥	jiu xian qiao
+东华门	dong hua men
+西藏南路	xi zang nan lu
+佳木斯市	jia mu si shi
+周口店	zhou kou dian
+九峰	jiu feng
+潜山路	qian shan lu
+聋哑学校	long ya xue xiao
+横街	heng jie
+莱州湾	lai zhou wan
+德惠市	de hui shi
+莱州市	lai zhou shi
+儿科医院	er ke yi yuan
+中山西路	zhong shan xi lu
+河洛	he luo
+武都	wu dou
+和平门	he ping men
+宁国市	ning guo shi
+怀远	huai yuan
+汉川市	han chuan shi
+明孝陵	ming xiao ling
+五四广场	wu si guang chang
+粮油市场	liang you shi chang
+吉利集团	ji li ji tuan
+福安市	fu an shi
+五河	wu he
+一公园	yi gong yuan
+川沙	chuan sha
+明光路	ming guang lu
+贵溪市	gui xi shi
+泉塘	quan tang
+怀宁	huai ning
+利州区	li zhou qu
+中保	zhong bao
+南楼	nan lou
+高村	gao cun
+广水市	guang shui shi
+珲春市	hui chun shi
+怀来	huai lai
+湘府路	xiang fu lu
+合江	he jiang
+习水	xi shui
+金沙滩	jin sha tan
+长泰	zhang tai
+峨眉山市	e mei shan shi
+东湖开发区	dong hu kai fa qu
+工人体育场	gong ren ti yu chang
+犀浦	xi pu
+泰山路	tai shan lu
+西平	xi ping
+清城	qing cheng
+黄尾屿	huang wei yu
+宜黄	yi huang
+富阳市	fu yang shi
+健康路	jian kang lu
+农牧局	nong mu ju
+岳麓大道	yue lu da dao
+墨脱	mo tuo
+街心花园	jie xin hua yuan
+环岛路	huan dao lu
+中兴路	zhong xing lu
+孟州市	meng zhou shi
+龙潭公园	long tan gong yuan
+东联	dong lian
+富裕村	fu yu cun
+绿园	lv yuan
+云台	yun tai
+银湖	yin hu
+四会市	si hui shi
+边防局	bian fang ju
+新百	xin bai
+涞源	lai yuan
+淮阳	huai yang
+三江口	san jiang kou
+长辛店	zhang xin dian
+华通	hua tong
+东源	dong yuan
+广州路	guang zhou lu
+常营	chang ying
+茅山	mao shan
+白云路	bai yun lu
+李溪	li xi
+桃园路	tao yuan lu
+市车管所	shi che guan suo
+杏花岭	xing hua ling
+三峡大学	san xia da xue
+华科	hua ke
+桐城市	tong cheng shi
+保健院	bao jian yuan
+南屏	nan ping
+城南路	cheng nan lu
+洛南	luo nan
+火车站东	huo che zhan dong
+东风渠	dong feng qu
+舜耕	shun geng
+农业展览馆	nong ye zhan lan guan
+工业学校	gong ye xue xiao
+汉源	han yuan
+万源市	wan yuan shi
+当阳市	dang yang shi
+团结湖	tuan jie hu
+丰城市	feng cheng shi
+民族文化宫	min zu wen hua gong
+民族学院	min zu xue yuan
+西塘	xi tang
+新寨	xin zhai
+邮电局	you dian ju
+解放东路	jie fang dong lu
+文艺路	wen yi lu
+树德	shu de
+集宁	ji ning
+解放桥	jie fang qiao
+马王	ma wang
+九龙湖	jiu long hu
+涡阳	guo yang
+土城	tu cheng
+缙云山	jin yun shan
+凤起路	feng qi lu
+凤凰路	feng huang lu
+龙港	long gang
+长乐市	chang le shi
+草场门	cao chang men
+罗定市	luo ding shi
+西堤	xi di
+第五医院	di wu yi yuan
+老河口市	lao he kou shi
+庙前	miao qian
+儿童村	er tong cun
+丰宁	feng ning
+太谷	tai gu
+帕劳	pa lao
+栖霞山	qi xia shan
+火车西站	huo che xi zhan
+华宝	hua bao
+西工大	xi gong da
+橘子洲大桥	ju zi zhou da qiao
+木浦	mu pu
+三医院	san yi yuan
+应城市	ying cheng shi
+邹城市	zou cheng shi
+夹江	jia jiang
+司法学院	si fa xue yuan
+怒江州	nu jiang zhou
+和平公园	he ping gong yuan
+鸿福	hong fu
+襄汾	xiang fen
+固始	gu shi
+寿阳	shou yang
+苏通大桥	su tong da qiao
+苏家屯	su jia tun
+罗坪	luo ping
+漳河	zhang he
+枝江市	zhi jiang shi
+永安路	yong an lu
+大行宫	da xing gong
+南漳	nan zhang
+博山	bo shan
+天柱山	tian zhu shan
+清湖	qing hu
+略阳	lve yang
+殷墟	yin xu
+傅家坡	fu jia po
+肖杰	xiao jie
+阳光城	yang guang cheng
+长江中路	chang jiang zhong lu
+万古	wan gu
+诏安	zhao an
+陇东	long dong
+坝下	ba xia
+明湖	ming hu
+田林	tian lin
+松滋市	song zi shi
+桐柏	tong bai
+石河子大学	shi he zi da xue
+阿尔山	a er shan
+龙胜	long sheng
+金湾	jin wan
+尖草坪	jian cao ping
+朝阳街	zhao yang jie
+渔业公司	yu ye gong si
+苍溪	cang xi
+西红门	xi hong men
+九眼桥	jiu yan qiao
+祥龙	xiang long
+昌黎	chang li
+白鹭洲	bai lu zhou
+东苑	dong yuan
+旬阳	xun yang
+龙虎山	long hu shan
+湖北路	hu bei lu
+蟠龙	pan long
+九龙城	jiu long cheng
+偃师市	yan shi shi
+东风西路	dong feng xi lu
+南环路	nan huan lu
+如中	ru zhong
+三墩	san dun
+建设南路	jian she nan lu
+锦绣路	jin xiu lu
+西华大学	xi hua da xue
+培德	pei de
+宜城市	yi cheng shi
+交通路	jiao tong lu
+锦绣中华	jin xiu zhong hua
+古交市	gu jiao shi
+龙头山	long tou shan
+巷子口	xiang zi kou
+摆龙门阵	bai long men zhen
+小东门	xiao dong men
+河津市	he jin shi
+霍邱	huo qiu
+大湾	da wan
+溪口	xi kou
+大丰市	da feng shi
+长桥	zhang qiao
+银盆岭	yin pen ling
+市桥	shi qiao
+泾阳	jing yang
+纸坊	zhi fang
+江宁开发区	jiang ning kai fa qu
+兴平市	xing ping shi
+伦教	lun jiao
+液化气站	ye hua qi zhan
+黄兴路	huang xing lu
+高要市	gao yao shi
+辽西	liao xi
+桑园	sang yuan
+沪太路	hu tai lu
+武穴市	wu xue shi
+北头	bei tou
+高支队	gao zhi dui
+大路口	da lu kou
+寻甸	xun dian
+石首市	shi shou shi
+旧宫	jiu gong
+桃林	tao lin
+綦江县	qi jiang xian
+莲花路	lian hua lu
+东湖公园	dong hu gong yuan
+平安医院	ping an yi yuan
+现代城	xian dai cheng
+高栏	gao lan
+长江东路	chang jiang dong lu
+猴子石大桥	hou zi shi da qiao
+秀山县	xiu shan xian
+广州大道北	guang zhou da dao bei
+红庙	hong miao
+宁波大学	ning bo da xue
+京九铁路	jing jiu tie lu
+招远市	zhao yuan shi
+圭亚那	gui ya na
+观山	guan shan
+梅溪	mei xi
+种子公司	zhong zi gong si
+就业中心	jiu ye zhong xin
+苏堤	su di
+银海	yin hai
+云溪	yun xi
+二附中	er fu zhong
+金坛市	jin tan shi
+建湖	jian hu
+广丰	guang feng
+转塘	zhuan tang
+新湖	xin hu
+工农路	gong nong lu
+仁化	ren hua
+顺城	shun cheng
+常青路	chang qing lu
+农科所	nong ke suo
+哈医大	ha yi da
+凤凰岭	feng huang ling
+沙洋	sha yang
+双门	shuang men
+清华附中	qing hua fu zhong
+大围山	da wei shan
+开元路	kai yuan lu
+庆丰	qing feng
+抚顺路	fu shun lu
+瑞昌市	rui chang shi
+木材厂	mu cai chang
+敖德萨	ao de sa
+东宝	dong bao
+恩宁路	en ning lu
+沙家浜	sha jia bang
+青州市	qing zhou shi
+东环路	dong huan lu
+秋阳	qiu yang
+灌云	guan yun
+安陆市	an lu shi
+武乡	wu xiang
+下应	xia ying
+华苑	hua yuan
+汾西	fen xi
+新园	xin yuan
+新立	xin li
+有线电视台	you xian dian shi tai
+吴桥	wu qiao
+阜城	fu cheng
+中国科技馆	zhong guo ke ji guan
+妇儿医院	fu er yi yuan
+阿拉尔市	a la er shi
+建宁路	jian ning lu
+特拉华州	te la hua zhou
+团校	tuan xiao
+四平路	si ping lu
+揭西	jie xi
+天虹商场	tian hong shang chang
+三解	san jie
+大沙	da sha
+抚远	fu yuan
+中阳	zhong yang
+马驹桥	ma ju qiao
+口前	kou qian
+胡家庙	hu jia miao
+金河	jin he

@@ -1,0 +1,1477 @@
+# 自动生成的补充词表（person）
+# 由 tools/gen_extra.py 从 tools/wordlists/person*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+唐师曾	tang shi ceng
+李鹏	li peng
+布什	bu shen
+王毅	wang yi
+米歇尔	mi xie er
+保罗	bao luo
+金正日	jin zheng ri
+毛岸英	mao an ying
+李斌	li bin
+李强	li qiang
+彼得	bi de
+艾哈迈德	ai ha mai de
+孙俪	sun li
+大卫	da wei
+袁隆平	yuan long ping
+杨开慧	yang kai hui
+李云迪	li yun di
+周强	zhou qiang
+郁达夫	yu da fu
+阿基诺	a ji nuo
+姚明	yao ming
+胡适	hu shi
+纪晓岚	ji xiao lan
+谢尔盖	xie er gai
+刘涛	liu tao
+李伟	li wei
+司马炎	si ma yan
+刘伟	liu wei
+宋徽宗	song hui zong
+查韦斯	cha wei si
+柴静	chai jing
+彭丽媛	peng li yuan
+米芾	mi fei
+齐景公	qi jing gong
+金日成	jin ri cheng
+溥仪	pu yi
+张勇	zhang yong
+林立果	lin li guo
+江青	jiang qing
+赵匡胤	zhao kuang yin
+李军	li jun
+谢长廷	xie zhang ting
+刘勇	liu yong
+谭嗣同	tan si tong
+陈竺	chen zhu
+张明	zhang ming
+张斌	zhang bin
+梁实秋	liang shi qiu
+耿飚	geng biao
+杜马	du ma
+王敏	wang min
+多尔衮	duo er gun
+焦裕禄	jiao yu lu
+王小山	wang xiao shan
+李涛	li tao
+张辉	zhang hui
+杨洁	yang jie
+卡斯特罗	ka si te luo
+钱时	qian shi
+陈琳	chen lin
+王涛	wang tao
+吕后	lv hou
+熊丙奇	xiong bing qi
+张强	zhang qiang
+晏子	yan zi
+王鹏	wang peng
+李健	li jian
+李辉	li hui
+李登辉	li deng hui
+尼古拉	ni gu la
+阎锡山	yan xi shan
+叶青	ye qing
+刘敏	liu min
+王宁	wang ning
+李琳	li lin
+赖斯	lai si
+华国锋	hua guo feng
+米勒	mi lei
+刘胡兰	liu hu lan
+李丹	li dan
+托尼	tuo ni
+哈里	ha li
+白岩松	bai yan song
+刘杰	liu jie
+尼克松	ni ke song
+弗朗索瓦	fu lang suo wa
+张毅	zhang yi
+张莉	zhang li
+张亮	zhang liang
+陈菊	chen ju
+王超	wang chao
+张涛	zhang tao
+马超	ma chao
+李亮	li liang
+安德烈	an de lie
+张旭	zhang xu
+司马相如	si ma xiang ru
+王辉	wang hui
+陈冲	chen chong
+张宁	zhang ning
+郑和	zheng he
+张静	zhang jing
+陈亮	chen liang
+钱学森	qian xue sen
+张华	zhang hua
+王芳	wang fang
+王菲	wang fei
+杨毅	yang yi
+海宁	hai ning
+曾荫权	ceng yin quan
+王欣	wang xin
+阿朵	a duo
+卡恩	ka en
+韩寒	han han
+刘颖	liu ying
+向县	xiang xian
+张宇	zhang yu
+李阳	li yang
+卡洛斯	ka luo si
+刘震	liu zhen
+陈斌	chen bin
+公明	gong ming
+王楠	wang nan
+曼苏尔	man su er
+默多克	mo duo ke
+胡志明	hu zhi ming
+杨洋	yang yang
+张波	zhang bo
+戴高乐	dai gao le
+张江	zhang jiang
+陈涛	chen tao
+泰勒	tai lei
+黄睿	huang rui
+陈毅	chen yi
+杨磊	yang lei
+基辛格	ji xin ge
+赛义德	sai yi de
+李兵	li bing
+徐超	xu chao
+李莉	li li
+陈明	chen ming
+张超	zhang chao
+王平	wang ping
+贺龙	he long
+戴安娜	dai an na
+黄晓明	huang xiao ming
+杨帆	yang fan
+何塞	he sai
+李林	li lin
+刘欢	liu huan
+撒切尔	sa qie er
+巴拉克	ba la ke
+马化腾	ma hua teng
+王姝	wang shu
+陈翔	chen xiang
+丁宁	ding ning
+张洁	zhang jie
+陈寅恪	chen yin ke
+张燕	zhang yan
+同治	tong zhi
+李光耀	li guang yao
+王威	wang wei
+弗格森	fu ge sen
+皮埃尔	pi ai er
+李东生	li dong sheng
+王石	wang shi
+哈利	ha li
+沃伦	wo lun
+张乐	zhang le
+崔天凯	cui tian kai
+董建华	dong jian hua
+迟福林	chi fu lin
+刘超	liu chao
+杨勇	yang yong
+许琛	xu chen
+林毅夫	lin yi fu
+马修	ma xiu
+李安	li an
+施密特	shi mi te
+慈禧太后	ci xi tai hou
+祖逖	zu ti
+胡安	hu an
+卢武铉	lu wu xuan
+杨松	yang song
+丹阳	dan yang
+姚晨	yao chen
+李红	li hong
+玛格丽特	ma ge li te
+张俊	zhang jun
+刘建	liu jian
+汪峰	wang feng
+刘娜	liu na
+马三立	ma san li
+郭敬明	guo jing ming
+朱镕基	zhu rong ji
+杨辉	yang hui
+安迪	an di
+白洁	bai jie
+河野	he ye
+茅盾	mao dun
+刘平	liu ping
+张大千	zhang da qian
+杨阳	yang yang
+白杨	bai yang
+布莱恩	bu lai en
+孙坚	sun jian
+小泉	xiao quan
+厉以宁	li yi ning
+怀特	huai te
+加西亚	jia xi ya
+马伦	ma lun
+刘星	liu xing
+王婧	wang jing
+劳拉	lao la
+杨林	yang lin
+罗纳德	luo na de
+杨澜	yang lan
+李冰冰	li bing bing
+马里奥	ma li ao
+张英	zhang ying
+陈波	chen bo
+耿直	geng zhi
+张立群	zhang li qun
+黄勇	huang yong
+王婷婷	wang ting ting
+方舟子	fang zhou zi
+陈曦	chen xi
+高旭	gao xu
+韩红	han hong
+高晓松	gao xiao song
+王群	wang qun
+张琳	zhang lin
+纳尔逊	na er xun
+陈坤	chen kun
+王蒙	wang meng
+江华	jiang hua
+甘地	gan di
+郎朗	lang lang
+王茜	wang qian
+谢赫	xie he
+王杰	wang jie
+郭涛	guo tao
+巴特尔	ba te er
+陈龙	chen long
+李钢	li gang
+方方	fang fang
+克里斯蒂	ke li si di
+张国强	zhang guo qiang
+丁伟	ding wei
+孙乾	sun qian
+梅贻琦	mei yi qi
+刘歆	liu xin
+宋祖英	song zu ying
+刘铮	liu zheng
+杨利伟	yang li wei
+李颖	li ying
+加里	jia li
+陈锡文	chen xi wen
+陈悦	chen yue
+张骏	zhang jun
+刘容	liu rong
+林益世	lin yi shi
+李晶	li jing
+蒙蒂	meng di
+朱清时	zhu qing shi
+道格拉斯	dao ge la si
+陈红	chen hong
+惠灵顿	hui ling dun
+本杰明	ben jie ming
+黄磊	huang lei
+杨幂	yang mi
+蒋经国	jiang jing guo
+张国立	zhang guo li
+陶然	tao ran
+李磊	li lei
+邓超	deng chao
+姜文	jiang wen
+杨锋	yang feng
+南安	nan an
+李大钊	li da zhao
+奥斯曼	ao si man
+咸丰	xian feng
+曾国藩	ceng guo fan
+弗朗西斯	fu lang xi si
+杨威	yang wei
+刘烨	liu ye
+北岛	bei dao
+高健	gao jian
+特里	te li
+阿拉法特	a la fa te
+本雅明	ben ya ming
+张骞	zhang qian
+王震	wang zhen
+邓肯	deng ken
+李铭	li ming
+李晖	li hui
+李霞	li xia
+霍金	huo jin
+胡军	hu jun
+富平	fu ping
+长文	zhang wen
+高翔	gao xiang
+韦伯	wei bo
+张鹏翔	zhang peng xiang
+恩格斯	en ge si
+王雷	wang lei
+曹景行	cao jing xing
+王慧	wang hui
+陈丽娜	chen li na
+克劳斯	ke lao si
+希尔	xi er
+冯骥才	feng ji cai
+徐艳	xu yan
+周鸿祎	zhou hong yi
+宋丹丹	song dan dan
+花木兰	hua mu lan
+王明	wang ming
+莫里斯	mo li si
+周立波	zhou li bo
+吴强	wu qiang
+越中	yue zhong
+吴鹏	wu peng
+奥斯汀	ao si ting
+王建华	wang jian hua
+于丹	yu dan
+亨特	heng te
+李丰	li feng
+周涛	zhou tao
+魏巍	wei wei
+徐辉	xu hui
+濮存昕	pu cun xin
+刘磊	liu lei
+潘多拉	pan duo la
+赵伟	zhao wei
+陈诚	chen cheng
+孙楠	sun nan
+西哈努克	xi ha nu ke
+井上	jing shang
+杨平	yang ping
+叶剑英	ye jian ying
+张颖	zhang ying
+车正	che zheng
+高邮	gao you
+马可	ma ke
+陆川	lu chuan
+陈峰	chen feng
+马骏	ma jun
+李扬	li yang
+雷恺	lei kai
+王维	wang wei
+杨婷	yang ting
+季羡林	ji xian lin
+徐兢	xu jing
+朱华	zhu hua
+田边	tian bian
+张虎	zhang hu
+刘鑫	liu xin
+王博	wang bo
+朱军	zhu jun
+李雪	li xue
+陈元	chen yuan
+赵丹	zhao dan
+穆勒	mu lei
+吐尔逊	tu er xun
+张震	zhang zhen
+姜昆	jiang kun
+卡内基	ka nei ji
+王建	wang jian
+兴安	xing an
+李想	li xiang
+富兰克林	fu lan ke lin
+陈纳德	chen na de
+刘贤	liu xian
+米切尔	mi qie er
+阿兰	a lan
+洛朗	luo lang
+李建军	li jian jun
+梁思成	liang si cheng
+胡斌	hu bin
+叶利钦	ye li qin
+蒙娜丽莎	meng na li sha
+王川	wang chuan
+吴敬琏	wu jing lian
+阿扁	a bian
+穆沙拉夫	mu sha la fu
+高波	gao bo
+杨娟	yang juan
+汉密尔顿	han mi er dun
+陈东	chen dong
+宋教仁	song jiao ren
+马拉多纳	ma la duo na
+刘宁	liu ning
+胡耀邦	hu yao bang
+张博	zhang bo
+伏特	fu te
+奥列格	ao lie ge
+贾平凹	jia ping ao
+孙红雷	sun hong lei
+张凯	zhang kai
+施瓦辛格	shi wa xin ge
+钱钟书	qian zhong shu
+左权	zuo quan
+李群	li qun
+肖刚	xiao gang
+郑渊洁	zheng yuan jie
+梁军	liang jun
+张海迪	zhang hai di
+肯尼	ken ni
+黄宏	huang hong
+宋晓军	song xiao jun
+康德	kang de
+林佳龙	lin jia long
+李冲	li chong
+毕晓普	bi xiao pu
+亚当斯	ya dang si
+何炅	he jiong
+布拉特	bu la te
+韩冰	han bing
+奥利弗	ao li fu
+冈萨雷斯	gang sa lei si
+罗生门	luo sheng men
+巴曙松	ba shu song
+廖新波	liao xin bo
+高平	gao ping
+刘洪	liu hong
+巴拉迪	ba la di
+张云飞	zhang yun fei
+金九	jin jiu
+王曦	wang xi
+格兰特	ge lan te
+聂荣臻	nie rong zhen
+胡鞍钢	hu an gang
+戈尔	ge er
+郎平	lang ping
+林峰	lin feng
+墨菲	mo fei
+佟大为	tong da wei
+卡米拉	ka mi la
+布鲁诺	bu lu nuo
+海阳	hai yang
+彭帅	peng shuai
+杜鲁门	du lu men
+杨坤	yang kun
+郭强	guo qiang
+纳达尔	na da er
+宋美龄	song mei ling
+高敏	gao min
+李艳	li yan
+张之洞	zhang zhi dong
+杨振宁	yang zhen ning
+张志强	zhang zhi qiang
+汪涵	wang han
+罗素	luo su
+贝利	bei li
+科菲	ke fei
+迪奥	di ao
+霍夫曼	huo fu man
+杨扬	yang yang
+李迪	li di
+朱伟	zhu wei
+刘伯承	liu bo cheng
+张炜	zhang wei
+爱德华兹	ai de hua zi
+歌德	ge de
+陈晓东	chen xiao dong
+王建民	wang jian min
+马林	ma lin
+海明威	hai ming wei
+慈禧	ci xi
+林徽因	lin hui yin
+周平	zhou ping
+张杨	zhang yang
+愚公	yu gong
+陈其迈	chen qi mai
+胡明	hu ming
+罗纳尔多	luo na er duo
+王旭东	wang xu dong
+朱虹	zhu hong
+甄子丹	zhen zi dan
+伊藤	yi teng
+王亚楠	wang ya nan
+徐松	xu song
+贝恩	bei en
+格雷	ge lei
+柳青	liu qing
+张茜	zhang qian
+郑洁	zheng jie
+赵忠祥	zhao zhong xiang
+李维	li wei
+胡蝶	hu die
+永昌	yong chang
+王旭	wang xu
+吴军	wu jun
+吴兰	wu lan
+刘晓庆	liu xiao qing
+宁平	ning ping
+张茂	zhang mao
+马芳	ma fang
+凯莉	kai li
+元朗	yuan lang
+高阳	gao yang
+刘文	liu wen
+张锐	zhang rui
+徐克	xu ke
+林俊杰	lin jun jie
+杨雪	yang xue
+元让	yuan rang
+春树	chun shu
+马健	ma jian
+罗丹	luo dan
+费德勒	fei de lei
+韩庚	han geng
+张国华	zhang guo hua
+张雪松	zhang xue song
+皮尔斯	pi er si
+吴伟	wu wei
+建公	jian gong
+董必武	dong bi wu
+吴琼	wu qiong
+王珏	wang jue
+巩俐	gong li
+邦德	bang de
+西尔维奥	xi er wei ao
+习仲勋	xi zhong xun
+李岚清	li lan qing
+张驰	zhang chi
+张松	zhang song
+陆毅	lu yi
+陈武	chen wu
+哈利波特	ha li bo te
+张国庆	zhang guo qing
+吴说	wu shuo
+马尔克斯	ma er ke si
+洛克菲勒	luo ke fei lei
+贝尔纳	bei er na
+松本	song ben
+陈庚	chen geng
+孙刚	sun gang
+赵亮	zhao liang
+张兵	zhang bing
+曾志伟	ceng zhi wei
+文森	wen sen
+马宁	ma ning
+张狂	zhang kuang
+王智	wang zhi
+曹禺	cao yu
+田亮	tian liang
+何洁	he jie
+王钊	wang zhao
+罗志祥	luo zhi xiang
+马莉	ma li
+王萌	wang meng
+陈群	chen qun
+王兵	wang bing
+弗里德曼	fu li de man
+倪萍	ni ping
+辛普森	xin pu sen
+桑切斯	sang qie si
+张惠妹	zhang hui mei
+小春	xiao chun
+淮阴	huai yin
+贾斯汀	jia si ting
+天正	tian zheng
+林野	lin ye
+刘炜	liu wei
+刘璇	liu xuan
+尼米兹	ni mi zi
+李瑞环	li rui huan
+郎咸平	lang xian ping
+冯巩	feng gong
+余华	yu hua
+胡歌	hu ge
+邓亚萍	deng ya ping
+小天	xiao tian
+华生	hua sheng
+阮宗泽	ruan zong ze
+御史	yu shi
+林志颖	lin zhi ying
+周其凤	zhou qi feng
+丁磊	ding lei
+王奇	wang qi
+丽贝卡	li bei ka
+玻利瓦尔	bo li wa er
+陈道明	chen dao ming
+张颐武	zhang yi wu
+周杰	zhou jie
+李敖	li ao
+孙奕	sun yi
+陈莹	chen ying
+雷宇	lei yu
+邓凯	deng kai
+苏亚雷斯	su ya lei si
+黄芳	huang fang
+托尔斯泰	tuo er si tai
+韩勇	han yong
+平常在	ping chang zai
+卢卡斯	lu ka si
+张恒	zhang heng
+安琪	an qi
+徐峥	xu zheng
+安陆	an lu
+张画	zhang hua
+吴奇隆	wu qi long
+伍兹	wu zi
+哈里森	ha li sen
+王小波	wang xiao bo
+吴山	wu shan
+戴夫	dai fu
+杨坚	yang jian
+江涛	jiang tao
+张良	zhang liang
+阿宝	a bao
+徐小平	xu xiao ping
+切尼	qie ni
+王国安	wang guo an
+杨洪	yang hong
+李金	li jin
+安东诺夫	an dong nuo fu
+陈建国	chen jian guo
+王岩	wang yan
+唐宁	tang ning
+安吉丽娜	an ji li na
+瑞穗	rui sui
+哈罗德	ha luo de
+杜斌	du bin
+王丹	wang dan
+徐凯	xu kai
+宁财神	ning cai shen
+王力	wang li
+王东亮	wang dong liang
+何毅	he yi
+佐藤	zuo teng
+华罗庚	hua luo geng
+韩愈	han yu
+李响	li xiang
+李威	li wei
+田汉	tian han
+特鲁多	te lu duo
+杨琴	yang qin
+邓颖超	deng ying chao
+成乐	cheng le
+马丹	ma dan
+黄永玉	huang yong yu
+李先念	li xian nian
+建宁	jian ning
+阳城	yang cheng
+密特朗	mi te lang
+高圆圆	gao yuan yuan
+陈婧	chen jing
+东条英机	dong tiao ying ji
+梁洪	liang hong
+李晟	li cheng
+小燕	xiao yan
+蔡昉	cai fang
+赵倩	zhao qian
+莱特	lai te
+王冕	wang mian
+范仲淹	fan zhong yan
+孙悦	sun yue
+蔡康永	cai kang yong
+吴宇森	wu yu sen
+董卿	dong qing
+周宁	zhou ning
+瓦尔特	wa er te
+陈德荣	chen de rong
+蔡明	cai ming
+林俊宪	lin jun xian
+徐帆	xu fan
+张彤	zhang tong
+黄建华	huang jian hua
+莎拉波娃	sha la bo wa
+李铁	li tie
+张亚东	zhang ya dong
+于谦	yu qian
+费孝通	fei xiao tong
+陈嘉庚	chen jia geng
+李成	li cheng
+武松	wu song
+麦迪逊	mai di xun
+泰戈尔	tai ge er
+彭宇	peng yu
+金波	jin bo
+黄海波	huang hai bo
+埃米尔	ai mi er
+刘震云	liu zhen yun
+阿里郎	a li lang
+克里斯汀	ke li si ting
+伊夫	yi fu
+撒贝宁	sa bei ning
+陈光	chen guang
+孙静	sun jing
+郭威	guo wei
+林青霞	lin qing xia
+沈颢	shen hao
+李湘	li xiang
+刘欣	liu xin
+正南	zheng nan
+羽泉	yu quan
+陈冠希	chen guan xi
+冯玉祥	feng yu xiang
+李纯	li chun
+刘国梁	liu guo liang
+于右任	yu you ren
+叶挺	ye ting
+阿瑟	a se
+李世石	li shi shi
+黄珏	huang jue
+王楷	wang kai
+傅抱石	fu bao shi
+王妍	wang yan
+启功	qi gong
+徐霞客	xu xia ke
+黄忠	huang zhong
+范伟	fan wei
+唐国强	tang guo qiang
+吴彦祖	wu yan zu
+杨绛	yang jiang
+杰西卡	jie xi ka
+狄仁杰	di ren jie
+宋平	song ping
+李小璐	li xiao lu
+亚伯拉罕	ya bo la han
+布托	bu tuo
+埃德加	ai de jia
+杜威	du wei
+詹妮弗	zhan ni fu
+刘海涛	liu hai tao
+任弼时	ren bi shi
+孟达	meng da
+狄更斯	di geng si
+那多	na duo
+刘启	liu qi
+刘岩	liu yan
+苏焕智	su huan zhi
+庾澄庆	yu cheng qing
+王晋	wang jin
+黄亚平	huang ya ping
+田中角荣	tian zhong jiao rong
+杨东平	yang dong ping
+弗雷德	fu lei de
+古天乐	gu tian le
+马尔科	ma er ke
+李真	li zhen
+陈震	chen zhen
+徐芳	xu fang
+潘长江	pan chang jiang
+空海	kong hai
+吴瑕	wu xia
+海瑞	hai rui
+李锦	li jin
+宫崎骏	gong qi jun
+德尔	de er
+孔繁森	kong fan sen
+罗大佑	luo da you
+张业	zhang ye
+齐秦	qi qin
+汪精卫	wang jing wei
+陈舒	chen shu
+阿诺德	a nuo de
+彭真	peng zhen
+董洁	dong jie
+李炜	li wei
+黄公望	huang gong wang
+吴昌硕	wu chang shuo
+从公	cong gong
+江姐	jiang jie
+波尔	bo er
+詹天佑	zhan tian you
+罗琳	luo lin
+朱建华	zhu jian hua
+巴顿	ba dun
+浮世	fu shi
+朱棣文	zhu di wen
+高华	gao hua
+王晓明	wang xiao ming
+汉娜	han na
+程怡	cheng yi
+菲舍尔	fei she er
+小爱	xiao ai
+范曾	fan ceng
+林语堂	lin yu tang
+瞿秋白	qu qiu bai
+赵婷婷	zhao ting ting
+斯坦利	si tan li
+王国维	wang guo wei
+李铁军	li tie jun
+赫鲁晓夫	he lu xiao fu
+陆羽	lu yu
+陈丹青	chen dan qing
+王安忆	wang an yi
+谭维维	tan wei wei
+刘琼	liu qiong
+郑板桥	zheng ban qiao
+蔡锷	cai e
+张翼	zhang yi
+古斯塔夫	gu si ta fu
+侯孝贤	hou xiao xian
+谢军	xie jun
+朱娜	zhu na
+贾华	jia hua
+左宗棠	zuo zong tang
+陈昊	chen hao
+安国	an guo
+萨达特	sa da te
+麦克阿瑟	mai ke a se
+李彦	li yan
+劳春燕	lao chun yan
+越王	yue wang
+赵青	zhao qing
+周国平	zhou guo ping
+刘锴	liu kai
+张照	zhang zhao
+李宗盛	li zong sheng
+张维迎	zhang wei ying
+陈彤	chen tong
+成德	cheng de
+高博	gao bo
+梁家辉	liang jia hui
+夷陵	yi ling
+霍建华	huo jian hua
+成荫	cheng yin
+蒋雯丽	jiang wen li
+孙林	sun lin
+康康	kang kang
+赵越	zhao yue
+崇祯	chong zhen
+普希金	pu xi jin
+张家辉	zhang jia hui
+张梅	zhang mei
+赵野	zhao ye
+李虎	li hu
+刘向	liu xiang
+黄继光	huang ji guang
+蔡和森	cai he sen
+胡静	hu jing
+张衡	zhang heng
+王晔	wang ye
+晋阳	jin yang
+王建忠	wang jian zhong
+韩玮	han wei
+张璇	zhang xuan
+富田	fu tian
+张延	zhang yan
+文天祥	wen tian xiang
+居里夫人	ju li fu ren
+比尔盖茨	bi er gai ci
+休斯	xiu si
+刘宏	liu hong
+陈建斌	chen jian bin
+波普	bo pu
+许巍	xu wei
+刘琦	liu qi
+黄宾虹	huang bin hong
+杜海涛	du hai tao
+阿道夫	a dao fu
+纳什	na shen
+长平	zhang ping
+刘威	liu wei
+张丹丹	zhang dan dan
+曹雪	cao xue
+李承鹏	li cheng peng
+李蒙	li meng
+西奥多	xi ao duo
+朱迪	zhu di
+谭盾	tan dun
+何中	he zhong
+高云	gao yun
+余光中	yu guang zhong
+黄炎培	huang yan pei
+周慧敏	zhou hui min
+冯友兰	feng you lan
+丰子恺	feng zi kai
+芙蓉姐姐	fu rong jie jie
+阿来	a lai
+汪浩	wang hao
+徐向前	xu xiang qian
+杰奎琳	jie kui lin
+练舞	lian wu
+肖扬	xiao yang
+袁泉	yuan quan
+姜楠	jiang nan
+刘庄	liu zhuang
+张定	zhang ding
+宁浩	ning hao
+李哲	li zhe
+何东	he dong
+刘海粟	liu hai su
+黄杰	huang jie
+尉健行	wei jian xing
+杨欣	yang xin
+袁野	yuan ye
+吴起	wu qi
+张元	zhang yuan
+杨子	yang zi
+彭于晏	peng yu yan
+普拉蒂尼	pu la di ni
+刘君	liu jun
+张自忠	zhang zi zhong
+高尔基	gao er ji
+郭小川	guo xiao chuan
+泰森	tai sen
+张雄	zhang xiong
+戴军	dai jun
+王进喜	wang jin xi
+温斯顿	wen si dun
+尼采	ni cai
+刘玉浦	liu yu pu
+刘晨	liu chen
+乔石	qiao shi
+朱芳雨	zhu fang yu
+包拯	bao zheng
+任贤齐	ren xian qi
+孙睿	sun rui
+王祥	wang xiang
+卡夫卡	ka fu ka
+王怡	wang yi
+党国英	dang guo ying
+杨广	yang guang
+曹阳	cao yang
+陈英	chen ying
+希金斯	xi jin si
+阿信	a xin
+博古	bo gu
+梅葆玖	mei bao jiu
+韩美林	han mei lin
+胡佛	hu fu
+马晶	ma jing
+刘锋	liu feng
+藤本	teng ben
+陈小春	chen xiao chun
+韩雪	han xue
+李春燕	li chun yan
+严复	yan fu
+李银河	li yin he
+河村隆	he cun long
+玉素甫	yu su fu
+章太炎	zhang tai yan
+王小丫	wang xiao ya
+闻一多	wen yi duo
+李文杰	li wen jie
+韩信	han xin
+赵琳	zhao lin
+王大伟	wang da wei
+刘力	liu li
+南丁格尔	nan ding ge er
+曹燕	cao yan
+王坚	wang jian
+王玥	wang yue
+潘锦	pan jin
+王方	wang fang
+张南	zhang nan
+梁静	liang jing
+杜琪峰	du qi feng
+佛朗哥	fu lang ge
+陈伟鸿	chen wei hong
+李玉刚	li yu gang
+周海滨	zhou hai bin
+刘志	liu zhi
+元明	yuan ming
+杰拉尔德	jie la er de
+杜远	du yuan
+艾青	ai qing
+李玟	li wen
+建康	jian kang
+卡森	ka sen
+徐颖	xu ying
+莲舫	lian fang
+高俅	gao qiu
+凉州	liang zhou
+梁漱溟	liang shu ming
+李和	li he
+刘禹锡	liu yu xi
+丁肇中	ding zhao zhong
+昙华	tan hua
+粟裕	su yu
+敬一丹	jing yi dan
+张志宏	zhang zhi hong
+林琼	lin qiong
+金磊	jin lei
+陈思思	chen si si
+范玮琪	fan wei qi
+孙谦	sun qian
+小柯	xiao ke
+李贤	li xian
+李昌	li chang
+何香凝	he xiang ning
+杨靖宇	yang jing yu
+杨晓明	yang xiao ming
+奥托	ao tuo
+商鞅	shang yang
+陈佩斯	chen pei si
+周兵	zhou bing
+范徐丽泰	fan xu li tai
+竺可桢	zhu ke zhen
+叶圣陶	ye sheng tao
+杨国强	yang guo qiang
+契诃夫	qi he fu
+隋炀帝	sui yang di
+秋瑾	qiu jin
+张伯苓	zhang bo ling
+陈赓	chen geng
+陶喆	tao zhe
+武德	wu de
+黄庭坚	huang ting jian
+鲁宁	lu ning
+李治	li zhi
+庆元	qing yuan
+方志敏	fang zhi min
+郑钧	zheng jun
+刘恒	liu heng
+加藤	jia teng
+辛弃疾	xin qi ji
+孙云晓	sun yun xiao
+聂耳	nie er
+杜丽	du li
+李宗仁	li zong ren
+彭泽	peng ze
+王栋	wang dong
+金井	jin jing
+许晴	xu qing
+刀郎	dao lang
+刘青云	liu qing yun
+任达华	ren da hua
+王阳明	wang yang ming
+史迪威	shi di wei
+潘天寿	pan tian shou
+黄志强	huang zhi qiang
+丁玲	ding ling
+郑晓龙	zheng xiao long
+李政道	li zheng dao
+陈志刚	chen zhi gang
+张纪中	zhang ji zhong
+邱少云	qiu shao yun
+杨震	yang zhen
+袁岳	yuan yue
+杨锦麟	yang jin lin
+陈虎	chen hu
+张静初	zhang jing chu
+吴晓东	wu xiao dong
+杨剑	yang jian
+黄奕	huang yi
+陈志武	chen zhi wu
+钟汉良	zhong han liang
+吴沙	wu sha
+郑秀文	zheng xiu wen
+韩飞	han fei
+王辉耀	wang hui yao
+陈生	chen sheng
+永年	yong nian
+王彤	wang tong
+曹虹	cao hong
+王蓉	wang rong
+伏尔泰	fu er tai
+张信哲	zhang xin zhe
+李雪健	li xue jian
+梁文道	liang wen dao
+王学兵	wang xue bing
+杨尚昆	yang shang kun
+冼星海	xian xing hai
+黄欣	huang xin
+任建新	ren jian xin
+黄浩	huang hao
+曹氏	cao shi
+刘冬	liu dong
+邓稼先	deng jia xian
+李光	li guang
+曹远征	cao yuan zheng
+汤显祖	tang xian zu
+孙洁	sun jie
+曹健	cao jian
+董存瑞	dong cun rui
+黄秋生	huang qiu sheng
+李贺	li he
+王小帅	wang xiao shuai
+牛群	niu qun
+阿雅	a ya
+萨特	sa te
+毛阿敏	mao a min
+赵普	zhao pu
+蒋方舟	jiang fang zhou
+张治中	zhang zhi zhong
+秦海璐	qin hai lu
+罗西	luo xi
+蜡笔小新	la bi xiao xin
+方新	fang xin
+梁咏琪	liang yong qi
+曹格	cao ge
+王仕鹏	wang shi peng
+王志文	wang zhi wen
+张石	zhang shi
+黄菊	huang ju
+老庄	lao zhuang
+潘岳	pan yue
+白鹏飞	bai peng fei
+罗京	luo jing
+徐洋	xu yang
+钱穆	qian mu
+白先勇	bai xian yong
+黄安	huang an
+李玉	li yu
+项立刚	xiang li gang
+程咬金	cheng yao jin
+明太祖	ming tai zu
+孙立群	sun li qun
+李春	li chun
+张震岳	zhang zhen yue
+惠特曼	hui te man
+朱媛媛	zhu yuan yuan
+元作	yuan zuo
+斯琴高娃	si qin gao wa
+陈宝国	chen bao guo
+张世平	zhang shi ping
+顾长卫	gu zhang wei
+吴睿	wu rui
+陶伟	tao wei
+修昔底德	xiu xi di de
+陈炜	chen wei
+萧何	xiao he
+郭佳	guo jia
+齐达内	qi da nei
+张瑶	zhang yao
+潘玮柏	pan wei bai
+彼得大帝	bi de da di
+刘胜	liu sheng
+胡可	hu ke
+相国	xiang guo
+罗伯斯	luo bo si
+哈斯	ha si
+谢晋	xie jin
+柳宗元	liu zong yuan
+周作人	zhou zuo ren
+刘瑜	liu yu
+金泽	jin ze
+林志炫	lin zhi xuan
+涿鹿	zhuo lu
+巴尔扎克	ba er zha ke
+殷罡	yin gang
+陈文茜	chen wen qian
+罗荣桓	luo rong huan
+李季	li ji
+高纬	gao wei
+鲁滨逊	lu bin xun
+王跃文	wang yue wen
+李璟	li jing
+司马光	si ma guang
+刘华清	liu hua qing
+华黎明	hua li ming
+陈柏霖	chen bai lin
+德利马	de li ma
+穆桂英	mu gui ying
+朴树	pu shu
+赵雅芝	zhao ya zhi
+谢振华	xie zhen hua
+何静	he jing
+伊藤博文	yi teng bo wen
+李晓峰	li xiao feng
+马修斯	ma xiu si
+李渊	li yuan
+赵宝刚	zhao bao gang
+李瑛	li ying
+乐毅	yue yi
+沙利文	sha li wen
+张国焘	zhang guo dao
+兰陵	lan ling
+郭华	guo hua
+白崇禧	bai chong xi
+汪道涵	wang dao han
+魏源	wei yuan
+陶晶莹	tao jing ying
+李敬泽	li jing ze
+段祺瑞	duan qi rui
+邓婕	deng jie
+秣陵	mo ling
+马斯洛	ma si luo
+陈胜	chen sheng
+孙海英	sun hai ying
+陈云峰	chen yun feng
+茅以升	mao yi sheng
+罗永浩	luo yong hao
+杜牧	du mu
+文和	wen he
+谭勇	tan yong
+古巨基	gu ju ji
+丁晓兵	ding xiao bing
+张云龙	zhang yun long
+梁斌	liang bin
+潘虹	pan hong
+杨淑华	yang shu hua
+谢飞	xie fei
+吴君如	wu jun ru
+曹刚川	cao gang chuan
+徐若瑄	xu ruo xuan
+钟华	zhong hua
+阿英	a ying
+苏有朋	su you peng
+徐焰	xu yan
+吴小莉	wu xiao li
+黄怒波	huang nu bo
+席勒	xi lei
+朱光亚	zhu guang ya
+王立	wang li
+马良	ma liang
+熊文	xiong wen
+奥沙利文	ao sha li wen
+赵一曼	zhao yi man
+米娜	mi na
+吴晗	wu han
+何润东	he run dong
+韩非	han fei
+郑丽君	zheng li jun
+桑兰	sang lan
+赫本	he ben
+张群	zhang qun
+赵小兰	zhao xiao lan
+黄征	huang zheng
+庞哲	pang zhe
+刘瑶	liu yao
+孙武	sun wu
+李小冉	li xiao ran
+张丰毅	zhang feng yi
+王铮	wang zheng
+范长江	fan chang jiang
+易宪容	yi xian rong
+杨维	yang wei
+艾尔	ai er
+蒲松龄	pu song ling
+孙河	sun he
+钱三强	qian san qiang
+吴京	wu jing
+许海峰	xu hai feng
+凯勒	kai lei
+周浩	zhou hao
+李昂	li ang
+胡彦斌	hu yan bin
+金童	jin tong
+周扬	zhou yang
+张海鹏	zhang hai peng
+元修	yuan xiu
+李硕	li shuo
+张择端	zhang ze duan
+李文忠	li wen zhong
+祝英台	zhu ying tai
+黄薇	huang wei
+陈昂	chen ang
+余文乐	yu wen le
+萧红	xiao hong
+钟伟	zhong wei
+董藩	dong fan
+杨钰莹	yang yu ying
+张伟平	zhang wei ping
+蔡卓妍	cai zhuo yan
+李建成	li jian cheng
+田丰	tian feng
+张媛媛	zhang yuan yuan
+若叶	ruo ye
+韩非子	han fei zi
+黎元洪	li yuan hong
+高虎	gao hu
+马苏	ma su
+李雷	li lei
+李民	li min
+李星	li xing
+韩浩月	han hao yue
+张闻天	zhang wen tian
+秦怡	qin yi
+钱伟长	qian wei zhang
+吴镇宇	wu zhen yu
+李嘉欣	li jia xin
+杨彬	yang bin
+王励勤	wang li qin
+赫斯特	he si te
+曹丕	cao pi
+杨永明	yang yong ming
+钱理群	qian li qun
+迭戈	die ge
+萨德尔	sa de er
+沈星	shen xing
+海斯	hai si
+高群书	gao qun shu
+文德	wen de
+李迎春	li ying chun
+刘建宏	liu jian hong
+张铁林	zhang tie lin
+孔庆东	kong qing dong
+胡晓光	hu xiao guang
+张晓梅	zhang xiao mei
+宋子文	song zi wen
+李商隐	li shang yin
+赵晖	zhao hui
+舜帝	shun di
+秦岚	qin lan
+罗尼	luo ni
+张謇	zhang jian
+金一南	jin yi nan
+刘志丹	liu zhi dan
+福克纳	fu ke na
+夏衍	xia yan
+牛莉	niu li
+李瑞英	li rui ying
+廖仲恺	liao zhong kai
+哈吉	ha ji
+凯瑞	kai rui
+吕静	lv jing
+奈杰尔	nai jie er
+杨紫琼	yang zi qiong
+孙亮	sun liang
+朱光	zhu guang
+刘猛	liu meng
+颜真卿	yan zhen qing
+赵弘	zhao hong
+李四光	li si guang
+王晓华	wang xiao hua
+张少华	zhang shao hua
+李玥	li yue
+阿尔贝托	a er bei tuo
+毕淑敏	bi shu min
+蔡琴	cai qin
+钱正英	qian zheng ying
+赵龙	zhao long
+张艾嘉	zhang ai jia
+方刚	fang gang
+韩乔生	han qiao sheng
+王尔德	wang er de
+王冉	wang ran
+侯佩岑	hou pei cen
+周璇	zhou xuan
+曹植	cao zhi
+聂卫平	nie wei ping
+戚继光	qi ji guang
+陈水	chen shui
+李瞻	li zhan
+田雯	tian wen
+谭飞	tan fei
+恽代英	yun dai ying
+张庚	zhang geng
+满文军	man wen jun
+鲍曼	bao man
+雅丹	ya dan
+张爱萍	zhang ai ping
+邓中夏	deng zhong xia
+布兰科	bu lan ke
+王亚南	wang ya nan
+许云峰	xu yun feng
+黄淑	huang shu
+何亮亮	he liang liang
+杨虎城	yang hu cheng
+胡兵	hu bing
+李严	li yan
+李可	li ke
+高金素梅	gao jin su mei
+卡尔森	ka er sen
+邓世昌	deng shi chang
+费翔	fei xiang
+魏征	wei zheng
+阿基米德	a ji mi de
+马斌	ma bin
+黄昆	huang kun
+张卫	zhang wei
+吴佩慈	wu pei ci
+哈斯木	ha si mu
+水华	shui hua
+姆贝基	mu bei ji
+梁晓声	liang xiao sheng
+陈仓	chen cang
+王良	wang liang
+奥威尔	ao wei er
+徐福	xu fu
+周光召	zhou guang zhao
+王克勤	wang ke qin
+林伯渠	lin bo qu
+沙宝亮	sha bao liang
+王征	wang zheng
+李克勤	li ke qin
+居里	ju li
+罗瑞卿	luo rui qing
+王立群	wang li qun
+林蔚	lin wei
+福原爱	fu yuan ai
+李德生	li de sheng
+萨顶顶	sa ding ding
+王忠	wang zhong
+许善达	xu shan da
+周群	zhou qun
+孙逊	sun xun
+方文山	fang wen shan
+胡大一	hu da yi
+张让	zhang rang
+鞠萍	ju ping
+刘文华	liu wen hua
+杨丞琳	yang cheng lin
+陈捷	chen jie
+王思思	wang si si
+皮海洲	pi hai zhou
+李培林	li pei lin
+王大雷	wang da lei
+布雷克	bu lei ke
+叶飞	ye fei
+陶铸	tao zhu
+李少红	li shao hong
+彭湃	peng pai
+刘醒龙	liu xing long
+松井	song jing
+卓琳	zhuo lin
+罗文	luo wen
+董文华	dong wen hua
+梅艳芳	mei yan fang
+杜淳	du chun
+李牧	li mu
+伍佰	wu bai
+谢芳	xie fang
+蔡少芬	cai shao fen
+勾践	gou jian
+刘嘉	liu jia
+何冰	he bing
+张怡宁	zhang yi ning
+彭城	peng cheng
+丽娜	li na
+张承	zhang cheng
+李冬梅	li dong mei
+何应钦	he ying qin
+杰斐逊	jie fei xun
+巴勃罗	ba bo luo
+王世宇	wang shi yu
+鲁健	lu jian
+丘成桐	qiu cheng tong
+香奈	xiang nai
+任晓静	ren xiao jing
+郑勇	zheng yong
+杨锐	yang rui
+奥黛丽	ao dai li
+高树勋	gao shu xun
+傅斯年	fu si nian
+韩浩	han hao
+费正清	fei zheng qing
+张武	zhang wu
+俞佳	yu jia
+海岩	hai yan
+王勃	wang bo
+李富春	li fu chun
+伊豆	yi dou
+贾谊	jia yi
+彼特	bi te
+林莉	lin li
+胡乔木	hu qiao mu
+乾隆帝	qian long di
+圣马丁	sheng ma ding
+门罗	men luo
+曾子	ceng zi
+王昭君	wang zhao jun
+刘杉	liu shan
+范晓萱	fan xiao xuan
+关云长	guan yun zhang
+千寻	qian xun
+伊势	yi shi
+李兰娟	li lan juan
+舒乙	shu yi
+苍井空	cang jing kong
+陈好	chen hao
+吴玉章	wu yu zhang
+江州	jiang zhou
+张坚	zhang jian
+邹容	zou rong
+朱杰	zhu jie
+博克	bo ke
+张思德	zhang si de
+陈俊峰	chen jun feng
+萨义德	sa yi de
+张作霖	zhang zuo lin
+李泉	li quan
+刘秀	liu xiu
+赵婷	zhao ting
+阿贾克斯	a jia ke si
+赵登禹	zhao deng yu
+廖承志	liao cheng zhi

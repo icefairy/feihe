@@ -57,6 +57,19 @@ CATS = {
     "qimen": ("src/extra_qimen.txt", 2, 5),
     "liuren": ("src/extra_liuren.txt", 2, 5),
     "liuyao": ("src/extra_liuyao.txt", 2, 5),
+    # 下面这批来自外部词源（tools/pick_words.py 挑词，见该脚本说明）：
+    # 领域词按 THUOCL 的真实语料频次截断，成语/歇后语取新华字典库。
+    # 都排在 `common` 之前：同样的词先到先得，专有分类优先落在自己的文件里。
+    "medical": ("src/extra_medical.txt", 2, 6),
+    "finance": ("src/extra_finance.txt", 2, 6),
+    "law": ("src/extra_law.txt", 2, 6),
+    "food": ("src/extra_food.txt", 2, 5),
+    "car": ("src/extra_car.txt", 2, 5),
+    "animal": ("src/extra_animal.txt", 2, 5),
+    "person": ("src/extra_person.txt", 2, 4),
+    "idiom": ("src/extra_idiom.txt", 3, 8),
+    "xiehouyu": ("src/extra_xiehouyu.txt", 3, 8),
+    "hot": ("src/extra_hot.txt", 2, 8),
     "common": ("src/extra_common.txt", 2, 4),
 }
 
@@ -117,12 +130,20 @@ def load_char_readings():
 
 
 def load_overrides():
+    """人工钉死的读音：`tools/pinyin_overrides.txt` + `tools/wordlists/_overrides_*.txt`。
+
+    后者由 `tools/pick_words.py` 从词源自带的拼音生成（成语的拼音来自新华字典库），
+    比 pypinyin 猜的可靠——多音字在成语里尤其容易翻车（一叶扁舟 piān、大腹便便 pián）。
+    文件名以 `_` 开头，所以不会被当成词表扫进分类。
+    """
     m = {}
-    for line in read_lines(OVERRIDES):
-        if "\t" not in line:
-            continue
-        w, py = line.split("\t", 1)
-        m[w.strip()] = py.strip()
+    paths = [OVERRIDES] + sorted(glob.glob(os.path.join(WL, "_overrides_*.txt")))
+    for path in paths:
+        for line in read_lines(path):
+            if "\t" not in line:
+                continue
+            w, py = line.split("\t", 1)
+            m[w.strip()] = py.strip()
     return m
 
 

@@ -1,7 +1,6 @@
 # 自动生成的补充词表（drug）
 # 由 tools/gen_extra.py 从 tools/wordlists/drug*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
-阿司匹林	a si pi lin
 对乙酰氨基酚	dui yi xian an ji fen
 布洛芬	bu luo fen
 双氯芬酸	shuang lv fen suan
@@ -49,7 +48,6 @@
 交沙霉素	jiao sha mei su
 多西环素	duo xi huan su
 米诺环素	mi nuo huan su
-四环素	si huan su
 土霉素	tu mei su
 氯霉素	lv mei su
 克林霉素	ke lin mei su
@@ -189,7 +187,6 @@
 多巴胺	duo ba an
 多巴酚丁胺	duo ba fen ding an
 去甲肾上腺素	qu jia shen shang xian su
-肾上腺素	shen shang xian su
 异丙肾上腺素	yi bing shen shang xian su
 间羟胺	jian qiang an
 硝普钠	xiao pu na
@@ -569,8 +566,6 @@
 复方甘草酸苷	fu fang gan cao suan gan
 骨化三醇	gu hua san chun
 阿法骨化醇	a fa gu hua chun
-碳酸钙	tan suan gai
-乳酸钙	ru suan gai
 葡萄糖酸钙	pu tao tang suan gai
 枸橼酸钙	ju yuan suan gai
 硫酸亚铁	liu suan ya tie
@@ -580,18 +575,13 @@
 重组人促红素	chong zu ren cu hong su
 氯化钾	lv hua jia
 枸橼酸钾	ju yuan suan jia
-氯化钠	lv hua na
-果糖	guo tang
 木糖醇	mu tang chun
 脂肪乳	zhi fang ru
 人血白蛋白	ren xue bai dan bai
-免疫球蛋白	mian yi qiu dan bai
 胸腺肽	xiong xian tai
-干扰素	gan rao su
 白细胞介素	bai xi bao jie su
 促红素	cu hong su
 血凝酶	xue ning mei
-碘伏	dian fu
 聚维酮碘	ju wei tong dian
 过氧化氢	guo yang hua qing
 高锰酸钾	gao meng suan jia

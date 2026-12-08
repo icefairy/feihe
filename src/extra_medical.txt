@@ -1,0 +1,7362 @@
+# 自动生成的补充词表（medical）
+# 由 tools/gen_extra.py 从 tools/wordlists/medical*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+防治	fang zhi
+检疫	jian yi
+高血压	gao xue ya
+负荷	fu he
+白血病	bai xue bing
+确诊病例	que zhen bing li
+急诊科	ji zhen ke
+紧急救援	jin ji jiu yuan
+擦伤	ca shang
+基本药物	ji ben yao wu
+应急办	ying ji ban
+放射性物质	fang she xing wu zhi
+心血管	xin xue guan
+妇科	fu ke
+无害化处理	wu hai hua chu li
+卫生行政部门	wei sheng xing zheng bu men
+乡镇卫生院	xiang zhen wei sheng yuan
+残障	can zhang
+骨骼	gu ge
+住院部	zhu yuan bu
+大动脉	da dong mai
+截肢	jie zhi
+无偿献血	wu chang xian xie
+共生	gong sheng
+针灸	zhen jiu
+密切接触者	mi qie jie chu zhe
+直接接触	zhi jie jie chu
+先天性心脏病	xian tian xing xin zang bing
+呼吸机	hu xi ji
+心脑血管疾病	xin nao xue guan ji bing
+医学观察	yi xue guan cha
+流行病学调查	liu xing bing xue diao cha
+颈椎	jing chui
+医德	yi de
+疑似病例	yi si bing li
+村卫生室	cun wei sheng shi
+重症监护	zhong zheng jian hu
+社区医院	she qu yi yuan
+精神障碍	jing shen zhang ai
+埃博拉病毒	ai bo la bing du
+颅脑损伤	lu nao sun shang
+超生	chao sheng
+核酸	he suan
+粉碎性骨折	fen sui xing gu zhe
+矫治	jiao zhi
+采血	cai xie
+健康档案	jian kang dang an
+接种疫苗	jie zhong yi miao
+造血干细胞	zao xue gan xi bao
+临界点	lin jie dian
+薄膜	bao mo
+乡村医生	xiang cun yi sheng
+间歇性	jian xie xing
+神经内科	shen jing nei ke
+土壤污染	tu rang wu ran
+县级医院	xian ji yi yuan
+失能	shi neng
+流感疫苗	liu gan yi miao
+塑化剂	su hua ji
+神志不清	shen zhi bu qing
+优生	you sheng
+脑出血	nao chu xie
+挂号费	gua hao fei
+心脑血管	xin nao xue guan
+疫苗接种	yi miao jie zhong
+复诊	fu zhen
+植物人	zhi wu ren
+聋哑	long ya
+偶发	ou fa
+肺病	fei bing
+二氧化氮	er yang hua dan
+血小板	xue xiao ban
+骨髓移植	gu sui yi zhi
+心肺复苏	xin fei fu su
+二级医院	er ji yi yuan
+哺乳期	bu ru qi
+登革热	deng ge re
+绝症	jue zheng
+疼痛难忍	teng tong nan ren
+出生率	chu sheng lv
+韩启德	han qi de
+腹腔	fu qiang
+综合症	zong he zheng
+颈椎病	jing chui bing
+昏厥	hun jue
+菌落总数	jun luo zong shu
+梗阻	geng zu
+失血性休克	shi xue xing xiu ke
+疾患	ji huan
+手足口病	shou zu kou bing
+用药安全	yong yao an quan
+毁容	hui rong
+脑震荡	nao zhen dang
+生育率	sheng yu lv
+肋骨骨折	lei gu gu zhe
+肺部感染	fei bu gan ran
+味蕾	wei lei
+窗口期	chuang kou qi
+药学	yao xue
+成熟期	cheng shu qi
+盲道	mang dao
+亲子关系	qin zi guan xi
+晕厥	yun jue
+健康证	jian kang zheng
+张璐	zhang lu
+假肢	jia zhi
+退烧	tui shao
+偏瘫	pian tan
+交叉感染	jiao cha gan ran
+脑血管	nao xue guan
+毛细血管	mao xi xue guan
+肌腱	ji jian
+高血压患者	gao xue ya huan zhe
+药箱	yao xiang
+告知义务	gao zhi yi wu
+对症治疗	dui zheng zhi liao
+放射线	fang she xian
+可卡因	ke ka yin
+亲子鉴定	qin zi jian ding
+疫情监测	yi qing jian ce
+优生优育	you sheng you yu
+血库	xue ku
+健康促进	jian kang cu jin
+后脑	hou nao
+医疗设施	yi liao she shi
+病程	bing cheng
+并指	bing zhi
+正常值	zheng chang zhi
+烧伤面积	shao shang mian ji
+颅骨	lu gu
+颅内出血	lu nei chu xue
+脑死亡	nao si wang
+消化内科	xiao hua nei ke
+病死率	bing si lv
+脑梗塞	nao geng se
+淤血	yu xue
+传染源	chuan ran yuan
+补血	bu xue
+大肠菌群	da chang jun qun
+整形手术	zheng xing shou shu
+暴饮暴食	bao yin bao shi
+整形外科	zheng xing wai ke
+慢病	man bing
+耐药性	nai yao xing
+医风	yi feng
+胸痛	xiong tong
+节育	jie yu
+低血糖	di xue tang
+检出率	jian chu lv
+生物安全	sheng wu an quan
+高位截瘫	gao wei jie tan
+水生植物	shui sheng zhi wu
+肠梗阻	chang geng zu
+社区医疗	she qu yi liao
+医院感染	yi yuan gan ran
+失语	shi yu
+血常规	xue chang gui
+心肺功能	xin fei gong neng
+剖宫产	pou gong chan
+消毒液	xiao du ye
+家族史	jia zu shi
+青紫	qing zi
+止痛药	zhi tong yao
+脾脏	pi zang
+抗病毒药物	kang bing du yao wu
+精神失常	jing shen shi chang
+狂躁	kuang zao
+粘膜	zhan mo
+易感人群	yi gan ren qun
+肌肉萎缩	ji rou wei suo
+肾结石	shen jie shi
+流涕	liu ti
+结肠癌	jie chang ai
+肾移植	shen yi zhi
+中心卫生院	zhong xin wei sheng yuan
+风湿病	feng shi bing
+致命伤	zhi ming shang
+虚脱	xu tuo
+脑卒中	nao zu zhong
+碘盐	dian yan
+免疫规划	mian yi gui hua
+白加黑	bai jia hei
+虎口	hu kou
+血液透析	xue ye tou xi
+过度疲劳	guo du pi lao
+营养液	ying yang ye
+市立医院	shi li yi yuan
+抗菌药物	kang jun yao wu
+拉塞尔	la sai er
+基因突变	ji yin tu bian
+供体	gong ti
+狂犬疫苗	kuang quan yi miao
+安乐死	an le si
+肺气肿	fei qi zhong
+心衰	xin shuai
+高血糖	gao xue tang
+肿瘤科	zhong liu ke
+社区康复	she qu kang fu
+枇杷	pi pa
+肿痛	zhong tong
+陈冯富珍	chen feng fu zhen
+过敏体质	guo min ti zhi
+软组织损伤	ruan zu zhi sun shang
+感染率	gan ran lv
+沉积物	chen ji wu
+创可贴	chuang ke tie
+桑国卫	sang guo wei
+传播媒介	chuan bo mei jie
+远程会诊	yuan cheng hui zhen
+生存率	sheng cun lv
+血友病	xue you bing
+放射科	fang she ke
+败血症	bai xue zheng
+不育	bu yu
+眼药水	yan yao shui
+心理科	xin li ke
+心血管内科	xin xue guan nei ke
+痢疾	li ji
+脑膜炎	nao mo yan
+白求恩	bai qiu en
+食源性疾病	shi yuan xing ji bing
+黄疸	huang dan
+憋气	bie qi
+王卫平	wang wei ping
+产前检查	chan qian jian cha
+脑病	nao bing
+不明原因肺炎	bu ming yuan yin fei yan
+传统医学	chuan tong yi xue
+尿急	niao ji
+接触者	jie chu zhe
+早期诊断	zao qi zhen duan
+骨伤	gu shang
+基因库	ji yin ku
+内环境	nei huan jing
+脱氧核糖核酸	tuo yang he tang he suan
+归口管理	gui kou guan li
+关节疼痛	guan jie teng tong
+混浊	hun zhuo
+宫颈	gong jing
+葛兰素史克	ge lan su shi ke
+喷嚏	pen ti
+后放	hou fang
+脊髓灰质炎	ji sui hui zhi yan
+病原学	bing yuan xue
+医学美容	yi xue mei rong
+感染性疾病	gan ran xing ji bing
+定神	ding shen
+消化科	xiao hua ke
+口蹄疫	kou ti yi
+遗传性	yi chuan xing
+高永文	gao yong wen
+血压计	xue ya ji
+洗胃	xi wei
+紫外线照射	zi wai xian zhao she
+改水	gai shui
+法医学	fa yi xue
+溺死	ni si
+起病	qi bing
+化脓	hua nong
+烦躁不安	fan zao bu an
+胃镜	wei jing
+肾功能衰竭	shen gong neng shuai jie
+安全范围	an quan fan wei
+心血管系统	xin xue guan xi tong
+嘉德	jia de
+股骨头	gu gu tou
+遗传病	yi chuan bing
+肾内科	shen nei ke
+流行性感冒	liu xing xing gan mao
+鼻咽癌	bi yan ai
+介入治疗	jie ru zhi liao
+治疗措施	zhi liao cuo shi
+埃博拉出血热	ai bo la chu xie re
+防护用品	fang hu yong pin
+肉毒杆菌	rou du gan jun
+机械性窒息	ji xie xing zhi xi
+婴儿死亡率	ying er si wang lv
+肺活量	fei huo liang
+沙门氏菌	sha men shi jun
+肩周炎	jian zhou yan
+酒精中毒	jiu jing zhong du
+硫化物	liu hua wu
+院前急救	yuan qian ji jiu
+母婴传播	mu ying chuan bo
+咽拭子	yan shi zi
+甲状腺癌	jia zhuang xian ai
+气管炎	qi guan yan
+康复护理	kang fu hu li
+人工授精	ren gong shou jing
+急性白血病	ji xing bai xue bing
+上吐下泻	shang tu xia xie
+肠道传染病	chang dao chuan ran bing
+病征	bing zheng
+根茎	gen jing
+半身不遂	ban shen bu sui
+结痂	jie jia
+黄曲霉毒素	huang qu mei du su
+阑尾炎	lan wei yan
+肌肉酸痛	ji rou suan tong
+颈动脉	jing dong mai
+鼠疫	shu yi
+乙类传染病	yi lei chuan ran bing
+脑神经	nao shen jing
+硫化氢	liu hua qing
+脑干	nao gan
+咳痰	ke tan
+血红蛋白	xue hong dan bai
+五官科	wu guan ke
+致病性	zhi bing xing
+睡眠障碍	shui mian zhang ai
+神经末梢	shen jing mo shao
+神经细胞	shen jing xi bao
+肿瘤细胞	zhong liu xi bao
+免疫力低下	mian yi li di xia
+医用耗材	yi yong hao cai
+冠状病毒	guan zhuang bing du
+高气压	gao qi ya
+神经科	shen jing ke
+缝针	feng zhen
+治疗室	zhi liao shi
+便血	bian xie
+鼻部	bi bu
+淋巴瘤	lin ba liu
+妇科检查	fu ke jian cha
+颅骨骨折	lu gu gu zhe
+血管收缩	xue guan shou suo
+基底	ji di
+黏液	nian ye
+先天性疾病	xian tian xing ji bing
+髋关节	kuan guan jie
+晒伤	shai shang
+椎间盘	chui jian pan
+血液制品	xue ye zhi pin
+青蒿素	qing hao su
+尸体解剖	shi ti jie pou
+感染性腹泻	gan ran xing fu xie
+黄帝内经	huang di nei jing
+冻疮	dong chuang
+肛肠	gang chang
+反胃	fan wei
+劳损	lao sun
+膀胱癌	pang guang ai
+拔牙	ba ya
+伤风	shang feng
+血块	xue kuai
+刮痧	gua sha
+辅助生殖技术	fu zhu sheng zhi ji shu
+散光	san guang
+呼吸衰竭	hu xi shuai jie
+常山	chang shan
+物理治疗	wu li zhi liao
+股骨	gu gu
+张琦	zhang qi
+截瘫	jie tan
+结膜炎	jie mo yan
+胆囊炎	dan nang yan
+整形科	zheng xing ke
+皮肤癌	pi fu ai
+骨病	gu bing
+心肌炎	xin ji yan
+骨关节	gu guan jie
+自律性	zi lv xing
+五脏六腑	wu zang liu fu
+狂犬病疫苗	kuang quan bing yi miao
+气管插管	qi guan cha guan
+畏寒	wei han
+生理盐水	sheng li yan shui
+急性传染病	ji xing chuan ran bing
+铅中毒	qian zhong du
+悬浮物	xuan fu wu
+支气管哮喘	zhi qi guan xiao chuan
+大血管	da xue guan
+脑炎	nao yan
+内窥镜	nei kui jing
+脊椎动物	ji zhui dong wu
+发育迟缓	fa yu chi huan
+上星	shang xing
+大钟	da zhong
+听诊器	ting zhen qi
+医学检验	yi xue jian yan
+干咳	gan ke
+内分泌失调	nei fen mi shi tiao
+反渗透	fan shen tou
+药酒	yao jiu
+沃森	wo sen
+命门	ming men
+体外循环	ti wai xun huan
+应激	ying ji
+地方病	di fang bing
+斑块	ban kuai
+血吸虫病	xue xi chong bing
+保胎	bao tai
+质控	zhi kong
+肺水肿	fei shui zhong
+热敷	re fu
+医疗垃圾	yi liao la ji
+椎体	chui ti
+酸碱度	suan jian du
+诊断试剂	zhen duan shi ji
+破伤风	po shang feng
+李时珍	li shi zhen
+腹股沟	fu gu gou
+牙痛	ya tong
+水禽	shui qin
+扁豆	bian dou
+腋窝	ye wo
+麻醉药	ma zui yao
+椎骨	chui gu
+单发	dan fa
+膨大	peng da
+中耳炎	zhong er yan
+高度近视	gao du jin shi
+肺泡	fei pao
+补液	bu ye
+肾脏病	shen zang bing
+外翻	wai fan
+牙根	ya gen
+药盒	yao he
+原种	yuan zhong
+自由组合	zi you zu he
+热水袋	re shui dai
+样本量	yang ben liang
+麻醉剂	ma zui ji
+水痘	shui dou
+活血化瘀	huo xue hua yu
+禁忌症	jin ji zheng
+心肺复苏术	xin fei fu su shu
+人文地理	ren wen di li
+接触面	jie chu mian
+生命质量	sheng ming zhi liang
+鼠药	shu yao
+腰腿痛	yao tui tong
+病从口入	bing cong kou ru
+放射治疗	fang she zhi liao
+早泄	zao xie
+内出血	nei chu xue
+医案	yi an
+痤疮	cuo chuang
+腰椎骨折	yao zhui gu zhe
+精神萎靡	jing shen wei mi
+自我保健	zi wo bao jian
+合家欢	he jia huan
+现场研究	xian chang yan jiu
+当阳	dang yang
+泌尿科	mi niao ke
+装死	zhuang si
+生长激素	sheng zhang ji su
+帕金森病	pa jin sen bing
+心电监护	xin dian jian hu
+主诉	zhu su
+扁桃体	bian tao ti
+体温计	ti wen ji
+胎记	tai ji
+周一岳	zhou yi yue
+慢性胃炎	man xing wei yan
+免疫细胞	mian yi xi bao
+外展	wai zhan
+口腔疾病	kou qiang ji bing
+节律	jie lv
+流行性腮腺炎	liu xing xing sai xian yan
+感染源	gan ran yuan
+口腔医学	kou qiang yi xue
+精神病学	jing shen bing xue
+过敏性休克	guo min xing xiu ke
+麻风病	ma feng bing
+急性中毒	ji xing zhong du
+免疫接种	mian yi jie zhong
+退热	tui re
+胸骨	xiong gu
+祛风	qu feng
+阉割	yan ge
+抑菌	yi jun
+望闻问切	wang wen wen qie
+安睡	an shui
+踝关节	huai guan jie
+胰腺炎	yi xian yan
+风湿性关节炎	feng shi xing guan jie yan
+半衰期	ban shuai qi
+产前诊断	chan qian zhen duan
+自卑感	zi bei gan
+交叉点	jiao cha dian
+遗传性疾病	yi chuan xing ji bing
+打鼾	da han
+盗汗	dao han
+低血压	di xue ya
+内分泌系统	nei fen mi xi tong
+亲缘关系	qin yuan guan xi
+安眠	an mian
+毒液	du ye
+麻疹疫苗	ma zhen yi miao
+疝气	shan qi
+基质	ji zhi
+阳虚	yang xu
+活检	huo jian
+罂粟壳	ying su ke
+手杖	shou zhang
+喷雾剂	pen wu ji
+瘢痕	ban hen
+撕裂伤	si lie shang
+丙类传染病	bing lei chuan ran bing
+死胎	si tai
+哨点医院	shao dian yi yuan
+脑梗死	nao geng si
+偏头痛	pian tou tong
+协同作用	xie tong zuo yong
+咽喉炎	yan hou yan
+放血	fang xie
+体虚	ti xu
+急性期	ji xing qi
+胫骨	jing gu
+顶盖	ding gai
+硫酸盐	liu suan yan
+牙槽骨	ya cao gu
+灌肠	guan chang
+转氨酶	zhuan an mei
+总氮	zong dan
+气胸	qi xiong
+口腔卫生	kou qiang wei sheng
+酒窝	jiu wo
+耳鼻咽喉	er bi yan hou
+病毒病	bing du bing
+过冷	guo leng
+泻药	xie yao
+食管癌	shi guan ai
+水疱	shui pao
+被动吸烟	bei dong xi yan
+沙丁鱼	sha ding yu
+华佗	hua tuo
+头盖骨	tou gai gu
+脑积水	nao ji shui
+外阴	wai yin
+血管瘤	xue guan liu
+白喉	bai hou
+抗菌素	kang jun su
+动物学	dong wu xue
+牙周病	ya zhou bing
+前列腺增生	qian lie xian zeng sheng
+瓣膜	ban mo
+汗腺	han xian
+女贞	nv zhen
+神经系统疾病	shen jing xi tong ji bing
+腹水	fu shui
+虚汗	xu han
+人口学	ren kou xue
+神道	shen dao
+笑靥	xiao ye
+脐带血	qi dai xue
+油彩	you cai
+苔藓	tai xian
+脑水肿	nao shui zhong
+静脉输液	jing mai shu ye
+尖头	jian tou
+鼻翼	bi yi
+心电	xin dian
+视神经	shi shen jing
+疾病控制中心	ji bing kong zhi zhong xin
+步态	bu tai
+石蜡	shi la
+脱位	tuo wei
+脾胃虚寒	pi wei xu han
+靶点	ba dian
+危害因素	wei hai yin su
+位点	wei dian
+甲类传染病	jia lei chuan ran bing
+松脱	song tuo
+骨龄	gu ling
+溶化	rong hua
+虚寒	xu han
+红眼病	hong yan bing
+光点	guang dian
+健康评估	jian kang ping gu
+应激反应	ying ji fan ying
+自发行为	zi fa xing wei
+胸椎	xiong zhui
+高脂血症	gao zhi xue zheng
+脑萎缩	nao wei suo
+病状	bing zhuang
+拔火罐	ba huo guan
+腰肌劳损	yao ji lao sun
+心脏移植	xin zang yi zhi
+血小板减少	xue xiao ban jian shao
+肝火	gan huo
+不育症	bu yu zheng
+全身乏力	quan shen fa li
+前庭	qian ting
+空心胶囊	kong xin jiao nang
+发情期	fa qing qi
+母婴护理	mu ying hu li
+智力低下	zhi li di xia
+伊蚊	yi wen
+脾胃虚弱	pi wei xu ruo
+风疹	feng zhen
+交感神经	jiao gan shen jing
+乳腺增生	ru xian zeng sheng
+阻遏	zu e
+疯牛病	feng niu bing
+血细胞	xue xi bao
+尿路感染	niao lu gan ran
+吞咽困难	tun yan kun nan
+小卫星	xiao wei xing
+计划免疫	ji hua mian yi
+肩胛骨	jian jia gu
+基因变异	ji yin bian yi
+触手	chu shou
+毒理学	du li xue
+银翘片	yin qiao pian
+漂白粉	piao bai fen
+急性胃肠炎	ji xing wei chang yan
+克伦特罗	ke lun te luo
+喉癌	hou ai
+静脉血	jing mai xue
+乙肝表面抗原	yi gan biao mian kang yuan
+眼窝	yan wo
+遗传疾病	yi chuan ji bing
+过敏性疾病	guo min xing ji bing
+耳垂	er chui
+乳牙	ru ya
+王冰	wang bing
+乌鸡	wu ji
+中间层	zhong jian ceng
+锁骨骨折	suo gu gu zhe
+上段	shang duan
+防伪标志	fang wei biao zhi
+鱼油	yu you
+寄生虫病	ji sheng chong bing
+心律	xin lv
+心律不齐	xin lv bu qi
+肾癌	shen ai
+浊度	zhuo du
+化学试剂	hua xue shi ji
+打哈欠	da ha qian
+筛检	shai jian
+体重减轻	ti zhong jian qing
+螨虫	man chong
+走行	zou xing
+耐受性	nai shou xing
+痱子	fei zi
+全身麻醉	quan shen ma zui
+瓷牙	ci ya
+背板	bei ban
+抓痕	zhua hen
+驱虫	qu chong
+腹壁	fu bi
+感冒咳嗽	gan mao ke sou
+血流量	xue liu liang
+消化道出血	xiao hua dao chu xie
+许强	xu qiang
+尿失禁	niao shi jin
+鼻咽	bi yan
+酒友	jiu you
+自身免疫	zi shen mian yi
+亚种	ya zhong
+小脑	xiao nao
+药物过敏	yao wu guo min
+肺叶	fei ye
+冷敷	leng fu
+生物制剂	sheng wu zhi ji
+舒张	shu zhang
+骨痛	gu tong
+自然选择	zi ran xuan ze
+牙龈出血	ya yin chu xie
+脾虚	pi xu
+多指	duo zhi
+艾草	ai cao
+红斑狼疮	hong ban lang chuang
+胡桃	hu tao
+早孕	zao yun
+肠胃病	chang wei bing
+精神错乱	jing shen cuo luan
+强化免疫	qiang hua mian yi
+疫苗注射	yi miao zhu she
+三阳	san yang
+肾功能不全	shen gong neng bu quan
+胃镜检查	wei jing jian cha
+惊厥	jing jue
+牙齿松动	ya chi song dong
+远视	yuan shi
+大英雄	da ying xiong
+丘疹	qiu zhen
+甘油三酯	gan you san zhi
+咯血	ka xie
+盐度	yan du
+郁结	yu jie
+接种率	jie zhong lv
+胃胀	wei zhang
+小海	xiao hai
+成瘾性	cheng yin xing
+相互交叉	xiang hu jiao cha
+运动强度	yun dong qiang du
+淮山	huai shan
+致病微生物	zhi bing wei sheng wu
+莲蓬	lian peng
+藏医	cang yi
+西布曲明	xi bu qu ming
+放射性同位素	fang she xing tong wei su
+学校卫生	xue xiao wei sheng
+代谢紊乱	dai xie wen luan
+单眼	dan yan
+广谱	guang pu
+角膜移植	jiao mo yi zhi
+通透性	tong tou xing
+牙周炎	ya zhou yan
+基板	ji ban
+梗塞	geng se
+心肌缺血	xin ji que xue
+黄金搭档	huang jin da dang
+熟地	shu di
+性腺	xing xian
+耳廓	er kuo
+鼻骨	bi gu
+十滴水	shi di shui
+小儿外科	xiao er wai ke
+适者生存	shi zhe sheng cun
+水平面	shui ping mian
+免疫反应	mian yi fan ying
+蟾蜍	chan chu
+冷藏车	leng cang che
+安慰剂	an wei ji
+硬膜	ying mo
+心理评估	xin li ping gu
+核子	he zi
+黄斑	huang ban
+全科医学	quan ke yi xue
+遗传物质	yi chuan wu zhi
+卒中	zu zhong
+神经损伤	shen jing sun shang
+血液传播	xue ye chuan bo
+髋部	kuan bu
+临床死亡	lin chuang si wang
+人际沟通	ren ji gou tong
+临床检验	lin chuang jian yan
+尿量	niao liang
+血气胸	xue qi xiong
+神经氨酸酶	shen jing an suan mei
+二代病例	er dai bing li
+白蛋白	bai dan bai
+出血点	chu xie dian
+过敏史	guo min shi
+应用心理学	ying yong xin li xue
+前瞻性研究	qian zhan xing yan jiu
+眼压	yan ya
+卵巢囊肿	luan chao nang zhong
+夜尿	ye niao
+心室	xin shi
+鱼肝油	yu gan you
+肠道病毒	chang dao bing du
+剪接	jian jie
+肛肠科	gang chang ke
+阑尾	lan wei
+再循环	zai xun huan
+急性胰腺炎	ji xing yi xian yan
+孙思邈	sun si miao
+视网膜病变	shi wang mo bing bian
+急性阑尾炎	ji xing lan wei yan
+情绪反应	qing xu fan ying
+听诊	ting zhen
+王台	wang tai
+疾病监测	ji bing jian ce
+平衡膳食	ping heng shan shi
+发色	fa se
+食肉动物	shi rou dong wu
+紧密连接	jin mi lian jie
+发汗	fa han
+十二指肠溃疡	shi er zhi chang kui yang
+毒蛇咬伤	du she yao shang
+水解蛋白	shui jie dan bai
+出血热	chu xie re
+病媒生物	bing mei sheng wu
+李斯特	li si te
+雄性激素	xiong xing ji su
+代谢性疾病	dai xie xing ji bing
+七匹狼	qi pi lang
+雪线	xue xian
+鼻骨骨折	bi gu gu zhe
+指缝	zhi feng
+扁桃体炎	bian tao ti yan
+发育不全	fa yu bu quan
+肝衰竭	gan shuai jie
+肉瘤	rou liu
+地理分布	di li fen bu
+腰膝酸软	yao xi suan ruan
+瘀血	yu xue
+实验室检查	shi yan shi jian cha
+意识丧失	yi shi sang shi
+肺挫伤	fei cuo shang
+孕激素	yun ji su
+白癜风	bai dian feng
+激光手术	ji guang shou shu
+药物滥用	yao wu lan yong
+基础医学	ji chu yi xue
+末梢神经	mo shao shen jing
+救护站	jiu hu zhan
+结膜	jie mo
+汗毛	han mao
+多普勒	duo pu lei
+过渡带	guo du dai
+矫形	jiao xing
+意识障碍	yi shi zhang ai
+异型	yi xing
+组织培养	zu zhi pei yang
+甲骨	jia gu
+脑电图	nao dian tu
+电离辐射	dian li fu she
+真菌感染	zhen jun gan ran
+类风湿关节炎	lei feng shi guan jie yan
+执业助理医师	zhi ye zhu li yi shi
+加碘盐	jia dian yan
+胆管	dan guan
+再生能力	zai sheng neng li
+嘌呤	piao ling
+补中益气	bu zhong yi qi
+正畸	zheng ji
+湍流	tuan liu
+坐骨神经痛	zuo gu shen jing tong
+异质	yi zhi
+煤尘	mei chen
+溶血	rong xue
+氢氧化钠	qing yang hua na
+组织细胞	zu zhi xi bao
+骨外科	gu wai ke
+疫点	yi dian
+铸件	zhu jian
+蛇咬伤	she yao shang
+皮层	pi ceng
+分蘖	fen nie
+白纹伊蚊	bai wen yi wen
+青稞酒	qing ke jiu
+接触传播	jie chu chuan bo
+甘薯	gan shu
+前体	qian ti
+肿瘤学	zhong liu xue
+热价	re jia
+银屑病	yin xie bing
+滑脱	hua tuo
+生活力	sheng huo li
+皮下组织	pi xia zu zhi
+共培养	gong pei yang
+肺栓塞	fei shuan se
+搏动	bo dong
+开放性骨折	kai fang xing gu zhe
+碘缺乏病	dian que fa bing
+缺铁性贫血	que tie xing pin xue
+肝损伤	gan sun shang
+苯丙酮尿症	ben bing tong niao zheng
+润肠通便	run chang tong bian
+荣枯	rong ku
+尿痛	niao tong
+氟化物	fu hua wu
+排尿困难	pai niao kun nan
+吸收剂量率	xi shou ji liang lv
+良性肿瘤	liang xing zhong liu
+鉴真	jian zhen
+刘沅	liu yuan
+成熟阶段	cheng shu jie duan
+双性恋	shuang xing lian
+防护口罩	fang hu kou zhao
+局部麻醉	ju bu ma zui
+腮腺炎	sai xian yan
+畸变	ji bian
+康复医学	kang fu yi xue
+房颤	fang chan
+兴奋性	xing fen xing
+咳喘	ke chuan
+唇裂	chun lie
+濒死	bin si
+毒力	du li
+运动区	yun dong qu
+氧饱和度	yang bao he du
+肿物	zhong wu
+骨关节炎	gu guan jie yan
+淋巴结肿大	lin ba jie zhong da
+发际	fa ji
+医学隔离	yi xue ge li
+拔管	ba guan
+弯折	wan zhe
+参茸	shen rong
+类固醇	lei gu chun
+颌骨	he gu
+乙型肝炎疫苗	yi xing gan yan yi miao
+茎叶	jing ye
+角膜炎	jiao mo yan
+上唇	shang chun
+染色体异常	ran se ti yi chang
+尿血	niao xie
+干尸	gan shi
+病毒学	bing du xue
+副产物	fu chan wu
+药物不良反应	yao wu bu liang fan ying
+吴孟超	wu meng chao
+营养支持	ying yang zhi chi
+心包	xin bao
+神农氏	shen nong shi
+依从性	yi cong xing
+初潮	chu chao
+风湿性心脏病	feng shi xing xin zang bing
+拉丁语	la ding yu
+肌肉注射	ji rou zhu she
+止点	zhi dian
+冷冻保存	leng dong bao cun
+风蚀	feng shi
+血色素	xue se su
+电解质紊乱	dian jie zhi wen luan
+牙冠	ya guan
+风寒感冒	feng han gan mao
+脊柱炎	ji zhu yan
+热带农业	re dai nong ye
+吴谦	wu qian
+慢性肝炎	man xing gan yan
+百日咳	bai ri ke
+热射病	re she bing
+肾衰	shen shuai
+乳清蛋白粉	ru qing dan bai fen
+张仲景	zhang zhong jing
+思想道德修养	si xiang dao de xiu yang
+脑疝	nao shan
+下颌骨	xia he gu
+横断面	heng duan mian
+麦芽糖	mai ya tang
+细丝	xi si
+骨性	gu xing
+脑干出血	nao gan chu xie
+碘缺乏	dian que fa
+癌前病变	ai qian bing bian
+药品标准	yao pin biao zhun
+胸腔积液	xiong qiang ji ye
+感染性休克	gan ran xing xiu ke
+骨盆骨折	gu pen gu zhe
+安胎	an tai
+肺动脉高压	fei dong mai gao ya
+灼痛	zhuo tong
+胸肌	xiong ji
+皮肤感染	pi fu gan ran
+偏航	pian hang
+复合体	fu he ti
+临床护理	lin chuang hu li
+人工晶体	ren gong jing ti
+狂犬病毒	kuang quan bing du
+循证医学	xun zheng yi xue
+试剂盒	shi ji he
+肺动脉	fei dong mai
+酸败	suan bai
+麻风	ma feng
+颈椎骨折	jing chui gu zhe
+带状疱疹	dai zhuang pao zhen
+煎药	jian yao
+曲美	qu mei
+乙醚	yi mi
+心肌病	xin ji bing
+黄皮	huang pi
+失禁	shi jin
+放射性活度	fang she xing huo du
+重症肌无力	zhong zheng ji wu li
+炎症反应	yan zheng fan ying
+显微外科	xian wei wai ke
+蛇毒	she du
+抽样误差	chou yang wu cha
+过氧化苯甲酰	guo yang hua ben jia xian
+亚硝酸盐中毒	ya xiao suan yan zhong du
+子宫癌	zi gong ai
+吸入性损伤	xi ru xing sun shang
+复壮	fu zhuang
+肌无力	ji wu li
+动脉瘤	dong mai liu
+大长今	da zhang jin
+猩红热	xing hong re
+飞沫传播	fei mo chuan bo
+病毒携带者	bing du xie dai zhe
+天然食品	tian ran shi pin
+胎位	tai wei
+新康泰克	xin kang tai ke
+性冲动	xing chong dong
+吐温	tu wen
+半月板	ban yue ban
+肝功能异常	gan gong neng yi chang
+致癌作用	zhi ai zuo yong
+脂肪组织	zhi fang zu zhi
+肩关节	jian guan jie
+室间隔缺损	shi jian ge que sun
+黄褐斑	huang he ban
+幽门螺杆菌	you men luo gan jun
+神仙水	shen xian shui
+层流	ceng liu
+股骨骨折	gu gu gu zhe
+造血系统	zao xue xi tong
+西藏高原	xi zang gao yuan
+乳腺外科	ru xian wai ke
+中医药学	zhong yi yao xue
+步幅	bu fu
+血清学	xue qing xue
+外感	wai gan
+人事不省	ren shi bu xing
+眼疲劳	yan pi lao
+桡骨	rao gu
+药物中毒	yao wu zhong du
+心脏破裂	xin zang po lie
+接触性皮炎	jie chu xing pi yan
+沙眼	sha yan
+吸盘	xi pan
+填塞	tian se
+旗人	qi ren
+肱骨	gong gu
+线虫	xian chong
+健康行为	jian kang xing wei
+康复工程	kang fu gong cheng
+胆囊结石	dan nang jie shi
+侧壁	ce bi
+性成熟	xing cheng shu
+崩解	beng jie
+鞣酸	rou suan
+高岭土	gao ling tu
+光泽度	guang ze du
+顶骨	ding gu
+皱褶	zhou zhe
+鼓胀	gu zhang
+亚油酸	ya you suan
+肾积水	shen ji shui
+髌骨	bin gu
+滑膜炎	hua mo yan
+长牙	zhang ya
+罗汉果	luo han guo
+化疗药物	hua liao yao wu
+丘比特	qiu bi te
+核素	he su
+作用机制	zuo yong ji zhi
+急救员	ji jiu yuan
+宫腔	gong qiang
+细胞核	xi bao he
+卡介苗	ka jie miao
+畏光	wei guang
+免疫缺陷	mian yi que xian
+细胞学	xi bao xue
+人工关节	ren gong guan jie
+职业暴露	zhi ye bao lu
+恒牙	heng ya
+牙龈炎	ya yin yan
+肝功能衰竭	gan gong neng shuai jie
+肺热	fei re
+体毛	ti mao
+病毒性感冒	bing du xing gan mao
+周围神经	zhou wei shen jing
+创伤性休克	chuang shang xing xiu ke
+哨点监测	shao dian jian ce
+净化水	jing hua shui
+交互作用	jiao hu zuo yong
+肌瘤	ji liu
+慢性鼻炎	man xing bi yan
+收缩压	shou suo ya
+血容量	xue rong liang
+运动障碍	yun dong zhang ai
+文成公主	wen cheng gong zhu
+横纹	heng wen
+引流管	yin liu guan
+动脉导管未闭	dong mai dao guan wei bi
+舌根	she gen
+饱和脂肪酸	bao he zhi fang suan
+白霜	bai shuang
+急性病	ji xing bing
+义眼	yi yan
+紫外线消毒	zi wai xian xiao du
+急性肾衰竭	ji xing shen shuai jie
+皮下出血	pi xia chu xie
+细胞生物学	xi bao sheng wu xue
+胸廓	xiong kuo
+调节剂	tiao jie ji
+前导	qian dao
+仓鼠	cang shu
+阿尔茨海默病	a er ci hai mo bing
+外邪	wai xie
+精神症状	jing shen zheng zhuang
+慢性肾病	man xing shen bing
+骨伤医院	gu shang yi yuan
+免疫性	mian yi xing
+痰多	tan duo
+气血运行	qi xue yun xing
+乙醇中毒	yi chun zhong du
+寒湿	han shi
+灭活疫苗	mie huo yi miao
+职业康复	zhi ye kang fu
+辨证论治	bian zheng lun zhi
+卫生学	wei sheng xue
+核医学	he yi xue
+屈光不正	qu guang bu zheng
+葛洪	ge hong
+湿邪	shi xie
+骨髓炎	gu sui yan
+脑血管意外	nao xue guan yi wai
+消化性溃疡	xiao hua xing kui yang
+胶原	jiao yuan
+线粒体	xian li ti
+毒刺	du ci
+松解	song jie
+血液内科	xue ye nei ke
+叶黄素	ye huang su
+基因缺陷	ji yin que xian
+苯胺	ben an
+头型	tou xing
+润肺止咳	run fei zhi ke
+先兆流产	xian zhao liu chan
+硬结	ying jie
+羊水栓塞	yang shui shuan se
+鼻窦	bi dou
+吸入性肺炎	xi ru xing fei yan
+苯甲酸钠	ben jia suan na
+气滞	qi zhi
+颞叶	nie ye
+隔离服	ge li fu
+感觉异常	gan jue yi chang
+子宫内膜癌	zi gong nei mo ai
+挤压伤	ji ya shang
+狂犬	kuang quan
+筋膜	jin mo
+登革热病毒	deng ge re bing du
+动物化石	dong wu hua shi
+黄热病	huang re bing
+颅底骨折	lu di gu zhe
+肢体麻木	zhi ti ma mu
+蛋白尿	dan bai niao
+凝集	ning ji
+超滤	chao lv
+留鸟	liu niao
+心电图机	xin dian tu ji
+子宫收缩	zi gong shou suo
+吴阶平	wu jie ping
+尿毒	niao du
+动点	dong dian
+体细胞	ti xi bao
+指腹	zhi fu
+眼药	yan yao
+妇婴医院	fu ying yi yuan
+穴位按摩	xue wei an mo
+跌打损伤	die da sun shang
+果蝇	guo ying
+血液学	xue ye xue
+接触点	jie chu dian
+产卵场	chan luan chang
+主动脉夹层	zhu dong mai jia ceng
+易位	yi wei
+窝沟封闭	wo gou feng bi
+肾病综合征	shen bing zong he zheng
+生长点	sheng zhang dian
+血吸虫	xue xi chong
+心因性	xin yin xing
+野菊花	ye ju hua
+汞中毒	gong zhong du
+鱼尾纹	yu wei wen
+中冲	zhong chong
+呕血	ou xue
+幼体	you ti
+反应性	fan ying xing
+卫生统计	wei sheng tong ji
+卫生检验	wei sheng jian yan
+变态反应	bian tai fan ying
+腹膜透析	fu mo tou xi
+躁狂	zao kuang
+涌泉穴	yong quan xue
+他伤	ta shang
+细管	xi guan
+肾透析	shen tou xi
+孢子	bao zi
+植物纤维	zhi wu xian wei
+痰湿	tan shi
+矫形器	jiao xing qi
+有机磷	you ji lin
+关节软骨	guan jie ruan gu
+钢牙	gang ya
+头皮裂伤	tou pi lie shang
+头皮血肿	tou pi xue zhong
+电子显微镜	dian zi xian wei jing
+杜冷丁	du leng ding
+凝血因子	ning xue yin zi
+太阳黑子	tai yang hei zi
+同源性	tong yuan xing
+王振义	wang zhen yi
+解郁	jie yu
+云门	yun men
+脂肪细胞	zhi fang xi bao
+血管痉挛	xue guan jing luan
+屏气	bing qi
+基因诊断	ji yin zhen duan
+继发感染	ji fa gan ran
+脾破裂	pi po lie
+免疫屏障	mian yi ping zhang
+运动处方	yun dong chu fang
+股骨颈骨折	gu gu jing gu zhe
+糖皮质激素	tang pi zhi ji su
+抗肿瘤药物	kang zhong liu yao wu
+药物作用	yao wu zuo yong
+无欲无求	wu yu wu qiu
+肝腹水	gan fu shui
+免疫程序	mian yi cheng xu
+解热镇痛药	jie re zhen tong yao
+学习障碍	xue xi zhang ai
+赤小豆	chi xiao dou
+先天性白内障	xian tian xing bai nei zhang
+臭虫	chou chong
+房间隔缺损	fang jian ge que sun
+不分离	bu fen li
+红参	hong shen
+肺纤维化	fei xian wei hua
+稳态	wen tai
+氧含量	yang han liang
+健身跑	jian shen pao
+间接接触	jian jie jie chu
+股动脉	gu dong mai
+鼓膜	gu mo
+随诊	sui zhen
+骨肉瘤	gu rou liu
+美容保健	mei rong bao jian
+防御机制	fang yu ji zhi
+复种	fu zhong
+肺移植	fei yi zhi
+植物界	zhi wu jie
+鸡胸	ji xiong
+减毒活疫苗	jian du huo yi miao
+神经根	shen jing gen
+血瘀	xue yu
+巨大儿	ju da er
+心功能不全	xin gong neng bu quan
+免疫调节	mian yi tiao jie
+表面张力	biao mian zhang li
+体温过低	ti wen guo di
+腭裂	e lie
+除颤器	chu chan qi
+肖传国	xiao chuan guo
+高压氧治疗	gao ya yang zhi liao
+眼外伤	yan wai shang
+慢性前列腺炎	man xing qian lie xian yan
+龋病	qu bing
+凋落	diao luo
+电击伤	dian ji shang
+肝炎病毒	gan yan bing du
+自然流产	zi ran liu chan
+副反应	fu fan ying
+安全性行为	an quan xing xing wei
+四免一关怀	si mian yi guan huai
+神经病学	shen jing bing xue
+脱屑	tuo xie
+老烟枪	lao yan qiang
+甲胺磷	jia an lin
+回游	hui you
+深静脉	shen jing mai
+心动过速	xin dong guo su
+凡士林	fan shi lin
+一级预防	yi ji yu fang
+助行器	zhu xing qi
+神经痛	shen jing tong
+细胞免疫	xi bao mian yi
+灵台	ling tai
+救心丸	jiu xin wan
+月经失调	yue jing shi tiao
+神经性耳聋	shen jing xing er long
+卵细胞	luan xi bao
+低氧	di yang
+喉结	hou jie
+合剂	he ji
+生长因子	sheng zhang yin zi
+耐热性	nai re xing
+黑色素瘤	hei se su liu
+营养缺乏	ying yang que fa
+联合用药	lian he yong yao
+天听	tian ting
+支气管扩张	zhi qi guan kuo zhang
+近亲结婚	jin qin jie hun
+逻辑学	luo ji xue
+卵泡	luan pao
+腓骨	fei gu
+风热感冒	feng re gan mao
+第二性征	di er xing zheng
+咽喉痛	yan hou tong
+鼻息肉	bi xi rou
+春小麦	chun xiao mai
+磁共振成像	ci gong zhen cheng xiang
+细菌培养	xi jun pei yang
+牛初乳	niu chu ru
+慢性肾脏病	man xing shen zang bing
+疟原虫	nve yuan chong
+糖丸	tang wan
+接骨	jie gu
+膈肌	ge ji
+阴虚火旺	yin xu huo wang
+红桃	hong tao
+特殊检查	te shu jian cha
+下丘脑	xia qiu nao
+针叶林	zhen ye lin
+皮管	pi guan
+肛裂	gang lie
+硬化症	ying hua zheng
+诊脉	zhen mai
+脊髓	ji sui
+巴伯	ba bo
+易感性	yi gan xing
+牙菌斑	ya jun ban
+挥发物	hui fa wu
+小脑萎缩	xiao nao wei suo
+川贝	chuan bei
+清热利湿	qing re li shi
+柯棣华	ke di hua
+舒张压	shu zhang ya
+慢性疼痛	man xing teng tong
+儿科学	er ke xue
+基因治疗	ji yin zhi liao
+药物反应	yao wu fan ying
+感染期	gan ran qi
+贪食	tan shi
+动物疾病	dong wu ji bing
+控制传染源	kong zhi chuan ran yuan
+膀胱炎	pang guang yan
+过敏性哮喘	guo min xing xiao chuan
+除极	chu ji
+大医精诚	da yi jing cheng
+灌丛	guan cong
+外耳道	wai er dao
+椎管狭窄	chui guan xia zhai
+多尿	duo niao
+皮肤黏膜	pi fu nian mo
+肌酐	ji gan
+韦尔斯	wei er si
+无尿	wu niao
+骨骺	gu hou
+扁鹊	bian que
+腹膜炎	fu mo yan
+金不换	jin bu huan
+结肠炎	jie chang yan
+气雾剂	qi wu ji
+细菌性痢疾	xi jun xing li ji
+骨关节病	gu guan jie bing
+左心室	zuo xin shi
+肩胛	jian jia
+埃及伊蚊	ai ji yi wen
+医家	yi jia
+行为障碍	xing wei zhang ai
+扑热息痛	pu re xi tong
+系带	ji dai
+穿透性	chuan tou xing
+代谢综合征	dai xie zong he zheng
+深海鱼油	shen hai yu you
+高危妊娠	gao wei ren shen
+空腔	kong qiang
+传染病学	chuan ran bing xue
+蛋白酶	dan bai mei
+砷中毒	shen zhong du
+蛔虫	hui chong
+甲状腺结节	jia zhuang xian jie jie
+运动神经元	yun dong shen jing yuan
+花柱	hua zhu
+多乐士	duo le shi
+宣肺	xuan fei
+生长素	sheng zhang su
+免疫抑制剂	mian yi yi zhi ji
+乳腺炎	ru xian yan
+陈国栋	chen guo dong
+质谱仪	zhi pu yi
+泰诺	tai nuo
+葡萄籽	pu tao zi
+炭疽杆菌	tan ju gan jun
+肺炎疫苗	fei yan yi miao
+一次性口罩	yi ci xing kou zhao
+养心安神	yang xin an shen
+免疫疗法	mian yi liao fa
+克罗斯	ke luo si
+高原病	gao yuan bing
+无骨	wu gu
+互交	hu jiao
+神农本草经	shen nong ben cao jing
+血海	xue hai
+眼结膜	yan jie mo
+额叶	e ye
+括约肌	kuo yue ji
+电离	dian li
+核磁共振成像	he ci gong zhen cheng xiang
+抑郁状态	yi yu zhuang tai
+云雀	yun que
+硼酸	peng suan
+髋骨	kuan gu
+金莲花	jin lian hua
+支气管肺炎	zhi qi guan fei yan
+被害妄想	bei hai wang xiang
+唾液分泌	tuo ye fen mi
+白化病	bai hua bing
+挛缩	luan suo
+高尿酸血症	gao niao suan xue zheng
+生长迟缓	sheng zhang chi huan
+卫生法	wei sheng fa
+脑动脉	nao dong mai
+类病毒	lei bing du
+牛磺酸	niu huang suan
+糖尿病肾病	tang niao bing shen bing
+转换率	zhuan huan lv
+臂部	bi bu
+护理技术	hu li ji shu
+颞部	nie bu
+臀围	tun wei
+活动性肺结核	huo dong xing fei jie he
+鼓膜穿孔	gu mo chuan kong
+毒性反应	du xing fan ying
+鼾症	han zheng
+常居	chang ju
+细胞组织	xi bao zu zhi
+黄斑变性	huang ban bian xing
+肝纤维化	gan xian wei hua
+暗娼	an chang
+泌尿系	mi niao xi
+三氯甲烷	san lv jia wan
+山中伸弥	shan zhong shen mi
+五禽戏	wu qin xi
+止血带	zhi xue dai
+胆管癌	dan guan ai
+误吸	wu xi
+最大效能	zui da xiao neng
+落枕	lao zhen
+直接死因	zhi jie si yin
+脑动脉硬化	nao dong mai ying hua
+三叉神经痛	san cha shen jing tong
+免疫预防	mian yi yu fang
+大三阳	da san yang
+糖化	tang hua
+杂种	za zhong
+爆炸伤	bao zha shang
+磺胺	huang an
+凋亡	diao wang
+跟腱断裂	gen jian duan lie
+核苷酸	he gan suan
+神经组织	shen jing zu zhi
+复合伤	fu he shang
+黑胡椒	hei hu jiao
+尿道下裂	niao dao xia lie
+阿莫西林胶囊	a mo xi lin jiao nang
+消渴	xiao ke
+骨膜	gu mo
+踝骨	huai gu
+大骨节病	da gu jie bing
+培养皿	pei yang min
+习惯性流产	xi guan xing liu chan
+蝮蛇	fu she
+胃肠功能紊乱	wei chang gong neng wen luan
+节育器	jie yu qi
+三级预防	san ji yu fang
+亚急性	ya ji xing
+肠穿孔	chang chuan kong
+甲状腺激素	jia zhuang xian ji su
+假死	jia si
+萎缩性胃炎	wei suo xing wei yan
+积热	ji re
+焦虑状态	jiao lv zhuang tai
+神经递质	shen jing di zhi
+过氧化物	guo yang hua wu
+脂肪代谢	zhi fang dai xie
+矽肺	xi fei
+溶解性	rong jie xing
+肺出血	fei chu xie
+嗳气	ai qi
+切断传播途径	qie duan chuan bo tu jing
+牙龈肿痛	ya yin zhong tong
+皮瓣	pi ban
+横断	heng duan
+泄泻	xie xie
+血管造影	xue guan zao ying
+乳中	ru zhong
+调经	tiao jing
+暖温带	nuan wen dai
+癔症	yi zheng
+工业粉尘	gong ye fen chen
+委中	wei zhong
+多发性骨折	duo fa xing gu zhe
+金属支架	jin shu zhi jia
+适应证	shi ying zheng
+网状结构	wang zhuang jie gou
+玳瑁	dai mao
+首乌	shou wu
+外生殖器	wai sheng zhi qi
+血液循环系统	xue ye xun huan xi tong
+触诊	chu zhen
+滋补肝肾	zi bu gan shen
+硝酸钾	xiao suan jia
+小三阳	xiao san yang
+尿道炎	niao dao yan
+丽达	li da
+病机	bing ji
+尚佳	shang jia
+红景天	hong jing tian
+胖大海	pang da hai
+产热	chan re
+虫媒传染病	chong mei chuan ran bing
+前置胎盘	qian zhi tai pan
+潮间带	chao jian dai
+毛细血管扩张	mao xi xue guan kuo zhang
+溶血性贫血	rong xue xing pin xue
+变异性	bian yi xing
+基因型	ji yin xing
+祛邪	qu xie
+泪腺	lei xian
+牙髓	ya sui
+远程医学	yuan cheng yi xue
+中药汤剂	zhong yao tang ji
+蝗灾	huang zai
+视神经萎缩	shi shen jing wei suo
+基因重组	ji yin chong zu
+肩宽	jian kuan
+新生儿肺炎	xin sheng er fei yan
+胃酸过多	wei suan guo duo
+双生	shuang sheng
+无汗	wu han
+皮质醇	pi zhi chun
+骨骼肌	gu ge ji
+腕关节	wan guan jie
+阿斯利康	a si li kang
+神经管	shen jing guan
+肾脏损害	shen zang sun hai
+形势与政策	xing shi yu zheng ce
+关节僵硬	guan jie jiang ying
+烦渴	fan ke
+减肥茶	jian fei cha
+缓解期	huan jie qi
+轮状病毒	lun zhuang bing du
+光斑	guang ban
+脚臭	jiao chou
+实验组	shi yan zu
+课堂讨论	ke tang tao lun
+杜蕾斯	du lei si
+掌骨	zhang gu
+空间定位	kong jian ding wei
+双胎	shuang tai
+球囊	qiu nang
+马偕	ma xie
+流行性出血热	liu xing xing chu xie re
+复合维生素	fu he wei sheng su
+盲肠	mang chang
+正常菌群	zheng chang jun qun
+植入物	zhi ru wu
+大学物理	da xue wu li
+反社会行为	fan she hui xing wei
+拉钩	la gou
+阴道出血	yin dao chu xie
+组胺	zu an
+催产素	cui chan su
+反刍	fan chu
+艾滋病疫苗	ai zi bing yi miao
+红药水	hong yao shui
+样地	yang di
+头皮屑	tou pi xie
+慢性腹泻	man xing fu xie
+亚麻酸	ya ma suan
+脑挫伤	nao cuo shang
+胸膜炎	xiong mo yan
+糖尿病前期	tang niao bing qian qi
+视网膜脱离	shi wang mo tuo li
+斑秃	ban tu
+自旋	zi xuan
+气体交换	qi ti jiao huan
+物理疗法	wu li liao fa
+运动疗法	yun dong liao fa
+牙釉质	ya you zhi
+抗蛇毒血清	kang she du xue qing
+指骨	zhi gu
+冷却剂	leng que ji
+眼科学	yan ke xue
+性欲减退	xing yu jian tui
+尿潴留	niao zhu liu
+视觉障碍	shi jue zhang ai
+慢性肝病	man xing gan bing
+细胞工程	xi bao gong cheng
+肝病科	gan bing ke
+健脾益气	jian pi yi qi
+围产期	wei chan qi
+滑车	hua che
+褪黑素	tui hei su
+坐骨神经	zuo gu shen jing
+强直	qiang zhi
+腺病毒	xian bing du
+胃痉挛	wei jing luan
+老年性白内障	lao nian xing bai nei zhang
+肌张力	ji zhang li
+新生儿破伤风	xin sheng er po shang feng
+口舌生疮	kou she sheng chuang
+胎生	tai sheng
+移植术	yi zhi shu
+长头	zhang tou
+主任药师	zhu ren yao shi
+鸡眼	ji yan
+带菌者	dai jun zhe
+总胆固醇	zong dan gu chun
+顺峰	shun feng
+周荣	zhou rong
+克尔	ke er
+中耳	zhong er
+林顺潮	lin shun chao
+气滞血瘀	qi zhi xue yu
+坏胆固醇	huai dan gu chun
+硅酸	gui suan
+细胞培养	xi bao pei yang
+坏疽	huai ju
+甲肝疫苗	jia gan yi miao
+发育生物学	fa yu sheng wu xue
+斯塔尔	si ta er
+流量表	liu liang biao
+生殖细胞	sheng zhi xi bao
+基线调查	ji xian diao cha
+非小细胞肺癌	fei xiao xi bao fei ai
+尖牙	jian ya
+大脑半球	da nao ban qiu
+麻疹病毒	ma zhen bing du
+全冠	quan guan
+喹诺酮类	kui nuo tong lei
+白细胞减少	bai xi bao jian shao
+桥基	qiao ji
+王正敏	wang zheng min
+低体重儿	di ti zhong er
+脱垂	tuo chui
+低密度脂蛋白	di mi du zhi dan bai
+猴头菇	hou tou gu
+死产	si chan
+上关	shang guan
+地黄	di huang
+偏斜	pian xie
+性征	xing zheng
+焦亚硫酸钠	jiao ya liu suan na
+肾小管	shen xiao guan
+气中	qi zhong
+烟酸	yan suan
+乙脑疫苗	yi nao yi miao
+陈建仁	chen jian ren
+瘀斑	yu ban
+近中	jin zhong
+血清型	xue qing xing
+表证	biao zheng
+心音	xin yin
+筛分	shai fen
+单克隆抗体	dan ke long kang ti
+上颌骨	shang he gu
+细胞因子	xi bao yin zi
+二氧化氯	er yang hua lv
+髌骨骨折	bin gu gu zhe
+滑膜	hua mo
+印模	yin mo
+淋巴系统	lin ba xi tong
+菌群失调	jun qun shi tiao
+番茄汁	fan qie zhi
+标记物	biao ji wu
+仪式化	yi shi hua
+糖化血红蛋白	tang hua xue hong dan bai
+手骨	shou gu
+化生	hua sheng
+傅山	fu shan
+造口	zao kou
+下肢静脉	xia zhi jing mai
+医和	yi he
+冷链系统	leng lian xi tong
+皮下注射	pi xia zhu she
+尺骨	chi gu
+输精管	shu jing guan
+平流	ping liu
+腰背痛	yao bei tong
+消化器官	xiao hua qi guan
+巴德	ba de
+人乳头瘤病毒	ren ru tou liu bing du
+胸膜	xiong mo
+感觉神经	gan jue shen jing
+眼球破裂	yan qiu po lie
+洗液	xi ye
+代谢障碍	dai xie zhang ai
+前突	qian tu
+免疫效果	mian yi xiao guo
+剥脱	bao tuo
+骨组织	gu zu zhi
+王忠诚	wang zhong cheng
+风门	feng men
+子代	zi dai
+督脉	du mai
+抗疟药	kang nve yao
+梁卓伟	liang zhuo wei
+鸡蛋花	ji dan hua
+结膜充血	jie mo chong xue
+粪尿	fen niao
+范明	fan ming
+人体模型	ren ti mo xing
+眼底出血	yan di chu xie
+转译	zhuan yi
+甲状腺素	jia zhuang xian su
+组织修复	zu zhi xiu fu
+媒介生物	mei jie sheng wu
+旱獭	han ta
+鼻中隔	bi zhong ge
+盆腔囊肿	pen qiang nang zhong
+右心室	you xin shi
+肱骨骨折	gong gu gu zhe
+沈祖尧	shen zu yao
+分群	fen qun
+急性酒精中毒	ji xing jiu jing zhong du
+合谷	he gu
+脑血管破裂	nao xue guan po lie
+布病	bu bing
+椎动脉	chui dong mai
+神经生物学	shen jing sheng wu xue
+探子	tan zi
+戒断症状	jie duan zheng zhuang
+病毒性肺炎	bing du xing fei yan
+肉毒毒素	rou du du su
+发绀	fa gan
+包皮过长	bao pi guo chang
+小体	xiao ti
+玉堂	yu tang
+修复体	xiu fu ti
+灌洗	guan xi
+黑麦	hei mai
+金属离子	jin shu li zi
+正营	zheng ying
+巨噬细胞	ju shi xi bao
+水痘疫苗	shui dou yi miao
+雪盲	xue mang
+种畜	zhong chu
+千粒重	qian li zhong
+再通	zai tong
+有机磷农药	you ji lin nong yao
+酪蛋白	lao dan bai
+皮肤移植	pi fu yi zhi
+鸡冠花	ji guan hua
+虫媒	chong mei
+机械性损伤	ji xie xing sun shang
+脑室	nao shi
+小动脉	xiao dong mai
+二氧化钛	er yang hua tai
+色氨酸	se an suan
+治则	zhi ze
+喉镜	hou jing
+相对数	xiang dui shu
+腱鞘炎	jian qiao yan
+躁狂症	zao kuang zheng
+腮腺	sai xian
+人体解剖	ren ti jie pou
+盐酸克仑特罗	yan suan ke lun te luo
+肿瘤发生	zhong liu fa sheng
+病毒性心肌炎	bing du xing xin ji yan
+块茎	kuai jing
+核糖核酸	he tang he suan
+趾甲	zhi jia
+耳鸣耳聋	er ming er long
+斑丘疹	ban qiu zhen
+儿童护理	er tong hu li
+胃下垂	wei xia chui
+乙型肝炎病毒	yi xing gan yan bing du
+黄体	huang ti
+静脉滴注	jing mai di zhu
+牙尖	ya jian
+尾椎	wei chui
+神经纤维	shen jing xian wei
+横切面	heng qie mian
+希波克拉底	xi bo ke la di
+二级预防	er ji yu fang
+骨转移	gu zhuan yi
+搅拌器	jiao ban qi
+先天性耳聋	xian tian xing er long
+卵巢肿瘤	luan chao zhong liu
+关节镜	guan jie jing
+月经过多	yue jing guo duo
+尿蛋白	niao dan bai
+赤芍	chi shao
+挤压综合征	ji ya zong he zheng
+卵巢早衰	luan chao zao shuai
+果醋	guo cu
+细胞壁	xi bao bi
+新生儿窒息	xin sheng er zhi xi
+尸斑	shi ban
+迎香穴	ying xiang xue
+辐射损伤	fu she sun shang
+维生素片	wei sheng su pian
+支具	zhi ju
+尾骨	wei gu
+纵膈	zong ge
+反射光	fan she guang
+合谷穴	he gu xue
+回肠	hui chang
+无菌操作	wu jun cao zuo
+药事管理	yao shi guan li
+膀胱结石	pang guang jie shi
+病原携带者	bing yuan xie dai zhe
+实验设计	shi yan she ji
+梗死	geng si
+溃疡性结肠炎	kui yang xing jie chang yan
+淤滞	yu zhi
+变化无穷	bian hua wu qiong
+艾滋病抗体	ai zi bing kang ti
+脑膜	nao mo
+战伤	zhan shang
+形态学	xing tai xue
+亢进	kang jin
+支沟	zhi gou
+芬必得	fen bi dei
+淀粉酶	dian fen mei
+社区护理	she qu hu li
+病毒性疾病	bing du xing ji bing
+生物反应器	sheng wu fan ying qi
+智能障碍	zhi neng zhang ai
+英语写作	ying yu xie zuo
+布鲁氏菌病	bu lu shi jun bing
+少尿	shao niao
+丙肝抗体	bing gan kang ti
+胆红素	dan hong su
+霍奇金	huo qi jin
+丰隆	feng long
+鼻唇沟	bi chun gou
+平衡器	ping heng qi
+耻骨	chi gu
+假阳性	jia yang xing
+多发性骨髓瘤	duo fa xing gu sui liu
+引物	yin wu
+子宫出血	zi gong chu xie
+帕金森综合征	pa jin sen zong he zheng
+环氧乙烷	huan yang yi wan
+流涎	liu xian
+贯通伤	guan tong shang
+临床药学	lin chuang yao xue
+喉头水肿	hou tou shui zhong
+牙结石	ya jie shi
+吴昆	wu kun
+细毛	xi mao
+拜尔	bai er
+神经毒素	shen jing du su
+百会穴	bai hui xue
+面色萎黄	mian se wei huang
+体表面积	ti biao mian ji
+单果	dan guo
+洗剂	xi ji
+界标	jie biao
+兽医学	shou yi xue
+肝肿大	gan zhong da
+形态发生	xing tai fa sheng
+全身感染	quan shen gan ran
+标准化法	biao zhun hua fa
+霍乱弧菌	huo luan hu jun
+痛风性关节炎	tong feng xing guan jie yan
+芽孢杆菌	ya bao gan jun
+胎盘早剥	tai pan zao bo
+睾丸癌	gao wan ai
+清热化痰	qing re hua tan
+远中	yuan zhong
+复方丹参片	fu fang dan shen pian
+毛囊炎	mao nang yan
+髓核	sui he
+颈椎间盘	jing chui jian pan
+膝关节病	xi guan jie bing
+高丽参	gao li shen
+水溶性维生素	shui rong xing wei sheng su
+神经母细胞瘤	shen jing mu xi bao liu
+均匀性	jun yun xing
+运动神经元病	yun dong shen jing yuan bing
+防风林	fang feng lin
+亚科	ya ke
+袁国勇	yuan guo yong
+免疫抗体	mian yi kang ti
+马鞭草	ma bian cao
+突发性耳聋	tu fa xing er long
+肝脾肿大	gan pi zhong da
+湿敷	shi fu
+思密达	si mi da
+融解	rong jie
+氯化钙	lv hua gai
+毛糙	mao cao
+检疫期	jian yi qi
+角化	jiao hua
+面部烧伤	mian bu shao shang
+清热泻火	qing re xie huo
+肝血	gan xue
+白扁豆	bai bian dou
+紫苑	zi yuan
+自身调节	zi shen tiao jie
+钝器伤	dun qi shang
+免疫抑制	mian yi yi zhi
+发作期	fa zuo qi
+含氟牙膏	han fu ya gao
+人中穴	ren zhong xue
+腹围	fu wei
+化学疗法	hua xue liao fa
+内痔	nei zhi
+修复术	xiu fu shu
+生活事件	sheng huo shi jian
+乌头碱	wu tou jian
+高盐饮食	gao yan yin shi
+记忆障碍	ji yi zhang ai
+侯凡凡	hou fan fan
+文献检索	wen xian jian suo
+慢性气管炎	man xing qi guan yan
+急性炎症	ji xing yan zheng
+心身医学	xin shen yi xue
+产褥期	chan ru qi
+椎管	chui guan
+应激状态	ying ji zhuang tai
+急性支气管炎	ji xing zhi qi guan yan
+血凝素	xue ning su
+防护手套	fang hu shou tao
+辣椒素	la jiao su
+小头畸形	xiao tou ji xing
+急诊医学	ji zhen yi xue
+医学影像学	yi xue ying xiang xue
+反射弧	fan she hu
+抗肿瘤药	kang zhong liu yao
+横突	heng tu
+提取液	ti qu ye
+内照射	nei zhao she
+放射医学	fang she yi xue
+杂病	za bing
+麻醉机	ma zui ji
+滋肾	zi shen
+疥疮	jie chuang
+萎蔫	wei nian
+铁蛋白	tie dan bai
+蛋白质粉	dan bai zhi fen
+宋慈	song ci
+营养神经	ying yang shen jing
+喉炎	hou yan
+环中	huan zhong
+原发性高血压	yuan fa xing gao xue ya
+肱二头肌	gong er tou ji
+脂肪层	zhi fang ceng
+神经性皮炎	shen jing xing pi yan
+胆囊癌	dan nang ai
+矫正术	jiao zheng shu
+麻醉学	ma zui xue
+化瘀	hua yu
+二次感染	er ci gan ran
+能量代谢	neng liang dai xie
+硫酸镁	liu suan mei
+沉水植物	chen shui zhi wu
+转基因植物	zhuan ji yin zhi wu
+靶器官	ba qi guan
+脊髓炎	ji sui yan
+共运输	gong yun shu
+包茎	bao jing
+性比	xing bi
+海底火山	hai di huo shan
+腺瘤	xian liu
+热症	re zheng
+脑栓塞	nao shuan se
+尿糖	niao tang
+遗传咨询	yi chuan zi xun
+脂溶性维生素	zhi rong xing wei sheng su
+副主任药师	fu zhu ren yao shi
+风池穴	feng chi xue
+扼死	e si
+脑血管畸形	nao xue guan ji xing
+伪麻黄碱	wei ma huang jian
+李斯特菌	li si te jun
+亚硫酸盐	ya liu suan yan
+益虫	yi chong
+涂片	tu pian
+跟骨	gen gu
+穴位注射	xue wei zhu she
+面神经	mian shen jing
+脑膜瘤	nao mo liu
+下腔静脉	xia qiang jing mai
+皮肤炭疽	pi fu tan ju
+医学模式	yi xue mo shi
+外感风寒	wai gan feng han
+棘突	ji tu
+脑性瘫痪	nao xing tan huan
+淋巴组织	lin ba zu zhi
+定量研究	ding liang yan jiu
+恶性疟疾	e xing nve ji
+夜曲	ye qu
+天泉	tian quan
+肌纤维	ji xian wei
+分子遗传学	fen zi yi chuan xue
+肾损伤	shen sun shang
+新生儿筛查	xin sheng er shai cha
+饮食疗法	yin shi liao fa
+养血安神	yang xue an shen
+海藻酸钠	hai zao suan na
+静脉炎	jing mai yan
+鹰嘴	ying zui
+丙烯酰胺	bing xi xian an
+自汗	zi han
+辅酶	fu mei
+小细胞	xiao xi bao
+联合疫苗	lian he yi miao
+氨基比林	an ji bi lin
+白胡椒	bai hu jiao
+过敏性紫癜	guo min xing zi dian
+胎膜早破	tai mo zao po
+门静脉	men jing mai
+后叶	hou ye
+安全注射	an quan zhu she
+龙胆	long dan
+表型	biao xing
+药物吸收	yao wu xi shou
+文眉	wen mei
+黑死病	hei si bing
+次氯酸钠	ci lv suan na
+缺硒	que xi
+病毒抗体	bing du kang ti
+紫癜	zi dian
+抑郁发作	yi yu fa zuo
+足癣	zu xuan
+肝素	gan su
+背侧	bei ce
+前列腺素	qian lie xian su
+人体解剖学	ren ti jie pou xue
+自限性	zi xian xing
+系统发育	xi tong fa yu
+静脉穿刺	jing mai chuan ci
+巩膜	gong mo
+贲门	ben men
+白藜芦醇	bai li lu chun
+淋巴管	lin ba guan
+即早	ji zao
+复视	fu shi
+人工泪液	ren gong lei ye
+终末消毒	zhong mo xiao du
+合子	he zi
+血液凝固	xue ye ning gu
+卫生经济学	wei sheng jing ji xue
+伦琴	lun qin
+尾羽	wei yu
+硬脑膜	ying nao mo
+血管支架	xue guan zhi jia
+冷藏运输	leng cang yun shu
+尿碘	niao dian
+甲胎蛋白	jia tai dan bai
+硅油	gui you
+脑干损伤	nao gan sun shang
+抗病毒口服液	kang bing du kou fu ye
+耳痛	er tong
+药物化学	yao wu hua xue
+混合痔	hun he zhi
+清热凉血	qing re liang xue
+高血压防治	gao xue ya fang zhi
+幻视	huan shi
+丝虫病	si chong bing
+湿重	shi zhong
+厌氧菌	yan yang jun
+枕骨	zhen gu
+急性肝炎	ji xing gan yan
+折射率	zhe she lv
+扶正固本	fu zheng gu ben
+牙周组织	ya zhou zu zhi
+球蛋白	qiu dan bai
+纤维组织	xian wei zu zhi
+心脏停搏	xin zang ting bo
+天然维生素	tian ran wei sheng su
+镇静药	zhen jing yao
+釉质	you zhi
+心血管病学	xin xue guan bing xue
+血流速度	xue liu su du
+心理疗法	xin li liao fa
+双黄连	shuang huang lian
+时标	shi biao
+心境障碍	xin jing zhang ai
+内皮	nei pi
+基托	ji tuo
+先天性巨结肠	xian tian xing ju jie chang
+清热生津	qing re sheng jin
+软水	ruan shui
+百白破疫苗	bai bai po yi miao
+射频消融术	she pin xiao rong shu
+丹宁	dan ning
+疲劳综合征	pi lao zong he zheng
+漏尿	lou niao
+灵芝孢子粉	ling zhi bao zi fen
+命名性失语	ming ming xing shi yu
+曲张	qu zhang
+燥湿	zao shi
+恒河猴	heng he hou
+紫苏叶	zi su ye
+素问	su wen
+二尖瓣	er jian ban
+羊胎素	yang tai su
+韧带损伤	ren dai sun shang
+基本组织	ji ben zu zhi
+遗传密码	yi chuan mi ma
+颊部	jia bu
+生物节律	sheng wu jie lv
+慢性盆腔炎	man xing pen qiang yan
+中间宿主	zhong jian su zhu
+人为灾害	ren wei zai hai
+骨细胞	gu xi bao
+去痛片	qu tong pian
+腹主动脉	fu zhu dong mai
+干部病房	gan bu bing fang
+小便不利	xiao bian bu li
+氟中毒	fu zhong du
+散剂	san ji
+内关	nei guan
+广谱抗生素	guang pu kang sheng su
+维生素缺乏	wei sheng su que fa
+还原剂	huan yuan ji
+脂肪瘤	zhi fang liu
+保守性	bao shou xing
+下颌角	xia he jiao
+整体观念	zheng ti guan nian
+伤寒论	shang han lun
+肛周脓肿	gang zhou nong zhong
+出血倾向	chu xie qing xiang
+低盐饮食	di yan yin shi
+酒精灯	jiu jing deng
+外科疾病	wai ke ji bing
+额骨	e gu
+子痫	zi xian
+蜱叮咬	pi ding yao
+基因位点	ji yin wei dian
+幽门	you men
+盐酸伪麻黄碱	yan suan wei ma huang jian
+流脑疫苗	liu nao yi miao
+法医病理学	fa yi bing li xue
+妊娠纹	ren shen wen
+多发伤	duo fa shang
+人工肺	ren gong fei
+多氯联苯	duo lv lian ben
+皮癣	pi xuan
+特罗凯	te luo kai
+过饱和	guo bao he
+纤维蛋白原	xian wei dan bai yuan
+乳清	ru qing
+上消化道出血	shang xiao hua dao chu xie
+二氯乙烷	er lv yi wan
+命名性失语症	ming ming xing shi yu zheng
+脓疱	nong pao
+隐性感染	yin xing gan ran
+表皮细胞	biao pi xi bao
+硬脂酸	ying zhi suan
+混悬液	hun xuan ye
+三阴交	san yin jiao
+副溶血性弧菌	fu rong xue xing hu jun
+细菌性感染	xi jun xing gan ran
+活体解剖	huo ti jie pou
+胆管结石	dan guan jie shi
+角膜溃疡	jiao mo kui yang
+皮纹	pi wen
+鸡尾酒疗法	ji wei jiu liao fa
+铅尘	qian chen
+行气活血	xing qi huo xue
+放射病	fang she bing
+气管切开术	qi guan qie kai shu
+大便失禁	da bian shi jin
+突变基因	tu bian ji yin
+健脾祛湿	jian pi qu shi
+精索静脉曲张	jing suo jing mai qu zhang
+肝气郁结	gan qi yu jie
+放松训练	fang song xun lian
+舌癌	she ai
+血脑屏障	xue nao ping zhang
+栓剂	shuan ji
+音乐疗法	yin yue liao fa
+寄生虫感染	ji sheng chong gan ran
+后牙	hou ya
+颈内动脉	jing nei dong mai
+黑色素细胞	hei se su xi bao
+蛛网膜下腔	zhu wang mo xia qiang
+绿脓杆菌	lv nong gan jun
+社会医学	she hui yi xue
+必需脂肪酸	bi xu zhi fang suan
+靛蓝	dian lan
+骶骨	di gu
+自限性疾病	zi xian xing ji bing
+吗丁啉	ma ding lin
+肺功能检查	fei gong neng jian cha
+断指再植	duan zhi zai zhi
+水电解质	shui dian jie zhi
+催眠药	cui mian yao
+胎粪	tai fen
+深二度烧伤	shen er du shao shang
+油性皮肤	you xing pi fu
+光导	guang dao
+气郁	qi yu
+耐寒性	nai han xing
+掌骨骨折	zhang gu gu zhe
+双一	shuang yi
+结核性脑膜炎	jie he xing nao mo yan
+踝骨骨折	huai gu gu zhe
+中毒性休克	zhong du xing xiu ke
+保守疗法	bao shou liao fa
+垂直分布	chui zhi fen bu
+造影剂	zao ying ji
+泌尿系结石	mi niao xi jie shi
+子宫内膜炎	zi gong nei mo yan
+遗传背景	yi chuan bei jing
+主动脉瓣	zhu dong mai ban
+副伤寒	fu shang han
+军团菌	jun tuan jun
+胸椎骨折	xiong zhui gu zhe
+天坛生物	tian tan sheng wu
+动态心电图	dong tai xin dian tu
+奎宁	kui ning
+儿茶素	er cha su
+拮抗剂	jie kang ji
+高密度脂蛋白	gao mi du zhi dan bai
+鱼腹	yu fu
+毛细管	mao xi guan
+斑疹伤寒	ban zhen shang han
+丙型肝炎病毒	bing xing gan yan bing du
+中医诊断	zhong yi zhen duan
+糖耐量	tang nai liang
+胎儿期	tai er qi
+诱变	you bian
+论治	lun zhi
+干混悬剂	gan hun xuan ji
+新生儿期	xin sheng er qi
+运动系统	yun dong xi tong
+消泡剂	xiao pao ji
+灸法	jiu fa
+刺激反应	ci ji fan ying
+心包炎	xin bao yan
+七情	qi qing
+急性胆囊炎	ji xing dan nang yan
+关节畸形	guan jie ji xing
+解痉	jie jing
+非那西丁	fei na xi ding
+温凉	wen liang
+三尖瓣	san jian ban
+急性肾损伤	ji xing shen sun shang
+肾盂	shen yu
+尿常规检查	niao chang gui jian cha
+哲学基础	zhe xue ji chu
+绞股蓝	jiao gu lan
+畸胎瘤	ji tai liu
+丙二醇	bing er chun
+王浆	wang jiang
+生物反馈	sheng wu fan kui
+药学服务	yao xue fu wu
+卫生法学	wei sheng fa xue
+呃逆	e ni
+鳞屑	lin xie
+前房	qian fang
+心源性休克	xin yuan xing xiu ke
+呵欠	he qian
+植物状态	zhi wu zhuang tai
+脱敏治疗	tuo min zhi liao
+行间	hang jian
+诺氟沙星胶囊	nuo fu sha xing jiao nang
+氧化应激	yang hua ying ji
+迷走神经	mi zou shen jing
+注射用血栓通	zhu she yong xue shuan tong
+前列腺肿瘤	qian lie xian zhong liu
+黄甲	huang jia
+间质性肺炎	jian zhi xing fei yan
+医源性感染	yi yuan xing gan ran
+药剂学	yao ji xue
+氯乙烯	lv yi xi
+感觉器官	gan jue qi guan
+突触	tu chu
+外阴瘙痒	wai yin sao yang
+玻璃化	bo li hua
+大椎穴	da chui xue
+新生儿黄疸	xin sheng er huang dan
+钝痛	dun tong
+基础代谢	ji chu dai xie
+腹腔感染	fu qiang gan ran
+胆总管	dan zong guan
+甲醛溶液	jia quan rong ye
+多胎妊娠	duo tai ren shen
+同步化	tong bu hua
+降香	jiang xiang
+发展心理学	fa zhan xin li xue
+分节	fen jie
+氟哌酸	fu pai suan
+四氯化碳	si lv hua tan
+子宫脱垂	zi gong tuo chui
+脑血栓后遗症	nao xue shuan hou yi zheng
+脊椎病	ji zhui bing
+免疫应答	mian yi ying da
+配子	pei zi
+飞羽	fei yu
+古代哲学	gu dai zhe xue
+唾液腺	tuo ye xian
+光谱分析	guang pu fen xi
+急性心力衰竭	ji xing xin li shuai jie
+多毛	duo mao
+氰化物中毒	qing hua wu zhong du
+环指	huan zhi
+内庭	nei ting
+组织移植	zu zhi yi zhi
+血管损伤	xue guan sun shang
+甲状腺肿	jia zhuang xian zhong
+两课	liang ke
+大脑皮质	da nao pi zhi
+蒂巴因	di ba yin
+出血性休克	chu xie xing xiu ke
+四气	si qi
+球菌	qiu jun
+吸附剂	xi fu ji
+分辨力	fen bian li
+鲁宾斯坦	lu bin si tan
+腺样体肥大	xian yang ti fei da
+谷丙转氨酶	gu bing zhuan an mei
+纤维环	xian wei huan
+蛋白质合成	dan bai zhi he cheng
+牙椅	ya yi
+推拿学	tui na xue
+李明亮	li ming liang
+冠状动脉造影	guan zhuang dong mai zao ying
+心律紊乱	xin lv wen luan
+复方甘草片	fu fang gan cao pian
+后溪	hou xi
+乙状结肠	yi zhuang jie chang
+男性不育症	nan xing bu yu zheng
+上颌窦	shang he dou
+盆浴	pen yu
+肾挫伤	shen cuo shang
+白带异常	bai dai yi chang
+扁平足	bian ping zu
+细胞移植	xi bao yi zhi
+生化反应	sheng hua fan ying
+克罗恩病	ke luo en bing
+小肠结肠炎	xiao chang jie chang yan
+高热惊厥	gao re jing jue
+苦杏仁	ku xing ren
+胸大肌	xiong da ji
+甜叶菊	tian ye ju
+免疫排斥	mian yi pai chi
+分类学	fen lei xue
+肛管	gang guan
+失活	shi huo
+肌电图	ji dian tu
+分裂症	fen lie zheng
+精囊	jing nang
+酒石酸	jiu shi suan
+两对半	liang dui ban
+颈总动脉	jing zong dong mai
+枇杷膏	pi pa gao
+青少年期	qing shao nian qi
+重楼	zhong lou
+有蹄类	you ti lei
+阿米巴	a mi ba
+病毒载量	bing du zai liang
+咳嗽痰多	ke sou tan duo
+细胞凋亡	xi bao diao wang
+鱼鳞病	yu lin bing
+口眼歪斜	kou yan wai xie
+硫酸钾	liu suan jia
+紫斑	zi ban
+石松	shi song
+史克	shi ke
+局部感染	ju bu gan ran
+行为治疗	xing wei zhi liao
+烂脚	lan jiao
+泡腾片	pao teng pian
+清热祛湿	qing re qu shi
+水泉	shui quan
+胎毛	tai mao
+碱化	jian hua
+苯丙氨酸	ben bing an suan
+甲卡西酮	jia ka xi tong
+水杨酸	shui yang suan
+浮游动物	fu you dong wu
+睾丸炎	gao wan yan
+断肢再植	duan zhi zai zhi
+宫颈刮片	gong jing gua pian
+丹毒	dan du
+小结节	xiao jie jie
+感觉障碍	gan jue zhang ai
+巨细胞病毒	ju xi bao bing du
+长骨	zhang gu
+缓释胶囊	huan shi jiao nang
+内毒素	nei du su
+天演论	tian yan lun
+适应障碍	shi ying zhang ai
+催眠术	cui mian shu
+四环素牙	si huan su ya
+精神抑郁症	jing shen yi yu zheng
+三氯乙烯	san lv yi xi
+皮质激素	pi zhi ji su
+静脉回流	jing mai hui liu
+暗区	an qu
+扩大免疫规划	kuo da mian yi gui hua
+恙虫病	yang chong bing
+淋球菌	lin qiu jun
+心包填塞	xin bao tian se
+急腹症	ji fu zheng
+京门	jing men
+球茎	qiu jing
+胰腺肿瘤	yi xian zhong liu
+肝阳上亢	gan yang shang kang
+关节囊	guan jie nang
+病因学	bing yin xue
+三焦	san jiao
+颈静脉	jing jing mai
+右心房	you xin fang
+纵隔	zong ge
+条口	tiao kou
+活络油	huo luo you
+放射性药品	fang she xing yao pin
+男性生殖系统	nan xing sheng zhi xi tong
+消化道传染病	xiao hua dao chuan ran bing
+趾骨	zhi gu
+麦粉	mai fen
+百会	bai hui
+眉弓	mei gong
+菊苣	ju ju
+蚕豆病	can dou bing
+慢性胆囊炎	man xing dan nang yan
+绿萍	lv ping
+染色体畸变	ran se ti ji bian
+大蒜素	da suan su
+硫化氢中毒	liu hua qing zhong du
+刺创	ci chuang
+梅毒螺旋体	mei du luo xuan ti
+劳动卫生	lao dong wei sheng
+肝肾阴虚	gan shen yin xu
+免疫原性	mian yi yuan xing
+髂骨	qia gu
+神门	shen men
+根毛	gen mao
+支气管痉挛	zhi qi guan jing luan
+疫源地	yi yuan di
+左心房	zuo xin fang
+低钾血症	di jia xue zheng
+底栖动物	di qi dong wu
+乳房肿块	ru fang zhong kuai
+胸腺	xiong xian
+八十一难	ba shi yi nan
+腺癌	xian ai
+杨永强	yang yong qiang
+金匮要略	jin kui yao lve
+股静脉	gu jing mai
+滤过	lv guo
+那可丁	na ke ding
+生殖器疱疹	sheng zhi qi pao zhen
+温经	wen jing
+腹股沟疝	fu gu gou shan
+毛球	mao qiu
+慢性结肠炎	man xing jie chang yan
+肾盂肾炎	shen yu shen yan
+抬肩	tai jian
+风疹病毒	feng zhen bing du
+乙肝两对半	yi gan liang dui ban
+藿香正气丸	huo xiang zheng qi wan
+瘘管	lou guan
+鼻中隔偏曲	bi zhong ge pian qu
+卫生法律法规	wei sheng fa lv fa gui
+利尿药	li niao yao
+药品质量标准	yao pin zhi liang biao zhun
+表面抗原	biao mian kang yuan
+性染色体	xing ran se ti
+柯萨奇病毒	ke sa qi bing du
+病毒基因组	bing du ji yin zu
+块根	kuai gen
+高氟水	gao fu shui
+早老性痴呆	zao lao xing chi dai
+领域性	ling yu xing
+三七粉	san qi fen
+凶暴	xiong bao
+卫生法规	wei sheng fa gui
+玻璃体混浊	bo li ti hun zhuo
+光气	guang qi
+丘脑	qiu nao
+原位癌	yuan wei ai
+最后诊断	zui hou zhen duan
+过敏性结膜炎	guo min xing jie mo yan
+非甾体抗炎药	fei zai ti kang yan yao
+根管治疗	gen guan zhi liao
+端粒	duan li
+益气健脾	yi qi jian pi
+牙列不齐	ya lie bu qi
+扁桃腺	bian tao xian
+驱风	qu feng
+寒症	han zheng
+针叶树	zhen ye shu
+空肠	kong chang
+心电监测	xin dian jian ce
+体癣	ti xuan
+太冲	tai chong
+快克	kuai ke
+静脉推注	jing mai tui zhu
+特级护理	te ji hu li
+骨化	gu hua
+口角炎	kou jue yan
+性医学	xing yi xue
+假性性早熟	jia xing xing zao shu
+转基因动物	zhuan ji yin dong wu
+四诊	si zhen
+抗原性	kang yuan xing
+系谱	xi pu
+印堂	yin tang
+副交感神经	fu jiao gan shen jing
+凉血止血	liang xue zhi xue
+寄生性	ji sheng xing
+气垫床	qi dian chuang
+手足癣	shou zu xuan
+肉芽肿	rou ya zhong
+百服宁	bai fu ning
+感受器	gan shou qi
+断乳	duan ru
+贴剂	tie ji
+长角	zhang jiao
+无菌性炎症	wu jun xing yan zheng
+医学遗传学	yi xue yi chuan xue
+咀嚼片	ju jue pian
+妇产科学	fu chan ke xue
+油剂	you ji
+种皮	zhong pi
+苯中毒	ben zhong du
+脊椎炎	ji zhui yan
+己内酰胺	ji nei xian an
+慢性白血病	man xing bai xue bing
+蜂房	feng fang
+潜血	qian xue
+疖肿	jie zhong
+血胸	xue xiong
+人工血管	ren gong xue guan
+磷酸二氢钾	lin suan er qing jia
+牙髓炎	ya sui yan
+灰质	hui zhi
+全瓷牙	quan ci ya
+解毒作用	jie du zuo yong
+耳尖	er jian
+上廉	shang lian
+维管束	wei guan shu
+鳞状细胞癌	lin zhuang xi bao ai
+足跟痛	zu gen tong
+连花清瘟胶囊	lian hua qing wen jiao nang
+内皮细胞	nei pi xi bao
+甘草片	gan cao pian
+急性结膜炎	ji xing jie mo yan
+冻疮膏	dong chuang gao
+血药浓度	xue yao nong du
+神经官能症	shen jing guan neng zheng
+小腿骨	xiao tui gu
+人类遗传学	ren lei yi chuan xue
+头孢菌素类	tou bao jun su lei
+血管炎	xue guan yan
+龚仁心	gong ren xin
+传染期	chuan ran qi
+定喘	ding chuan
+纤维性	xian wei xing
+甜茶	tian cha
+穿刺针	chuan ci zhen
+沸石	fei shi
+颈内静脉	jing nei jing mai
+医院内感染	yi yuan nei gan ran
+何志平	he zhi ping
+循环障碍	xun huan zhang ai
+输液泵	shu ye beng
+银翘散	yin qiao san
+陆道培	lu dao pei
+芳香植物	fang xiang zhi wu
+慢性鼻窦炎	man xing bi dou yan
+谷胱甘肽	gu guang gan tai
+激酶	ji mei
+甲床	jia chuang
+钩端螺旋体病	gou duan luo xuan ti bing
+颅内压	lu nei ya
+他达拉非	ta da la fei
+活疫苗	huo yi miao
+应力性骨折	ying li xing gu zhe
+炙甘草	zhi gan cao
+达喜	da xi
+干性皮肤	gan xing pi fu
+慢性胰腺炎	man xing yi xian yan
+牡丹皮	mu dan pi
+滋阴清热	zi yin qing re
+车前草	che qian cao
+霉菌感染	mei jun gan ran
+广东凉茶	guang dong liang cha
+缢死	yi si
+附睾炎	fu gao yan
+琼脂	qiong zhi
+急性肺水肿	ji xing fei shui zhong
+间苗	jian miao
+弧菌	hu jun
+唾液检测	tuo ye jian ce
+三硝基甲苯	san xiao ji jia ben
+经期延长	jing qi yan chang
+菌血症	jun xue zheng
+焦痂	jiao jia
+肺鼠疫	fei shu yi
+颈部损伤	jing bu sun shang
+人造血管	ren zao xue guan
+自发性气胸	zi fa xing qi xiong
+陈赛娟	chen sai juan
+蛛网膜	zhu wang mo
+胰岛素泵	yi dao su beng
+骨骼系统	gu ge xi tong
+支原体感染	zhi yuan ti gan ran
+被膜	bei mo
+栓子	shuan zi
+三叉神经	san cha shen jing
+渗湿	shen shi
+舌红	she hong
+结核性	jie he xing
+药疹	yao zhen
+生石膏	sheng shi gao
+肠系膜	chang xi mo
+九卷	jiu juan
+少海	shao hai
+焦度	jiao du
+青黛	qing dai
+细支气管	xi zhi qi guan
+乳房下垂	ru fang xia chui
+针灸学	zhen jiu xue
+硫酸锌	liu suan xin
+昼夜节律	zhou ye jie lv
+总目	zong mu
+刺五加	ci wu jia
+消炎痛	xiao yan tong
+基底动脉	ji di dong mai
+尿素氮	niao su dan
+髋关节脱位	kuan guan jie tuo wei
+酒精性脂肪肝	jiu jing xing zhi fang gan
+硅藻土	gui zao tu
+任脉	ren mai
+主动脉弓	zhu dong mai gong
+二氯甲烷	er lv jia wan
+基础代谢率	ji chu dai xie lv
+小儿感冒	xiao er gan mao
+四白	si bai
+心身疾病	xin shen ji bing
+表皮生长因子	biao pi sheng zhang yin zi
+螃蟹甲	pang xie jia
+急性鼻炎	ji xing bi yan
+鼻干	bi gan
+淋巴液	lin ba ye
+隐睾	yin gao
+外痔	wai zhi
+驱虫剂	qu chong ji
+克山病	ke shan bing
+沙门氏菌感染	sha men shi jun gan ran
+胆囊息肉	dan nang xi rou
+手术显微镜	shou shu xian wei jing
+绦虫	tao chong
+中性粒细胞	zhong xing li xi bao
+神经调节	shen jing tiao jie
+异丙酚	yi bing fen
+知心爱人	zhi xin ai ren
+抗力	kang li
+皮下血肿	pi xia xue zhong
+雄蕊	xiong rui
+三氧化二砷	san yang hua er shen
+海洋药物	hai yang yao wu
+股骨干骨折	gu gu gan gu zhe
+胸骨骨折	xiong gu gu zhe
+邓铁涛	deng tie tao
+斑疹	ban zhen
+干燥综合征	gan zao zong he zheng
+异位妊娠	yi wei ren shen
+李辰	li chen
+横桥	heng qiao
+生物因素	sheng wu yin su
+肠毒素	chang du su
+雾化器	wu hua qi
+药物代谢	yao wu dai xie
+包皮环切术	bao pi huan qie shu
+药物依赖性	yao wu yi lai xing
+网球肘	wang qiu zhou
+益气聪明丸	yi qi cong ming wan
+骨胶原	gu jiao yuan
+显微技术	xian wei ji shu
+演替	yan ti
+基因转移	ji yin zhuan yi
+乙酰胆碱	yi xian dan jian
+大官人	da guan ren
+口服补液盐	kou fu bu ye yan
+氧自由基	yang zi you ji
+白药	bai yao
+羊膜	yang mo
+乐力	le li
+弛缓	chi huan
+太乙	tai yi
+碘酸钾	dian suan jia
+膀胱镜	pang guang jing
+效价	xiao jia
+人造器官	ren zao qi guan
+肾萎缩	shen wei suo
+硝基苯	xiao ji ben
+季相	ji xiang
+血液灌流	xue ye guan liu
+记忆减退	ji yi jian tui
+肾脏损伤	shen zang sun shang
+组织液	zu zhi ye
+皱缩	zhou suo
+平扫	ping sao
+胸水	xiong shui
+多发性硬化	duo fa xing ying hua
+颅腔	lu qiang
+登革出血热	deng ge chu xie re
+二次结构	er ci jie gou
+孕囊	yun nang
+蒺藜	ji li
+出牙	chu ya
+处方管理办法	chu fang guan li ban fa
+血清抗体	xue qing kang ti
+液体制剂	ye ti zhi ji
+软腭	ruan e
+巨眼	ju yan
+库蚊	ku wen
+风寒咳嗽	feng han ke sou
+皂苷	zao gan
+缺如	que ru
+撕脱伤	si tuo shang
+有效剂量	you xiao ji liang
+绿原酸	lv yuan suan
+幼年期	you nian qi
+肌酸激酶	ji suan ji mei
+紫外灯	zi wai deng
+溶菌酶	rong jun mei
+金霉素	jin mei su
+成纤维细胞	cheng xian wei xi bao
+水凝胶	shui ning jiao
+玉液	yu ye
+乳杆菌	ru gan jun
+轮状病毒疫苗	lun zhuang bing du yi miao
+上腔静脉	shang qiang jing mai
+复色	fu se
+配伍禁忌	pei wu jin ji
+桡动脉	rao dong mai
+温经散寒	wen jing san han
+阴道镜检查	yin dao jing jian cha
+神经炎	shen jing yan
+骨髓抑制	gu sui yi zhi
+酒精性肝硬化	jiu jing xing gan ying hua
+药物相互作用	yao wu xiang hu zuo yong
+声带息肉	sheng dai xi rou
+关元	guan yuan
+尿道结石	niao dao jie shi
+神阙穴	shen que xue
+注意增强	zhu yi zeng qiang
+金线莲	jin xian lian
+冠状动脉痉挛	guan zhuang dong mai jing luan
+飞沫传染	fei mo chuan ran
+望诊	wang zhen
+丘疹性荨麻疹	qiu zhen xing xun ma zhen
+皮肤粘膜	pi fu zhan mo
+主管药师	zhu guan yao shi
+鼻病	bi bing
+苁蓉	cong rong
+胃蛋白酶	wei dan bai mei
+巴氏消毒	ba shi xiao du
+医士	yi shi
+稀释液	xi shi ye
+危象	wei xiang
+胆汁酸	dan zhi suan
+骨结核	gu jie he
+血管性头痛	xue guan xing tou tong
+淋巴腺	lin ba xian
+大动脉转位	da dong mai zhuan wei
+肠息肉	chang xi rou
+中医基础理论	zhong yi ji chu li lun
+椎间孔	chui jian kong
+上睑	shang jian
+暗点	an dian
+清热通淋胶囊	qing re tong lin jiao nang
+主动脉瘤	zhu dong mai liu
+按蚊	an wen
+中柱	zhong zhu
+疮疡	chuang yang
+祛斑霜	qu ban shuang
+肺炎球菌疫苗	fei yan qiu jun yi miao
+声嘶	sheng si
+美容术	mei rong shu
+易感者	yi gan zhe
+槲皮素	hu pi su
+八风	ba feng
+指掌	zhi zhang
+雾化吸入	wu hua xi ru
+手足心热	shou zu xin re
+心包积液	xin bao ji ye
+急性咽炎	ji xing yan yan
+自杀企图	zi sha qi tu
+花粉症	hua fen zheng
+胃康灵胶囊	wei kang ling jiao nang
+水中毒	shui zhong du
+肝豆状核变性	gan dou zhuang he bian xing
+食管炎	shi guan yan
+钛板	tai ban
+菌体	jun ti
+细胞器	xi bao qi
+半乳糖	ban ru tang
+睾丸素	gao wan su
+股癣	gu xuan
+失语症	shi yu zheng
+葡萄糖注射液	pu tao tang zhu she ye
+不寐	bu mei
+螺旋体	luo xuan ti
+骨片	gu pian
+分压	fen ya
+肾阳不足	shen yang bu zu
+颅骨缺损	lu gu que sun
+子宫穿孔	zi gong chuan kong
+弱酸	ruo suan
+谷维素	gu wei su
+健脾化湿	jian pi hua shi
+痛风石	tong feng shi
+聚糖	ju tang
+皇甫谧	huang fu mi
+急性肝衰竭	ji xing gan shuai jie
+脑膜脑炎	nao mo nao yan
+疑病症	yi bing zheng
+筋膜炎	jin mo yan
+海水浴	hai shui yu
+总辐射	zong fu she
+甲基化	jia ji hua
+血管紧张素	xue guan jin zhang su
+固定器	gu ding qi
+百白破	bai bai po
+温中散寒	wen zhong san han
+面肌痉挛	mian ji jing luan
+血管吻合	xue guan wen he
+手术疗法	shou shu liao fa
+神经功能障碍	shen jing gong neng zhang ai
+背肌	bei ji
+白细胞计数	bai xi bao ji shu
+氢氧化铝	qing yang hua lv
+双氢青蒿素	shuang qing qing hao su
+胆总管结石	dan zong guan jie shi
+自体移植	zi ti yi zhi
+肠易激综合征	chang yi ji zong he zheng
+颈动脉狭窄	jing dong mai xia zhai
+芦丁	lu ding
+感器	gan qi
+降气	jiang qi
+肠粘连	chang zhan lian
+细菌性肺炎	xi jun xing fei yan
+胃排空	wei pai kong
+生物转化	sheng wu zhuan hua
+甲状腺炎	jia zhuang xian yan
+镇咳药	zhen ke yao
+透析液	tou xi ye
+单交	dan jiao
+白虎汤	bai hu tang
+庄辉	zhuang hui
+斯瓦尔巴群岛	si wa er ba qun dao
+丙种球蛋白	bing zhong qiu dan bai
+大椎	da chui
+抢救车	qiang jiu che
+食盐水	shi yan shui
+关节腔	guan jie qiang
+乳膏	ru gao
+腕骨	wan gu
+拮抗	jie kang
+鼻根	bi gen
+胶原纤维	jiao yuan xian wei
+灌流	guan liu
+疤痕增生	ba hen zeng sheng
+滤泡	lv pao
+超声心动图	chao sheng xin dong tu
+股骨颈	gu gu jing
+羚羊感冒胶囊	ling yang gan mao jiao nang
+含氯消毒剂	han lv xiao du ji
+过氧乙酸	guo yang yi suan
+催乳素	cui ru su
+膀胱肿瘤	pang guang zhong liu
+中毒性脑病	zhong du xing nao bing
+蚁力神	yi li shen
+肋软骨	le ruan gu
+葡萄膜炎	pu tao mo yan
+马海德	ma hai de
+尿道狭窄	niao dao xia zhai
+子叶	zi ye
+溶胶	rong jiao
+肾绞痛	shen jiao tong
+退热贴	tui re tie
+安乃近	an nai jin
+腹部损伤	fu bu sun shang
+肾囊肿	shen nang zhong
+气海	qi hai
+风湿骨痛	feng shi gu tong
+换药室	huan yao shi
+先天性脑积水	xian tian xing nao ji shui
+一枝黄花	yi zhi huang hua
+紧张性	jin zhang xing
+血型系统	xue xing xi tong
+减压病	jian ya bing
+胸部损伤	xiong bu sun shang
+核型	he xing
+假眼	jia yan
+罹患率	li huan lv
+杰士邦	jie shi bang
+头孢曲松钠	tou bao qu song na
+卫生事业管理	wei sheng shi ye guan li
+滑膜肉瘤	hua mo rou liu
+硫酸钠	liu suan na
+炎立消胶囊	yan li xiao jiao nang
+细菌学	xi jun xue
+血液稀释	xue ye xi shi
+关元穴	guan yuan xue
+共济失调	gong ji shi tiao
+条件致病菌	tiao jian zhi bing jun
+二氯乙烷中毒	er lv yi wan zhong du
+冬瓜皮	dong gua pi
+上皮组织	shang pi zu zhi
+收缩期	shou suo qi
+收率	shou lv
+虫草素	chong cao su
+胫腓骨骨折	jing fei gu gu zhe
+可立克	ke li ke
+弹性纤维	tan xing xian wei
+体位性低血压	ti wei xing di xue ya
+风池	feng chi
+品行障碍	pin xing zhang ai
+李国章	li guo zhang
+结肠镜检查	jie chang jing jian cha
+多能性	duo neng xing
+血球	xue qiu
+脑血管造影	nao xue guan zao ying
+慢性酒精中毒	man xing jiu jing zhong du
+碳酸锂	tan suan li
+急性肾衰	ji xing shen shuai
+输卵管炎	shu luan guan yan
+冲门	chong men
+假阴性	jia yin xing
+咬指甲	yao zhi jia
+劈裂	pi lie
+血气分析	xue qi fen xi
+胸带	xiong dai
+陈旧性骨折	chen jiu xing gu zhe
+气管镜	qi guan jing
+膀胱破裂	pang guang po lie
+甲基咪唑	jia ji mi zuo
+止血钳	zhi xue qian
+千金要方	qian jin yao fang
+无脑儿	wu nao er
+参考点	can kao dian
+西地兰	xi di lan
+莲子心	lian zi xin
+垂耳	chui er
+渗出液	shen chu ye
+外板	wai ban
+磷酸钙	lin suan gai
+神经性头痛	shen jing xing tou tong
+氯气中毒	lv qi zhong du
+边缘区	bian yuan qu
+肝动脉	gan dong mai
+瘀点	yu dian
+代谢性酸中毒	dai xie xing suan zhong du
+血管系统	xue guan xi tong
+人工髋关节	ren gong kuan guan jie
+硬皮病	ying pi bing
+胆囊切除术	dan nang qie chu shu
+种系	zhong xi
+甲醛中毒	jia quan zhong du
+五心烦热	wu xin fan re
+吞噬细胞	tun shi xi bao
+黑蚂蚁	hei ma yi
+裘法祖	qiu fa zu
+细胞衰老	xi bao shuai lao
+臀位	tun wei
+激光治疗仪	ji guang zhi liao yi
+冰排	bing pai
+乳突	ru tu
+砧木	zhen mu
+骨坏死	gu huai si
+糜烂性胃炎	mi lan xing wei yan
+手癣	shou xuan
+下肢肌	xia zhi ji
+酪氨酸	lao an suan
+雄花	xiong hua
+人工牛黄	ren gong niu huang
+腹腔积液	fu qiang ji ye
+胎膜	tai mo
+肾母细胞瘤	shen mu xi bao liu
+碧生源	bi sheng yuan
+肉芽组织	rou ya zu zhi
+精囊炎	jing nang yan
+创伤性湿肺	chuang shang xing shi fei
+认知神经科学	ren zhi shen jing ke xue
+炉甘石洗剂	lu gan shi xi ji
+肺大泡	fei da pao
+光学显微镜	guang xue xian wei jing
+斜颈	xie jing
+心内膜炎	xin nei mo yan
+三阴	san yin
+既往史	ji wang shi
+天枢	tian shu
+托槽	tuo cao
+林巧稚	lin qiao zhi
+房室	fang shi
+急性脑血管病	ji xing nao xue guan bing
+牙片	ya pian
+休息期	xiu xi qi
+心脏扩大	xin zang kuo da
+大量培养	da liang pei yang
+皮肌炎	pi ji yan
+弱碱	ruo jian
+环境卫生学	huan jing wei sheng xue
+颅内动脉瘤	lu nei dong mai liu
+骨髓瘤	gu sui liu
+软骨细胞	ruan gu xi bao
+消耗性疾病	xiao hao xing ji bing
+人迎	ren ying
+疱疹性咽峡炎	pao zhen xing yan xia yan
+毓婷	yu ting
+实热	shi re
+浸浴	jin yu
+唇炎	chun yan
+天花病毒	tian hua bing du
+森林脑炎	sen lin nao yan
+肾俞	shen yu
+社会康复	she hui kang fu
+杨泮池	yang pan chi
+牙垢	ya gou
+动脉导管	dong mai dao guan
+牙本质	ya ben zhi
+糖蛋白	tang dan bai
+三角肌	san jiao ji
+苯丙胺	ben bing an
+系统生物学	xi tong sheng wu xue
+免疫器官	mian yi qi guan
+微波治疗	wei bo zhi liao
+波立维	bo li wei
+生物利用度	sheng wu li yong du
+巴比妥	ba bi tuo
+颞骨骨折	nie gu gu zhe
+角膜白斑	jiao mo bai ban
+保济丸	bao ji wan
+自主运动	zi zhu yun dong
+自我训练	zi wo xun lian
+肺静脉	fei jing mai
+谵妄	zhan wang
+镜检	jing jian
+浸软	jin ruan
+血栓栓塞	xue shuan shuan se
+肾肿瘤	shen zhong liu
+酸橙	suan cheng
+大网膜	da wang mo
+异名	yi ming
+隐性遗传	yin xing yi chuan
+卡环	ka huan
+有氧训练	you yang xun lian
+白质	bai zhi
+大迎	da ying
+成长快乐	cheng zhang kuai le
+益气生津	yi qi sheng jin
+急性乳腺炎	ji xing ru xian yan
+脱脂乳	tuo zhi ru
+无足	wu zu
+坠落伤	zhui luo shang
+腹板	fu ban
+齿龈	chi yin
+分蘖期	fen nie qi
+脂溢性皮炎	zhi yi xing pi yan
+两性畸形	liang xing ji xing
+鼠疫杆菌	shu yi gan jun
+病理生理学	bing li sheng li xue
+颞骨	nie gu
+人工麝香	ren gong she xiang
+心脏瓣膜病	xin zang ban mo bing
+继发性癫痫	ji fa xing dian xian
+末梢血	mo shao xue
+小麦胚芽	xiao mai pei ya
+莱姆病	lai mu bing
+夜盲	ye mang
+立普妥	li pu tuo
+脂肪酶	zhi fang mei
+通便灵胶囊	tong bian ling jiao nang
+心悸失眠	xin ji shi mian
+螺旋藻片	luo xuan zao pian
+新生儿败血症	xin sheng er bai xue zheng
+阴茎海绵体	yin jing hai mian ti
+促性腺激素	cu xing xian ji su
+腰眼	yao yan
+卵母细胞	luan mu xi bao
+保泰松	bao tai song
+单核细胞	dan he xi bao
+薄荷油	bo he you
+羊水过多	yang shui guo duo
+隐性基因	yin xing ji yin
+失音	shi yin
+横纹肌肉瘤	heng wen ji rou liu
+浅二度烧伤	qian er du shao shang
+甲状腺病	jia zhuang xian bing
+前叶	qian ye
+水位计	shui wei ji
+囊胚	nang pei
+肠内营养	chang nei ying yang
+黑热病	hei re bing
+精索	jing suo
+祛瘀	qu yu
+牛痘	niu dou
+原发性痛经	yuan fa xing tong jing
+脂溢性脱发	zhi yi xing tuo fa
+输卵管粘连	shu luan guan zhan lian
+支抗	zhi kang
+病毒性脑膜炎	bing du xing nao mo yan
+跖骨	zhi gu
+糖蜜	tang mi
+沙眼衣原体	sha yan yi yuan ti
+葫芦巴	hu lu ba
+慢性结膜炎	man xing jie mo yan
+肠套叠	chang tao die
+小便短赤	xiao bian duan chi
+机会感染	ji hui gan ran
+皮肤色素	pi fu se su
+性病学	xing bing xue
+松叶	song ye
+皮瓣移植	pi ban yi zhi
+目的论	mu di lun
+靶细胞	ba xi bao
+肾小球肾炎	shen xiao qiu shen yan
+视力丧失	shi li sang shi
+关节扭伤	guan jie niu shang
+髓母细胞瘤	sui mu xi bao liu
+单性	dan xing
+吉本	ji ben
+股四头肌	gu si tou ji
+肝门	gan men
+腕管综合征	wan guan zong he zheng
+血管舒张	xue guan shu zhang
+腘窝	guo wo
+高氧	gao yang
+面型	mian xing
+盐酸吗啉胍片	yan suan ma lin gua pian
+头痛病	tou tong bing
+透过性	tou guo xing
+劳宫穴	lao gong xue
+三黄片	san huang pian
+抗病毒胶囊	kang bing du jiao nang
+锈病	xiu bing
+氧化还原	yang hua huan yuan
+土地测绘	tu di ce hui
+正畸治疗	zheng ji zhi liao
+地方性氟中毒	di fang xing fu zhong du
+围产期保健	wei chan qi bao jian
+序列测定	xu lie ce ding
+麦粒肿	mai li zhong
+输液反应	shu ye fan ying
+高胰岛素血症	gao yi dao su xue zheng
+感康	gan kang
+缺血性坏死	que xue xing huai si
+骨板	gu ban
+水牛角	shui niu jiao
+关节面	guan jie mian
+面神经麻痹	mian shen jing ma bi
+咬肌	yao ji
+腰椎穿刺	yao zhui chuan ci
+局部反应	ju bu fan ying
+放血疗法	fang xie liao fa
+益气活血	yi qi huo xue
+人工骨	ren gong gu
+水肺	shui fei
+白破疫苗	bai po yi miao
+外阴炎	wai yin yan
+光固化	guang gu hua
+反流性食管炎	fan liu xing shi guan yan
+凝血机制	ning xue ji zhi
+氯化钠注射液	lv hua na zhu she ye
+核苷	he gan
+食物嵌塞	shi wu qian sai
+硫酸庆大霉素	liu suan qing da mei su
+胸主动脉	xiong zhu dong mai
+子宫体	zi gong ti
+前驱期	qian qu qi
+混合感染	hun he gan ran
+诱变育种	you bian yu zhong
+队列研究	dui lie yan jiu
+肺脓肿	fei nong zhong
+骨折愈合	gu zhe yu he
+宫颈息肉	gong jing xi rou
+尿路梗阻	niao lu geng zu
+细胞毒性	xi bao du xing
+尿液分析	niao ye fen xi
+肺动脉瓣狭窄	fei dong mai ban xia zhai
+色板	se ban
+甘氨酸	gan an suan
+间变	jian bian
+跟骨骨折	gen gu gu zhe
+模式标本	mo shi biao ben
+牙周脓肿	ya zhou nong zhong
+海绵状血管瘤	hai mian zhuang xue guan liu
+单纯疱疹病毒	dan chun pao zhen bing du
+头癣	tou xuan
+胃息肉	wei xi rou
+转导	zhuan dao
+扁平疣	bian ping you
+扩张型心肌病	kuo zhang xing xin ji bing
+抗凝剂	kang ning ji
+氧化镁	yang hua mei
+急性扁桃体炎	ji xing bian tao ti yan
+真果	zhen guo
+遗传标记	yi chuan biao ji
+乳房假体	ru fang jia ti
+药物性肝炎	yao wu xing gan yan
+太田痣	tai tian zhi
+石水	shi shui
+乌洛托品	wu luo tuo pin
+经气	jing qi
+药效学	yao xiao xue
+子宫切除术	zi gong qie chu shu
+运动生理学	yun dong sheng li xue
+个人识别	ge ren shi bie
+下痢	xia li
+梁智鸿	liang zhi hong
+二间	er jian
+软骨发育不全	ruan gu fa yu bu quan
+间歇性跛行	jian xie xing bo xing
+破伤风抗毒素	po shang feng kang du su
+结肠镜	jie chang jing
+血小板减少症	xue xiao ban jian shao zheng
+诊断学	zhen duan xue
+横结肠	heng jie chang
+一次性输液器	yi ci xing shu ye qi
+神阙	shen que
+免疫耐受	mian yi nai shou
+中脘	zhong wan
+下肢动脉硬化	xia zhi dong mai ying hua
+切片机	qie pian ji
+愈伤灵胶囊	yu shang ling jiao nang
+受体阻滞剂	shou ti zu zhi ji
+急救半径	ji jiu ban jing
+矫治器	jiao zhi qi
+药品通用名	yao pin tong yong ming
+神经性厌食	shen jing xing yan shi
+伤寒杆菌	shang han gan jun
+乳剂	ru ji
+氟骨症	fu gu zheng
+铁缺乏	tie que fa
+前顶	qian ding
+圆管	yuan guan
+健脾益肾	jian pi yi shen
+肌腱炎	ji jian yan
+刺针	ci zhen
+胆酸	dan suan
+辽宁成大	liao ning cheng da
+神昏	shen hun
+皮肤溃疡	pi fu kui yang
+佐剂	zuo ji
+康复治疗技术	kang fu zhi liao ji shu
+髋臼	kuan jiu
+中毒性肝炎	zhong du xing gan yan
+心内膜	xin nei mo
+肺通气	fei tong qi
+种植机	zhong zhi ji
+龟板	gui ban
+鹰钩鼻	ying gou bi
+埃博拉病毒病	ai bo la bing du bing
+动脉栓塞	dong mai shuan se
+排牙	pai ya
+异种移植	yi zhong yi zhi
+分散片	fen san pian
+消化腺	xiao hua xian
+三萜	san tie
+门脉高压	men mai gao ya
+纵隔气肿	zong ge qi zhong
+伤寒杂病论	shang han za bing lun
+招风耳	zhao feng er
+链球菌感染	lian qiu jun gan ran
+急性胃扩张	ji xing wei kuo zhang
+伦德	lun de
+扁桃体肥大	bian tao ti fei da
+低血糖症	di xue tang zheng
+克什克腾	ke shen ke teng
+色素斑	se su ban
+骨瘤	gu liu
+偏流	pian liu
+肺不张	fei bu zhang
+外伤性白内障	wai shang xing bai nei zhang
+压力性尿失禁	ya li xing niao shi jin
+颞下颌关节	nie xia he guan jie
+多囊肾	duo nang shen
+格列苯脲	ge lie ben niao
+爬虫类	pa chong lei
+男儿本色	nan er ben se
+硝酸甘油片	xiao suan gan you pian
+枕叶	zhen ye
+房室传导阻滞	fang shi chuan dao zu zhi
+心搏骤停	xin bo zhou ting
+医学伦理学	yi xue lun li xue
+斜疝	xie shan
+分光光度计	fen guang guang du ji
+浆膜	jiang mo
+皮肤病学	pi fu bing xue
+小样儿	xiao yang er
+坐骨	zuo gu
+鱼际	yu ji
+结肠息肉	jie chang xi rou
+香精油	xiang jing you
+美容医学	mei rong yi xue
+滴虫性阴道炎	di chong xing yin dao yan
+药物分析	yao wu fen xi
+气穴	qi xue
+室间隔	shi jian ge
+聚合酶	ju he mei
+蹦蹦跳	beng beng tiao
+慢性荨麻疹	man xing xun ma zhen
+糖耐量异常	tang nai liang yi chang
+滑精	hua jing
+膝关节损伤	xi guan jie sun shang
+陈耀昌	chen yao chang
+腓肠肌	fei chang ji
+胆管炎	dan guan yan
+无精子症	wu jing zi zheng
+双相障碍	shuang xiang zhang ai
+菌核	jun he
+热休克蛋白	re xiu ke dan bai
+天气图	tian qi tu
+免疫策略	mian yi ce lve
+结膜囊	jie mo nang
+叶酸片	ye suan pian
+利血平	li xue ping
+念珠菌	nian zhu jun
+硬化剂	ying hua ji
+马拉硫磷	ma la liu lin
+眼球震颤	yan qiu zhen chan
+土壤改良剂	tu rang gai liang ji
+混色	hun se
+神经节	shen jing jie
+赘生物	zhui sheng wu
+滤器	lv qi
+血管性痴呆	xue guan xing chi dai
+乳头瘤病毒	ru tou liu bing du
+颅内高压	lu nei gao ya
+骨水泥	gu shui ni
+心肌酶谱	xin ji mei pu
+继发性高血压	ji fa xing gao xue ya
+肛门闭锁	gang men bi suo
+舌淡	she dan
+转录因子	zhuan lu yin zi
+踝关节扭伤	huai guan jie niu shang
+下颌骨骨折	xia he gu gu zhe
+先天梅毒	xian tian mei du
+质粒	zhi li
+胰蛋白酶	yi dan bai mei
+产伤	chan shang
+重复感染	chong fu gan ran
+牙髓病	ya sui bing
+医学心理学	yi xue xin li xue
+联合化疗	lian he hua liao
+压舌板	ya she ban
+胃灼热	wei zhuo re
+疤痕体质	ba hen ti zhi
+头皮挫伤	tou pi cuo shang
+脓血便	nong xue bian
+高钙血症	gao gai xue zheng
+肾功能异常	shen gong neng yi chang
+药敏试验	yao min shi yan
+胃肠胀气	wei chang zhang qi
+整群抽样	zheng qun chou yang
+病毒性角膜炎	bing du xing jiao mo yan
+火成岩	huo cheng yan
+不典型增生	bu dian xing zeng sheng
+胆汁淤积	dan zhi yu ji
+肝功能不全	gan gong neng bu quan
+二白	er bai
+重睑	zhong jian
+泌尿外科学	mi niao wai ke xue
+肾动脉	shen dong mai
+盲肠炎	mang chang yan
+疰夏	zhu xia
+肺源性心脏病	fei yuan xing xin zang bing
+球结膜	qiu jie mo
+美国药典	mei guo yao dian
+梦遗	meng yi
+再造林	zai zao lin
+肺吸虫	fei xi chong
+土壤微生物	tu rang wei sheng wu
+花托	hua tuo
+尸体腐败	shi ti fu bai
+慢性心力衰竭	man xing xin li shuai jie
+湿痹	shi bi
+氯喹	lv kui
+九里香	jiu li xiang
+啮齿类	nie chi lei
+集中趋势	ji zhong qu shi
+常染色体	chang ran se ti
+滑囊	hua nang
+先天性青光眼	xian tian xing qing guang yan
+颧骨骨折	quan gu gu zhe
+腹股沟淋巴结	fu gu gou lin ba jie
+白芨	bai ji
+尾管	wei guan
+天花板效应	tian hua ban xiao ying
+曲池	qu chi
+表层结构	biao ceng jie gou
+标准操作程序	biao zhun cao zuo cheng xu
+透析器	tou xi qi
+土壤学	tu rang xue
+毒血症	du xue zheng
+胃胀气	wei zhang qi
+过敏性皮疹	guo min xing pi zhen
+胃结石	wei jie shi
+分泌性中耳炎	fen mi xing zhong er yan
+玉叶	yu ye
+太冲穴	tai chong xue
+甲状旁腺	jia zhuang pang xian
+周围血管病	zhou wei xue guan bing
+偏执状态	pian zhi zhuang tai
+肠道病毒感染	chang dao bing du gan ran
+泌乳素	mi ru su
+急性肠梗阻	ji xing chang geng zu
+清肺化痰	qing fei hua tan
+肾俞穴	shen yu xue
+优生学	you sheng xue
+胃窦	wei dou
+糖浆剂	tang jiang ji
+滕卫平	teng wei ping
+回植	hui zhi
+重接	zhong jie
+抗菌谱	kang jun pu
+肌细胞	ji xi bao
+蛔虫病	hui chong bing
+中恶	zhong e
+肾破裂	shen po lie
+异基因	yi ji yin
+皮肤色素沉着	pi fu se su chen zhuo
+高钾血症	gao jia xue zheng
+骨移植	gu yi zhi
+视野缺损	shi ye que sun
+钩虫	gou chong
+结扎术	jie za shu
+被动免疫	bei dong mian yi
+流行性腹泻	liu xing xing fu xie
+桡侧	rao ce
+菌柄	jun bing
+毒物学	du wu xue
+吸入剂	xi ru ji
+抑制细胞	yi zhi xi bao
+升主动脉	sheng zhu dong mai
+种植义齿	zhong zhi yi chi
+同卵双生	tong luan shuang sheng
+支气管镜检查	zhi qi guan jing jian cha
+鼻病毒	bi bing du
+语言中枢	yu yan zhong shu
+冠状动脉狭窄	guan zhuang dong mai xia zhai
+中脘穴	zhong wan xue
+风湿热	feng shi re
+中和抗体	zhong he kang ti
+内踝	nei huai
+定性研究	ding xing yan jiu
+传染病报告卡	chuan ran bing bao gao ka
+认知行为治疗	ren zhi xing wei zhi liao
+腹带	fu dai
+双生子	shuang sheng zi
+脾大	pi da
+胚胎学	pei tai xue
+表位	biao wei
+滴度	di du
+急性中耳炎	ji xing zhong er yan
+色素痣	se su zhi
+等位基因	deng wei ji yin
+淋巴循环	lin ba xun huan
+固定义齿	gu ding yi chi
+肠瘘	chang lou
+隆鼻术	long bi shu
+磷酸可待因	lin suan ke dai yin
+肠出血	chang chu xie
+脚汗	jiao han
+心前区疼痛	xin qian qu teng tong
+肝细胞癌	gan xi bao ai
+淡色库蚊	dan se ku wen
+剑突	jian tu
+内分泌腺	nei fen mi xian
+棉酚	mian fen
+黄根	huang gen
+伪膜性肠炎	wei mo xing chang yan
+咀嚼肌	ju jue ji
+睑板腺	jian ban xian
+医学美学	yi xue mei xue
+手冢治虫	shou zhong zhi chong
+热证	re zheng
+结核分枝杆菌	jie he fen zhi gan jun
+围术期	wei shu qi
+组织胺	zu zhi an
+山里红	shan li hong
+阿胶枣	e jiao zao
+利水渗湿	li shui shen shi
+中注	zhong zhu
+槐米	huai mi
+脑血栓形成	nao xue shuan xing cheng
+咖啡斑	ka fei ban
+脑出血后遗症	nao chu xie hou yi zheng
+细菌性阴道炎	xi jun xing yin dao yan
+脘腹胀满	wan fu zhang man
+痰饮	tan yin
+波谱	bo pu
+阴茎癌	yin jing ai
+化学烧伤	hua xue shao shang
+医学生物学	yi xue sheng wu xue
+消食化滞	xiao shi hua zhi
+速尿	su niao
+椎板	chui ban
+慢性胃肠炎	man xing wei chang yan
+急性咽喉炎	ji xing yan hou yan
+沙岩	sha yan
+腹主动脉瘤	fu zhu dong mai liu
+环转	huan zhuan
+液气胸	ye qi xiong
+血细胞分析	xue xi bao fen xi
+后尿道	hou niao dao
+静功	jing gong
+结缔组织病	jie di zu zhi bing
+水肿病	shui zhong bing
+酒精性肝炎	jiu jing xing gan yan
+病毒性出血热	bing du xing chu xie re
+抑癌基因	yi ai ji yin
+环己酮	huan ji tong
+敏感性皮肤	min gan xing pi fu
+雌激素受体	ci ji su shou ti
+盆炎净胶囊	pen yan jing jiao nang
+苏子	su zi
+疫水	yi shui
+睛明穴	jing ming xue
+淋巴水肿	lin ba shui zhong
+肾性高血压	shen xing gao xue ya
+心搏	xin bo
+脾阳	pi yang
+郁滞	yu zhi
+日本脑炎	ri ben nao yan
+难经	nan jing
+粥样斑块	zhou yang ban kuai
+尼美舒利颗粒	ni mei shu li ke li
+赵学敏	zhao xue min
+组织库	zu zhi ku
+消渴丸	xiao ke wan
+大隐静脉	da yin jing mai
+异丙醇	yi bing chun
+脱脂棉	tuo zhi mian
+角蛋白	jiao dan bai
+阻塞性肺气肿	zu se xing fei qi zhong
+煤工尘肺	mei gong chen fei
+反射动作	fan she dong zuo
+萎缩性鼻炎	wei suo xing bi yan
+吸收作用	xi shou zuo yong
+体液免疫	ti ye mian yi
+急性青光眼	ji xing qing guang yan
+变形杆菌	bian xing gan jun
+下鼻甲	xia bi jia
+接穗	jie sui
+淋巴结核	lin ba jie he
+信息素	xin xi su
+后顶	hou ding
+药物经济学	yao wu jing ji xue
+固原地区	gu yuan di qu
+失血性贫血	shi xue xing pin xue
+急性应激反应	ji xing ying ji fan ying
+木质部	mu zhi bu
+半胱氨酸	ban guang an suan
+舌炎	she yan
+脑内血肿	nao nei xue zhong
+皂化	zao hua
+卵圆孔	luan yuan kong
+松塔	song ta
+泥浴	ni yu
+肺门	fei men
+肠溶胶囊	chang rong jiao nang
+癌基因	ai ji yin
+元参	yuan can
+肺炭疽	fei tan ju
+心脏杂音	xin zang za yin
+基础化学	ji chu hua xue
+营养性贫血	ying yang xing pin xue
+人胰岛素	ren yi dao su
+蒸汽消毒	zheng qi xiao du
+狼疮性肾炎	lang chuang xing shen yan
+颅内压增高	lu nei ya zeng gao
+声带小结	sheng dai xiao jie
+旁观者效应	pang guan zhe xiao ying
+拔毒	ba du
+人体曲线	ren ti qu xian
+胆绞痛	dan jiao tong
+接触性出血	jie chu xing chu xie
+慢性中耳炎	man xing zhong er yan
+乙脑病毒	yi nao bing du
+小肠移植	xiao chang yi zhi
+应用文写作	ying yong wen xie zuo
+窦道	dou dao
+睾丸萎缩	gao wan wei suo
+汉坦病毒	han tan bing du
+肛门瘙痒	gang men sao yang
+撞击伤	zhuang ji shang
+至阳	zhi yang
+心脏肥大	xin zang fei da
+眼球突出	yan qiu tu chu
+单细胞生物	dan xi bao sheng wu
+过敏性咳嗽	guo min xing ke sou
+五指毛桃	wu zhi mao tao
+枇杷露	pi pa lu
+妈咪爱	ma mi ai
+泛素	fan su
+隔代遗传	ge dai yi chuan
+树突状细胞	shu tu zhuang xi bao
+细胞库	xi bao ku
+旋毛虫	xuan mao chong
+小便频数	xiao bian pin shuo
+继发性感染	ji fa xing gan ran
+透明质酸钠	tou ming zhi suan na
+鹤顶	he ding
+急性喉炎	ji xing hou yan
+癌胚抗原	ai pei kang yuan
+外源基因	wai yuan ji yin
+印堂穴	yin tang xue
+心包腔	xin bao qiang
+水分平衡	shui fen ping heng
+齿槽	chi cao
+妇婴保健	fu ying bao jian
+氢氧化钙	qing yang hua gai
+氯化琥珀胆碱	lv hua hu po dan jian
+金嗓子喉宝	jin sang zi hou bao
+阿拉伯胶	a la bo jiao
+髋臼骨折	kuan jiu gu zhe
+性交疼痛	xing jiao teng tong
+白芥子	bai jie zi
+急性腹膜炎	ji xing fu mo yan
+血沉	xue chen
+生大黄	sheng da huang
+细胞质	xi bao zhi
+剖腹探查术	pou fu tan cha shu
+门静脉高压	men jing mai gao ya
+脂肪变性	zhi fang bian xing
+金银花露	jin yin hua lu
+核糖体	he tang ti
+上睑下垂	shang jian xia chui
+多酶片	duo mei pian
+言语治疗	yan yu zhi liao
+脑炎后遗症	nao yan hou yi zheng
+偏态分布	pian tai fen bu
+肝移植术	gan yi zhi shu
+硫酸软骨素	liu suan ruan gu su
+面肌	mian ji
+配体	pei ti
+乳头溢液	ru tou yi ye
+水孔	shui kong
+脓胸	nong xiong
+神经再生	shen jing zai sheng
+毛根	mao gen
+肝血管瘤	gan xue guan liu
+感觉减退	gan jue jian tui
+药物性鼻炎	yao wu xing bi yan
+适合度	shi he du
+荧光显微镜	ying guang xian wei jing
+边缘系统	bian yuan xi tong
+特异性免疫	te yi xing mian yi
+痹痛	bi tong
+滴鼻剂	di bi ji
+脐疝	qi shan
+排毒养颜胶囊	pai du yang yan jiao nang
+赖和	lai he
+天鼎	tian ding
+中间型	zhong jian xing
+低钠血症	di na xue zheng
+声影	sheng ying
+卫气	wei qi
+文迪雅	wen di ya
+病理性骨折	bing li xing gu zhe
+陆生植物	lu sheng zhi wu
+组织行为学	zu zhi xing wei xue
+酚醛树脂	fen quan shu zhi
+股骨头骨折	gu gu tou gu zhe
+啰音	luo yin
+摩擦音	mo ca yin
+滑囊炎	hua nang yan
+皮肤肿瘤	pi fu zhong liu
+藿香正气胶囊	huo xiang zheng qi jiao nang
+细胞液	xi bao ye
+恶寒发热	e han fa re
+腱鞘	jian qiao
+肝胆病	gan dan bing
+盐酸西布曲明	yan suan xi bu qu ming
+高山病	gao shan bing
+逼尿肌	bi niao ji
+风害	feng hai
+硅酮	gui tong
+外显子	wai xian zi
+四部医典	si bu yi dian
+卢宠茂	lu chong mao
+指示剂	zhi shi ji
+姜黄素	jiang huang su
+皮肤性病学	pi fu xing bing xue
+木纤维	mu xian wei
+美容学	mei rong xue
+法半夏	fa ban xia
+碳氧血红蛋白	tan yang xue hong dan bai
+母系遗传	mu xi yi chuan
+接触区	jie chu qu
+脑康泰胶囊	nao kang tai jiao nang
+甲巯咪唑片	jia qiu mi zuo pian
+造血器官	zao xue qi guan
+超分子	chao fen zi
+低血容量	di xue rong liang
+踝关节骨折	huai guan jie gu zhe
+自身抗体	zi shen kang ti
+二重感染	er chong gan ran
+波茨	bo ci
+细菌毒素	xi jun du su
+药品有效期	yao pin you xiao qi
+带环	dai huan
+超声医学	chao sheng yi xue
+臂丛神经损伤	bi cong shen jing sun shang
+工作记忆	gong zuo ji yi
+原核	yuan he
+腹侧	fu ce
+重睑术	zhong jian shu
+熊胆胶囊	xiong dan jiao nang
+回归热	hui gui re
+脑血管瘤	nao xue guan liu
+骨赘	gu zhui
+生晒参	sheng shai can
+性腺轴	xing xian zhou
+支链淀粉	zhi lian dian fen
+攒竹穴	zan zhu xue
+感冒清胶囊	gan mao qing jiao nang
+甲醇中毒	jia chun zhong du
+肢端肥大症	zhi duan fei da zheng
+平喘药	ping chuan yao
+脱髓鞘	tuo sui qiao
+呋喃西林	fu nan xi lin
+桡神经	rao shen jing
+药用动物	yao yong dong wu
+痒点	yang dian
+染色体病	ran se ti bing
+掌指关节	zhang zhi guan jie
+转移酶	zhuan yi mei
+干酵母	gan jiao mu
+一元论	yi yuan lun
+内脏下垂	nei zang xia chui
+抗毒素	kang du su
+精神疗法	jing shen liao fa
+上清液	shang qing ye
+李杲	li gao
+祛痰药	qu tan yao
+胎儿窘迫	tai er jiong po
+辛温解表	xin wen jie biao
+细胞系	xi bao xi
+细胞生理学	xi bao sheng li xue
+胃破裂	wei po lie
+铜中毒	tong zhong du
+络活喜	luo huo xi
+风疹疫苗	feng zhen yi miao
+凝血酶	ning xue mei
+白色念珠菌	bai se nian zhu jun
+四氢大麻酚	si qing da ma fen
+剂量反应	ji liang fan ying
+普卢默	pu lu mo
+甘油三脂	gan you san zhi
+肋间肌	le jian ji
+颅神经	lu shen jing
+凝血障碍	ning xue zhang ai
+磷化铝	lin hua lv
+黄熟	huang shu
+一级亲属	yi ji qin shu
+肠痉挛	chang jing luan
+酒精擦浴	jiu jing ca yu
+骨小梁	gu xiao liang
+诱发电位	you fa dian wei
+主动免疫	zhu dong mian yi
+活血祛瘀	huo xue qu yu
+射干	she gan
+突变体	tu bian ti
+自然疫源地	zi ran yi yuan di
+脑脓肿	nao nong zhong
+己烯雌酚	ji xi ci fen
+秃发	tu fa
+脉络膜	mai luo mo
+溶质	rong zhi
+子宫畸形	zi gong ji xing
+白鲜皮	bai xian pi
+奥利司他	ao li si ta
+止痛膏	zhi tong gao
+云南白药酊	yun nan bai yao ding
+粉针剂	fen zhen ji
+脓疱疮	nong pao chuang
+对因治疗	dui yin zhi liao
+支原体肺炎	zhi yuan ti fei yan
+硬膜外麻醉	ying mo wai ma zui
+单肾	dan shen
+虚则补之	xu ze bu zhi
+直肠脱垂	zhi chang tuo chui
+转位	zhuan wei
+肛门指检	gang men zhi jian
+麻叶	ma ye
+臀肌	tun ji
+喉痉挛	hou jing luan
+紧张性头痛	jin zhang xing tou tong
+弓形虫病	gong xing chong bing
+耳轮	er lun
+拔罐疗法	ba guan liao fa
+病理过程	bing li guo cheng
+社会距离	she hui ju li
+皮肤萎缩	pi fu wei suo
+急性前列腺炎	ji xing qian lie xian yan
+足内翻	zu nei fan
+先兆子痫	xian zhao zi xian
+移植物	yi zhi wu
+烟酰胺	yan xian an
+病毒唑	bing du zuo
+沈阳急救中心	shen yang ji jiu zhong xin
+小肠破裂	xiao chang po lie
+粘多糖	zhan duo tang
+血糖试纸	xue tang shi zhi
+三带喙库蚊	san dai hui ku wen
+窝沟龋	wo gou qu
+肛门括约肌	gang men kuo yue ji
+角膜水肿	jiao mo shui zhong
+慢性扁桃体炎	man xing bian tao ti yan
+足太阳膀胱经	zu tai yang pang guang jing
+中封	zhong feng
+社区保健	she qu bao jian
+慢性阑尾炎	man xing lan wei yan
+内脏神经	nei zang shen jing
+三阴交穴	san yin jiao xue
+故纸	gu zhi
+头足类	tou zu lei
+精神依赖性	jing shen yi lai xing
+抗焦虑药	kang jiao lv yao
+抑制效应	yi zhi xiao ying
+分层抽样	fen ceng chou yang
+细胞癌	xi bao ai
+矫形外科	jiao xing wai ke
+光老化	guang lao hua
+诗乐	shi le
+小柴胡	xiao chai hu
+动静脉畸形	dong jing mai ji xing
+认知疗法	ren zhi liao fa
+分枝杆菌	fen zhi gan jun
+三倍体	san bei ti
+肠杆菌	chang gan jun
+酪氨酸酶	lao an suan mei
+应激性溃疡	ying ji xing kui yang
+先兆早产	xian zhao zao chan
+睾丸扭转	gao wan niu zhuan
+放射痛	fang she tong
+尺神经	chi shen jing
+鹅口疮	e kou chuang
+糖脂宁胶囊	tang zhi ning jiao nang
+临床流行病学	lin chuang liu xing bing xue
+抗精神病药	kang jing shen bing yao
+胸腔闭式引流	xiong qiang bi shi yin liu
+基底层	ji di ceng
+肛门镜检查	gang men jing jian cha
+医学康复	yi xue kang fu
+肝内胆管结石	gan nei dan guan jie shi
+翼状胬肉	yi zhuang nu rou
+毛发移植	mao fa yi zhi
+沙壤土	sha rang tu
+奥妮	ao ni
+合欢花	he huan hua
+显微外科技术	xian wei wai ke ji shu
+吴祖泽	wu zu ze
+汗孔	han kong
+清开灵注射液	qing kai ling zhu she ye
+脑循环	nao xun huan
+肩井穴	jian jing xue
+喉水肿	hou shui zhong
+勃林格殷格翰	bo lin ge yin ge han
+肥大细胞	fei da xi bao
+激素替代疗法	ji su ti dai liao fa
+现况调查	xian kuang diao cha
+十二指肠炎	shi er zhi chang yan
+静脉血栓形成	jing mai xue shuan xing cheng
+滑液	hua ye
+肱三头肌	gong san tou ji
+原条	yuan tiao
+清热化湿	qing re hua shi
+贴敷疗法	tie fu liao fa
+黄世杰	huang shi jie
+阳性体征	yang xing ti zheng
+肝开窍于目	gan kai qiao yu mu
+大鱼际	da yu ji
+牛黄清心丸	niu huang qing xin wan
+闭角型青光眼	bi jiao xing qing guang yan
+漏斗胸	lou dou xiong
+活体检验	huo ti jian yan
+哮鸣音	xiao ming yin
+本能行为	ben neng xing wei
+琥珀酸	hu po suan
+顺势疗法	shun shi liao fa
+厌恶疗法	yan wu liao fa
+视网膜变性	shi wang mo bian xing
+肾水	shen shui
+克汀病	ke ting bing
+陶弘景	tao hong jing
+继发性肺结核	ji fa xing fei jie he
+口腔种植学	kou qiang zhong zhi xue
+萼片	e pian
+幕下	mu xia
+独一味	du yi wei
+质谱法	zhi pu fa
+嗜铬细胞瘤	shi ge xi bao liu
+脾肾阳虚	pi shen yang xu
+心脾两虚	xin pi liang xu
+血液滤过	xue ye lv guo
+代谢酶	dai xie mei
+肘窝	zhou wo
+致癌因子	zhi ai yin zi
+包皮垢	bao pi gou
+俞梦孙	yu meng sun
+表情肌	biao qing ji
+臆想症	yi xiang zheng
+视盘	shi pan
+盐酸金刚烷胺	yan suan jin gang wan an
+舌象	she xiang
+颈肌	jing ji
+凝胶剂	ning jiao ji
+无水乙醇	wu shui yi chun
+趾骨骨折	zhi gu gu zhe
+作业疗法	zuo ye liao fa
+大叶性肺炎	da ye xing fei yan
+输血反应	shu xue fan ying
+眼球钝挫伤	yan qiu dun cuo shang
+吸收剂量	xi shou ji liang
+陈世益	chen shi yi
+古今图书集成	gu jin tu shu ji cheng
+鼻泪管	bi lei guan
+燥湿化痰	zao shi hua tan
+距骨	ju gu
+偶合反应	ou he fan ying
+薏米仁	yi mi ren
+嗅觉丧失	xiu jue sang shi
+树突细胞	shu tu xi bao
+手斧	shou fu
+曾其毅	ceng qi yi
+还原酶	huan yuan mei
+急性高原病	ji xing gao yuan bing
+双球菌	shuang qiu jun
+阿伐斯汀	a fa si ting
+破骨细胞	po gu xi bao
+细菌内毒素	xi jun nei du su
+继发性青光眼	ji fa xing qing guang yan
+地肤子	di fu zi
+浓缩丸	nong suo wan
+大汗腺	da han xian
+肩峰	jian feng
+体循环	ti xun huan
+气血津液	qi xue jin ye
+易性癖	yi xing pi
+广藿香	guang huo xiang
+交感神经系统	jiao gan shen jing xi tong
+肠外营养	chang wai ying yang
+冻干粉针剂	dong gan fen zhen ji
+戒断综合征	jie duan zong he zheng
+淋巴结炎	lin ba jie yan
+视神经炎	shi shen jing yan
+非感染性腹泻	fei gan ran xing fu xie
+嗅觉障碍	xiu jue zhang ai
+听神经瘤	ting shen jing liu
+磷化氢	lin hua qing
+肾区	shen qu
+补血药	bu xue yao
+天冲	tian chong
+小柴胡颗粒	xiao chai hu ke li
+胚胎时期	pei tai shi qi
+咽峡炎	yan xia yan
+大敦	da dun
+血浆蛋白	xue jiang dan bai
+怪笑	guai xiao
+内板	nei ban
+职业性肿瘤	zhi ye xing zhong liu
+多毛症	duo mao zheng
+巨口	ju kou
+金津	jin jin
+椎弓根	chui gong gen
+里急后重	li ji hou zhong
+牙周膜	ya zhou mo
+灵枢	ling shu
+伍连德	wu lian de
+日夜百服咛	ri ye bai fu ning
+胬肉	nu rou
+双胎妊娠	shuang tai ren shen
+心肌肥大	xin ji fei da
+医用棉签	yi yong mian qian
+泰诺林	tai nuo lin
+陈中伟	chen zhong wei
+睾丸疼痛	gao wan teng tong
+神经通路	shen jing tong lu
+天突	tian tu
+汤液	tang ye
+活血调经	huo xue tiao jing
+呋麻滴鼻液	fu ma di bi ye
+肝静脉	gan jing mai
+弹道学	dan dao xue
+麻杏石甘汤	ma xing shi gan tang
+连接体	lian jie ti
+牙挺	ya ting
+膈疝	ge shan
+安慰剂效应	an wei ji xiao ying
+角膜混浊	jiao mo hun zhuo
+急性心肌炎	ji xing xin ji yan
+免疫缺乏	mian yi que fa
+维管植物	wei guan zhi wu
+林格	lin ge
+降钙素	jiang gai su
+木糖	mu tang
+龟头炎	gui tou yan
+胚胎培养	pei tai pei yang
+李树芬	li shu fen
+直肠炎	zhi chang yan
+递质	di zhi
+达克宁	da ke ning
+口服葡萄糖	kou fu pu tao tang
+草酸钙结石	cao suan gai jie shi
+跖骨骨折	zhi gu gu zhe
+胸锁乳突肌	xiong suo ru tu ji
+耳屏	er ping
+全瓷冠	quan ci guan
+蔓荆子	man jing zi
+平滑肌瘤	ping hua ji liu
+肺动脉闭锁	fei dong mai bi suo
+肾上腺肿瘤	shen shang xian zhong liu
+六淫	liu yin
+羊水过少	yang shui guo shao
+腹直肌	fu zhi ji
+脾俞	pi yu
+瘢痕体质	ban hen ti zhi
+神经心理学	shen jing xin li xue
+蒿甲醚	hao jia mi
+逆转录	ni zhuan lu
+云南白药胶囊	yun nan bai yao jiao nang
+固定修复	gu ding xiu fu
+创伤愈合	chuang shang yu he
+淋巴母细胞	lin ba mu xi bao
+精子细胞	jing zi xi bao
+白腻	bai ni
+肝脓肿	gan nong zhong
+亲代	qin dai
+前交叉韧带	qian jiao cha ren dai
+喉返神经	hou fan shen jing
+截肢术	jie zhi shu
+鼻衄	bi nv
+胆碱酯酶	dan jian zhi mei
+特应性皮炎	te ying xing pi yan
+周围神经病	zhou wei shen jing bing
+活血通经	huo xue tong jing
+指骨骨折	zhi gu gu zhe
+补肾益寿胶囊	bu shen yi shou jiao nang
+牙胚	ya pei
+恶病质	e bing zhi
+油斑	you ban
+咪唑	mi zuo
+火毒	huo du
+浅静脉	qian jing mai
+超声内镜	chao sheng nei jing
+菊粉	ju fen
+性欲亢进	xing yu kang jin
+气户	qi hu
+总胆红素	zong dan hong su
+基底细胞癌	ji di xi bao ai
+肺循环	fei xun huan
+息斯敏	xi si min
+葛根素	ge gen su
+升结肠	sheng jie chang
+强心药	qiang xin yao
+氧分压	yang fen ya
+运动失调	yun dong shi tiao
+情感淡漠	qing gan dan mo
+大肠埃希菌	da chang ai xi jun
+抗蝮蛇毒血清	kang fu she du xue qing
+发作性睡病	fa zuo xing shui bing
+青橄榄	qing gan lan
+通里	tong li
+冷藏包	leng cang bao
+肾性贫血	shen xing pin xue
+肛门出血	gang men chu xie
+分水线	fen shui xian
+鸡骨草	ji gu cao
+辛凉解表	xin liang jie biao
+真核细胞	zhen he xi bao
+硝酸银	xiao suan yin
+骨质破坏	gu zhi po huai
+切牙	qie ya
+喘鸣	chuan ming
+芦苇沼泽	lu wei zhao ze
+动功	dong gong
+厥冷	jue leng
+生殖细胞瘤	sheng zhi xi bao liu
+边材	bian cai
+协调运动	xie tiao yun dong
+盐土	yan tu
+药物剂型	yao wu ji xing
+药物合成	yao wu he cheng
+光电效应	guang dian xiao ying
+华素片	hua su pian
+交叉反应	jiao cha fan ying
+皱襞	zhou bi
+室性心动过速	shi xing xin dong guo su
+滴定	di ding
+横膈	heng ge
+恒温动物	heng wen dong wu
+胰酶	yi mei
+植皮术	zhi pi shu
+耻骨联合	chi gu lian he
+种子处理	zhong zi chu li
+贝时璋	bei shi zhang
+致突变作用	zhi tu bian zuo yong
+心电图异常	xin dian tu yi chang
+急性鼻窦炎	ji xing bi dou yan
+妄想狂	wang xiang kuang
+静脉丛	jing mai cong
+脉通	mai tong
+多粘菌素	duo zhan jun su
+变色牙	bian se ya
+松解术	song jie shu
+鞍部	an bu
+中医内科学	zhong yi nei ke xue
+猪链球菌	zhu lian qiu jun
+清解	qing jie
+烟雾病	yan wu bing
+肌筋膜炎	ji jin mo yan
+真菌病	zhen jun bing
+天枢穴	tian shu xue
+菠萝蛋白酶	bo luo dan bai mei
+线虫病	xian chong bing
+刺激剂	ci ji ji
+动态血压监测	dong tai xue ya jian ce
+膀胱镜检查	pang guang jing jian cha
+甲癣	jia xuan
+土壤质地	tu rang zhi di
+驱风油	qu feng you
+白参	bai can
+肝母细胞瘤	gan mu xi bao liu
+进食障碍	jin shi zhang ai
+健康带菌者	jian kang dai jun zhe
+胃复安	wei fu an
+泪囊炎	lei nang yan
+牙弓	ya gong
+百多邦	bai duo bang
+氯霉素滴眼液	lv mei su di yan ye
+透骨草	tou gu cao
+经颅多普勒	jing lu duo pu lei
+乳头内陷	ru tou nei xian
+病态人格	bing tai ren ge
+骨痂	gu jia
+铬中毒	ge zhong du
+辛夷花	xin yi hua
+无热	wu re
+分子病毒学	fen zi bing du xue
+胆汁性肝硬化	dan zhi xing gan ying hua
+急性荨麻疹	ji xing xun ma zhen
+盐酸麻黄碱	yan suan ma huang jian
+寒证	han zheng
+采血针	cai xie zhen
+促甲状腺激素	cu jia zhuang xian ji su
+大便潜血	da bian qian xue
+劳永乐	lao yong le
+单纯疱疹	dan chun pao zhen
+指间关节	zhi jian guan jie
+缓冲液	huan chong ye
+快速冷冻	kuai su leng dong
+解毒胶囊	jie du jiao nang
+真空干燥	zhen kong gan zao
+喉痹	hou bi
+先天性弱视	xian tian xing ruo shi
+行为医学	xing wei yi xue
+腺苷	xian gan
+青蒿琥酯	qing hao hu zhi
+谷草转氨酶	gu cao zhuan an mei
+强力霉素	qiang li mei su
+真菌性脑膜炎	zhen jun xing nao mo yan
+语言困难	yu yan kun nan
+牙钻	ya zuan
+主动运动	zhu dong yun dong
+三磷酸腺苷	san lin suan xian gan
+胸腺瘤	xiong xian liu
+老年黄斑变性	lao nian huang ban bian xing
+囊性纤维化	nang xing xian wei hua
+锌缺乏	xin que fa
+丝瓜络	si gua luo
+亚目	ya mu
+夏季热	xia ji re
+肺俞	fei yu
+药物过敏反应	yao wu guo min fan ying
+腺病毒感染	xian bing du gan ran
+双子宫	shuang zi gong
+脾胃湿热	pi wei shi re
+肺间质纤维化	fei jian zhi xian wei hua
+葡萄胎	pu tao tai
+总蛋白	zong dan bai
+腮腺炎病毒	sai xian yan bing du
+革兰氏阴性菌	ge lan shi yin xing jun
+米非司酮片	mi fei si tong pian
+温觉	wen jue
+可见光谱	ke jian guang pu
+蜘蛛咬伤	zhi zhu yao shang
+介入医学	jie ru yi xue
+正中神经	zheng zhong shen jing
+蛔虫卵	hui chong luan
+降压片	jiang ya pian
+重吸收	zhong xi shou
+罗浮山百草油	luo fu shan bai cao you
+非整倍体	fei zheng bei ti
+肾阴不足	shen yin bu zu
+视网膜疾病	shi wang mo ji bing
+神经性疼痛	shen jing xing teng tong
+嗜酸性粒细胞	shi suan xing li xi bao
+主动脉缩窄	zhu dong mai suo zhai
+氨中毒	an zhong du
+子宫发育不良	zi gong fa yu bu liang
+米诺地尔	mi nuo di er
+黑素细胞	hei su xi bao
+头孢拉定胶囊	tou bao la ding jiao nang
+静脉麻醉	jing mai ma zui
+慢性骨髓炎	man xing gu sui yan
+扁平苔藓	bian ping tai xian
+医学美容技术	yi xue mei rong ji shu
+医疗体育	yi liao ti yu
+香菇多糖	xiang gu duo tang
+神经阻滞	shen jing zu zhi
+关节活动度	guan jie huo dong du
+白细胞增多	bai xi bao zeng duo
+血小板计数	xue xiao ban ji shu
+臀大肌	tun da ji
+家庭史	jia ting shi
+结直肠肿瘤	jie zhi chang zhong liu
+室性心律失常	shi xing xin lv shi chang
+水突	shui tu
+窦房结	dou fang jie
+康复评定	kang fu ping ding
+内囊	nei nang
+喜炎平注射液	xi yan ping zhu she ye
+顺应性	shun ying xing
+肝大	gan da
+侧根	ce gen
+乳头状瘤	ru tou zhuang liu
+自主神经系统	zi zhu shen jing xi tong
+间质性肾炎	jian zhi xing shen yan
+单剂量	dan ji liang
+恶性贫血	e xing pin xue
+黄疸型肝炎	huang dan xing gan yan
+月经稀少	yue jing xi shao
+盐酸曲马多片	yan suan qu ma duo pian
+丹参片	dan shen pian
+繁殖行为	fan zhi xing wei
+垂直传播	chui zhi chuan bo
+职业性皮肤病	zhi ye xing pi fu bing
+叶天士	ye tian shi
+莎普爱思	sha pu ai si
+木僵	mu jiang
+巨乳症	ju ru zheng
+肾开窍于耳	shen kai qiao yu er
+顿服	dun fu
+整理活动	zheng li huo dong
+毒腺	du xian
+胆石	dan shi
+本能冲动	ben neng chong dong
+小细胞癌	xiao xi bao ai
+蓖麻子	bi ma zi
+降结肠	jiang jie chang
+足少阴肾经	zu shao yin shen jing
+锁骨下动脉	suo gu xia dong mai
+风湿症	feng shi zheng
+核果	he guo
+底物	di wu
+桂枝汤	gui zhi tang
+口服给药	kou fu gei yao
+组氨酸	zu an suan
+肌内注射	ji nei zhu she
+盐酸二甲双胍	yan suan er jia shuang gua
+乌龙养血胶囊	wu long yang xue jiao nang
+氟乙酰胺	fu yi xian an
+王士雄	wang shi xiong
+继发性痛经	ji fa xing tong jing
+春温	chun wen
+马兜铃酸	ma dou ling suan
+低钙血症	di gai xue zheng
+管轶	guan yi
+思维障碍	si wei zhang ai
+粉针	fen zhen
+危重病医学	wei zhong bing yi xue
+脉络宁注射液	mai luo ning zhu she ye
+褐家鼠	he jia shu
+心输出量	xin shu chu liang
+多汗症	duo han zheng
+脾为后天之本	pi wei hou tian zhi ben
+巴德年	ba de nian
+骶髂关节	di qia guan jie
+睑结膜	jian jie mo
+肱动脉	gong dong mai
+幼兽	you shou
+胎心率	tai xin lv
+心血不足	xin xue bu zu
+防保站	fang bao zhan
+腕管	wan guan
+黑蒙	hei meng
+瓣膜置换术	ban mo zhi huan shu
+秋水仙碱片	qiu shui xian jian pian
+廉泉	lian quan
+痰热清注射液	tan re qing zhu she ye
+补中益气汤	bu zhong yi qi tang
+可乐定	ke le ding
+平均潜伏期	ping jun qian fu qi
+稀盐酸	xi yan suan
+二氧化碳中毒	er yang hua tan zhong du
+纹状体	wen zhuang ti
+毛细支气管炎	mao xi zhi qi guan yan
+脑脊液	nao ji ye
+神经冲动	shen jing chong dong
+谷氨酰胺	gu an xian an
+类型学	lei xing xue
+四渎	si du
+口炎	kou yan
+瘢痕组织	ban hen zu zhi
+菌托	jun tuo
+外周阻力	wai zhou zu li
+开角型青光眼	kai jiao xing qing guang yan
+寰枢关节	huan shu guan jie
+精神衰退	jing shen shuai tui
+大巨	da ju
+结节性硬化症	jie jie xing ying hua zheng
+喷射性呕吐	pen she xing ou tu
+足背动脉	zu bei dong mai
+联合免疫	lian he mian yi
+水蜜丸	shui mi wan
+气胀	qi zhang
+高密度影	gao mi du ying
+组织胚胎学	zu zhi pei tai xue
+痔疮膏	zhi chuang gao
+颠茄片	dian jia pian
+命门穴	ming men xue
+直链淀粉	zhi lian dian fen
+组织相容性	zu zhi xiang rong xing
+胸膜腔	xiong mo qiang
+瓜氨酸	gua an suan
+丙氨酸	bing an suan
+硬脑膜下血肿	ying nao mo xia xue zhong
+内踝尖	nei huai jian
+颠茄	dian jia
+滴眼剂	di yan ji
+海绵窦	hai mian dou
+假单胞菌	jia dan bao jun
+疼痛门诊	teng tong men zhen
+牙齿变色	ya chi bian se
+神经生长因子	shen jing sheng zhang yin zi
+白化症	bai hua zheng
+毒物鉴定	du wu jian ding
+膻中穴	dan zhong xue
+酊剂	ding ji
+舌苔黄腻	she tai huang ni
+遗忘症	yi wang zheng
+块菌	kuai jun
+按摩膏	an mo gao
+吸血昆虫	xi xue kun chong
+灭菌技术	mie jun ji shu
+胰岛移植	yi dao yi zhi
+茯神	fu shen
+免疫缺陷病	mian yi que xian bing
+霍乱病	huo luan bing
+热原	re yuan
+极体	ji ti
+嗜肺军团菌	shi fei jun tuan jun
+溪黄草	xi huang cao
+营养与膳食	ying yang yu shan shi
+碘化钾片	dian hua jia pian
+中毒性心肌炎	zhong du xing xin ji yan
+视错觉	shi cuo jue
+融合基因	rong he ji yin
+裂解疫苗	lie jie yi miao
+腹裂	fu lie
+肺吸虫病	fei xi chong bing
+脑室出血	nao shi chu xie
+个体发育	ge ti fa yu
+表面麻醉	biao mian ma zui
+心理量表	xin li liang biao
+结核菌素	jie he jun su
+颅咽管瘤	lu yan guan liu
+金霉素眼膏	jin mei su yan gao
+玻璃体积血	bo li ti ji xue
+地高辛片	di gao xin pian
+胶原酶	jiao yuan mei
+大静脉	da jing mai
+积雪草	ji xue cao
+分泌型	fen mi xing
+肠鸣音	chang ming yin
+风热咳嗽	feng re ke sou
+中华按蚊	zhong hua an wen
+视紫质	shi zi zhi
+玉枕	yu zhen
+素馨花	su xin hua
+选择反应时	xuan ze fan ying shi
+消心痛	xiao xin tong
+联邦止咳露	lian bang zhi ke lu
+输卵管妊娠	shu luan guan ren shen
+嗜酸乳杆菌	shi suan ru gan jun
+抗血清	kang xue qing
+乙酰氨基酚	yi xian an ji fen
+细菌性脑膜炎	xi jun xing nao mo yan
+静脉窦	jing mai dou
+胱氨酸	guang an suan
+湿润剂	shi run ji
+方剂学	fang ji xue
+病原生物学	bing yuan sheng wu xue
+肺纹理	fei wen li
+膻中	dan zhong
+抗酸药	kang suan yao
+二氯苯氧乙酸	er lv ben yang yi suan
+坏死性筋膜炎	huai si xing jin mo yan
+强迫观念	qiang po guan nian
+骨扫描	gu sao miao
+失访	shi fang
+外毒素	wai du su
+子座	zi zuo
+眼裂	yan lie
+气冲	qi chong
+聚乙烯醇	ju yi xi chun
+肌病	ji bing
+细胞遗传学	xi bao yi chuan xue
+结核菌素试验	jie he jun su shi yan
+冲击疗法	chong ji liao fa
+达宁	da ning
+雷帕霉素	lei pa mei su
+滋阴潜阳	zi yin qian yang
+认知治疗	ren zhi zhi liao
+连续培养	lian xu pei yang
+碱性磷酸酶	jian xing lin suan mei
+制首乌	zhi shou wu
+间使	jian shi
+白垢	bai gou
+表面结构	biao mian jie gou
+全能性	quan neng xing
+临床营养学	lin chuang ying yang xue
+法洛四联症	fa luo si lian zheng
+肠结核	chang jie he
+基因扩增	ji yin kuo zeng
+浙贝	zhe bei
+脊索	ji suo
+抗原抗体	kang yuan kang ti
+胃癌根治术	wei ai gen zhi shu
+鼓室	gu shi
+唇瓣	chun ban
+噬菌体	shi jun ti
+福格特	fu ge te
+间皮瘤	jian pi liu
+黄斑水肿	huang ban shui zhong
+生精细胞	sheng jing xi bao
+碘酊	dian ding
+隐睾症	yin gao zheng
+急性气管炎	ji xing qi guan yan
+胸痹	xiong bi
+类固醇激素	lei gu chun ji su
+沈琼	shen qiong
+显性遗传	xian xing yi chuan
+会阴穴	hui yin xue
+关系妄想	guan xi wang xiang
+类风湿因子	lei feng shi yin zi
+中府	zhong fu
+白介素	bai jie su
+抗狂犬病血清	kang kuang quan bing xue qing
+妇科用药	fu ke yong yao
+溶酶体	rong mei ti
+实验心理学	shi yan xin li xue
+清热药	qing re yao
+兔眼	tu yan
+软腐病	ruan fu bing
+铁扫帚	tie sao zhou
+精子形成	jing zi xing cheng
+间日疟	jian ri nve
+肾结核	shen jie he
+薛雪	xue xue
+颈外动脉	jing wai dong mai
+臂丛神经	bi cong shen jing
+胎动不安	tai dong bu an
+鼻甲肥大	bi jia fei da
+软组织肉瘤	ruan zu zhi rou liu
+施今墨	shi jin mo
+质子泵	zhi zi beng
+蛛网膜囊肿	zhu wang mo nang zhong
+感冒灵颗粒	gan mao ling ke li
+银黄颗粒	yin huang ke li
+复方新诺明	fu fang xin nuo ming
+二尖瓣狭窄	er jian ban xia zhai
+抗体滴度	kang ti di du
+六腑	liu fu
+亮氨酸	liang an suan
+体虚感冒	ti xu gan mao
+月经史	yue jing shi
+轴位	zhou wei
+全秃	quan tu
+蜈蚣咬伤	wu gong yao shang
+胆盐	dan yan
+免疫复合物	mian yi fu he wu
+子宫肌层	zi gong ji ceng
+护理研究	hu li yan jiu
+氟化泡沫	fu hua pao mo
+法医人类学	fa yi ren lei xue
+湿阻	shi zu
+算术平均数	suan shu ping jun shu
+小于胎龄儿	xiao yu tai ling er
+血清白蛋白	xue qing bai dan bai
+电烧伤	dian shao shang
+炒麦芽	chao mai ya
+合成酶	he cheng mei
+红细胞增多症	hong xi bao zeng duo zheng
+冠状沟	guan zhuang gou
+颈椎脱位	jing chui tuo wei
+润肠胶囊	run chang jiao nang
+扶芳藤	fu fang teng
+减数分裂	jian shu fen lie
+被动运动	bei dong yun dong
+洛赛克	luo sai ke
+腺泡	xian pao
+清开灵口服液	qing kai ling kou fu ye
+植物带	zhi wu dai
+幽门梗阻	you men geng zu
+癫痫持续状态	dian xian chi xu zhuang tai
+髓鞘	sui qiao
+小静脉	xiao jing mai
+慢性喉炎	man xing hou yan
+眼内炎	yan nei yan
+聚合酶链反应	ju he mei lian fan ying
+芳香化浊	fang xiang hua zhuo
+血清蛋白	xue qing dan bai
+电休克	dian xiu ke
+步廊	bu lang
+病毒载体	bing du zai ti
+角膜移植术	jiao mo yi zhi shu
+生态群	sheng tai qun
+静脉留置针	jing mai liu zhi zhen
+肋间神经痛	le jian shen jing tong
+肝胃不和	gan wei bu he
+失写症	shi xie zheng
+视网膜病	shi wang mo bing
+硅凝胶	gui ning jiao
+浆细胞	jiang xi bao
+姜英	jiang ying
+肝硬变	gan ying bian
+冰糖燕窝	bing tang yan wo
+药源性疾病	yao yuan xing ji bing
+前囟	qian xin
+炒白术	chao bai zhu
+乳酶生	ru mei sheng
+情感性精神病	qing gan xing jing shen bing
+银杏胶囊	yin xing jiao nang
+肾单位	shen dan wei
+倍他乐克	bei ta le ke
+跗骨	fu gu
+腺鼠疫	xian shu yi
+阿莫西林颗粒	a mo xi lin ke li
+对比敏感度	dui bi min gan du
+小柴胡汤	xiao chai hu tang
+法医精神病学	fa yi jing shen bing xue
+重复序列	chong fu xu lie
+拮抗作用	jie kang zuo yong
+迎香	ying xiang
+漂白粉消毒	piao bai fen xiao du
+荧光染料	ying guang ran liao
+布鲁氏杆菌病	bu lu shi gan jun bing
+夏科	xia ke
+阴虚阳亢	yin xu yang kang
+砷化氢	shen hua qing
+流式细胞仪	liu shi xi bao yi
+苏氨酸	su an suan
+纤维细胞	xian wei xi bao
+语言发育障碍	yu yan fa yu zhang ai
+希罗达	xi luo da
+牙齿拥挤	ya chi yong ji
+贝苗	bei miao
+宫颈涂片	gong jing tu pian
+临床免疫学	lin chuang mian yi xue
+喉腔	hou qiang
+蛲虫	nao chong
+跟骨骨刺	gen gu gu ci
+舒筋通络	shu jin tong luo
+圈套器	quan tao qi
+草珊瑚含片	cao shan hu han pian
+人工瓣膜	ren gong ban mo
+睑缘炎	jian yuan yan
+温病学	wen bing xue
+筛窦	shai dou
+聚丙烯酰胺	ju bing xi xian an
+睾丸肿瘤	gao wan zhong liu
+二倍体细胞	er bei ti xi bao
+紫外线灯管	zi wai xian deng guan
+盐酸异丙嗪	yan suan yi bing qin
+变换器	bian huan qi
+骶骨骨折	di gu gu zhe
+红细胞生成素	hong xi bao sheng cheng su
+玻璃体出血	bo li ti chu xie
+生物医学模式	sheng wu yi xue mo shi
+背阔肌	bei kuo ji
+醒脑静注射液	xing nao jing zhu she ye
+主动脉瓣狭窄	zhu dong mai ban xia zhai
+痹证	bi zheng
+顶芽	ding ya
+野生型	ye sheng xing
+人免疫球蛋白	ren mian yi qiu dan bai
+生理反射	sheng li fan she
+染色质	ran se zhi
+嵌甲	qian jia
+诊法	zhen fa
+脑干梗塞	nao gan geng se
+变应原	bian ying yuan
+浅深	qian shen
+氨基葡萄糖	an ji pu tao tang
+避孕器	bi yun qi
+造影术	zao ying shu
+革兰氏阳性菌	ge lan shi yang xing jun
+精神外科	jing shen wai ke
+睫状体	jie zhuang ti
+水解酶	shui jie mei
+阴平阳秘	yin ping yang mi
+小阴唇	xiao yin chun
+蒙脱石	meng tuo shi
+筛孔	shai kong
+舒乐安定	shu le an ding
+黄热病毒	huang re bing du
+斜方肌	xie fang ji
+食糜	shi mi
+鞘膜积液	qiao mo ji ye
+臭腺	chou xian
+小脑出血	xiao nao chu xie
+联体儿	lian ti er
+骶椎	di zhui
+黄斑裂孔	huang ban lie kong
+电休克治疗	dian xiu ke zhi liao
+胎盘屏障	tai pan ping zhang
+蜡样芽胞杆菌	la yang ya bao gan jun
+重复肾	chong fu shen
+地方性克汀病	di fang xing ke ting bing
+裂谷热	lie gu re
+龙鼓滩	long gu tan
+红外线治疗	hong wai xian zhi liao
+直肠指检	zhi chang zhi jian
+步态蹒跚	bu tai pan shan
+现代医学模式	xian dai yi xue mo shi
+伸筋草	shen jin cao
+清创术	qing chuang shu
+现存量	xian cun liang
+脑干脑炎	nao gan nao yan
+菌落形成单位	jun luo xing cheng dan wei
+瘰疬	luo li
+眼压检查	yan ya jian cha
+右丙氧芬	you bing yang fen
+人血清白蛋白	ren xue qing bai dan bai
+七叶一枝花	qi ye yi zhi hua
+胼胝	pian zhi
+舌骨	she gu
+少腹	shao fu
+视网膜震荡	shi wang mo zhen dang
+引流袋	yin liu dai
+传统科学	chuan tong ke xue
+蛇纹石	she wen shi
+单体型	dan ti xing
+前体细胞	qian ti xi bao
+醋酸泼尼松	cu suan po ni song
+肝郁脾虚	gan yu pi xu
+小家鼠	xiao jia shu
+视诊	shi zhen
+盐酸林可霉素	yan suan lin ke mei su
+鼻咽炎	bi yan yan
+中肠	zhong chang
+亚类	ya lei
+清宫术	qing gong shu
+腰痛病	yao tong bing
+印象形成	yin xiang xing cheng
+皮水	pi shui
+变异体	bian yi ti
+病毒血症	bing du xue zheng
+软骨瘤	ruan gu liu
+长强穴	zhang qiang xue
+盆腔脓肿	pen qiang nong zhong
+静止期	jing zhi qi
+视紫红质	shi zi hong zhi
+根尖周炎	gen jian zhou yan
+分子识别	fen zi shi bie
+黑色素沉着	hei se su chen zhuo
+红藻	hong zao
+白英	bai ying
+搽剂	cha ji
+眼轮匝肌	yan lun za ji
+进动	jin dong
+肛门镜	gang men jing
+创伤学	chuang shang xue
+细胞周期	xi bao zhou qi
+吸根	xi gen
+罗红霉素胶囊	luo hong mei su jiao nang
+尿道损伤	niao dao sun shang
+白藤湖	bai teng hu
+蛋白激酶	dan bai ji mei
+神经瘤	shen jing liu
+胆道感染	dan dao gan ran
+喉气管炎	hou qi guan yan
+视锥细胞	shi zhui xi bao
+骨巨细胞瘤	gu ju xi bao liu
+跟腱炎	gen jian yan
+脱脂纱布	tuo zhi sha bu
+钙化灶	gai hua zao
+菊芋	ju yu
+气海穴	qi hai xue
+拟除虫菊酯类	ni chu chong ju zhi lei
+肾缺如	shen que ru
+半透膜	ban tou mo
+凹甲	ao jia
+降糖宁胶囊	jiang tang ning jiao nang
+显微注射	xian wei zhu she
+赤芝	chi zhi
+基因座	ji yin zuo
+感冒清热冲剂	gan mao qing re chong ji
+脂肪肉瘤	zhi fang rou liu
+脂肪栓塞	zhi fang shuan se
+制何首乌	zhi he shou wu
+珍菊降压片	zhen ju jiang ya pian
+香丹注射液	xiang dan zhu she ye
+免疫活性	mian yi huo xing
+根尖周病	gen jian zhou bing
+卵巢炎	luan chao yan
+土壤形成	tu rang xing cheng
+蝎毒	xie du
+致倦库蚊	zhi juan ku wen
+子宫动脉	zi gong dong mai
+鱼腥草注射液	yu xing cao zhu she ye
+卢煜明	lu yu ming
+细胞株	xi bao zhu
+下肢溃疡	xia zhi kui yang
+动态脑电图	dong tai nao dian tu
+老视	lao shi
+家蝇	jia ying
+胶质母细胞瘤	jiao zhi mu xi bao liu
+腰大肌	yao da ji
+痄腮	zha sai
+侧脑室	ce nao shi
+前哨淋巴结	qian shao lin ba jie
+吉祥草	ji xiang cao
+安博维	an bo wei
+牙周袋	ya zhou dai
+纤维腺瘤	xian wei xian liu
+注射给药	zhu she gei yao
+桑皮	sang pi
+死区	si qu
+温病条辨	wen bing tiao bian
+化脓性中耳炎	hua nong xing zhong er yan
+痛风性肾病	tong feng xing shen bing
+单基因病	dan ji yin bing
+慢波睡眠	man bo shui mian
+弱视训练	ruo shi xun lian
+咳特灵胶囊	ke te ling jiao nang
+出血时间	chu xie shi jian
+冷冻剂	leng dong ji
+生物安全柜	sheng wu an quan gui
+总科	zong ke
+抗骨质增生丸	kang gu zhi zeng sheng wan
+苦参碱	ku shen jian
+肺裂伤	fei lie shang
+视网膜炎	shi wang mo yan
+肝包虫病	gan bao chong bing
+树突	shu tu
+水电解质紊乱	shui dian jie zhi wen luan
+足阳明胃经	zu yang ming wei jing
+医古文	yi gu wen
+木犀草苷	mu xi cao gan
+林可胜	lin ke sheng
+真菌性角膜炎	zhen jun xing jiao mo yan
+太溪	tai xi
+细胞分裂素	xi bao fen lie su
+黑老虎	hei lao hu
+焦山楂	jiao shan zha
+阴囊湿疹	yin nang shi zhen
+急性盆腔炎	ji xing pen qiang yan
+阴道松弛	yin dao song chi
+免疫防御	mian yi fang yu
+夏季皮炎	xia ji pi yan
+角化过度	jiao hua guo du
+异病同治	yi bing tong zhi
+刺毛	ci mao
+仙灵脾	xian ling pi
+阴道痉挛	yin dao jing luan
+手足皲裂	shou zu jun lie
+多倍体	duo bei ti
+阴陵泉	yin ling quan
+肺动脉瓣	fei dong mai ban
+放线菌	fang xian jun
+原癌基因	yuan ai ji yin
+牙医学	ya yi xue
+碾压伤	nian ya shang
+拔罐器	ba guan qi
+自溶	zi rong
+骨膜炎	gu mo yan
+润燥化痰	run zao hua tan
+舟骨	zhou gu
+后阴	hou yin
+脐静脉	qi jing mai
+肾实质	shen shi zhi
+胁痛	xie tong
+调和脾胃	tiao he pi wei
+无极膏	wu ji gao
+双盲实验	shuang mang shi yan
+脂多糖	zhi duo tang
+肺外结核	fei wai jie he
+噪声聋	zao sheng long
+伐地那非	fa di na fei
+刺五加注射液	ci wu jia zhu she ye
+猪链球菌病	zhu lian qiu jun bing
+单心室	dan xin shi
+肾小球滤过率	shen xiao qiu lv guo lv
+药物蓄积	yao wu xu ji
+骨科学	gu ke xue
+软下疳	ruan xia gan
+蓝绿藻	lan lv zao
+癣病	xuan bing
+速效感冒胶囊	su xiao gan mao jiao nang
+错构瘤	cuo gou liu
+张涤生	zhang di sheng
+颌下腺	he xia xian
+足厥阴肝经	zu jue yin gan jing
+羊毛脂	yang mao zhi
+睑裂	jian lie
+酮症	tong zheng
+输卵管积水	shu luan guan ji shui
+张丽珠	zhang li zhu
+急性排斥反应	ji xing pai chi fan ying
+带型	dai xing
+结构蛋白	jie gou dan bai
+利他林	li ta lin
+食管穿孔	shi guan chuan kong
+动物分类学	dong wu fen lei xue
+群体遗传学	qun ti yi chuan xue
+转化酶	zhuan hua mei
+颅内压升高	lu nei ya sheng gao
+青风藤	qing feng teng
+关木通	guan mu tong
+石棉肺	shi mian fei
+吴鞠通	wu ju tong
+瓷贴面	ci tie mian
+首乌藤	shou wu teng
+子宫内膜息肉	zi gong nei mo xi rou
+百病不生	bai bing bu sheng
+金匮	jin kui
+嵌合体	qian he ti
+体外寄生虫	ti wai ji sheng chong
+润通胶囊	run tong jiao nang
+膝关节置换术	xi guan jie zhi huan shu
+单倍型	dan bei xing
+右位心	you wei xin
+结舌	jie she
+冠脉搭桥术	guan mai da qiao shu
+跳痛	tiao tong
+抗雄激素	kang xiong ji su
+肝气郁滞	gan qi yu zhi
+中心静脉导管	zhong xin jing mai dao guan
+乳酸脱氢酶	ru suan tuo qing mei
+梁定邦	liang ding bang
+卵黄	luan huang
+模型材料	mo xing cai liao
+神经胶质细胞	shen jing jiao zhi xi bao
+心肾不交	xin shen bu jiao
+脂质体	zhi zhi ti
+分光计	fen guang ji
+脱敏疗法	tuo min liao fa
+卵巢良性肿瘤	luan chao liang xing zhong liu
+离心管	li xin guan
+卵巢恶性肿瘤	luan chao e xing zhong liu
+个虫	ge chong
+社区医学	she qu yi xue
+石膏绷带	shi gao beng dai
+大豆磷脂	da dou lin zhi
+高原性心脏病	gao yuan xing xin zang bing
+白蚁巢	bai yi chao
+天人关系	tian ren guan xi
+肿瘤坏死因子	zhong liu huai si yin zi
+琥珀胆碱	hu po dan jian
+藿香正气滴丸	huo xiang zheng qi di wan
+先天性梅毒	xian tian xing mei du
+怀牛膝	huai niu xi
+乳腺囊肿	ru xian nang zhong
+基因传递	ji yin chuan di
+体内平衡	ti nei ping heng
+脊索瘤	ji suo liu
+不应期	bu ying qi
+四神聪	si shen cong
+溶血性黄疸	rong xue xing huang dan
+二甲基甲酰胺	er jia ji jia xian an
+高耀洁	gao yao jie
+小儿疳积	xiao er gan ji
+爬行运动	pa xing yun dong
+肝郁调经膏	gan yu tiao jing gao
+冷却速度	leng que su du
+半规管	ban gui guan
+牙板	ya ban
+假性动脉瘤	jia xing dong mai liu
+养血调经	yang xue tiao jing
+悬雍垂	xuan yong chui
+筋骨疼痛	jin gu teng tong
+四足动物	si zu dong wu
+急性膀胱炎	ji xing pang guang yan
+离散程度	li san cheng du
+宫腔镜检查	gong qiang jing jian cha
+针刺麻醉	zhen ci ma zui
+肺主皮毛	fei zhu pi mao
+张锡纯	zhang xi chun
+转移性腺癌	zhuan yi xing xian ai
+胃切除术	wei qie chu shu
+振颤	zhen chan
+阿普唑仑片	a pu zuo lun pian
+粪石	fen shi
+足太阴脾经	zu tai yin pi jing
+火器伤	huo qi shang
+口服溶液剂	kou fu rong ye ji
+情景记忆	qing jing ji yi
+生物等效性	sheng wu deng xiao xing
+脾主运化	pi zhu yun hua
+选择指数	xuan ze zhi shu
+伤食	shang shi
+脓毒性休克	nong du xing xiu ke
+胃肠减压	wei chang jian ya
+介壳虫	jie ke chong
+八华	ba hua
+挫裂创	cuo lie chuang
+类毒素	lei du su
+定向力	ding xiang li
+动脉血压	dong mai xue ya
+北野政次	bei ye zheng ci
+肉毒中毒	rou du zhong du
+根纤维	gen xian wei
+肺叶切除术	fei ye qie chu shu
+神经生理学	shen jing sheng li xue
+躯体形式障碍	qu ti xing shi zhang ai
+带脉	dai mai
+过期妊娠	guo qi ren shen
+十宣	shi xuan
+食欲亢进	shi yu kang jin
+固沙植物	gu sha zhi wu
+神堂	shen tang
+皮内注射	pi nei zhu she
+黑色素痣	hei se su zhi
+沈自尹	shen zi yin
+丘疱疹	qiu pao zhen
+鼓音	gu yin
+十全大补汤	shi quan da bu tang
+银翘解毒丸	yin qiao jie du wan
+神经纤维瘤病	shen jing xian wei liu bing
+氨基酸注射液	an ji suan zhu she ye
+中性皮肤	zhong xing pi fu
+旋毛虫病	xuan mao chong bing
+天麻胶囊	tian ma jiao nang
+花生四烯酸	hua sheng si xi suan
+氨曲南	an qu nan
+络脉	luo mai
+灰阶	hui jie
+山豆根	shan dou gen
+抗精子抗体	kang jing zi kang ti
+中药药理学	zhong yao yao li xue
+睑板	jian ban
+动物解剖	dong wu jie pou
+叩诊	kou zhen
+心瓣膜病	xin ban mo bing
+动静脉瘘	dong jing mai lou
+暴牙	bao ya
+缝隙连接	feng xi lian jie
+肾细胞癌	shen xi bao ai
+晚孕	wan yun
+粗死亡率	cu si wang lv
+头发移植	tou fa yi zhi
+钩端螺旋体	gou duan luo xuan ti
+尿囊素	niao nang su
+特发性震颤	te fa xing zhen chan
+抗利尿激素	kang li niao ji su
+阴道成形术	yin dao cheng xing shu
+电渗析	dian shen xi
+大补丸	da bu wan
+斑状	ban zhuang
+视网膜色素	shi wang mo se su
+养阴清肺	yang yin qing fei
+蚊不叮	wen bu ding
+营养细胞	ying yang xi bao
+组织工程学	zu zhi gong cheng xue
+肾动脉狭窄	shen dong mai xia zhai
+性别决定	xing bie jue ding
+血脂灵胶囊	xue zhi ling jiao nang
+轴突	zhou tu
+眼睑痉挛	yan jian jing luan
+骨基质	gu ji zhi
+手消毒剂	shou xiao du ji
+左炔诺孕酮片	zuo que nuo yun tong pian
+周围血管疾病	zhou wei xue guan ji bing
+栖所	qi suo
+石榴子	shi liu zi
+中医针灸疗法	zhong yi zhen jiu liao fa
+苯乙双胍	ben yi shuang gua
+根瘤菌	gen liu jun
+斑片	ban pian
+擦剂	ca ji
+除皱术	chu zhou shu
+人工皮	ren gong pi
+肌苷	ji gan
+根瘤	gen liu
+渡船街	du chuan jie
+常润茶	chang run cha
+胸膜间皮瘤	xiong mo jian pi liu
+氟骨病	fu gu bing
+流感裂解疫苗	liu gan lie jie yi miao
+曹洪欣	cao hong xin
+脐膨出	qi peng chu
+输卵管结扎术	shu luan guan jie za shu
+热淋	re lin
+免疫诊断	mian yi zhen duan
+致畸物	zhi ji wu
+骨密度测定	gu mi du ce ding
+风府穴	feng fu xue
+突变率	tu bian lv
+羟脯氨酸	qiang pu an suan
+疝修补术	shan xiu bu shu
+非那雄胺	fei na xiong an
+植被带	zhi bei dai
+苯甲醛	ben jia quan
+髓内钉	sui nei ding
+金属陶瓷	jin shu tao ci
+肋间隙	le jian xi
+实时成像	shi shi cheng xiang
+有机锡	you ji xi
+食管狭窄	shi guan xia zhai
+淋巴管瘤	lin ba guan liu
+髓质	sui zhi
+银黄	yin huang
+凝集素	ning ji su
+西方文明史	xi fang wen ming shi
+关节强直	guan jie qiang zhi
+情绪记忆	qing xu ji yi
+生牡蛎	sheng mu li
+痞满	pi man
+闭合性脑损伤	bi he xing nao sun shang
+基础生命支持	ji chu sheng ming zhi chi
+视觉中枢	shi jue zhong shu
+假两性畸形	jia liang xing ji xing
+马勃	ma bo
+肾切除术	shen qie chu shu
+混悬剂	hun xuan ji
+肿瘤进展	zhong liu jin zhan
+血窦	xue dou
+淋巴管炎	lin ba guan yan
+四肢瘫	si zhi tan
+阴道冲洗	yin dao chong xi
+肾盏	shen zhan
+腰椎结核	yao zhui jie he
+脓毒败血症	nong du bai xue zheng
+补体	bu ti
+胶浆	jiao jiang
+多糖疫苗	duo tang yi miao
+带下病	dai xia bing
+选择压力	xuan ze ya li
+食管裂孔疝	shi guan lie kong shan
+卫生信息管理	wei sheng xin xi guan li
+川芎嗪	chuan xiong qin
+蒽醌	en kun
+甜菜碱	tian cai jian
+启动子	qi dong zi
+无菌水	wu jun shui
+心理学基础	xin li xue ji chu
+肺炎支原体	fei yan zhi yuan ti
+介入放射学	jie ru fang she xue
+分类群	fen lei qun
+妊娠水肿	ren shen shui zhong
+地仓	di cang
+肩关节脱位	jian guan jie tuo wei
+流行性脑炎	liu xing xing nao yan
+拜新同	bai xin tong
+葡萄糖酸锌	pu tao tang suan xin
+心脏肿瘤	xin zang zhong liu
+憩室	qi shi
+炎琥宁	yan hu ning
+高血压危象	gao xue ya wei xiang
+头皮瘙痒	tou pi sao yang
+利脑心片	li nao xin pian
+词汇学	ci hui xue
+丝氨酸	si an suan
+红皮病	hong pi bing
+至阴	zhi yin
+软骨肉瘤	ruan gu rou liu
+转换区	zhuan huan qu
+湿疣	shi you
+二倍体	er bei ti
+胡连	hu lian
+腓总神经	fei zong shen jing
+传导性耳聋	chuan dao xing er long
+圆球体	yuan qiu ti
+甘松	gan song
+灭菌剂	mie jun ji
+氨咖黄敏胶囊	an ka huang min jiao nang
+乙肝表面抗体	yi gan biao mian kang ti
+肩井	jian jing
+步态分析	bu tai fen xi
+脑颅骨	nao lu gu
+神经营养因子	shen jing ying yang yin zi
+曲池穴	qu chi xue
+陈永兴	chen yong xing
+布渣叶	bu zha ye
+治病求本	zhi bing qiu ben
+亚甲蓝	ya jia lan
+放射性损伤	fang she xing sun shang
+精蛋白	jing dan bai
+地方性砷中毒	di fang xing shen zhong du
+甲氧西林	jia yang xi lin
+泽田	ze tian
+联苯	lian ben
+早秃	zao tu
+肺实变	fei shi bian
+针刺疗法	zhen ci liao fa
+喷砂机	pen sha ji
+有丝分裂	you si fen lie
+千里光	qian li guang
+爬行者	pa xing zhe
+慢性胃溃疡	man xing wei kui yang
+诱变剂	you bian ji
+立体定向手术	li ti ding xiang shou shu
+全口义齿	quan kou yi chi
+桑菊饮	sang ju yin
+美学基础	mei xue ji chu
+光敏性皮炎	guang min xing pi yan
+窦性心动过缓	dou xing xin dong guo huan
+冬凌草	dong ling cao
+醛固酮	quan gu tong
+糖适平	tang shi ping
+鞭毛	bian mao
+心脏损伤	xin zang sun shang
+冠突	guan tu
+线粒体遗传	xian li ti yi chuan
+感冒颗粒	gan mao ke li
+中医诊断学	zhong yi zhen duan xue
+肝胆湿热	gan dan shi re
+组织转化	zu zhi zhuan hua
+分流术	fen liu shu
+性转换	xing zhuan huan
+急性肾盂肾炎	ji xing shen yu shen yan
+俞穴	yu xue
+朱丹溪	zhu dan xi
+外关	wai guan
+颈外静脉	jing wai jing mai
+免疫血清	mian yi xue qing
+切口疝	qie kou shan
+鱼胆中毒	yu dan zhong du
+药物洗脱支架	yao wu xi tuo zhi jia
+盐酸氯丙那林	yan suan lv bing na lin
+近侧	jin ce
+瘢痕疙瘩	ban hen ge da
+听小骨	ting xiao gu
+创伤性窒息	chuang shang xing zhi xi
+结肠黑变病	jie chang hei bian bing
+幻肢痛	huan zhi tong
+腱鞘囊肿	jian qiao nang zhong
+妇炎洁	fu yan jie
+缺氧症	que yang zheng
+肾盂癌	shen yu ai
+尺动脉	chi dong mai
+益气安神	yi qi an shen
+地西泮片	di xi pan pian
+胃酸缺乏	wei suan que fa
+西洋参胶囊	xi yang shen jiao nang
+肠扭转	chang niu zhuan
+寒冷性荨麻疹	han leng xing xun ma zhen
+别嘌醇片	bie piao chun pian
+胰岛细胞瘤	yi dao xi bao liu
+工业微生物	gong ye wei sheng wu
+偏盲	pian mang
+潘生丁	pan sheng ding
+单胺氧化酶	dan an yang hua mei
+心主血脉	xin zhu xue mai
+制动试验	zhi dong shi yan
+温度系数	wen du xi shu
+胆源性胰腺炎	dan yuan xing yi xian yan
+术后镇痛	shu hou zhen tong
+瓣膜性心脏病	ban mo xing xin zang bing
+疝内容物	shan nei rong wu
+蛋白酶抑制剂	dan bai mei yi zhi ji
+气血失调	qi xue shi tiao
+葡萄球菌感染	pu tao qiu jun gan ran
+比活度	bi huo du
+松质骨	song zhi gu
+佛焰苞	fu yan bao
+硼酸溶液	peng suan rong ye
+扁豆花	bian dou hua
+足骨	zu gu
+丙氧匹林片	bing yang pi lin pian
+大结节	da jie jie
+中毒性痢疾	zhong du xing li ji
+柴胡注射液	chai hu zhu she ye
+半数致死量	ban shu zhi si liang
+听觉中枢	ting jue zhong shu
+惊恐障碍	jing kong zhang ai
+太太口服液	tai tai kou fu ye
+肾盂积水	shen yu ji shui
+消炎片	xiao yan pian
+念珠菌感染	nian zhu jun gan ran
+拔毛癖	ba mao pi
+临床麻醉	lin chuang ma zui
+丝虫	si chong
+收敛剂	shou lian ji
+双氯芬酸钠	shuang lv fen suan na
+疝囊	shan nang
+多巴胺受体	duo ba an shou ti
+参松养心胶囊	can song yang xin jiao nang
+洗必泰	xi bi tai
+血疱	xue pao
+回盲部	hui mang bu
+重结晶	zhong jie jing
+舌痛	she tong
+环己胺	huan ji an
+太溪穴	tai xi xue
+子宫粘连	zi gong zhan lian
+沙鼠	sha shu
+血管性水肿	xue guan xing shui zhong
+荧光探针	ying guang tan zhen
+唇癌	chun ai
+煅牡蛎	duan mu li
+张元素	zhang yuan su
+真菌孢子	zhen jun bao zi
+心搏停止	xin bo ting zhi
+盐酸苯乙双胍	yan suan ben yi shuang gua
+埃可病毒	ai ke bing du
+冲击伤	chong ji shang
+注射用水	zhu she yong shui
+肠外瘘	chang wai lou
+复性	fu xing
+肺肾阴虚	fei shen yin xu
+网状组织	wang zhuang zu zhi
+少府	shao fu
+异卵双生	yi luan shuang sheng
+多发性脑梗塞	duo fa xing nao geng se
+布氏杆菌	bu shi gan jun
+丙氧氨酚片	bing yang an fen pian
+食腐动物	shi fu dong wu
+定向障碍	ding xiang zhang ai
+输精管结扎术	shu jing guan jie za shu
+肾气丸	shen qi wan
+醒脾开胃颗粒	xing pi kai wei ke li
+紧张症	jin zhang zheng
+吸虫	xi chong
+细胞毒	xi bao du
+白破	bai po
+冻原	dong yuan
+大隐静脉曲张	da yin jing mai qu zhang
+五氯酚钠	wu lv fen na
+舌骨骨折	she gu gu zhe
+丹参注射液	dan shen zhu she ye
+乳腺纤维腺瘤	ru xian xian wei xian liu
+劈刀	pi dao
+气功疗法	qi gong liao fa
+涩肠止泻	se chang zhi xie
+胼胝体	pian zhi ti
+固定桥	gu ding qiao
+三级结构	san ji jie gou
+气性坏疽	qi xing huai ju
+脑膜刺激征	nao mo ci ji zheng
+照海	zhao hai
+白血病病毒	bai xue bing bing du
+调质	diao zhi
+肠系膜上动脉	chang xi mo shang dong mai
+种牛痘	zhong niu dou
+临床药理学	lin chuang yao li xue
+颈椎半脱位	jing chui ban tuo wei
+手阳明大肠经	shou yang ming da chang jing
+甲硝唑片	jia xiao zuo pian
+牙色	ya se
+黑头粉刺	hei tou fen ci
+结节性	jie jie xing
+五行相生相克	wu xing xiang sheng xiang ke
+肌膜	ji mo
+小耳畸形	xiao er ji xing
+鼻腔异物	bi qiang yi wu
+闭孔	bi kong
+有效氯	you xiao lv
+运动中枢	yun dong zhong shu
+泛酸钙	fan suan gai
+心火上炎	xin huo shang yan
+控释制剂	kong shi zhi ji
+下木	xia mu
+拉沙热	la sha re
+细胞融合	xi bao rong he
+复合剂	fu he ji
+脑桥	nao qiao
+头肌	tou ji
+多发性肌炎	duo fa xing ji yan
+复方甘草合剂	fu fang gan cao he ji
+虚寒症	xu han zheng
+腮腺炎疫苗	sai xian yan yi miao
+肺炎双球菌	fei yan shuang qiu jun
+肠道寄生虫病	chang dao ji sheng chong bing
+谷甾醇	gu zai chun
+化性	hua xing
+姜半夏	jiang ban xia
+跖趾关节	zhi zhi guan jie
+口炎清颗粒	kou yan qing ke li
+硬胶囊剂	ying jiao nang ji
+红霉素眼膏	hong mei su yan gao
+大力补	da li bu
+梁智仁	liang zhi ren
+浮游物	fu you wu
+宝宝乐	bao bao le
+卫生统计学	wei sheng tong ji xue
+脂褐素	zhi he su
+热毒宁注射液	re du ning zhu she ye
+骨折不愈合	gu zhe bu yu he
+神经鞘瘤	shen jing qiao liu
+慢性泪囊炎	man xing lei nang yan
+大陵	da ling
+鼻炎康片	bi yan kang pian
+瘤胃	liu wei
+男性尿道	nan xing niao dao
+病毒性肠炎	bing du xing chang yan
+代谢性骨病	dai xie xing gu bing
+枸杞多糖	gou qi duo tang
+藿香正气散	huo xiang zheng qi san
+肺痈	fei yong
+舞蹈病	wu dao bing
+透明层	tou ming ceng
+猫抓病	mao zhua bing
+河豚毒	he tun du
+旱生植物	han sheng zhi wu
+胆道梗阻	dan dao geng zu
+智齿冠周炎	zhi chi guan zhou yan
+石关	shi guan
+医宗金鉴	yi zong jin jian
+婚姻治疗	hun yin zhi liao
+湿症	shi zheng
+表达载体	biao da zai ti
+陈维昭	chen wei zhao
+转染	zhuan ran
+移植排斥	yi zhi pai chi
+鞍区	an qu
+黄斑出血	huang ban chu xie
+肛门狭窄	gang men xia zhai
+局部麻醉药	ju bu ma zui yao
+随时消毒	sui shi xiao du
+包皮龟头炎	bao pi gui tou yan
+内闭外脱	nei bi wai tuo
+张力性气胸	zhang li xing qi xiong
+瑞贝克	rui bei ke
+潘佩璆	pan pei qiu
+骨皮质	gu pi zhi
+缺血性心肌病	que xue xing xin ji bing
+体节	ti jie
+阿卡波糖片	a ka bo tang pian
+军团菌病	jun tuan jun bing
+广金钱草	guang jin qian cao
+肌强直	ji qiang zhi
+感染性发热	gan ran xing fa re
+骨蒸潮热	gu zheng chao re
+水谷精微	shui gu jing wei
+细菌性肠炎	xi jun xing chang yan
+阳陵泉	yang ling quan
+梅尼埃病	mei ni ai bing
+暗适应	an shi ying
+结构单元	jie gou dan yuan
+气管插管术	qi guan cha guan shu
+牙骨质	ya gu zhi
+自然杀伤细胞	zi ran sha shang xi bao
+硫酸特布他林	liu suan te bu ta lin
+功能性腹泻	gong neng xing fu xie
+麦芽汁	mai ya zhi
+椰岛鹿龟酒	ye dao lu gui jiu
+鼻中隔穿孔	bi zhong ge chuan kong
+开博通	kai bo tong
+麻黄浸膏	ma huang jin gao
+莲芯	lian xin
+凝固性坏死	ning gu xing huai si
+四磨汤口服液	si mo tang kou fu ye
+鼻沟	bi gou
+基因定位	ji yin ding wei
+牙外伤	ya wai shang
+泰宝	tai bao
+陈肇隆	chen zhao long
+制川乌	zhi chuan wu
+李东垣	li dong yuan
+戊巴比妥	wu ba bi tuo
+胃康灵	wei kang ling
+疝立消	shan li xiao
+磷酸氢钙	lin suan qing gai
+放松疗法	fang song liao fa
+嗜盐菌	shi yan jun
+腹膜透析液	fu mo tou xi ye
+巩膜黄染	gong mo huang ran
+冰箱病	bing xiang bing
+根管治疗术	gen guan zhi liao shu
+中药化学	zhong yao hua xue
+红芪	hong qi
+肠麻痹	chang ma bi
+心脑康	xin nao kang
+张孝骞	zhang xiao qian
+维生素缺乏症	wei sheng su que fa zheng
+多血质	duo xue zhi
+方药中	fang yao zhong
+丹宁酸	dan ning suan
+安神补脑液	an shen bu nao ye
+肺俞穴	fei yu xue
+甲强龙	jia qiang long
+足少阳胆经	zu shao yang dan jing
+抗胰蛋白酶	kang yi dan bai mei
+神经系统检查	shen jing xi tong jian cha
+高半胱氨酸	gao ban guang an suan
+抑制素	yi zhi su
+周围性面瘫	zhou wei xing mian tan
+中间缺失	zhong jian que shi
+超声成像	chao sheng cheng xiang
+莫达非尼	mo da fei ni
+经前综合征	jing qian zong he zheng
+冲洗器	chong xi qi
+淋巴滤泡	lin ba lv pao
+免疫记忆	mian yi ji yi
+体外培育牛黄	ti wai pei yu niu huang
+雷击死	lei ji si
+腹横肌	fu heng ji
+龙眼蜜	long yan mi
+伤暑	shang shu
+外关穴	wai guan xue
+动脉管壁	dong mai guan bi
+脾切除术	pi qie chu shu
+甲状腺腺瘤	jia zhuang xian xian liu
+下肢静脉造影	xia zhi jing mai zao ying
+蜘蛛痣	zhi zhu zhi
+补脾益肺	bu pi yi fei
+磷脂酶	lin zhi mei
+气腹	qi fu
+间接转移	jian jie zhuan yi
+下肢骨	xia zhi gu
+伸肌	shen ji
+攒竹	zan zhu
+白蒺藜	bai ji li
+灵芝片	ling zhi pian
+返魂草	fan hun cao
+宝宝金水	bao bao jin shui
+健康心理学	jian kang xin li xue
+念珠菌病	nian zhu jun bing
+六一散	liu yi san
+细辛脑注射液	xi xin nao zhu she ye
+锁骨上淋巴结	suo gu shang lin ba jie
+急性会厌炎	ji xing hui yan yan
+空气栓塞	kong qi shuan se
+夏眠	xia mian
+颈动脉窦	jing dong mai dou
+肥厚性心肌病	fei hou xing xin ji bing
+肌钙蛋白	ji gai dan bai
+海藻糖	hai zao tang
+胰腺移植	yi xian yi zhi
+胸腺五肽	xiong xian wu tai
+环跳	huan tiao
+传导通路	chuan dao tong lu
+郭家麒	guo jia qi
+细菌性结膜炎	xi jun xing jie mo yan
+支正	zhi zheng
+医院药事管理	yi yuan yao shi guan li
+氮质血症	dan zhi xue zheng
+人工牙	ren gong ya
+泥炭藓	ni tan xian
+社区急救	she qu ji jiu
+优甲乐	you jia le
+尿素软膏	niao su ruan gao
+先天性愚型	xian tian xing yu xing
+卷须	juan xu
+磺胺药	huang an yao
+倒位	dao wei
+优氯净	you lv jing
+荆芥穗	jing jie sui
+冷冻疗法	leng dong liao fa
+乳膏剂	ru gao ji
+口腔预防保健	kou qiang yu fang bao jian
+非特异性免疫	fei te yi xing mian yi
+自身输血	zi shen shu xue
+慢性牙周炎	man xing ya zhou yan
+输尿管狭窄	shu niao guan xia zhai
+头孢氨苄胶囊	tou bao an bian jiao nang
+木材纹理	mu cai wen li
+艾迪生	ai di sheng
+眼底动脉硬化	yan di dong mai ying hua
+板兰根	ban lan gen
+时行感冒	shi xing gan mao
+抗组胺剂	kang zu an ji
+去氧胆酸	qu yang dan suan
+心血管造影	xin xue guan zao ying
+溴甲烷	xiu jia wan
+喉咽	hou yan
+波依定	bo yi ding
+超敏反应	chao min fan ying
+膝眼	xi yan
+四诊法	si zhen fa
+肺肾两虚	fei shen liang xu
+残基	can ji
+眼睑水肿	yan jian shui zhong
+脑鸣	nao ming
+淀粉粒	dian fen li
+平衡易位	ping heng yi wei
+坠积性肺炎	zhui ji xing fei yan
+植骨术	zhi gu shu
+功能性胃肠病	gong neng xing wei chang bing
+腹足类	fu zu lei
+金丝桃	jin si tao
+杀伤细胞	sha shang xi bao
+盐酸肾上腺素	yan suan shen shang xian su
+侵袭力	qin xi li
+生物敷料	sheng wu fu liao
+无汗症	wu han zheng
+玻璃体切割术	bo li ti qie ge shu
+医源性传播	yi yuan xing chuan bo
+健脾补血	jian pi bu xue
+杵状指	chu zhuang zhi
+伤湿	shang shi
+腹腔穿刺	fu qiang chuan ci
+鼻中隔软骨	bi zhong ge ruan gu
+根本死因	gen ben si yin
+凝血酶原	ning xue mei yuan
+溶栓脑通胶囊	rong shuan nao tong jiao nang
+补肾丸	bu shen wan
+周围神经系统	zhou wei shen jing xi tong
+反跳痛	fan tiao tong
+眼球穿通伤	yan qiu chuan tong shang
+游戏疗法	you xi liao fa
+核苷酸序列	he gan suan xu lie
+喜阴植物	xi yin zhi wu
+风府	feng fu
+硫喷妥钠	liu pen tuo na
+肤轻松软膏	fu qing song ruan gao
+全身性感染	quan shen xing gan ran
+咽炎片	yan yan pian
+窦性心动过速	dou xing xin dong guo su
+胡椒碱	hu jiao jian
+输血器	shu xue qi
+特应性	te ying xing
+肠胀气	chang zhang qi
+转化体	zhuan hua ti
+心脏移植术	xin zang yi zhi shu
+癫痫大发作	dian xian da fa zuo
+黄连上清片	huang lian shang qing pian
+灵芝多糖	ling zhi duo tang
+东方田鼠	dong fang tian shu
+硫酸卡那霉素	liu suan ka na mei su
+随意运动	sui yi yun dong
+炙黄芪	zhi huang qi
+逆行射精	ni xing she jing
+神经酰胺	shen jing xian an
+利凡诺	li fan nuo
+子宫内膜增生	zi gong nei mo zeng sheng
+邪正	xie zheng
+耳出血	er chu xie
+肺炎球菌感染	fei yan qiu jun gan ran
+中枢兴奋药	zhong shu xing fen yao
+生脉	sheng mai
+构制	gou zhi
+穿心莲内酯	chuan xin lian nei zhi
+静脉瓣	jing mai ban
+黄体生成素	huang ti sheng cheng su
+通天口服液	tong tian kou fu ye
+生药学	sheng yao xue
+畸形足	ji xing zu
+乌灵胶囊	wu ling jiao nang
+四倍体	si bei ti
+甲状腺囊肿	jia zhuang xian nang zhong
+甲状旁腺激素	jia zhuang pang xian ji su
+肿瘤抗原	zhong liu kang yuan
+逍遥散	xiao yao san
+生薏米	sheng yi mi
+粘菌素	zhan jun su
+股神经	gu shen jing
+耐量试验	nai liang shi yan
+咨询心理学	zi xun xin li xue
+睾丸鞘膜积液	gao wan qiao mo ji ye
+亲合力	qin he li
+恶性高血压	e xing gao xue ya
+老鹳草	lao guan cao
+硫代硫酸钠	liu dai liu suan na
+流行过程	liu xing guo cheng
+肛门失禁	gang men shi jin
+丽珠得乐	li zhu de le
+种特异性	zhong te yi xing
+肝细胞移植	gan xi bao yi zhi
+种痘	zhong dou
+生殖行为	sheng zhi xing wei
+粘多糖病	zhan duo tang bing
+羟苯乙酯	qiang ben yi zhi
+生理心理学	sheng li xin li xue
+病毒性结膜炎	bing du xing jie mo yan
+锁骨上窝	suo gu shang wo
+胰岛素注射液	yi dao su zhu she ye
+硬骨鱼类	ying gu yu lei
+持针器	chi zhen qi
+灵芝胶囊	ling zhi jiao nang
+垫上运动	dian shang yun dong
+萨罗	sa luo
+赵继宗	zhao ji zong
+龟甲胶	gui jia jiao
+侧链	ce lian
+平肝熄风	ping gan xi feng
+心瓣膜	xin ban mo
+小儿惊风	xiao er jing feng
+原穴	yuan xue
+驼峰鼻	tuo feng bi
+产程延长	chan cheng yan chang
+相对误差	xiang dui wu cha
+黄枝	huang zhi
+分子免疫学	fen zi mian yi xue
+胆固醇结石	dan gu chun jie shi
+复方利血平片	fu fang li xue ping pian
+过敏性肺炎	guo min xing fei yan
+缬氨酸	xie an suan
+血型抗原	xue xing kang yuan
+天疱疮	tian pao chuang
+人参健脾丸	ren shen jian pi wan
+黄胸鼠	huang xiong shu
+基膜	ji mo
+脑动静脉畸形	nao dong jing mai ji xing
+骨髓纤维化	gu sui xian wei hua
+人参皂苷	ren shen zao gan
+老年心理学	lao nian xin li xue
+虚邪贼风	xu xie zei feng
+肝肾综合征	gan shen zong he zheng
+四肢骨	si zhi gu
+缓释制剂	huan shi zhi ji
+空巢综合征	kong chao zong he zheng
+射血分数	she xue fen shu
+雪梨膏	xue li gao
+机化	ji hua
+月见草油	yue jian cao you
+多囊肝	duo nang gan
+氨金黄敏颗粒	an jin huang min ke li
+硬化性	ying hua xing
+摄食中枢	she shi zhong shu
+促黄体素	cu huang ti su
+牙隐裂	ya yin lie
+甲基多巴	jia ji duo ba
+养阴口香合剂	yang yin kou xiang he ji
+系统解剖	xi tong jie pou
+免疫毒性	mian yi du xing
+膀胱冲洗	pang guang chong xi
+雅士利奶粉	ya shi li nai fen
+亚胺培南	ya an pei nan
+头皮撕脱伤	tou pi si tuo shang
+小儿安	xiao er an
+强力枇杷露	qiang li pi pa lu
+隐翅虫皮炎	yin chi chong pi yan
+多潘立酮片	duo pan li tong pian
+真菌学	zhen jun xue
+慢性肾盂肾炎	man xing shen yu shen yan
+变态心理学	bian tai xin li xue
+薯莨	shu liang
+针灸甲乙经	zhen jiu jia yi jing
+天然抗体	tian ran kang ti
+脾肾双补丸	pi shen shuang bu wan
+万爽力	wan shuang li
+鼻疽	bi ju
+手性药物	shou xing yao wu
+肘外翻	zhou wai fan
+牛黄清胃丸	niu huang qing wei wan
+麻黄汤	ma huang tang
+软膏剂	ruan gao ji
+矫形鞋	jiao xing xie
+食团	shi tuan
+鱼腰	yu yao
+支持带	zhi chi dai
+子宫腺肌病	zi gong xian ji bing
+野兔热	ye tu re
+槲寄生	hu ji sheng
+睛明	jing ming
+肝火上炎	gan huo shang yan
+中气下陷	zhong qi xia xian
+绿色果园	lv se guo yuan
+麻醉诱导	ma zui you dao
+当归尾	dang gui wei
+断血流胶囊	duan xue liu jiao nang
+心房间隔缺损	xin fang jian ge que sun
+溶液剂	rong ye ji
+肿瘤免疫学	zhong liu mian yi xue
+二硝基甲苯	er xiao ji jia ben
+网状内皮系统	wang zhuang nei pi xi tong
+蒽醌类	en kun lei
+高碳酸血症	gao tan suan xue zheng
+纤维肉瘤	xian wei rou liu
+归脾汤	gui pi tang
+布洛芬混悬液	bu luo fen hun xuan ye
+局部肥胖	ju bu fei pang
+咳必清	ke bi qing
+甲型副伤寒	jia xing fu shang han
+诸病源候论	zhu bing yuan hou lun
+咽结膜热	yan jie mo re
+蜡膜	la mo
+板障	ban zhang
+纵裂	zong lie
+整合素	zheng he su
+斑鸫	ban dong
+少冲	shao chong
+化皮	hua pi
+印度大麻	yin du da ma
+急性心包炎	ji xing xin bao yan
+诺和灵	nuo he ling
+硫脲	liu niao
+芽变	ya bian
+抗骨增生片	kang gu zeng sheng pian
+玉屏风	yu ping feng
+超声雾化	chao sheng wu hua
+千斤拔	qian jin ba
+复制型	fu zhi xing
+志留纪	zhi liu ji
+肘关节脱位	zhou guan jie tuo wei
+洋地黄中毒	yang di huang zhong du
+生脉散	sheng mai san
+外分泌	wai fen mi
+地芬诺酯	di fen nuo zhi
+眼眶肿瘤	yan kuang zhong liu
+肾静脉	shen jing mai
+甲状软骨	jia zhuang ruan gu
+乳腺癌根治术	ru xian ai gen zhi shu
+中医妇科学	zhong yi fu ke xue
+组织化学	zu zhi hua xue
+膝关节脱位	xi guan jie tuo wei
+继发性贫血	ji fa xing pin xue
+冬瓜仁	dong gua ren
+氧化还原电位	yang hua huan yuan dian wei
+包膜挛缩	bao mo luan suo
+腹腔妊娠	fu qiang ren shen
+多黏菌素	duo nian jun su
+透明质酸酶	tou ming zhi suan mei
+阿魏酸	a wei suan
+奥施康定	ao shi kang ding
+眼睑闭合不全	yan jian bi he bu quan
+红光治疗	hong guang zhi liao
+受体蛋白质	shou ti dan bai zhi
+大横	da heng
+高脂血	gao zhi xue
+胃大部切除术	wei da bu qie chu shu
+霰粒肿	xian li zhong
+根压	gen ya
+卵泡刺激素	luan pao ci ji su
+干酵母片	gan jiao mu pian
+储存宿主	chu cun su zhu
+凝乳酶	ning ru mei
+洛汀新	luo ting xin
+甲基纤维素	jia ji xian wei su
+蝶窦	die dou
+物种形成	wu zhong xing cheng
+柘木	zhe mu
+感冒灵胶囊	gan mao ling jiao nang
+尿流中断	niao liu zhong duan
+交信	jiao xin
+季节型	ji jie xing
+阿奇霉素颗粒	a qi mei su ke li
+一年生植物	yi nian sheng zhi wu
+主动脉狭窄	zhu dong mai xia zhai
+外分泌腺	wai fen mi xian
+诃子	he zi
+丹迪	dan di
+尿石症	niao shi zheng
+肝主疏泄	gan zhu shu xie
+血红蛋白病	xue hong dan bai bing
+心内注射	xin nei zhu she
+膏桐	gao tong
+光动力疗法	guang dong li liao fa
+视杆细胞	shi gan xi bao
+天然药物化学	tian ran yao wu hua xue
+菜粉蝶	cai fen die
+羚羊清肺丸	ling yang qing fei wan
+身体依赖性	shen ti yi lai xing
+内消	nei xiao
+泪道阻塞	lei dao zu se
+核糖	he tang
+奋乃静	fen nai jing
+复方蒿甲醚	fu fang hao jia mi
+夏桑菊颗粒	xia sang ju ke li
+翁心植	weng xin zhi
+血管内支架	xue guan nei zhi jia
+视神经病变	shi shen jing bing bian
+左房	zuo fang
+血必净注射液	xue bi jing zhu she ye
+剪接体	jian jie ti
+小舌	xiao she
+持水量	chi shui liang
+唾液酸	tuo ye suan
+文化休克	wen hua xiu ke
+群体思维	qun ti si wei
+酒渣鼻	jiu zha bi
+髓腔	sui qiang
+冠周炎	guan zhou yan
+离子交换法	li zi jiao huan fa
+并发性白内障	bing fa xing bai nei zhang
+脑岛	nao dao
+对二氯苯	dui er lv ben
+月经先期	yue jing xian qi
+硫磺软膏	liu huang ruan gao
+雌酮	ci tong
+头皮损伤	tou pi sun shang
+口腔修复学	kou qiang xiu fu xue
+冬眠灵	dong mian ling
+手指畸形	shou zhi ji xing
+冰硼散	bing peng san
+抗栓胶囊	kang shuan jiao nang
+氯化胆碱	lv hua dan jian
+阿拉伯糖	a la bo tang
+病例对照研究	bing li dui zhao yan jiu
+膀胱外翻	pang guang wai fan
+腭骨	e gu
+中医杂志	zhong yi za zhi
+司帕沙星	si pa sha xing
+痉挛性瘫痪	jing luan xing tan huan
+肌阵挛	ji zhen luan
+槟榔花	bing lang hua
+土鳖虫	tu bie chong
+心俞	xin yu
+姑息疗法	gu xi liao fa
+萘胺	nai an
+二聚体	er ju ti
+停药反应	ting yao fan ying
+分光光度法	fen guang guang du fa
+牙本质过敏	ya ben zhi guo min
+嗜酸细胞	shi suan xi bao
+膀胱损伤	pang guang sun shang
+思诺思	si nuo si
+成熟林	cheng shu lin
+中心静脉压	zhong xin jing mai ya
+硫酸沙丁胺醇	liu suan sha ding an chun
+一过性脑缺血	yi guo xing nao que xue
+虫媒病毒	chong mei bing du
+生物陶瓷	sheng wu tao ci
+海豹油	hai bao you
+细辛脑	xi xin nao
+盐酸小檗碱	yan suan xiao bo jian
+皮角	pi jiao
+色素膜	se su mo
+枯矾	ku fan
+心外膜	xin wai mo
+基底膜	ji di mo
+蔗糖脂肪酸酯	zhe tang zhi fang suan zhi
+自体骨髓移植	zi ti gu sui yi zhi
+性连锁	xing lian suo
+产前出血	chan qian chu xie
+梗阻性脑积水	geng zu xing nao ji shui
+半翅目	ban chi mu
+角色行为	jue se xing wei
+阵挛	zhen luan
+蜂窝织炎	feng wo zhi yan
+蛲虫病	nao chong bing
+腱反射	jian fan she
+小脑扁桃体	xiao nao bian tao ti
+分散体系	fen san ti xi
+鸟嘌呤	niao piao ling
+丙咪嗪	bing mi qin
+游离二氧化硅	you li er yang hua gui
+义齿性口炎	yi chi xing kou yan
+蝶骨	die gu
+胰高血糖素	yi gao xue tang su
+黄嘌呤	huang piao ling
+爪形手	zhao xing shou
+加压素	jia ya su
+复方降压片	fu fang jiang ya pian
+林亿	lin yi
+口含片	kou han pian
+骨髓穿刺术	gu sui chuan ci shu
+胃俞	wei yu
+反流性胃炎	fan liu xing wei yan
+病毒受体	bing du shou ti
+地瓜藤	di gua teng
+磷化锌	lin hua xin
+水疗法	shui liao fa
+抗病毒颗粒	kang bing du ke li
+肠功能紊乱	chang gong neng wen luan
+胸腺嘧啶	xiong xian mi ding
+黑棘皮病	hei ji pi bing
+空间知觉	kong jian zhi jue
+翅果	chi guo
+大动脉炎	da dong mai yan
+和胃降逆	he wei jiang ni
+暴泻	bao xie
+外耳道异物	wai er dao yi wu
+局部免疫	ju bu mian yi
+鼻腔冲洗	bi qiang chong xi
+巨舌	ju she
+羊痘	yang dou
+红藤	hong teng
+动力定型	dong li ding xing
+小针刀治疗	xiao zhen dao zhi liao
+变异系数	bian yi xi shu
+人胎盘组织液	ren tai pan zu zhi ye
+舌系带	she ji dai
+生前伤	sheng qian shang
+碱烧伤	jian shao shang
+乳痂	ru jia
+精液常规检查	jing ye chang gui jian cha
+咽鼓管咽口	yan gu guan yan kou
+第四脑室	di si nao shi
+氢氧化镁	qing yang hua mei
+硒蛋白	xi dan bai
+脱敏牙膏	tuo min ya gao
+中毒性肝病	zhong du xing gan bing
+急性牙髓炎	ji xing ya sui yan
+胃反	wei fan
+芦荟胶囊	lu hui jiao nang
+免疫监视	mian yi jian shi
+胆南星	dan nan xing
+颈动脉硬化	jing dong mai ying hua
+六味地黄胶囊	liu wei di huang jiao nang
+舌咽神经痛	she yan shen jing tong
+细支气管炎	xi zhi qi guan yan
+热烧伤	re shao shang
+创伤性溃疡	chuang shang xing kui yang
+表皮葡萄球菌	biao pi pu tao qiu jun
+颊脂垫	jia zhi dian
+芽胞杆菌	ya bao gan jun
+食管静脉曲张	shi guan jing mai qu zhang
+视觉器官	shi jue qi guan
+曲焕章	qu huan zhang
+精巢	jing chao
+血液透析滤过	xue ye tou xi lv guo
+给药系统	gei yao xi tong
+肌性斜颈	ji xing xie jing
+运动性失语	yun dong xing shi yu
+孤立肾	gu li shen
+三查七对	san cha qi dui
+共聚焦显微镜	gong ju jiao xian wei jing
+四方藤	si fang teng
+四乙基铅	si yi ji qian
+三七伤药片	san qi shang yao pian
+扭转痉挛	niu zhuan jing luan
+平衡运动	ping heng yun dong
+交通心肾	jiao tong xin shen
+戊二醛	wu er quan
+氢氧化铝凝胶	qing yang hua lv ning jiao
+食母生	si mu sheng
+银杏叶胶囊	yin xing ye jiao nang
+周期性麻痹	zhou qi xing ma bi
+感冒软胶囊	gan mao ruan jiao nang
+髋关节炎	kuan guan jie yan
+精子发生	jing zi fa sheng
+舌下腺囊肿	she xia xian nang zhong
+血府逐瘀胶囊	xue fu zhu yu jiao nang
+蒸汽浴	zheng qi yu
+星形细胞瘤	xing xing xi bao liu
+甲型肝炎病毒	jia xing gan yan bing du
+泪管	lei guan
+性因子	xing yin zi
+丛林斑疹伤寒	cong lin ban zhen shang han
+电磁流量计	dian ci liu liang ji
+醋酸纤维素	cu suan xian wei su
+人参叶	ren shen ye
+跖屈	zhi qu
+列缺穴	lie que xue
+电离作用	dian li zuo yong
+冻结肩	dong jie jian
+汤尔和	tang er he
+前列腺结石	qian lie xian jie shi
+川贝枇杷糖浆	chuan bei pi pa tang jiang
+鉴别染色	jian bie ran se
+色素减退	se su jian tui
+栝楼	gua lou
+结石通茶	jie shi tong cha
+岗梅	gang mei
+外侧半月板	wai ce ban yue ban
+评定量表	ping ding liang biao
+头虱	tou shi
+印度神油	yin du shen you
+鼻高	bi gao
+点突变	dian tu bian
+唇珠	chun zhu
+视敏度	shi min du
+降真	jiang zhen
+肾小球硬化	shen xiao qiu ying hua
+血红蛋白电泳	xue hong dan bai dian yong
+脯氨酸	pu an suan
+复方氨基酸	fu fang an ji suan
+标准化病人	biao zhun hua bing ren
+细胞色素	xi bao se su
+皮炎芽生菌	pi yan ya sheng jun
+染色体组	ran se ti zu
+球果	qiu guo
+磷酸二酯酶	lin suan er zhi mei
+芬布芬胶囊	fen bu fen jiao nang
+注意转移	zhu yi zhuan yi
+软骨膜	ruan gu mo
+紫苏油	zi su you
+植入剂	zhi ru ji
+手少阴心经	shou shao yin xin jing
+长强	zhang qiang
+色素脱失	se su tuo shi
+克氏锥虫	ke shi zhui chong
+编码区	bian ma qu
+壮腰健肾丸	zhuang yao jian shen wan
+葡萄糖醛酸	pu tao tang quan suan
+托叶	tuo ye
+支托	zhi tuo
+鬼针草	gui zhen cao
+川贝雪梨	chuan bei xue li
+染色体分析	ran se ti fen xi
+构效关系	gou xiao guan xi
+千金翼方	qian jin yi fang
+结核性腹膜炎	jie he xing fu mo yan
+肠炭疽	chang tan ju
+软胶囊剂	ruan jiao nang ji
+卷柏	juan bai
+神经束	shen jing shu
+天麻素	tian ma su
+志室	zhi shi
+中膈	zhong ge
+微晶纤维素	wei jing xian wei su
+功能位	gong neng wei
+复合树脂	fu he shu zhi
+颚口线虫病	e kou xian chong bing
+心虚胆怯	xin xu dan qie
+激光刀	ji guang dao
+西洋参含片	xi yang shen han pian
+葡萄膜	pu tao mo
+美尼尔综合征	mei ni er zong he zheng
+毛细管电泳	mao xi guan dian yong
+二苯乙烯	er ben yi xi
+天容	tian rong
+克仑特罗	ke lun te luo
+莲须	lian xu
+短肠综合征	duan chang zong he zheng
+内斜视	nei xie shi
+髂内动脉	qia nei dong mai
+脂肪浸润	zhi fang jin run
+葛根芩连微丸	ge gen qin lian wei wan
+贮积症	zhu ji zheng
+杀虫脒	sha chong mi
+胞嘧啶	bao mi ding
+情感高涨	qing gan gao zhang
+绦虫病	tao chong bing
+阳池	yang chi
+星形胶质细胞	xing xing jiao zhi xi bao
+吗啉胍	ma lin gua
+悬钟	xuan zhong
+柴胡口服液	chai hu kou fu ye
+脓尿	nong niao
+肠闭锁	chang bi suo
+玫瑰糠疹	mei gui kang zhen
+固本延龄丸	gu ben yan ling wan
+中冲穴	zhong chong xue
+铁筷子	tie kuai zi
+声带麻痹	sheng dai ma bi
+再灌注损伤	zai guan zhu sun shang
+咽肌痉挛	yan ji jing luan
+载脂蛋白	zai zhi dan bai
+腹内疝	fu nei shan
+前房积血	qian fang ji xue
+医学免疫学	yi xue mian yi xue
+踝关节脱位	huai guan jie tuo wei
+原发性闭经	yuan fa xing bi jing
+牙龈退缩	ya yin tui suo
+心肺脑复苏	xin fei nao fu su
+珍珠层粉	zhen zhu ceng fen
+解郁安神	jie yu an shen
+鞣酸蛋白	rou suan dan bai
+中鼻甲	zhong bi jia
+复方感冒灵片	fu fang gan mao ling pian
+牙齿腐蚀	ya chi fu shi
+胃石症	wei shi zheng
+风门穴	feng men xue
+根冠	gen guan
+脾肾两虚	pi shen liang xu
+咳喘宁	ke chuan ning
+狭颅症	xia lu zheng
+愚鲁	yu lu
+康莱特注射液	kang lai te zhu she ye
+芬氟拉明	fen fu la ming
+内环境稳定	nei huan jing wen ding
+挥鞭伤	hui bian shang
+伽玛刀治疗	ga ma dao zhi liao
+鱼石脂软膏	yu shi zhi ruan gao
+二期梅毒	er qi mei du
+直肠阴道瘘	zhi chang yin dao lou
+肌炎	ji yan
+胎儿水肿	tai er shui zhong
+虎口穴	hu kou xue
+颅盖	lu gai
+感觉中枢	gan jue zhong shu
+耵聍栓塞	ding ning shuan se
+胰腺损伤	yi xian sun shang
+糖尿病昏迷	tang niao bing hun mi
+红细胞凝集	hong xi bao ning ji
+间脑	jian nao
+锁骨下静脉	suo gu xia jing mai
+风痹	feng bi
+喘定	chuan ding
+精原细胞	jing yuan xi bao
+裂头蚴病	lie tou you bing
+力比泰	li bi tai
+超声造影	chao sheng zao ying
+邹国英	zou guo ying
+承山穴	cheng shan xue
+脑功能成像	nao gong neng cheng xiang
+寒冷性脂膜炎	han leng xing zhi mo yan
+丹溪心法	dan xi xin fa
+腰阳关	yao yang guan
+龙胆泻肝汤	long dan xie gan tang
+吸引管	xi yin guan
+眩晕病	xuan yun bing
+养心宁神丸	yang xin ning shen wan
+盐酸四环素	yan suan si huan su
+过岗龙	guo gang long
+肉蔻	rou kou
+超临界流体	chao lin jie liu ti
+动脉脉搏	dong mai mai bo
+后溪穴	hou xi xue
+肋软骨炎	le ruan gu yan
+相思子	xiang si zi
+肺充血	fei chong xue
+广防己	guang fang ji
+上纵隔	shang zong ge
+奎尼丁	kui ni ding
+赤松德赞	chi song de zan
+胰腺破裂	yi xian po lie
+阻生牙	zu sheng ya
+华支睾吸虫	hua zhi gao xi chong
+梁家骝	liang jia liu
+胞衣	bao yi
+配子体	pei zi ti
+阴阳消长	yin yang xiao zhang
+继发性闭经	ji fa xing bi jing
+极泉穴	ji quan xue
+巯基	qiu ji
+克氏针	ke shi zhen
+咽喉异物	yan hou yi wu
+双嘧达莫片	shuang mi da mo pian
+翅脉	chi mai
+脑型疟疾	nao xing nve ji
+厌恶治疗	yan wu zhi liao
+嗜酸性	shi suan xing
+甘草浸膏	gan cao jin gao
+仁青常觉	ren qing chang jue
+对苯二酚	dui ben er fen
+人格心理学	ren ge xin li xue
+肝掌	gan zhang
+反射学	fan she xue
+脑心通胶囊	nao xin tong jiao nang
+碳酸氢钠片	tan suan qing na pian
+肌紧张	ji jin zhang
+贝齿	bei chi
+球孢子菌病	qiu bao zi jun bing
+结肠破裂	jie chang po lie
+立克次氏体	li ke ci shi ti
+协定处方	xie ding chu fang
+排油茶	pai you cha
+研磨器	yan mo qi
+宁嗽化痰丸	ning sou hua tan wan
+口腔学	kou qiang xue
+苯佐卡因	ben zuo ka yin
+甲砜霉素胶囊	jia feng mei su jiao nang
+劳宫	lao gong
+肱骨干骨折	gong gu gan gu zhe
+大腿长	da tui zhang
+内侧韧带	nei ce ren dai
+中医护理技术	zhong yi hu li ji shu
+盾片	dun pian
+强间	qiang jian
+知觉障碍	zhi jue zhang ai
+大活络丸	da huo luo wan
+异亮氨酸	yi liang an suan
+羞明	xiu ming
+急性左心衰竭	ji xing zuo xin shuai jie
+阴虚发热	yin xu fa re
+丁胺卡那霉素	ding an ka na mei su
+益母草颗粒	yi mu cao ke li
+疫源地消毒	yi yuan di xiao du
+辛伐他汀片	xin fa ta ting pian
+中肾	zhong shen
+肺力咳胶囊	fei li ke jiao nang
+消渴降糖胶囊	xiao ke jiang tang jiao nang
+防风通圣丸	fang feng tong sheng wan
+三尖瓣返流	san jian ban fan liu
+绘画疗法	hui hua liao fa
+氟喹诺酮	fu kui nuo tong
+小阴茎	xiao yin jing
+额窦	e dou
+桡神经损伤	rao shen jing sun shang
+组织分化	zu zhi fen hua
+蛛网膜下出血	zhu wang mo xia chu xie
+硅化	gui hua
+群体密度	qun ti mi du
+小腿长	xiao tui zhang
+乌蛇	wu she
+腱膜	jian mo
+阴道紧缩术	yin dao jin suo shu
+微泡	wei pao
+牛乳钙	niu ru gai
+承浆穴	cheng jiang xue
+标准溶液	biao zhun rong ye
+基因簇	ji yin cu
+短肢	duan zhi
+寻常型银屑病	xun chang xing yin xie bing
+接骨板	jie gu ban
+溯源堂	su yuan tang
+步足	bu zu
+黄豆苷元片	huang dou gan yuan pian
+丛集性头痛	cong ji xing tou tong
+清血八味	qing xue ba wei
+丽珠肠乐	li zhu chang le
+反应性精神病	fan ying xing jing shen bing
+红花注射液	hong hua zhu she ye
+灵仙	ling xian
+原位移植	yuan wei yi zhi
+无脑畸形	wu nao ji xing
+培植牛黄	pei zhi niu huang
+板栗壳	ban li ke
+海绵动物	hai mian dong wu
+络病学	luo bing xue
+高泌乳素血症	gao mi ru su xue zheng
+神经性呕吐	shen jing xing ou tu
+天溪	tian xi
+先天性膈疝	xian tian xing ge shan
+何启	he qi
+葡萄糖酸钠	pu tao tang suan na
+生物技术制药	sheng wu ji shu zhi yao
+胃气上逆	wei qi shang ni
+中医儿科学	zhong yi er ke xue
+多维元素片	duo wei yuan su pian
+阿霉素	a mei su
+丹红注射液	dan hong zhu she ye
+羊膜穿刺术	yang mo chuan ci shu
+铁锌钙	tie xin gai
+造口术	zao kou shu
+哌嗪	pai qin
+金属酶	jin shu mei
+高弓足	gao gong zu
+酪胺	lao an
+化学感觉	hua xue gan jue
+轻躁狂	qing zao kuang
+亲社会行为	qin she hui xing wei
+萧道应	xiao dao ying
+伪影	wei ying
+精细胞	jing xi bao
+保济口服液	bao ji kou fu ye
+黄色瘤	huang se liu
+冬瓜子	dong gua zi
+上皮癌	shang pi ai
+妇科千金胶囊	fu ke qian jin jiao nang
+封闭疗法	feng bi liao fa
+甘露糖	gan lu tang
+血栓通注射液	xue shuan tong zhu she ye
+视乳头水肿	shi ru tou shui zhong
+二氧化碳分压	er yang hua tan fen ya
+放射性肿瘤	fang she xing zhong liu
+刺细胞	ci xi bao
+银屑胶囊	yin xie jiao nang
+络合碘	luo he dian
+性周期	xing zhou qi
+革兰氏染色	ge lan shi ran se
+半枫荷	ban feng he
+全肺切除术	quan fei qie chu shu
+病毒性胃肠炎	bing du xing wei chang yan
+锁阳固精丸	suo yang gu jing wan
+百令胶囊	bai ling jiao nang
+脉痹	mai bi
+同病异治	tong bing yi zhi
+亚单位疫苗	ya dan wei yi miao
+醋酸地塞米松	cu suan di sai mi song
+腹股沟管	fu gu gou guan
+手臂振动病	shou bi zhen dong bing
+磺胺二甲嘧啶	huang an er jia mi ding
+菌苗	jun miao
+痛阈	tong yu
+皮康王	pi kang wang
+心律平	xin lv ping
+颞肌	nie ji
+非必需氨基酸	fei bi xu an ji suan
+过氧化物酶	guo yang hua wu mei
+阿苯达唑片	a ben da zuo pian
+移植免疫	yi zhi mian yi
+浊音	zhuo yin
+皮纹学	pi wen xue
+内眦赘皮	nei zi zhui pi
+法医物证学	fa yi wu zheng xue
+鹦鹉热	ying wu re
+心肌劳损	xin ji lao sun
+荚膜	jia mo
+万托林	wan tuo lin
+三踝骨折	san huai gu zhe
+漂鸟	piao niao
+正丁醇	zheng ding chun
+皮脂腺囊肿	pi zhi xian nang zhong
+参苓白术丸	can ling bai zhu wan
+舒巴坦	shu ba tan
+药物敏感试验	yao wu min gan shi yan
+仙灵骨葆胶囊	xian ling gu bao jiao nang
+金嗓子喉片	jin sang zi hou pian
+脓疱型银屑病	nong pao xing yin xie bing
+沙棘油	sha ji you
+混合瘤	hun he liu
+分泌细胞	fen mi xi bao
+脱色剂	tuo se ji
+翁俊明	weng jun ming
+卵巢破裂	luan chao po lie
+苯甲酸雌二醇	ben jia suan ci er chun
+夜尿症	ye niao zheng
+参茸大补膏	shen rong da bu gao
+二尖瓣置换术	er jian ban zhi huan shu
+头节	tou jie
+低温冰箱	di wen bing xiang
+酵解	jiao jie
+染色体断裂	ran se ti duan lie
+氯氮卓	lv dan zhuo
+陈旧性肺结核	chen jiu xing fei jie he
+普鲁卡因	pu lu ka yin
+棘球蚴病	ji qiu you bing
+午后潮热	wu hou chao re
+窝沟封闭剂	wo gou feng bi ji
+肝门静脉	gan men jing mai
+磷中毒	lin zhong du
+癔症性精神病	yi zheng xing jing shen bing
+喉爽	hou shuang
+桑椹子	sang shen zi
+止咳胶囊	zhi ke jiao nang
+生物心理学	sheng wu xin li xue
+鼓膜充血	gu mo chong xue
+血氨	xue an
+射精障碍	she jing zhang ai
+甲状腺毒症	jia zhuang xian du zheng
+输尿管扩张	shu niao guan kuo zhang
+口腔疱疹	kou qiang pao zhen
+心脑康胶囊	xin nao kang jiao nang
+结节病	jie jie bing
+博落回	bo luo hui
+肌膜炎	ji mo yan
+肠系膜上静脉	chang xi mo shang jing mai
+后纵隔	hou zong ge
+章门	zhang men
+微核	wei he
+胚层	pei ceng
+阳脉之海	yang mai zhi hai
+氯化钠溶液	lv hua na rong ye
+肾门	shen men
+乳房发育不良	ru fang fa yu bu liang
+泪小管断裂	lei xiao guan duan lie
+反转录	fan zhuan lu
+髂腰肌	qia yao ji
+克拉维酸钾	ke la wei suan jia
+前正中线	qian zheng zhong xian
+椎弓	chui gong
+慢严舒柠	man yan shu ning
+回阳救逆	hui yang jiu ni
+转筋	zhuan jin
+黄斑前膜	huang ban qian mo
+肺野	fei ye
+烯酸	xi suan
+膝内翻	xi nei fan
+消栓通络片	xiao shuan tong luo pian
+心肝火旺	xin gan huo wang
+新生儿低血糖	xin sheng er di xue tang
+光敏物质	guang min wu zhi
+朗格汉斯细胞	lang ge han si xi bao
+淳于意	chun yu yi
+硫酸二甲酯	liu suan er jia zhi
+慢性输卵管炎	man xing shu luan guan yan
+巩膜炎	gong mo yan
+麻仁丸	ma ren wan
+窗位	chuang wei
+锥体外系	zhui ti wai xi
+感冒清片	gan mao qing pian
+雷公藤片	lei gong teng pian
+月经后期	yue jing hou qi
+神经源性膀胱	shen jing yuan xing pang guang
+痴愚	chi yu
+虹膜睫状体炎	hong mo jie zhuang ti yan
+糖尿病性肾病	tang niao bing xing shen bing
+血清疗法	xue qing liao fa
+消渴病	xiao ke bing
+肺段	fei duan
+心肌衰竭	xin ji shuai jie
+三宝胶囊	san bao jiao nang
+崩解时限	beng jie shi xian
+人群易感性	ren qun yi gan xing
+咳嗽病	ke sou bing
+分泌蛋白	fen mi dan bai
+鼻炎片	bi yan pian
+第三磨牙	di san mo ya
+列缺	lie que
+先天性肿瘤	xian tian xing zhong liu
+尿崩	niao beng
+山芝麻	shan zhi ma
+快速动眼期	kuai su dong yan qi
+股骨头置换术	gu gu tou zhi huan shu
+性信息素	xing xin xi su
+麦角	mai jiao
+肝风内动	gan feng nei dong
+蟾蜍中毒	chan chu zhong du
+多形性红斑	duo xing xing hong ban
+纤维植物	xian wei zhi wu
+茎尖	jing jian
+髂胫束	qia jing shu
+肿瘤病毒	zhong liu bing du
+乳房良性肿瘤	ru fang liang xing zhong liu
+甲酚	jia fen
+溶菌	rong jun
+前瞻性调查	qian zhan xing diao cha
+丰隆穴	feng long xue
+精密附着体	jing mi fu zhuo ti
+唇疱疹	chun pao zhen
+着色真菌病	zhuo se zhen jun bing
+肘尖	zhou jian
+肾茶	shen cha
+外台秘要	wai tai mi yao
+肺开窍于鼻	fei kai qiao yu bi
+少商穴	shao shang xue
+淋巴器官	lin ba qi guan
+金樱根	jin ying gen
+羚羊感冒片	ling yang gan mao pian
+谷维素片	gu wei su pian
+基因家族	ji yin jia zu
+肱骨头	gong gu tou
+回音必	hui yin bi
+膈俞	ge yu
+木夹板	mu jia ban
+未分化癌	wei fen hua ai
+氨基酸口服液	an ji suan kou fu ye
+细胞骨架	xi bao gu jia
+蛇舌草	she she cao
+脐炎	qi yan
+感觉过敏	gan jue guo min
+寒热错杂	han re cuo za
+荧光素	ying guang su
+精包	jing bao
+阿司匹林片	a si pi lin pian
+兔热病	tu re bing
+亚门	ya men
+腹膜后血肿	fu mo hou xue zhong
+直疝	zhi shan
+舒降之	shu jiang zhi
+清肺十八味丸	qing fei shi ba wei wan
+盐酸多巴胺	yan suan duo ba an
+脾俞穴	pi yu xue
+长时记忆	zhang shi ji yi
+肺段切除术	fei duan qie chu shu
+肝俞	gan yu
+人参蜂王浆	ren shen feng wang jiang
+致敏作用	zhi min zuo yong
+大肠俞	da chang yu
+灭滴灵	mie di ling
+磺酸	huang suan
+药物排泄	yao wu pai xie
+五氯酚	wu lv fen
+脐带感染	qi dai gan ran
+药物载体	yao wu zai ti
+前列腺按摩	qian lie xian an mo
+乳酸性酸中毒	ru suan xing suan zhong du
+多生牙	duo sheng ya
+抗酸杆菌	kang suan gan jun
+脂褐质	zhi he zhi
+感觉毛	gan jue mao
+细胞识别	xi bao shi bie
+动脉造影	dong mai zao ying
+连接酶	lian jie mei
+绿药膏	lv yao gao
+随机误差	sui ji wu cha
+半种	ban zhong
+内质网	nei zhi wang
+麻痹性斜视	ma bi xing xie shi
+手厥阴心包经	shou jue yin xin bao jing
+阴道前庭	yin dao qian ting
+芪苈强心胶囊	qi li qiang xin jiao nang
+胸腺细胞	xiong xian xi bao
+手太阴肺经	shou tai yin fei jing
+关节镜检查	guan jie jing jian cha
+脂膜炎	zhi mo yan
+尿妊娠试验	niao ren shen shi yan
+有性生殖	you xing sheng zhi
+复方阿司匹林	fu fang a si pi lin
+瓦松	wa song
+闭锁综合征	bi suo zong he zheng
+京都念慈庵	jing du nian ci an
+外鼻	wai bi
+骨关节结核	gu guan jie jie he
+鼻前庭	bi qian ting
+鼻中隔矫正术	bi zhong ge jiao zheng shu
+交界痣	jiao jie zhi
+白喉病	bai hou bing
+耳门	er men
+乳牙滞留	ru ya zhi liu
+承光	cheng guang
+脾寒	pi han
+铬酸盐	ge suan yan
+空肠弯曲菌	kong chang wan qu jun
+空洞型肺结核	kong dong xing fei jie he
+植物蜡	zhi wu la
+致癌原	zhi ai yuan
+脑囊虫病	nao nang chong bing
+病理解剖学	bing li jie pou xue
+巨人观	ju ren guan
+窝洞	wo dong
+胎儿镜	tai er jing
+前馈	qian kui
+外胚层	wai pei ceng
+视网膜血管炎	shi wang mo xue guan yan
+麝香接骨胶囊	she xiang jie gu jiao nang
+肾阳虚证	shen yang xu zheng
+子宫萎缩	zi gong wei suo
+死疫苗	si yi miao
+正柴胡饮	zheng chai hu yin
+伴高血压	ban gao xue ya
+能力分组	neng li fen zu
+人体形态学	ren ti xing tai xue
+锐痛	rui tong
+自然突变	zi ran tu bian
+王焘	wang dao
+白舒非	bai shu fei
+精制冠心片	jing zhi guan xin pian
+忍冬藤	ren dong teng
+缩窄性心包炎	suo zhai xing xin bao yan
+记忆细胞	ji yi xi bao
+钩虫病	gou chong bing
+地图舌	di tu she
+护理管理学	hu li guan li xue
+吡喹酮	bi kui tong
+凝血酶原时间	ning xue mei yuan shi jian
+粘弹性	zhan tan xing
+头孢噻肟钠	tou bao sai wo na
+美罗培南	mei luo pei nan
+酚麻美敏片	fen ma mei min pian
+骨化性肌炎	gu hua xing ji yan
+多形性日光疹	duo xing xing ri guang zhen
+胃苏颗粒	wei su ke li
+过敏性结肠炎	guo min xing jie chang yan
+管状骨	guan zhuang gu
+阴茎畸形	yin jing ji xing
+夜语	ye yu
+涎腺	xian xian
+粪便检查	fen bian jian cha
+皮库	pi ku
+化学感受器	hua xue gan shou qi
+山栀子	shan zhi zi
+安宫黄体酮	an gong huang ti tong
+郁金银屑片	yu jin yin xie pian
+齿龈出血	chi yin chu xie
+心室肥大	xin shi fei da
+提睾肌	ti gao ji
+微球蛋白	wei qiu dan bai
+气虚便秘	qi xu bian mi
+产褥期感染	chan ru qi gan ran
+行为生态学	xing wei sheng tai xue
+晶状体囊	jing zhuang ti nang
+结节性红斑	jie jie xing hong ban
+布加综合征	bu jia zong he zheng
+睑内翻	jian nei fan
+风媒	feng mei
+腰椎痹痛丸	yao zhui bi tong wan
+许希	xu xi
+野口英世	ye kou ying shi
+擦烂	ca lan
+天宗	tian zong
+二至丸	er zhi wan
+金荞麦	jin qiao mai
+管状腺瘤	guan zhuang xian liu
+显微操作	xian wei cao zuo
+丁香酚	ding xiang fen
+茵栀黄注射液	yin zhi huang zhu she ye
+乳糜胸	ru mi xiong
+阴茎异常勃起	yin jing yi chang bo qi
+吸入麻醉	xi ru ma zui
+鱼际穴	yu ji xue
+耳流脓	er liu nong
+微生物学检验	wei sheng wu xue jian yan
+硫柳汞	liu liu gong
+茯苓多糖	fu ling duo tang
+细菌性阴道病	xi jun xing yin dao bing
+小儿止咳糖浆	xiao er zhi ke tang jiang
+止血剂	zhi xue ji
+器械体操	qi xie ti cao
+熊果酸	xiong guo suan
+固表止汗	gu biao zhi han
+上颌窦炎	shang he dou yan
+眼睑炎	yan jian yan
+腘动脉	guo dong mai
+青霉素钠	qing mei su na
+鲸须	jing xu
+微丸	wei wan
+第三脑室	di san nao shi
+甲状腺切除术	jia zhuang xian qie chu shu
+楔状缺损	xie zhuang que sun
+内耳疾病	nei er ji bing
+氨基糖苷	an ji tang gan
+腋动脉	ye dong mai
+艾司唑仑片	ai si zuo lun pian
+寻常疣	xun chang you
+脑软化	nao ruan hua
+死精症	si jing zheng
+纺锤体	fang chui ti
+胫前动脉	jing qian dong mai
+光毒性反应	guang du xing fan ying
+熊胆眼药水	xiong dan yan yao shui
+酚咖麻敏胶囊	fen ka ma min jiao nang
+吞噬作用	tun shi zuo yong
+枕骨大孔	zhen gu da kong
+基质细胞	ji zhi xi bao
+巢脾	chao pi
+社会性昆虫	she hui xing kun chong
+生物材料学	sheng wu cai liao xue
+喉肌	hou ji
+排卵期出血	pai luan qi chu xie
+单心房	dan xin fang
+黑穗病	hei sui bing
+牙龈增生	ya yin zeng sheng
+幼枝	you zhi
+巨舌症	ju she zheng
+嵌顿痔	qian dun zhi
+水管系	shui guan xi
+端脑	duan nao
+封闭抗体	feng bi kang ti
+坐骨神经损伤	zuo gu shen jing sun shang
+过敏科	guo min ke
+脓细胞	nong xi bao
+陈定信	chen ding xin
+阿奇霉素胶囊	a qi mei su jiao nang
+口干症	kou gan zheng
+谢通门	xie tong men
+南板蓝根	nan ban lan gen
+神经刺激器	shen jing ci ji qi
+慢性膀胱炎	man xing pang guang yan
+安神丸	an shen wan
+超微结构	chao wei jie gou
+乳根	ru gen
+肌组织	ji zu zhi
+芦氟沙星	lu fu sha xing
+头孢美唑	tou bao mei zuo
+垂盆草	chui pen cao
+最小致死量	zui xiao zhi si liang
+藿香正气片	huo xiang zheng qi pian
+凤尾草	feng wei cao
+尿酸性肾病	niao suan xing shen bing
+滤过膜	lv guo mo
+亚属	ya shu
+皂角刺	zao jiao ci
+消咳喘糖浆	xiao ke chuan tang jiang
+明目上清片	ming mu shang qing pian
+砷化氢中毒	shen hua qing zhong du
+西比灵	xi bi ling
+满婷	man ting
+肾透明细胞癌	shen tou ming xi bao ai
+蛋白水解酶	dan bai shui jie mei
+七十味珍珠丸	qi shi wei zhen zhu wan
+槐角	huai jiao
+系统性血管炎	xi tong xing xue guan yan
+洁尔阴	jie er yin
+雌三醇	ci san chun
+胃复春片	wei fu chun pian
+全色盲	quan se mang
+壁细胞	bi xi bao
+猝倒症	cu dao zheng
+肾小管坏死	shen xiao guan huai si
+麻蝇	ma ying
+清瘟解毒	qing wen jie du
+躯体化障碍	qu ti hua zhang ai
+强回声	qiang hui sheng
+钱乙	qian yi
+关闸广场	guan zha guang chang
+九节菖蒲	jiu jie chang pu
+焦麦芽	jiao mai ya
+直肠给药	zhi chang gei yao
+凹陷性疤痕	ao xian xing ba hen
+红宝石激光器	hong bao shi ji guang qi
+百分等级	bai fen deng ji
+不规则散光	bu gui ze san guang
+显性感染	xian xing gan ran
+高脂蛋白血症	gao zhi dan bai xue zheng
+龈交穴	ken jiao xue
+集落刺激因子	ji luo ci ji yin zi
+科素亚	ke su ya
+丘脑出血	qiu nao chu xie
+多趾	duo zhi
+白蔻	bai kou
+根颈	gen jing
+氟哌酸胶囊	fu pai suan jiao nang
+室间隔膜部	shi jian ge mo bu
+性厌恶	xing yan wu
+淀粉浆	dian fen jiang
+良性脑瘤	liang xing nao liu
+脂肪抽吸	zhi fang chou xi
+能量耗散	neng liang hao san
+磷代谢紊乱	lin dai xie wen luan
+金水宝胶囊	jin shui bao jiao nang
+医疗体操	yi liao ti cao
+双尖牙	shuang jian ya
+玻璃膜疣	bo li mo you
+半灌木	ban guan mu
+软甲	ruan jia
+复方氨酚烷胺	fu fang an fen wan an
+聋哑症	long ya zheng
+皮内痣	pi nei zhi
+异物肉芽肿	yi wu rou ya zhong
+库欣综合征	ku xin zong he zheng
+除障则海甫片	chu zhang ze hai fu pian
+跖疣	zhi you
+梭状芽胞杆菌	suo zhuang ya bao gan jun
+下颌前突	xia he qian tu
+发作性睡眠	fa zuo xing shui mian
+肾性骨病	shen xing gu bing
+肌腱粘连	ji jian zhan lian
+药动学	yao dong xue
+呆小病	dai xiao bing
+外斜视	wai xie shi
+动物生态学	dong wu sheng tai xue
+晕动病	yun dong bing
+氟牙症	fu ya zheng
+牙龈病	ya yin bing
+太渊穴	tai yuan xue
+化脓性关节炎	hua nong xing guan jie yan
+乳酸菌素片	ru suan jun su pian
+三角骨	san jiao gu
+职业性哮喘	zhi ye xing xiao chuan
+修复酶	xiu fu mei
+毛乳头	mao ru tou
+肠溃疡	chang kui yang
+免疫生物学	mian yi sheng wu xue
+电焊工尘肺	dian han gong chen fei
+草莓舌	cao mei she
+动眼神经	dong yan shen jing
+烧伤感染	shao shang gan ran
+唾液淀粉酶	tuo ye dian fen mei
+米索前列醇片	mi suo qian lie chun pian
+六氯苯	liu lv ben
+尿道上裂	niao dao shang lie
+奥利司他胶囊	ao li si ta jiao nang
+臂痛	bi tong
+清暑益气	qing shu yi qi
+狼疮肾炎	lang chuang shen yan
+放射性肺炎	fang she xing fei yan
+妇女带下	fu nv dai xia
+膀胱颈梗阻	pang guang jing geng zu
+天仙藤	tian xian teng
+回春如意胶囊	hui chun ru yi jiao nang
+肛乳头肥大	gang ru tou fei da
+氨苯砜	an ben feng
+选择强度	xuan ze qiang du
+羊水细胞	yang shui xi bao
+臂丛	bi cong
+间苯二酚	jian ben er fen
+毛细血管瘤	mao xi xue guan liu
+内庭穴	nei ting xue
+黑线姬鼠	hei xian ji shu
+水菖蒲	shui chang pu
+主动脉硬化	zhu dong mai ying hua
+眼睑挫伤	yan jian cuo shang
+幼儿急疹	you er ji zhen
+相似系数	xiang si xi shu
+湿热症	shi re zheng
+园艺疗法	yuan yi liao fa
+扁平苔癣	bian ping tai xuan
+二氮嗪	er dan qin
+后发性白内障	hou fa xing bai nei zhang
+刮宫术	gua gong shu
+睑腺炎	jian xian yan
+糖尿乐胶囊	tang niao le jiao nang
+颌骨骨髓炎	he gu gu sui yan
+透皮贴剂	tou pi tie ji
+皮瓣移植术	pi ban yi zhi shu
+铁皮枫斗颗粒	tie pi feng dou ke li
+曲泽	qu ze
+可吸收线	ke xi shou xian
+复方丹参	fu fang dan shen
+压电效应	ya dian xiao ying
+公丁香	gong ding xiang
+温经活血	wen jing huo xue
+复方黄连素片	fu fang huang lian su pian
+免疫荧光	mian yi ying guang
+膝外翻	xi wai fan
+和胃止痛	he wei zhi tong
+减肥贴	jian fei tie
+内分泌病	nei fen mi bing
+乌贼骨	wu zei gu
+动物生理学	dong wu sheng li xue
+分果	fen guo
+有核细胞	you he xi bao
+模式产地	mo shi chan di
+布洛芬缓释片	bu luo fen huan shi pian
+蜂螫伤	feng shi shang
+性别分化	xing bie fen hua
+晶核	jing he
+口腔生物学	kou qiang sheng wu xue
+退行期	tui xing qi
+慢性排斥反应	man xing pai chi fan ying
+滴通鼻炎水	di tong bi yan shui
+哮喘持续状态	xiao chuan chi xu zhuang tai
+盘状红斑狼疮	pan zhuang hong ban lang chuang
+房性心动过速	fang xing xin dong guo su
+夏天无	xia tian wu
+原位杂交	yuan wei za jiao
+鲜竹沥	xian zhu li
+苏梗	su geng
+胃溃疡出血	wei kui yang chu xie
+痰咳净	tan ke jing
+硫酸阿托品	liu suan a tuo pin
+胸膜粘连	xiong mo zhan lian
+特异性抗原	te yi xing kang yuan
+霉素	mei su
+沉降率	chen jiang lv
+头风病	tou feng bing
+催眠剂	cui mian ji
+麦迪霉素	mai di mei su
+栀子金花丸	zhi zi jin hua wan
+囊腺瘤	nang xian liu
+双黄连粉针剂	shuang huang lian fen zhen ji
+盐酸氨溴索	yan suan an xiu suo
+止血粉	zhi xue fen
+载玻片	zai bo pian
+花生红衣	hua sheng hong yi
+根株	gen zhu
+银杏酸	yin xing suan
+司米安	si mi an
+蜂蛰伤	feng zhe shang
+护理伦理学	hu li lun li xue
+护理礼仪	hu li li yi
+少商	shao shang
+耐盐性	nai yan xing
+抗血小板药	kang xue xiao ban yao
+前房角	qian fang jiao
+全喉切除术	quan hou qie chu shu
+舒血宁注射液	shu xue ning zhu she ye
+新生儿脐炎	xin sheng er qi yan
+阿仑膦酸钠	a lun lin suan na
+黑桃皇后	hei tao huang hou
+清开灵颗粒	qing kai ling ke li
+细胞生长因子	xi bao sheng zhang yin zi
+语声低微	yu sheng di wei
+人参再造丸	ren shen zai zao wan
+环孢素软胶囊	huan bao su ruan jiao nang
+体液调节	ti ye tiao jie
+完骨	wan gu
+破伤风类毒素	po shang feng lei du su
+皮下出血点	pi xia chu xie dian
+雾化吸入器	wu hua xi ru qi
+双角子宫	shuang jiao zi gong
+黄芩汤	huang qin tang
+神经精神病学	shen jing jing shen bing xue
+尼麦角林	ni mai jiao lin
+筛管	shai guan
+中医外科学	zhong yi wai ke xue
+精神病护理	jing shen bing hu li
+血管成形术	xue guan cheng xing shu
+窗宽	chuang kuan
+阿奇霉素片	a qi mei su pian
+颗粒层	ke li ceng
+骨髓腔	gu sui qiang
+历算学	li suan xue
+天麻追风膏	tian ma zhui feng gao
+氟康唑胶囊	fu kang zuo jiao nang
+食管裂孔	shi guan lie kong
+寿比山	shou bi shan
+伞形花序	san xing hua xu
+糊剂	hu ji
+转移因子	zhuan yi yin zi
+氟烷	fu wan
+椎间盘脱出	chui jian pan tuo chu
+胰腺脓肿	yi xian nong zhong
+症状性癫痫	zheng zhuang xing dian xian
+风市	feng shi
+髂前上棘	qia qian shang ji
+香草醛	xiang cao quan
+胞浆	bao jiang
+口唇疱疹	kou chun pao zhen
+颈动脉瘤	jing dong mai liu
+肠线	chang xian
+消化管	xiao hua guan
+乔木层	qiao mu ceng
+相关学科基础	xiang guan xue ke ji chu
+牙龈瘤	ya yin liu
+过氧乙酸溶液	guo yang yi suan rong ye
+胸骨柄	xiong gu bing
+中和试验	zhong he shi yan
+膜性肾病	mo xing shen bing
+本草学	ben cao xue
+胃损伤	wei sun shang
+天蛾	tian e
+前阴	qian yin
+气相色谱法	qi xiang se pu fa
+心包积血	xin bao ji xue
+动物群落	dong wu qun luo
+十味黑冰片丸	shi wei hei bing pian wan
+分泌神经	fen mi shen jing
+正柴胡饮颗粒	zheng chai hu yin ke li
+胸椎结核	xiong zhui jie he
+徒手体操	tu shou ti cao
+股疝	gu shan
+硬膜外腔	ying mo wai qiang
+动压	dong ya
+康公庙	kang gong miao
+护理美学	hu li mei xue
+尸僵	shi jiang
+游离基因	you li ji yin
+气道阻力	qi dao zu li
+间皮	jian pi
+血海穴	xue hai xue
+灌木带	guan mu dai
+电休克疗法	dian xiu ke liao fa
+舌下腺	she xia xian
+象皮肿	xiang pi zhong
+髂外动脉	qia wai dong mai
+螺纹管	luo wen guan
+谷氨酰转肽酶	gu an xian zhuan tai mei
+急性胆管炎	ji xing dan guan yan
+高压蒸汽灭菌	gao ya zheng qi mie jun
+交会穴	jiao hui xue
+甘草次酸	gan cao ci suan
+前庭大腺囊肿	qian ting da xian nang zhong
+大蒜辣素	da suan la su
+荠菜花	ji cai hua
+葫芦巴碱	hu lu ba jian
+前谷	qian gu
+玻璃体液化	bo li ti ye hua
+胎中胎	tai zhong tai
+水杨梅	shui yang mei
+痉挛性截瘫	jing luan xing jie tan
+日光皮炎	ri guang pi yan
+胰岛素瘤	yi dao su liu
+益气聪明汤	yi qi cong ming tang
+安坦	an tan
+金樱首乌汁	jin ying shou wu zhi
+钩吻中毒	gou wen zhong du
+二尖瓣脱垂	er jian ban tuo chui
+丙泊酚注射液	bing po fen zhu she ye
+肉柱	rou zhu
+麻仁润肠丸	ma ren run chang wan
+红痱	hong fei
+前列腺切除术	qian lie xian qie chu shu
+枫糖尿症	feng tang niao zheng
+十味乳香胶囊	shi wei ru xiang jiao nang
+血清胆红素	xue qing dan hong su
+会厌软骨	hui yan ruan gu
+王叔和	wang shu he
+粘液腺癌	nian ye xian ai
+他唑巴坦钠	ta zuo ba tan na
+西瓜霜润喉片	xi gua shuang run hou pian
+种子年	zhong zi nian
+阳白	yang bai
+呋塞米注射液	fu sai mi zhu she ye
+小针刀疗法	xiao zhen dao liao fa
+檀香油	tan xiang you
+光谱图	guang pu tu
+日本血吸虫	ri ben xue xi chong
+齐墩果酸	qi dun guo suan
+乳酸钠	ru suan na
+溶剂法	rong ji fa
+牙式	ya shi
+皮脂腺痣	pi zhi xian zhi
+牙周病学	ya zhou bing xue
+胃必治	wei bi zhi
+焦神曲	jiao shen qu
+筛板	shai ban
+极泉	ji quan
+胸小肌	xiong xiao ji
+腰痹通胶囊	yao bi tong jiao nang
+闭孔神经	bi kong shen jing
+鞭虫	bian chong
+三联体	san lian ti
+杂合子	za he zi
+男性女性化	nan xing nv xing hua
+骨囊肿	gu nang zhong
+颈部烧伤	jing bu shao shang
+士的宁	shi de ning
+拔毒膏	ba du gao
+安体舒通	an ti shu tong
+法氏囊	fa shi nang
+其他粉尘	qi ta fen chen
+桂林西瓜霜	gui lin xi gua shuang
+刺激素	ci ji su
+医学统计学	yi xue tong ji xue
+高压灭菌器	gao ya mie jun qi
+面部除皱术	mian bu chu zhou shu
+腹腔脓肿	fu qiang nong zhong
+交叉免疫	jiao cha mian yi
+小脑梗塞	xiao nao geng se
+阿拉明	a la ming
+双阴道	shuang yin dao
+蚓激酶	yin ji mei
+心脑清软胶囊	xin nao qing ruan jiao nang
+颅骨修补术	lu gu xiu bu shu
+酚酞片	fen tai pian
+乳酶生片	ru mei sheng pian
+费城染色体	fei cheng ran se ti
+口腔医学研究	kou qiang yi xue yan jiu
+头孢唑肟	tou bao zuo wo
+喉罩	hou zhao
+多普勒检查	duo pu lei jian cha
+遗传药理学	yi chuan yao li xue
+唯达宁	wei da ning
+榄香烯	lan xiang xi
+碘海醇	dian hai chun
+碘油造影	dian you zao ying
+吕留良	lv liu liang
+筛窦炎	shai dou yan
+苯甲醇	ben jia chun
+超稳定性	chao wen ding xing
+曼氏迭宫绦虫	man shi die gong tao chong
+平滑肌肉瘤	ping hua ji rou liu
+距骨骨折	ju gu gu zhe
+次乌头碱	ci wu tou jian
+矽尘	xi chen
+神经原性休克	shen jing yuan xing xiu ke
+盐酸可乐定	yan suan ke le ding
+警戒色	jing jie se
+儿童口腔医学	er tong kou qiang yi xue
+背部痉挛	bei bu jing luan
+直肠损伤	zhi chang sun shang
+共同运动	gong tong yun dong
+超极化	chao ji hua
+银耳多糖	yin er duo tang
+分子杂交	fen zi za jiao
+榄香烯口服乳	lan xiang xi kou fu ru
+毛痣	mao zhi
+八通关	ba tong guan
+痒疹	yang zhen
+白头粉刺	bai tou fen ci
+角膜新生血管	jiao mo xin sheng xue guan
+疏血通注射液	shu xue tong zhu she ye
+胃扭转	wei niu zhuan
+锤状趾	chui zhuang zhi
+中药散剂	zhong yao san ji
+伯氨喹	bo an kui
+交感性眼炎	jiao gan xing yan yan
+硬脂酸镁	ying zhi suan mei
+脓疱疹	nong pao zhen
+输尿管损伤	shu niao guan sun shang
+阳春砂	yang chun sha
+硫酸新霉素	liu suan xin mei su
+前列通瘀片	qian lie tong yu pian
+十二指肠瘘	shi er zhi chang lou
+康复护理技术	kang fu hu li ji shu
+白首乌	bai shou wu
+倒置显微镜	dao zhi xian wei jing
+滴耳剂	di er ji
+棉子油	mian zi you
+腰椎穿刺术	yao zhui chuan ci shu
+梨状肌	li zhuang ji
+上颌骨骨折	shang he gu gu zhe
+植物血凝素	zhi wu xue ning su
+注射用尿激酶	zhu she yong niao ji mei
+肾气不固	shen qi bu gu
+皮肤松弛症	pi fu song chi zheng
+临床病理学	lin chuang bing li xue
+扑尔敏片	pu er min pian
+自我防御机制	zi wo fang yu ji zhi
+骨痹	gu bi
+肾积脓	shen ji nong
+粘膜层	zhan mo ceng
+万通筋骨片	wan tong jin gu pian
+飞行错觉	fei xing cuo jue
+儿童保健学	er tong bao jian xue
+标准误差	biao zhun wu cha
+舌裂	she lie
+颅痛宁颗粒	lu tong ning ke li
+贫血性心脏病	pin xue xing xin zang bing
+标示量	biao shi liang
+淋巴细胞计数	lin ba xi bao ji shu
+调经至宝丸	tiao jing zhi bao wan
+反转录病毒	fan zhuan lu bing du
+大敦穴	da dun xue
+牛磺胆酸	niu huang dan suan
+肾不纳气	shen bu na qi
+骨折畸形愈合	gu zhe ji xing yu he
+肺胀	fei zhang
+外耳道闭锁	wai er dao bi suo
+角膜变性	jiao mo bian xing
+巨乳缩小术	ju ru suo xiao shu
+高干队	gao gan dui
+茵陈五苓丸	yin chen wu ling wan
+小汗腺	xiao han xian
+承山	cheng shan
+后负荷	hou fu he
+膈神经	ge shen jing
+天然冰片	tian ran bing pian
+船湾淡水湖	chuan wan dan shui hu
+马应龙痔疮膏	ma ying long zhi chuang gao
+均质性	jun zhi xing
+高压氧疗法	gao ya yang liao fa
+胆囊肿大	dan nang zhong da
+天麻素注射液	tian ma su zhu she ye
+白癜风胶囊	bai dian feng jiao nang
+肾下垂	shen xia chui
+皂刺	zao ci
+胸廓内动脉	xiong kuo nei dong mai
+剂量效应	ji liang xiao ying
+牙槽脓肿	ya cao nong zhong
+丁甘仁	ding gan ren
+醋酸甲羟孕酮	cu suan jia qiang yun tong
+西沙必利	xi sha bi li
+乙酰胆碱酯酶	yi xian dan jian zhi mei
+新生儿贫血	xin sheng er pin xue
+季德胜蛇药片	ji de sheng she yao pian
+止眩安神颗粒	zhi xuan an shen ke li
+细胞毒素	xi bao du su
+利什曼病	li shen man bing
+代谢性碱中毒	dai xie xing jian zhong du
+柴银口服液	chai yin kou fu ye
+胶体溶液	jiao ti rong ye
+白垩土	bai e tu
+排尿反射	pai niao fan she
+通舒口爽胶囊	tong shu kou shuang jiao nang
+气管食管瘘	qi guan shi guan lou
+牵引钩	qian yin gou
+鹿茸参鞭酒	lu rong can bian jiu
+银黄含片	yin huang han pian
+保列治	bao lie zhi
+物理医学	wu li yi xue
+美他环素	mei ta huan su
+卫生化学	wei sheng hua xue
+尿素乳膏	niao su ru gao
+睾丸损伤	gao wan sun shang
+动脉注射	dong mai zhu she
+海绵组织	hai mian zu zhi
+遗传流行病学	yi chuan liu xing bing xue
+输卵管伞	shu luan guan san
+早老症	zao lao zheng
+疏血通	shu xue tong
+肾乳头坏死	shen ru tou huai si
+额窦炎	e dou yan
+再分化	zai fen hua
+脑心清片	nao xin qing pian
+微丝	wei si
+儿童鼻窦炎	er tong bi dou yan
+溶剂提取	rong ji ti qu
+环氧化酶	huan yang hua mei
+感觉单位	gan jue dan wei
+特灵眼药	te ling yan yao
+三氯乙烯中毒	san lv yi xi zhong du
+脾为生痰之源	pi wei sheng tan zhi yuan
+癃闭	long bi
+微动脉	wei dong mai
+热极生风	re ji sheng feng
+可乐定控释贴	ke le ding kong shi tie
+肺血管病	fei xue guan bing
+阴囊肿大	yin nang zhong da
+横断面调查	heng duan mian diao cha
+药用植物学	yao yong zhi wu xue
+环枢	huan shu
+正中神经损伤	zheng zhong shen jing sun shang
+上肢肌	shang zhi ji
+转座子	zhuan zuo zi
+股骨长	gu gu zhang
+隐匿阴茎	yin ni yin jing
+遗传度	yi chuan du
+孕三烯酮胶囊	yun san xi tong jiao nang
+管足	guan zu
+下颌后缩	xia he hou suo
+社会生物学	she hui sheng wu xue
+昼盲	zhou mang
+盐皮质激素	yan pi zhi ji su
+胰腺囊肿	yi xian nang zhong
+喉返神经损伤	hou fan shen jing sun shang
+脂瘤	zhi liu
+预激综合征	yu ji zong he zheng
+皮肤科用药	pi fu ke yong yao
+纵隔炎	zong ge yan
+去垢剂	qu gou ji
+惊恐症	jing kong zheng
+克淋通胶囊	ke lin tong jiao nang
+胃蛋白酶原	wei dan bai mei yuan
+口腔正畸学	kou qiang zheng ji xue
+哌喹	pai kui
+承泣	cheng qi
+水疱疹	shui pao zhen
+风湿性多肌痛	feng shi xing duo ji tong
+活血止痛胶囊	huo xue zhi tong jiao nang
+甲硫氨酸	jia liu an suan
+三日疟	san ri nve
+分蘖节	fen nie jie
+核小体	he xiao ti
+制半夏	zhi ban xia
+幽门括约肌	you men kuo yue ji
+经外奇穴	jing wai qi xue
+药物动力学	yao wu dong li xue
+静脉麻醉药	jing mai ma zui yao
+腺性膀胱炎	xian xing pang guang yan
+乙胺嘧啶	yi an mi ding
+建里	jian li
+红参片	hong shen pian
+竹原	zhu yuan
+双顶径	shuang ding jing
+苯氧乙醇	ben yang yi chun
+关闸马路	guan zha ma lu
+眨眼反射	zha yan fan she
+比目鱼肌	bi mu yu ji
+柚皮苷	you pi gan
+隔山消积颗粒	ge shan xiao ji ke li
+肾错构瘤	shen cuo gou liu
+聚泉	ju quan
+动物毒素	dong wu du su
+静心口服液	jing xin kou fu ye
+肱骨外髁骨折	gong gu wai ke gu zhe
+扁桃体切除术	bian tao ti qie chu shu
+耳硬化症	er ying hua zheng
+函数模型	han shu mo xing
+脑塞通丸	nao sai tong wan
+表寒	biao han
+必理通	bi li tong
+耳聋通窍丸	er long tong qiao wan
+白花油麻藤	bai hua you ma teng
+清瘟败毒饮	qing wen bai du yin
+特拉唑嗪	te la zuo qin
+腐食性	fu shi xing
+黄韧带	huang ren dai
+原始卵泡	yuan shi luan pao
+传代培养	chuan dai pei yang
+医学物理学	yi xue wu li xue
+那氟沙星	na fu sha xing
+虚寒证	xu han zheng
+钱雷	qian lei
+角膜擦伤	jiao mo ca shang
+拓扑异构酶	tuo pu yi gou mei
+多形红斑	duo xing hong ban
+胞浆素	bao jiang su
+病理形态学	bing li xing tai xue
+孢子虫病	bao zi chong bing
+垂体性侏儒	chui ti xing zhu ru
+广东凉茶颗粒	guang dong liang cha ke li
+小儿咳喘	xiao er ke chuan
+匍匐茎	pu fu jing
+股二头肌	gu er tou ji
+他唑巴坦	ta zuo ba tan
+阴茎延长术	yin jing yan chang shu
+深部热疗	shen bu re liao
+声带炎	sheng dai yan
+核酸内切酶	he suan nei qie mei
+月桂醇硫酸钠	yue gui chun liu suan na
+病理性偷窃	bing li xing tou qie
+注射用胸腺肽	zhu she yong xiong xian tai
+舌系带过短	she ji dai guo duan
+氯美扎酮	lv mei zha tong
+哌唑嗪	pai zuo qin
+创伤性脾破裂	chuang shang xing pi po lie
+鳃裂	sai lie
+颈曲	jing qu
+氨酚羟考酮	an fen qiang kao tong
+桡骨茎突	rao gu jing tu
+菊花心	ju hua xin
+并指畸形	bing zhi ji xing
+曲泉	qu quan
+抑制基因	yi zhi ji yin
+泪道冲洗	lei dao chong xi
+十宣穴	shi xuan xue
+荆防败毒散	jing fang bai du san
+动物遗传学	dong wu yi chuan xue
+胃小弯	wei xiao wan
+托氟沙星	tuo fu sha xing
+消糜栓	xiao mi shuan
+心房扑动	xin fang pu dong
+火棉胶	huo mian jiao
+制草乌	zhi cao wu
+新生儿泪囊炎	xin sheng er lei nang yan
+外源凝集素	wai yuan ning ji su
+疏松结缔组织	shu song jie di zu zhi
+浸泡足	jin pao zu
+角弓反张	jiao gong fan zhang
+承泣穴	cheng qi xue
+伴性遗传	ban xing yi chuan
+脑囊肿	nao nang zhong
+头孢哌酮钠	tou bao pai tong na
+光疗法	guang liao fa
+传染性软疣	chuan ran xing ruan you
+卫气营血	wei qi ying xue
+司氟沙星	si fu sha xing
+黛力新	dai li xin
+沈阳红药	shen yang hong yao
+小口畸形	xiao kou ji xing
+消毒盒	xiao du he
+节细胞	jie xi bao
+湿热证	shi re zheng
+活动性肝炎	huo dong xing gan yan
+肾皮质	shen pi zhi
+壶腹	hu fu
+可愈糖浆	ke yu tang jiang
+视网膜挫伤	shi wang mo cuo shang
+胚胎发生	pei tai fa sheng
+定向训练	ding xiang xun lian
+淋巴管肌瘤病	lin ba guan ji liu bing
+跌打万花油	die da wan hua you
+肺囊肿	fei nang zhong
+罗布麻叶	luo bu ma ye
+乌洛托品溶液	wu luo tuo pin rong ye
+先天性斜颈	xian tian xing xie jing
+感觉器	gan jue qi
+软脑膜	ruan nao mo
+吸入性炭疽	xi ru xing tan ju
+得普利麻	de pu li ma
+凤凰衣	feng huang yi
+激肽	ji tai
+鼓膜炎	gu mo yan
+手少阳三焦经	shou shao yang san jiao jing
+筛骨	shai gu
+躯干骨	qu gan gu
+纤溶酶	xian rong mei
+商阳穴	shang yang xue
+双红活血胶囊	shuang hong huo xue jiao nang
+肺衰	fei shuai
+皮肤附属器	pi fu fu shu qi
+清开灵软胶囊	qing kai ling ruan jiao nang
+活血解毒	huo xue jie du
+猴枣	hou zao
+氯雷他定片	lv lei ta ding pian
+感染性结膜炎	gan ran xing jie mo yan
+氯丁二烯	lv ding er xi
+浅筋膜	qian jin mo
+梨状肌综合征	li zhuang ji zong he zheng
+大陵穴	da ling xue
+厥阴	jue yin
+巨核细胞	ju he xi bao
+心壁	xin bi
+余甘子	yu gan zi
+新疆出血热	xin jiang chu xie re
+肌动蛋白	ji dong dan bai
+利巴韦林颗粒	li ba wei lin ke li
+斯利安叶酸片	si li an ye suan pian
+盐酸曲美他嗪	yan suan qu mei ta qin
+镇痛膏	zhen tong gao
+鼻渊	bi yuan
+烟斑	yan ban
+趋化因子	qu hua yin zi
+胃俞穴	wei yu xue
+室管膜瘤	shi guan mo liu
+氯芬黄敏片	lv fen huang min pian
+原气	yuan qi
+麻痹性肠梗阻	ma bi xing chang geng zu
+头静脉	tou jing mai
+血瘀证	xue yu zheng
+双奇胶囊	shuang qi jiao nang
+五味黄连丸	wu wei huang lian wan
+达诺	da nuo
+球囊扩张导管	qiu nang kuo zhang dao guan
+水利尿	shui li niao
+钳刮术	qian gua shu
+颈复康颗粒	jing fu kang ke li
+趋异	qu yi
+短角	duan jiao
+肝脾不和	gan pi bu he
+延髓麻痹	yan sui ma bi
+相互易位	xiang hu yi wei
+五海瘿瘤丸	wu hai ying liu wan
+乳糜尿	ru mi niao
+成人护理	cheng ren hu li
+山楂降压胶囊	shan zha jiang ya jiao nang
+氢吗啡酮	qing ma fei tong
+四满	si man
+诊断性刮宫	zhen duan xing gua gong
+脓血症	nong xue zheng
+肘内翻	zhou nei fan
+参鹿扶正胶囊	can lu fu zheng jiao nang
+先兆临产	xian zhao lin chan
+抗核抗体	kang he kang ti
+胎漏	tai lou
+合并伤	he bing shang
+清肺散结丸	qing fei san jie wan
+琥乙红霉素	hu yi hong mei su
+肝小静脉闭塞	gan xiao jing mai bi se
+土壤动物	tu rang dong wu
+百日咳杆菌	bai ri ke gan jun
+伊藤痣	yi teng zhi
+双料喉风散	shuang liao hou feng san
+转换性障碍	zhuan huan xing zhang ai
+皮质素	pi zhi su
+咖啡酸	ka fei suan
+脉管复康胶囊	mai guan fu kang jiao nang
+卵巢发育不良	luan chao fa yu bu liang
+尤因肉瘤	you yin rou liu
+炒莱菔子	chao lai fu zi
+柔红霉素	rou hong mei su
+红骨髓	hong gu sui
+血型物质	xue xing wu zhi
+去铁胺	qu tie an
+罗嘉瑞	luo jia rui
+葛根芩连片	ge gen qin lian pian
+易蒙停	yi meng ting
+佐匹克隆片	zuo pi ke long pian
+阿苯达唑	a ben da zuo
+神经胶质	shen jing jiao zhi
+尿瘘	niao lou
+梁门	liang men
+抗体效价	kang ti xiao jia
+管理学基础	guan li xue ji chu
+释放度	shi fang du
+皮肤出血点	pi fu chu xie dian
+食亦	shi yi
+象皮病	xiang pi bing
+风热感冒颗粒	feng re gan mao ke li
+输卵管吻合术	shu luan guan wen he shu
+五藏	wu cang
+连锁不平衡	lian suo bu ping heng
+腹外疝	fu wai shan
+抗冻蛋白	kang dong dan bai
+红细胞膜	hong xi bao mo
+脑室内出血	nao shi nei chu xie
+保妇康栓	bao fu kang shuan
+股深动脉	gu shen dong mai
+伊立替康	yi li ti kang
+注意分配	zhu yi fen pei
+上消化道造影	shang xiao hua dao zao ying
+蚁走感	yi zou gan
+贝诺酯	bei nuo zhi
+坐骨腰痛丸	zuo gu yao tong wan
+疗癣卡西甫散	liao xuan ka xi fu san
+肾血流量	shen xue liu liang
+川贝止咳露	chuan bei zhi ke lu
+尿布皮炎	niao bu pi yan
+视神经疾病	shi shen jing ji bing
+二苯甲酮	er ben jia tong
+伤寒疫苗	shang han yi miao
+热盛伤津	re sheng shang jin
+喹啉	kui lin
+记忆痕迹	ji yi hen ji
+肾康注射液	shen kang zhu she ye
+细胞病理学	xi bao bing li xue
+内含子	nei han zi
+角膜异物	jiao mo yi wu
