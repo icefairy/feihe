@@ -134,14 +134,19 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 ### 装
 
 ```bash
-# 原生库和模型不进版本库（31 MB + 79 MB），先拉
-python tools/fetch_asr_model.py       # 79 MB paraformer 离线模型
+# 原生库不进版本库（31 MB），先拉
 python tools/fetch_sherpa_libs.py     # 4 个 arm64 .so + silero_vad.onnx
 python tools/fetch_sherpa_libs.py --verify
 
-powershell -ExecutionPolicy Bypass -File build-android.ps1            # release
+powershell -ExecutionPolicy Bypass -File build-android.ps1            # release（不带 ASR 模型）
 powershell -ExecutionPolicy Bypass -File build-android.ps1 -Install   # 编完直接装进手机
+powershell -ExecutionPolicy Bypass -File build-android.ps1 -WithAsr   # 离线版：把 81 MB 模型打进包
 ```
+
+**ASR 模型默认不进 APK**。语音是可选功能，81.8 MB 的 paraformer 不该让所有人替它背下载量：
+release 包只有 **50.2 MB**（引擎 + onnxruntime + 键盘），用户首次在「设置 → 语音」点下载时
+再从魔搭拉模型（断点续传 + sha256 校验，落 `filesDir/asr/`）。要「装上就能离线用语音」的
+包就加 `-WithAsr`，那份是 128 MB。
 
 `build-android.ps1` 把 JDK 17（`D:\soft\jdk17`）/ SDK（`D:\soft\asdk`）/
 Gradle 8.7（`D:\soft\gradle-8.7`）钉在进程环境里，缺模型或原生库会自己调
@@ -152,8 +157,8 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 键盘状态条右侧齿轮、系统设置里的「设置」、以及桌面图标（输入法默认不出现在桌面，
 特意加的）。debug 与 release 用同一把自签名 key，覆盖安装不清空用户词库。
 
-> 只支持 `arm64-v8a`（现代机型都是）。模型内置在 APK 里，**识别全程离线、不联网、
-> 录音不落盘**；关闭「语音输入」后不再申请录音权限。
+> 只支持 `arm64-v8a`（现代机型都是）。语音模型首次使用时下载到应用私有目录，
+> **识别全程离线、不联网、录音不落盘**；关闭「语音输入」后不再申请录音权限。
 
 ### 已实现的功能
 
@@ -1133,13 +1138,15 @@ python tools/smoke_com.py
 cd android && ./gradlew testDebugUnitTest
 ```
 
-**原生库要先补齐才能打 Android 包**（31 MB，不进版本库，和 79 MB 的 ASR 模型一个待遇）：
+**原生库要先补齐才能打 Android 包**（31 MB，不进版本库）：
 
 ```bash
-python tools/fetch_asr_model.py       # 79 MB paraformer 模型
 python tools/fetch_sherpa_libs.py     # 4 个 arm64 .so + silero_vad.onnx
 python tools/fetch_sherpa_libs.py --verify
 ```
+
+ASR 模型（81.8 MB）**不在构建链里**——发布包不带它，App 内按需下载；只有要打
+`-WithAsr` 离线版时才需要 `python tools/fetch_asr_model.py` 先拉到 `assets/asr/`。
 
 冒烟测试覆盖：`DllCanUnloadNow` 初始 S_OK、类厂可创建、文本服务对象可实例化、
 对象存活时 S_FALSE、`LockServer` 生效、全部释放后回到 S_OK。任何一步失败都说明

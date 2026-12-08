@@ -25,7 +25,7 @@
 |---|---|---|
 | 引擎（双拼 / 音形 / 词库 / 联想 / 短语 / 模糊音 / 纠错 / 简繁 / 标点） | **飞鹤自己的 Rust 代码**，抽成 `feihe-core` | 算法一行不用重写，但要做一次 crate 拆分 |
 | 平台壳骨架（IME 生命周期 / 键盘 / 候选条 / 设置 / 权限 / 剪贴板） | **抄青简 android 的结构** | 它踩过的 Android 坑（键盘重建、无痕输入、输入框类型）都能省掉 |
-| 离线语音（ASR） | **星语 m1 的 sherpa-onnx 组合** | **内置** paraformer-zh-small（79 MB，int8）+ silero VAD；无标点，句末补一个（SenseVoice 228 MB 作为将来可选下载） |
+| 离线语音（ASR） | **星语 m1 的 sherpa-onnx 组合** | paraformer-zh-small（79 MB，int8，**App 内按需下载**，不随包）+ silero VAD（随包，644 KB）；无标点，句末补一个（SenseVoice 228 MB 作为将来可选下载） |
 
 一句话：**引擎是飞鹤的，壳是青简验证过的，耳朵是星语的。**
 
@@ -229,14 +229,18 @@ SenseVoice 的标点来自 `use_itn=1`（官方示例，关 ITN 是 `开饭时�
 许可：FunASR 团队在 `QwenAudio/SenseVoice` issue #286 里明确答复——FunASR 自家模型
 （含 SenseVoice）**允许商用，条件是署名 + 保留模型名**。可以随包、可以分发。
 
-### 4.2 决策：内置 79 MB 的 paraformer-zh-small，接受无标点（B 方案）
+### 4.2 决策：选 79 MB 的 paraformer-zh-small 做可选下载，接受无标点（B 方案）
 
-**拍板结果：模型随包，用一个真正能离线工作的输入法换掉「体积漂亮」。**
+**拍板结果：模型能力定 paraformer-zh-small（离线、无标点），但模型不随包，App 内按需下载。**
 
-装 SenseVoice 是 ~245 MB 的输入法，用户看到安装包大小就划走了；而 79 MB 的
-paraformer-zh-small 让 APK 落在 **80.0 MiB**（已实测，debug 包 83,936,733 字节；
-release 去掉符号和压缩后还会更小）——比搜狗（装机后 100 MB 上下）小，在「输入法」
-这个品类里不算离谱，而且是**装完就能说话、一次网络都不用**。
+装 SenseVoice 是 ~245 MB 的输入法，用户看到安装包大小就划走了。paraformer-zh-small
+体积与效果是折中点上最好的那份，但 81.8 MB 仍占包体一半以上，而**语音是可选功能**——
+不用语音的用户不该替它背这 82 MB 下载量。
+
+所以最初「模型随包」的方案在 v0.3.97 的发布包上就地改为：**release 包不带模型（约 50 MB），
+首次使用语音时从魔搭下载到 `filesDir/asr/`**（断点续传 + 大小/sha256 校验）。
+「装上就能离线说话、一次网络都不用」的包由 `build-android.ps1 -WithAsr` 单独产出，
+那份 128 MB，给不接受首次下载的场景用。
 
 代价是明确的：**它不出标点**。官方示例输出是
 
@@ -771,10 +775,13 @@ Rust 侧自己设 `CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER` 和 `FEIHE_NO_USER
 `BIND_INPUT_METHOD` 权限、`android.view.InputMethod` 意图、`android.view.im`
 元数据、`res/xml/method.xml` 都在包里。
 
-模型也已打进 assets 并实测：`assets/asr/model.int8.onnx` 在 APK 里是 **STORED**
-（未压缩），说明 `androidResources { noCompress += listOf("onnx","bin","fst") }`
-生效了——这一条不做的话，原生层拿不到连续 fd，只能整包解压进内存，79 MB 的模型
-冷启动会翻倍。带模型的 debug APK 是 **80.0 MiB**。
+**现状（v0.3.97 发布包）：release 不再内置 ASR 模型**，只有 `silero_vad.onnx`（644 KB）
+和 5 个 `.so`。模型由 App 内下载到 `filesDir/asr/`，走 `OfflineRecognizer(assetManager=null)`
+（`newFromFile`）。`androidResources { noCompress += listOf("onnx","bin","fst") }` 保留着，
+供 `-WithAsr` 离线版使用——那一条不做的话，原生层拿不到连续 fd，只能整包解压进内存，
+81 MB 的模型冷启动会翻倍。
+
+体积对照（本机实测）：release 50.16 MB（无模型）｜ `-WithAsr` 离线版 128 MB。
 
 ### 12.5 Rust 引擎（JNI）的构建
 
