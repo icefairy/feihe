@@ -7,8 +7,8 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**Windows 端当前版本 0.3.95** ｜ 安装包 5.61 MB ｜ 装完约 38 MB ｜ 单字 8573 ｜ 词条 223863 ｜
-不联网、不弹窗、无账号、密码框不接管 ｜ 425 项 Rust 单测 + 354 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
+**Windows 端当前版本 0.3.97** ｜ 安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226846 ｜
+不联网、不弹窗、无账号、密码框不接管 ｜ 438 项 Rust 单测 + 358 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
 > **Android 版**见 [「Android 输入法」](#android-输入法) 一节：26 键键盘、双拼/全拼、逐段选择、
 > 上档锁定、数字选词、离线语音输入、数据备份，已可装机（真机验收待补）。
@@ -72,8 +72,8 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 | 维度 | 飞鹤 | 搜狗拼音 | 微软拼音 |
 |---|---|---|---|
-| 安装包 | **5.61 MB** | 百 MB 量级 | 随系统预装 |
-| 装完占用 | **约 38 MB**（两份 DLL 各约 18 MB + 词库数据） | 134 MB + 用户数据 | 随系统 |
+| 安装包 | **5.64 MB** | 百 MB 量级 | 随系统预装 |
+| 装完占用 | **约 39 MB**（两份 DLL 各约 19.5 MB + 词库数据） | 134 MB + 用户数据 | 随系统 |
 | 广告 / 热点推送 | **没有这功能** | 有（可在设置里关） | 无 |
 | 账号 / 联网 | **完全不需要** | 登录后云同步 | 微软账户可选 |
 | 开源 | **是**（Rust，全文可改） | 否 | 否 |
@@ -183,7 +183,7 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 
 ```bash
 cd android
-JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 354 项 JVM 单测
+JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 358 项 JVM 单测
 JAVA_HOME=D:/soft/jdk17 ./gradlew assembleDebug       # 同时交叉编译 Rust 引擎
 ```
 
@@ -1121,7 +1121,7 @@ NSIS 安装包用 `%ProgramFiles%\Feihe\`（并会在安装时尽力清掉老的
 ## 测试
 
 ```bash
-# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，共 425 项）
+# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，共 438 项）
 cargo test --release          # 需先让 PATH 含 llvm-mingw 的 bin（build.ps1 里有）
 # 425 = feihe（TSF 壳）301 项 + feihe-core（平台无关）124 项。两个包都会跑，
 # 靠 Cargo.toml 的 default-members 保证——别去掉那行，否则 core 那 124 项会被静默跳过。
@@ -1129,7 +1129,7 @@ cargo test --release          # 需先让 PATH 含 llvm-mingw 的 bin（build.ps
 # COM 骨架冒烟测试：加载 DLL → DllGetClassObject → CreateInstance → 引用计数归零
 python tools/smoke_com.py
 
-# Android 侧 354 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
+# Android 侧 358 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
 cd android && ./gradlew testDebugUnitTest
 ```
 
@@ -1159,7 +1159,7 @@ cargo build --target x86_64-pc-windows-msvc --release
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.95.exe
+# 产物：dist\Feihe-Setup-0.3.97.exe
 ```
 
 **为什么必须提权**：输入法的 COM / TSF 注册要写
@@ -1223,7 +1223,7 @@ HKCU（0.3.0–0.3.8）。新版一律注册到 HKLM、装到 `%LOCALAPPDATA%\Fe
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.95.exe
+# 产物：dist\Feihe-Setup-0.3.97.exe
 ```
 
 `build_setup.ps1` 做四件事：
@@ -1244,7 +1244,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 | 构建方式 | base.bin | 64 位 DLL |
 | --- | --- | --- |
 | 普通（含个人词库） | 274631 条 / 21 MB | 18.3 MB |
-| `-NoUserDict`（发布） | 223863 条 / 16.4 MB | 18.3 MB |
+| `-NoUserDict`（发布） | 226846 条 / 16.6 MB | 19.5 MB |
 
 `build_setup.ps1` 还会读 `src\user_dict.txt` 的条数做二次兜底 —— 万一有人用普通构建的
 产物打包，它直接报错退出；确实想带个人词库得显式加 `-AllowPersonalDict`。
@@ -1709,5 +1709,5 @@ python tools/import_sogou.py --dir "D:\soft\sogoupinyin\用户数据\SogouPY.use
 手工验收步骤按里程碑分组，已移到 [`docs/验证清单.md`](docs/验证清单.md)
 （Windows 384 条 + Android 15 条）。不需要全跑——改到哪块就跑哪组，比如动
 `textservice.rs` 的按键路径至少要跑 M2 + 分词 + 回车三组。自动化那部分仍然是
-`cargo test --workspace`（425 项）+ `tools/smoke_com.py` + Android 的
-`gradlew testDebugUnitTest`（354 项）。
+`cargo test --workspace`（438 项）+ `tools/smoke_com.py` + Android 的
+`gradlew testDebugUnitTest`（358 项）。
