@@ -2,22 +2,16 @@
 # 由 tools/gen_extra.py 从 tools/wordlists/tcm_herb*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
 白术	bai zhu
-茯苓	fu ling
 川芎	chuan xiong
-白芍	bai shao
 熟地黄	shu di huang
 生地黄	sheng di huang
-金银花	jin yin hua
 连翘	lian qiao
 板蓝根	ban lan gen
 大青叶	da qing ye
-蒲公英	pu gong ying
 紫花地丁	zi hua di ding
 鱼腥草	yu xing cao
 败酱草	bai jiang cao
 白头翁	bai tou weng
-黄连	huang lian
-黄芩	huang qin
 黄柏	huang bo
 龙胆草	long dan cao
 夏枯草	xia ku cao
@@ -39,7 +33,6 @@
 天麻	tian ma
 钩藤	gou teng
 全蝎	quan xie
-蜈蚣	wu gong
 僵蚕	jiang can
 地龙	di long
 水蛭	shui zhi
@@ -68,7 +61,6 @@
 苏木	su mu
 骨碎补	gu sui bu
 续断	xu duan
-杜仲	du zhong
 桑寄生	sang ji sheng
 狗脊	gou ji
 淫羊藿	yin yang huo
@@ -82,14 +74,10 @@
 沙苑子	sha yuan zi
 韭子	jiu zi
 蛤蚧	ge jie
-冬虫夏草	dong chong xia cao
-鹿茸	lu rong
 鹿角胶	lu jiao jiao
 龟甲	gui jia
 鳖甲	bie jia
-阿胶	e jiao
 紫河车	zi he che
-五味子	wu wei zi
 乌梅	wu mei
 山茱萸	shan zhu yu
 覆盆子	fu pen zi
@@ -97,8 +85,6 @@
 桑螵蛸	sang piao xiao
 海螵蛸	hai piao xiao
 麻黄	ma huang
-桂枝	gui zhi
-紫苏	zi su
 香薷	xiang ru
 荆芥	jing jie
 羌活	qiang huo
@@ -109,16 +95,12 @@
 辛夷	xin yi
 牛蒡子	niu bang zi
 蝉蜕	chan tui
-葛根	ge gen
-柴胡	chai hu
 升麻	sheng ma
 淡豆豉	dan dou chi
 知母	zhi mu
 芦根	lu gen
 天花粉	tian hua fen
 淡竹叶	dan zhu ye
-栀子	zhi zi
-大黄	da huang
 芒硝	mang xiao
 番泻叶	fan xie ye
 甘遂	gan sui
@@ -160,7 +142,6 @@
 虎杖	hu zhang
 附子	fu zi
 干姜	gan jiang
-肉桂	rou gui
 吴茱萸	wu zhu yu
 小茴香	xiao hui xiang
 高良姜	gao liang jiang
@@ -170,8 +151,6 @@
 木香	mu xiang
 香附	xiang fu
 乌药	wu yao
-沉香	chen xiang
-檀香	tan xiang
 川楝子	chuan lian zi
 佛手	fo shou
 香橼	xiang yuan
@@ -179,7 +158,6 @@
 薤白	xie bai
 大腹皮	da fu pi
 神曲	shen qu
-麦芽	mai ya
 谷芽	gu ya
 鸡内金	ji nei jin
 莱菔子	lai fu zi
@@ -200,7 +178,6 @@
 血竭	xue jie
 儿茶	er cha
 刘寄奴	liu ji nu
-半夏	ban xia
 天南星	tian nan xing
 白附子	bai fu zi
 芥子	jie zi
@@ -215,7 +192,6 @@
 竹茹	zhu ru
 竹沥	zhu li
 天竺黄	tian zhu huang
-海藻	hai zao
 昆布	kun bu
 蛤壳	ge qiao
 瓦楞子	wa leng zi
@@ -240,19 +216,15 @@
 石菖蒲	shi chang pu
 苏合香	su he xiang
 蟾酥	chan su
-党参	dang shen
 太子参	tai zi shen
 西洋参	xi yang shen
-丹参	dan shen
 苦参	ku shen
 玄参	xuan can
 沙参	sha shen
 明党参	ming dang shen
 黄精	huang jing
 黄药子	huang yao zi
-大枣	da zao
 饴糖	yi tang
-麦冬	mai dong
 天冬	tian dong
 玉竹	yu zhu
 石斛	shi hu
@@ -264,7 +236,6 @@
 南沙参	nan sha shen
 麦门冬	mai men dong
 天门冬	tian men dong
-枸杞子	gou qi zi
 女贞子	nv zhen zi
 墨旱莲	mo han lian
 黑芝麻	hei zhi ma
@@ -273,7 +244,6 @@
 浮小麦	fu xiao mai
 糯稻根	nuo dao gen
 麻黄根	ma huang gen
-陈皮	chen pi
 青蒿	qing hao
 地骨皮	di gu pi
 银柴胡	yin chai hu
@@ -345,14 +315,12 @@
 蛇床子	she chuang zi
 鹤虱	he shi
 雄黄	xiong huang
-硫黄	liu huang
 轻粉	qing fen
 白矾	bai fan
 硼砂	peng sha
 炉甘石	lu gan shi
 铅丹	qian dan
 密陀僧	mi tuo seng
-樟脑	zhang nao
 薄荷脑	bo he nao
 桉叶油	an ye you
 丁香油	ding xiang you
@@ -392,7 +360,6 @@
 荷梗	he geng
 莲房	lian fang
 藕节	ou jie
-菱角	ling jiao
 荸荠	bi qi
 慈姑	ci gu
 葱白	cong bai
@@ -407,7 +374,6 @@
 良姜	liang jiang
 红豆蔻	hong dou kou
 肉豆蔻	rou dou kou
-胡椒	hu jiao
 荜茇	bi ba
 荜澄茄	bi cheng qie
 山柰	shan nai
@@ -417,7 +383,6 @@
 桂子	gui zi
 安息香	an xi xiang
 阿魏	a wei
-松香	song xiang
 白胶香	bai jiao xiang
 藤黄	teng huang
 云母	yun mu
@@ -457,13 +422,10 @@
 鹿尾	lu wei
 鹿肾	lu shen
 海狗肾	hai gou shen
-脐带	qi dai
 人乳	ren ru
 人指甲	ren zhi jia
 人发	ren fa
 人中黄	ren zhong huang
 金汁	jin zhi
 地浆	di jiang
-井水	jing shui
-露水	lu shui
 雪水	xue shui

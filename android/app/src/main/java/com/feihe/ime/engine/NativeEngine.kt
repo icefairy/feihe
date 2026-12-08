@@ -414,8 +414,6 @@ object NativeEngine {
         val traditional: Boolean,
         val suggest: Boolean,
         val learn: Boolean,
-        /** 玄学分类词库（干支、易经、奇门、六壬、六爻、神煞），默认关。 */
-        val xuanxue: Boolean,
         /** 辅助码方案：off / ziranma / xiaohe。和 Windows 端同一份配置。 */
         val assistMode: String,
         /** 模糊音规则，逗号分隔（`z_zh,n_l`），全关是空串。和 Windows 端同一份配置。 */
@@ -439,7 +437,6 @@ object NativeEngine {
             traditional = map["traditional"] == "1",
             suggest = map["suggest"] == "1",
             learn = map["learn"] == "1",
-            xuanxue = map["xuanxue"] == "1",
             assistMode = map["assist_mode"] ?: "xiaohe",
             fuzzy = map["fuzzy"] ?: "",
         )

@@ -1,8 +1,6 @@
 # 自动生成的补充词表（tcm_patent）
 # 由 tools/gen_extra.py 从 tools/wordlists/tcm_patent*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
-六味地黄丸	liu wei di huang wan
-知柏地黄丸	zhi bai di huang wan
 杞菊地黄丸	qi ju di huang wan
 麦味地黄丸	mai wei di huang wan
 归芍地黄丸	gui shao di huang wan
@@ -16,8 +14,6 @@
 八珍汤	ba zhen tang
 十全大补丸	shi quan da bu wan
 补中益气丸	bu zhong yi qi wan
-参苓白术散	can ling bai zhu san
-归脾丸	gui pi wan
 人参养荣丸	ren shen yang rong wan
 天王补心丹	tian wang bu xin dan
 朱砂安神丸	zhu sha an shen wan
@@ -79,7 +75,6 @@
 气滞胃痛颗粒	qi zhi wei tong ke li
 三九胃泰	san jiu wei tai
 香砂养胃丸	xiang sha yang wei wan
-附子理中丸	fu zi li zhong wan
 小建中汤	xiao jian zhong tang
 黄芪建中汤	huang qi jian zhong tang
 四君子汤	si jun zi tang

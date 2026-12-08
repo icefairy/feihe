@@ -50,6 +50,14 @@ __pycache__/
 # HMEM 连接配置，含 apiKey，不进版本库
 /.hmem.json
 
+# 构建 / 打包日志（本机调试用，随时重跑）
+/build-*.log
+/cache/*.log
+
+# tools/fetch_expand.py 下载的外部词源（THUOCL / rime-ice ext / 新华字典库，约 55MB）。
+# 全都能重下，别进历史；tools/wordlists/ 里的挑词结果才是要进库的源。
+/cache/expand/
+
 # ── 词表生成器的每次运行报告（随时可重跑，不进版本库）────────────
 /tools/wordlists/_review.txt
 /tools/wordlists/_dropped.txt

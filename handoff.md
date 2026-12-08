@@ -26,7 +26,7 @@
 |---|---|---|
 | TSF 主链路 | `textservice.rs` | `Activate` / key sink / 组合态 / edit session；`AdviseKeyEventSink` 第三参数必须 `TRUE` |
 | 双拼编码 | `shuangpin.rs` | 小鹤 + 微软两套表，词库运行时按 `scheme` 编码，单测拿官方反查钉死 |
-| 词库 | `dict.rs` / `dictbin.rs` / `dictenc.rs` | 9.1 万条预编码成 `base.bin` 嵌 `.rdata`，零解析 + 跨进程共享页；单字 8006 全收 |
+| 词库 | `dict.rs` / `dictbin.rs` / `dictenc.rs` | 27.5 万条预编码成 `base.bin`（21MB）嵌 `.rdata`，零解析 + 跨进程共享页；单字 8006 全收 |
 | 候选窗 | `candidate.rs` | 自绘 `WS_POPUP`，不抢焦点，支持点选；候选**不设上限**，翻页时最多摊开 9 行（默认 5） |
 | 状态浮窗 / 软键盘 / 设置窗 | `statusbar.rs` / `softkbd.rs` / `settings.rs` | 都在宿主 UI 线程自绘，浮窗含前台判定 |
 | 输入模式 | `config.rs` / `dict.rs` | 双拼 / 全拼单选，全拼走独立索引（`OnceLock`，**落盘**） |
@@ -2701,3 +2701,57 @@ b 键上滑」双路径；③ 表情按钮放**状态条**（齿轮/📋/🎤 �
   表情入口在候选条/状态条、紧凑页无跳动。
 - 0.3.87 视为稳定版本，无需再改布局。提交 `c36d946` 为本次定稿。
 - 未做（按用户要求暂不动）：版本号再 bump、Release 签名构建。
+
+## 词库扩充路线 + 玄学词默认集成（2026-12-08）
+
+### 为什么要自己攒词
+
+`dict.txt` 来自雾凇拼音的 `base.dict.yaml`，偏「书面词组」：日常会打的短词（`处理器`）
+反而没有。第一层补救是手工的 `src/extra_dict.txt`，第二层是 `tools/gen_extra.py` +
+`tools/wordlists/*.txt`（人写词、机器注音）。词库再往上加就得不靠手写了——所以接了外部词源。
+
+### 词源与流水线（两步，别混着改）
+
+1. `tools/fetch_expand.py` → `cache/expand/`（该目录已进 `.gitignore`，约 55MB，能重下）
+   - THUOCL（清华开放中文词库）：IT / 医学 / 法律 / 财经 / 饮食 / 汽车 / 动物 / 地名 /
+     历史名人 / 成语 / 诗词，**带真实语料频次**，所以能按「常用」截断
+   - rime-ice `ext.dict.yaml`：扩展词库（三字词补进 `common`）
+   - chinese-xinhua `idiom.json`（30895 条成语，带拼音）、`xiehouyu.json`（14032 条歇后语）
+   - 下载要点：**raw.githubusercontent 直连比 10808 代理快**（实测 150KB/s vs 27KB/s），
+     多线程分片才能压到几十秒；单次 bash 调用 40s 就超时，脚本自己按块下
+2. `tools/pick_words.py` → `tools/wordlists/*.txt`（一行一个词，人工可编辑）
+   - 去重三道：pick 时对「现有词库 + 本次已选」去重；`gen_extra.py` 按分类顺序先到先得；
+     `build.rs` 最后按「词+拼音」再兜一层
+   - 歇后语**只收引子**（`周瑜打黄盖`），后语不收——没人整句打字
+   - 成语拼音直接取 `idiom.json` 的（多音字：一叶扁舟 piān），写成
+     `tools/wordlists/_overrides_idiom.txt`，`gen_extra.py` 会把它并进 overrides
+3. `python tools/gen_extra.py --write` → `src/extra_*.txt`
+4. `cargo test -p feihe-core --lib`（`generated_words_are_all_searchable` 会全量验一遍）
+
+### 踩过的两个坑
+
+- **新华字典库有错拼音**：`昂昂自若` 写成 `ang ang zi roo`、`枝干相持` 写成
+  `zhi gan xiang xhi`，直接当 override 会让词「编码失败」= 词不存在。
+  现在 `pick_words.strip_tone` 拿 `src/dict.txt` 的音节表校验，非法音节整条丢弃，
+  退回 pypinyin（那几个字 pypinyin 是对的）。20 条错误是测试抓出来的。
+- **`src/extra_*.txt` 曾长期没重生成**：`dict.txt` 后来补过词，但那几份还是旧的，
+  里面有一批现在已经进 `dict.txt` 的词。重跑之后 `extra_tcm_herb` 反而少了 38 条——
+  那是去重生效，不是丢词。
+
+### 玄学/易学词：从「单独成包 + 开关」改成默认集成
+
+用户原话：「之前在设置里需要开启的玄学、易学词汇不要开关了，直接默认集成进来」。
+
+- 删掉的东西：`core/src/dictcats.rs`（分类清单）、`build.rs` 里的 partition 与
+  `xuanxue.bin` 生成、`dictbin::xuanxue()`、`config::Config::xuanxue` 及原子镜像、
+  设置窗复选框（Windows + Android）、`xuanxue_switch_gates_the_extra_dict` 测试
+- 现在：六类术数词表和别的分类一样进 `base.bin`；
+  `dict::tests::xuanxue_words_are_always_searchable` 钉住「默认就能查到甲子」
+- 老 `config.ini` 里残留的 `xuanxue=` 行解析时被忽略（没有对应分支），不用迁移
+
+### 体积代价（实测）
+
+`base.bin`：9.1 万条 / 6.7MB → **27.5 万条 / 21MB**（`cargo build` 的 warning 里能看到），
+DLL 23.8MB。多进程共享 mmap，运行时内存不受影响；代价是安装包变大。
+要往回缩就在 `tools/pick_words.py` 的 `THUOCL_CAP` 里调各自的上限，
+或把 `ext_three_char()`（7.5 万条三字词）整段注掉。

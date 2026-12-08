@@ -1,0 +1,2981 @@
+# 自动生成的补充词表（law）
+# 由 tools/gen_extra.py 从 tools/wordlists/law*.txt 生成，格式：词<TAB>全拼
+# 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
+省委	sheng wei
+权利人	quan li ren
+国家旅游局	guo jia lv you ju
+联营	lian ying
+赢利能力	ying li neng li
+案值	an zhi
+窃电	qie dian
+侵权产品	qin quan chan pin
+郑州日产	zheng zhou ri chan
+二审法院	er shen fa yuan
+物业服务企业	wu ye fu wu qi ye
+网络传播权	wang luo chuan bo quan
+木石	mu shi
+消除影响	xiao chu ying xiang
+房地产抵押	fang di chan di ya
+占住	zhan zhu
+管制刀具	guan zhi dao ju
+债务承担	zhai wu cheng dan
+优化资源配置	you hua zi yuan pei zhi
+无性婚姻	wu xing hun yin
+合同诈骗	he tong zha pian
+农村土地承包	nong cun tu di cheng bao
+进出口经营权	jin chu kou jing ying quan
+舒伯特	shu bo te
+优惠待遇	you hui dai yu
+国家机构	guo jia ji gou
+上市公司收购	shang shi gong si shou gou
+保险监管	bao xian jian guan
+军队转业干部	jun dui zhuan ye gan bu
+医疗改革	yi liao gai ge
+财产分割	cai chan fen ge
+居住权	ju zhu quan
+资产保值增值	zi chan bao zhi zeng zhi
+价格欺诈	jia ge qi zha
+拖欠工程款	tuo qian gong cheng kuan
+离婚协议书	li hun xie yi shu
+扭送	niu song
+改过自新	gai guo zi xin
+贿赂案	hui lu an
+新颖性	xin ying xing
+制度规范	zhi du gui fan
+断头台	duan tou tai
+信访办	xin fang ban
+监督体系	jian du ti xi
+临时价格干预	lin shi jia ge gan yu
+规范行为	gui fan xing wei
+专利侵权	zhuan li qin quan
+大陆法系	da lu fa xi
+公费医疗	gong fei yi liao
+市场法	shi chang fa
+项目执行	xiang mu zhi xing
+遗产继承	yi chan ji cheng
+未成年子女	wei cheng nian zi nv
+战争罪	zhan zheng zui
+中法网学校	zhong fa wang xue xiao
+价格形成机制	jia ge xing cheng ji zhi
+港澳台同胞	gang ao tai tong bao
+平衡发展	ping heng fa zhan
+少管所	shao guan suo
+职务侵占	zhi wu qin zhan
+社会危害性	she hui wei hai xing
+洽商	qia shang
+授权经营	shou quan jing ying
+价格违法行为	jia ge wei fa xing wei
+市场准入制度	shi chang zhun ru zhi du
+挪用公款罪	nuo yong gong kuan zui
+垄断行为	long duan xing wei
+婚前财产	hun qian cai chan
+强制性规定	qiang zhi xing gui ding
+农转非	nong zhuan fei
+乘人之危	cheng ren zhi wei
+年薪制	nian xin zhi
+部门法	bu men fa
+地方法规	di fang fa gui
+审判监督	shen pan jian du
+治安处罚	zhi an chu fa
+网络犯罪	wang luo fan zui
+现金价值	xian jin jia zhi
+企业兼并	qi ye jian bing
+国家安全部	guo jia an quan bu
+诱奸	you jian
+司法改革	si fa gai ge
+性暴力	xing bao li
+贿赂犯罪	hui lu fan zui
+国际经济法	guo ji jing ji fa
+议付	yi fu
+强制拆迁	qiang zhi chai qian
+三来一补	san lai yi bu
+危害公共安全	wei hai gong gong an quan
+某甲	mou jia
+不合常理	bu he chang li
+新闻出版署	xin wen chu ban shu
+继承法	ji cheng fa
+转口贸易	zhuan kou mao yi
+急要	ji yao
+敲诈勒索罪	qiao zha le suo zui
+行贿罪	xing hui zui
+台规	tai gui
+聚众斗殴	ju zhong dou ou
+股改承诺	gu gai cheng nuo
+耕地占用税	geng di zhan yong shui
+企业国有产权	qi ye guo you chan quan
+抵押品	di ya pin
+工伤保险待遇	gong shang bao xian dai yu
+执行通知书	zhi xing tong zhi shu
+实体法	shi ti fa
+涨跌停板	zhang die ting ban
+国家海洋局	guo jia hai yang ju
+追加对价	zhui jia dui jia
+夫妻分居	fu qi fen ju
+翻译人员	fan yi ren yuan
+外资保险公司	wai zi bao xian gong si
+安置补助费	an zhi bu zhu fei
+外事办	wai shi ban
+制度变迁	zhi du bian qian
+一般法	yi ban fa
+内部职工股	nei bu zhi gong gu
+国有产权转让	guo you chan quan zhuan rang
+国家经济安全	guo jia jing ji an quan
+深层次矛盾	shen ceng ci mao dun
+经济承受能力	jing ji cheng shou neng li
+反分裂国家法	fan fen lie guo jia fa
+商业欺诈	shang ye qi zha
+实施强制	shi shi qiang zhi
+小规模纳税人	xiao gui mo na shui ren
+违禁物	wei jin wu
+许可证制度	xu ke zheng zhi du
+黄赌毒	huang du du
+国家电力公司	guo jia dian li gong si
+非法经营罪	fei fa jing ying zui
+各级地方政府	ge ji di fang zheng fu
+性贿赂	xing hui lu
+妇女权益保障	fu nv quan yi bao zhang
+经济法专业	jing ji fa zhuan ye
+连锁经营协会	lian suo jing ying xie hui
+犯罪构成	fan zui gou cheng
+母婴保健	mu ying bao jian
+转业军人	zhuan ye jun ren
+发展权	fa zhan quan
+保外就医	bao wai jiu yi
+债权转让	zhai quan zhuan rang
+转移登记	zhuan yi deng ji
+经济担保	jing ji dan bao
+宅基地使用权	zhai ji di shi yong quan
+复员军人	fu yuan jun ren
+双面打印	shuang mian da yin
+督查工作	du cha gong zuo
+拆迁范围	chai qian fan wei
+秉公执法	bing gong zhi fa
+股权转让款	gu quan zhuan rang kuan
+失业登记	shi ye deng ji
+童养媳	tong yang xi
+累犯	lei fan
+潜在投标人	qian zai tou biao ren
+设备利用	she bei li yong
+交通事故处理	jiao tong shi gu chu li
+分业经营	fen ye jing ying
+边防检查站	bian fang jian cha zhan
+妇女联合会	fu nv lian he hui
+成文法	cheng wen fa
+恢复名誉	hui fu ming yu
+中国知识产权	zhong guo zhi shi chan quan
+归化	gui hua
+英美法系	ying mei fa xi
+自治机关	zi zhi ji guan
+盈余公积金	ying yu gong ji jin
+非法转让	fei fa zhuan rang
+产品标识	chan pin biao shi
+医疗事故鉴定	yi liao shi gu jian ding
+瓶颈制约	ping jing zhi yue
+事务性工作	shi wu xing gong zuo
+海事法院	hai shi fa yuan
+重大责任事故	zhong da ze ren shi gu
+国家监督	guo jia jian du
+施行后	shi xing hou
+精神抚慰金	jing shen fu wei jin
+董事会授权	dong shi hui shou quan
+非法证券活动	fei fa zheng quan huo dong
+合同示范文本	he tong shi fan wen ben
+市场支配地位	shi chang zhi pei di wei
+重新鉴定	chong xin jian ding
+刑复	xing fu
+劳动争议处理	lao dong zheng yi chu li
+婚前协议	hun qian xie yi
+占有人	zhan you ren
+治国方略	zhi guo fang lve
+执行机关	zhi xing ji guan
+全权代理	quan quan dai li
+行政复议法	xing zheng fu yi fa
+交投清淡	jiao tou qing dan
+死刑复核	si xing fu he
+非专利技术	fei zhuan li ji shu
+停薪留职	ting xin liu zhi
+用工制度	yong gong zhi du
+保险经纪人	bao xian jing ji ren
+行政强制措施	xing zheng qiang zhi cuo shi
+继承遗产	ji cheng yi chan
+电视作品	dian shi zuo pin
+铁路运输安全	tie lu yun shu an quan
+国有独资企业	guo you du zi qi ye
+重置成本	zhong zhi cheng ben
+捉拿归案	zhuo na gui an
+标的额	biao di e
+支农惠农政策	zhi nong hui nong zheng ce
+职务行为	zhi wu xing wei
+道路交通管理	dao lu jiao tong guan li
+竞业禁止	jing ye jin zhi
+该公司总经理	gai gong si zong jing li
+自我检讨	zi wo jian tao
+滥用职权罪	lan yong zhi quan zui
+保税仓库	bao shui cang ku
+烟草专卖法	yan cao zhuan mai fa
+产品质量标准	chan pin zhi liang biao zhun
+奥斯曼帝国	ao si man di guo
+无源之水	wu yuan zhi shui
+授权文件	shou quan wen jian
+收市价	shou shi jia
+商业贿赂行为	shang ye hui lu xing wei
+信托贷款	xin tuo dai kuan
+民事法律行为	min shi fa lv xing wei
+交投活跃	jiao tou huo yue
+未有效	wei you xiao
+再保险公司	zai bao xian gong si
+上位法	shang wei fa
+挤占挪用	ji zhan nuo yong
+回避制度	hui bi zhi du
+寄递	ji di
+专业计算	zhuan ye ji suan
+房地产转让	fang di chan zhuan rang
+权力结构	quan li jie gou
+传染病防治法	chuan ran bing fang zhi fa
+公司债券发行	gong si zhai quan fa xing
+职务侵占罪	zhi wu qin zhan zui
+拘传	ju chuan
+非法用工	fei fa yong gong
+收当	shou dang
+诉讼标的	su song biao di
+合伙企业法	he huo qi ye fa
+商业承兑汇票	shang ye cheng dui hui piao
+保险范围	bao xian fan wei
+老龄委	lao ling wei
+国家测绘局	guo jia ce hui ju
+不履行合同	bu lv xing he tong
+节约能源法	jie yue neng yuan fa
+母女关系	mu nv guan xi
+价值目标	jia zhi mu biao
+改编权	gai bian quan
+法律网站	fa lv wang zhan
+定向募集	ding xiang mu ji
+工资制度改革	gong zi zhi du gai ge
+个人经营	ge ren jing ying
+价格监督检查	jia ge jian du jian cha
+土地复垦	tu di fu ken
+非法拘禁罪	fei fa ju jin zui
+贪污案	tan wu an
+医疗待遇	yi liao dai yu
+出版发行事业	chu ban fa xing shi ye
+执行逮捕	zhi xing dai bu
+风险抵押金	feng xian di ya jin
+一夫多妻制	yi fu duo qi zhi
+携款潜逃	xie kuan qian tao
+权利和利益	quan li he li yi
+房地产登记	fang di chan deng ji
+次要责任	ci yao ze ren
+习惯法	xi guan fa
+土地产权	tu di chan quan
+审判监督程序	shen pan jian du cheng xu
+国债回购	guo zhai hui gou
+调查部	diao cha bu
+两全保险	liang quan bao xian
+案情重大	an qing zhong da
+外贸易经营者	wai mao yi jing ying zhe
+履行地	lv xing di
+网络赌博	wang luo du bo
+保护现场	bao hu xian chang
+可再生能源法	ke zai sheng neng yuan fa
+经营信息	jing ying xin xi
+婚生子女	hun sheng zi nv
+履行法定职责	lv xing fa ding zhi ze
+武警总部	wu jing zong bu
+赔偿范围	pei chang fan wei
+赌博罪	du bo zui
+食品安全法	shi pin an quan fa
+中国古代史	zhong guo gu dai shi
+网络警察	wang luo jing cha
+裁定驳回	cai ding bo hui
+售定	shou ding
+谋取暴利	mou qu bao li
+煤炭工业局	mei tan gong ye ju
+代位权	dai wei quan
+侵权行为法	qin quan xing wei fa
+警械	jing xie
+行政诉讼案件	xing zheng su song an jian
+有奖销售	you jiang xiao shou
+案情复杂	an qing fu za
+产权界定	chan quan jie ding
+广告经营者	guang gao jing ying zhe
+证券承销	zheng quan cheng xiao
+犯罪手段	fan zui shou duan
+中国现代史	zhong guo xian dai shi
+项目谈判	xiang mu tan pan
+经营自主权	jing ying zi zhu quan
+企业章程	qi ye zhang cheng
+民商事案件	min shang shi an jian
+平仓价	ping cang jia
+职业病防治法	zhi ye bing fang zhi fa
+供应合同	gong ying he tong
+委托下单	wei tuo xia dan
+有法必依	you fa bi yi
+诉讼保全	su song bao quan
+农村宅基地	nong cun zhai ji di
+挪用资金罪	nuo yong zi jin zui
+无本之木	wu ben zhi mu
+前期物业管理	qian qi wu ye guan li
+家长制	jia zhang zhi
+倾斜政策	qing xie zheng ce
+翘尾因素	qiao wei yin su
+首席律师	shou xi lv shi
+委托授权	wei tuo shou quan
+食品工业协会	shi pin gong ye xie hui
+补偿贸易	bu chang mao yi
+中华女	zhong hua nv
+缺陷产品	que xian chan pin
+诉讼参与人	su song can yu ren
+中小板指数	zhong xiao ban zhi shu
+反商业贿赂	fan shang ye hui lu
+广告发布者	guang gao fa bu zhe
+平等自愿	ping deng zi yuan
+党员权利	dang yuan quan li
+日内瓦公约	ri nei wa gong yue
+保险责任范围	bao xian ze ren fan wei
+投资银行家	tou zi yin hang jia
+不良行为记录	bu liang xing wei ji lu
+执行刑	zhi xing xing
+反渎职侵权	fan du zhi qin quan
+失职行为	shi zhi xing wei
+土地承包法	tu di cheng bao fa
+经济犯罪案件	jing ji fan zui an jian
+下级法院	xia ji fa yuan
+唯一代表	wei yi dai biao
+在职法律硕士	zai zhi fa lv shuo shi
+非全日制用工	fei quan ri zhi yong gong
+残疾赔偿金	can ji pei chang jin
+房地产权属	fang di chan quan shu
+特殊利益集团	te shu li yi ji tuan
+协议无效	xie yi wu xiao
+委托开发	wei tuo kai fa
+城乡规划法	cheng xiang gui hua fa
+非关税壁垒	fei guan shui bi lei
+执行和解	zhi xing he jie
+承付	cheng fu
+空壳公司	kong ke gong si
+业主权	ye zhu quan
+产销衔接	chan xiao xian jie
+媒体监督	mei ti jian du
+泄密事件	xie mi shi jian
+缺席判决	que xi pan jue
+电视转播权	dian shi zhuan bo quan
+医师法	yi shi fa
+主观恶性	zhu guan e xing
+专利信息	zhuan li xin xi
+风险承担	feng xian cheng dan
+非法占地	fei fa zhan di
+法人委托书	fa ren wei tuo shu
+外国专家局	wai guo zhuan jia ju
+法制科	fa zhi ke
+合作社法	he zuo she fa
+辩护与代理	bian hu yu dai li
+城市规划法	cheng shi gui hua fa
+保守国家秘密	bao shou guo jia mi mi
+权利要求书	quan li yao qiu shu
+国家干预	guo jia gan yu
+法学博士学位	fa xue bo shi xue wei
+专营权	zhuan ying quan
+指定管辖	zhi ding guan xia
+收款凭证	shou kuan ping zheng
+罚没收入	fa mo shou ru
+客观标准	ke guan biao zhun
+副主任科员	fu zhu ren ke yuan
+扰乱公共秩序	rao luan gong gong zhi xu
+巨灾风险	ju zai feng xian
+录音制品	lu yin zhi pin
+下级人民法院	xia ji ren min fa yuan
+程序违法	cheng xu wei fa
+绿色食品认证	lv se shi pin ren zheng
+国际工程承包	guo ji gong cheng cheng bao
+受委托人	shou wei tuo ren
+单位住房	dan wei zhu fang
+侵犯商标权	qin fan shang biao quan
+中止执行	zhong zhi zhi xing
+立法宗旨	li fa zong zhi
+背书转让	bei shu zhuan rang
+司法工作人员	si fa gong zuo ren yuan
+司法体制改革	si fa ti zhi gai ge
+建设工程合同	jian she gong cheng he tong
+虚构事实	xu gou shi shi
+物业管理单位	wu ye guan li dan wei
+著作权侵权	zhu zuo quan qin quan
+借腹生子	jie fu sheng zi
+现场勘验	xian chang kan yan
+占有权	zhan you quan
+建筑业协会	jian zhu ye xie hui
+强奸未遂	qiang jian wei sui
+专利申请权	zhuan li shen qing quan
+企业产权制度	qi ye chan quan zhi du
+被告住所地	bei gao zhu suo di
+股票回购	gu piao hui gou
+侵犯专利权	qin fan zhuan li quan
+合同煤	he tong mei
+委托物	wei tuo wu
+中国法制史	zhong guo fa zhi shi
+执业医师法	zhi ye yi shi fa
+执行判决	zhi xing pan jue
+披露文件	pi lu wen jian
+执行员	zhi xing yuan
+流氓罪	liu mang zui
+优抚安置	you fu an zhi
+判决执行	pan jue zhi xing
+专利制度	zhuan li zhi du
+钢铁产业发展	gang tie chan ye fa zhan
+假冒商品	jia mao shang pin
+食品安全标准	shi pin an quan biao zhun
+国际刑事法院	guo ji xing shi fa yuan
+控告人	kong gao ren
+考试法	kao shi fa
+发明专利权	fa ming zhuan li quan
+列席人	lie xi ren
+非金融机构	fei jin rong ji gou
+旅游法	lv you fa
+全产权	quan chan quan
+生效时间	sheng xiao shi jian
+保险保障基金	bao xian bao zhang ji jin
+收案	shou an
+绩效考核制度	ji xiao kao he zhi du
+共同债务	gong tong zhai wu
+贩卖毒品罪	fan mai du pin zui
+形成权	xing cheng quan
+执行监督	zhi xing jian du
+职业安全卫生	zhi ye an quan wei sheng
+申请回避	shen qing hui bi
+强制执行措施	qiang zhi zhi xing cuo shi
+违章操作	wei zhang cao zuo
+社会在职人员	she hui zai zhi ren yuan
+殴打他人	ou da ta ren
+对外贸易法	dui wai mao yi fa
+事业单位法人	shi ye dan wei fa ren
+经济合同法	jing ji he tong fa
+情感障碍	qing gan zhang ai
+五定	wu ding
+手钩	shou gou
+价格放开	jia ge fang kai
+产品税	chan pin shui
+非婚生子女	fei hun sheng zi nv
+工农联盟	gong nong lian meng
+烟草总公司	yan cao zong gong si
+由拥有	you yong you
+有奖征集活动	you jiang zheng ji huo dong
+债务转移	zhai wu zhuan yi
+个体经济组织	ge ti jing ji zu zhi
+回购协议	hui gou xie yi
+产权变更	chan quan bian geng
+国家档案局	guo jia dang an ju
+参照公务员法	can zhao gong wu yuan fa
+出口信贷	chu kou xin dai
+负直接	fu zhi jie
+价格承诺	jia ge cheng nuo
+维权成本	wei quan cheng ben
+重大误解	zhong da wu jie
+技术转让合同	ji shu zhuan rang he tong
+品牌诉求	pin pai su qiu
+现代产权制度	xian dai chan quan zhi du
+协议收购	xie yi shou gou
+募集设立	mu ji she li
+企业转让	qi ye zhuan rang
+缔约过失	di yue guo shi
+城市房地产税	cheng shi fang di chan shui
+港澳办	gang ao ban
+兵役法	bing yi fa
+宏观调控目标	hong guan tiao kong mu biao
+刑事科学技术	xing shi ke xue ji shu
+抽象行政行为	chou xiang xing zheng xing wei
+沉默权	chen mo quan
+流氓行为	liu mang xing wei
+不完全履行	bu wan quan lv xing
+进行审计监督	jin xing shen ji jian du
+城乡医疗救助	cheng xiang yi liao jiu zhu
+产品缺陷	chan pin que xian
+非法侵占	fei fa qin zhan
+行纪人	xing ji ren
+涉法涉诉	she fa she su
+铁路运输法院	tie lu yun shu fa yuan
+部门管辖	bu men guan xia
+母婴保健法	mu ying bao jian fa
+到岸价格	dao an jia ge
+犯罪未遂	fan zui wei sui
+代理收付款项	dai li shou fu kuan xiang
+泄露国家机密	xie lou guo jia ji mi
+继子女	ji zi nv
+加工合同	jia gong he tong
+应用法学	ying yong fa xue
+放火罪	fang huo zui
+财团法人	cai tuan fa ren
+首席大法官	shou xi da fa guan
+正式谈判	zheng shi tan pan
+期末存货	qi mo cun huo
+市场分割	shi chang fen ge
+妇女就业	fu nv jiu ye
+假冒商标	jia mao shang biao
+国际服务贸易	guo ji fu wu mao yi
+抽逃出资	chou tao chu zi
+特定物	te ding wu
+通话录音	tong hua lu yin
+信息权	xin xi quan
+私有财产权	si you cai chan quan
+专利使用费	zhuan li shi yong fei
+杠杆收购	gang gan shou gou
+指定人员	zhi ding ren yuan
+私闯民宅	si chuang min zhai
+根本扭转	gen ben niu zhuan
+未利用地	wei li yong di
+姘居	pin ju
+陪审员制度	pei shen yuan zhi du
+侵夺	qin duo
+赌棍	du gun
+交通拥堵费	jiao tong yong du fei
+危险作业	wei xian zuo ye
+新闻发布制度	xin wen fa bu zhi du
+禁止传销条例	jin zhi chuan xiao tiao li
+无行为能力	wu xing wei neng li
+前父母	qian fu mu
+中国专利局	zhong guo zhuan li ju
+委托关系	wei tuo guan xi
+五讲四美	wu jiang si mei
+收购土地	shou gou tu di
+人类精子库	ren lei jing zi ku
+侮辱妇女	wu ru fu nv
+市场经济法	shi chang jing ji fa
+法台	fa tai
+爆炸罪	bao zha zui
+业瑜伽	ye yu jia
+受让股权	shou rang gu quan
+风险暴露	feng xian bao lu
+重大立功表现	zhong da li gong biao xian
+司法考试大纲	si fa kao shi da gang
+首席法律顾问	shou xi fa lv gu wen
+先天性缺陷	xian tian xing que xian
+非居民企业	fei ju min qi ye
+重大嫌疑人	zhong da xian yi ren
+议付行	yi fu xing
+合同履行地	he tong lv xing di
+风险敞口	feng xian chang kou
+直接法	zhi jie fa
+经营权转让	jing ying quan zhuan rang
+农业生产者	nong ye sheng chan zhe
+纤维检验	xian wei jian yan
+次代理	ci dai li
+专利权利要求	zhuan li quan li yao qiu
+人员监督	ren yuan jian du
+货物运输保险	huo wu yun shu bao xian
+田野调查	tian ye diao cha
+合并审理	he bing shen li
+约定违约金	yue ding wei yue jin
+无形财产	wu xing cai chan
+先进先出法	xian jin xian chu fa
+终止权	zhong zhi quan
+委托辩护	wei tuo bian hu
+房屋产权登记	fang wu chan quan deng ji
+排除妨碍	pai chu fang ai
+特大刑事案件	te da xing shi an jian
+一般保证	yi ban bao zheng
+借新还旧	jie xin hai jiu
+农业委员会	nong ye wei yuan hui
+亿霖木业	yi lin mu ye
+企业治理结构	qi ye zhi li jie gou
+抵押物登记	di ya wu deng ji
+人行横道线	ren xing heng dao xian
+卖出回购证券	mai chu hui gou zheng quan
+女职工劳动	nv zhi gong lao dong
+播映权	bo ying quan
+形式要件	xing shi yao jian
+超越职权	chao yue zhi quan
+法院组织法	fa yuan zu zhi fa
+司法局局长	si fa ju ju zhang
+经济管理权	jing ji guan li quan
+业主临时公约	ye zhu lin shi gong yue
+讯问笔录	xun wen bi lu
+间歇性精神病	jian xie xing jing shen bing
+婚姻继承纠纷	hun yin ji cheng jiu fen
+缔约过失责任	di yue guo shi ze ren
+注册会计师法	zhu ce kuai ji shi fa
+停工留薪期	ting gong liu xin qi
+住房产权	zhu fang chan quan
+完善宏观调控	wan shan hong guan tiao kong
+自愿行为	zi yuan xing wei
+奥本海	ao ben hai
+辩护词	bian hu ci
+权利冲突	quan li chong tu
+对抗第三人	dui kang di san ren
+银行保函	yin hang bao han
+经济帮助	jing ji bang zhu
+中国未成年人	zhong guo wei cheng nian ren
+入市交易	ru shi jiao yi
+四个坚定不移	si ge jian ding bu yi
+登记过户	deng ji guo hu
+法律思维	fa lv si wei
+社会互助	she hui hu zhu
+信息公开制度	xin xi gong kai zhi du
+偿还欠款	chang huan qian kuan
+不安全食品	bu an quan shi pin
+学校令	xue xiao ling
+抵缴	di jiao
+非法占用土地	fei fa zhan yong tu di
+委托辩护人	wei tuo bian hu ren
+土地承包合同	tu di cheng bao he tong
+平台架	ping tai jia
+萨维尼	sa wei ni
+刑事诉讼程序	xing shi su song cheng xu
+信用卡诈骗罪	xin yong ka zha pian zui
+诏狱	zhao yu
+专利权无效	zhuan li quan wu xiao
+私有产权	si you chan quan
+法律监督机关	fa lv jian du ji guan
+非法音像制品	fei fa yin xiang zhi pin
+林地使用权	lin di shi yong quan
+法医检验	fa yi jian yan
+继父母	ji fu mu
+劳资矛盾	lao zi mao dun
+企业经营决策	qi ye jing ying jue ce
+港英政府	gang ying zheng fu
+法律英语	fa lv ying yu
+执业范围	zhi ye fan wei
+辩护权	bian hu quan
+一切必要措施	yi qie bi yao cuo shi
+承包金	cheng bao jin
+回归价值	hui gui jia zhi
+仲裁地	zhong cai di
+假冒他人专利	jia mao ta ren zhuan li
+直接代理	zhi jie dai li
+操纵证券市场	cao zong zheng quan shi chang
+拐卖妇女儿童	guai mai fu nv er tong
+婚姻登记档案	hun yin deng ji dang an
+犯罪中止	fan zui zhong zhi
+私营独资企业	si ying du zi qi ye
+外贸代理	wai mao dai li
+法律价值	fa lv jia zhi
+人性化执法	ren xing hua zhi fa
+受益方	shou yi fang
+复制发行	fu zhi fa xing
+和谐奥运	he xie ao yun
+协议工	xie yi gong
+应予维持	ying yu wei chi
+发展与稳定	fa zhan yu wen ding
+武凯	wu kai
+应对机制	ying dui ji zhi
+自动投案	zi dong tou an
+对比文件	dui bi wen jian
+直接故意	zhi jie gu yi
+指定辩护	zhi ding bian hu
+实质性改变	shi zhi xing gai bian
+托收承付	tuo shou cheng fu
+金融风波	jin rong feng bo
+小组委员会	xiao zu wei yuan hui
+非法转让土地	fei fa zhuan rang tu di
+单位行贿罪	dan wei xing hui zui
+委托调查	wei tuo diao cha
+指供	zhi gong
+必要技术特征	bi yao ji shu te zheng
+转委托	zhuan wei tuo
+履行抗辩权	lv xing kang bian quan
+合同战术	he tong zhan shu
+实体公正	shi ti gong zheng
+土地荒漠化	tu di huang mo hua
+挂靠经营	gua kao jing ying
+持股公司	chi gu gong si
+直接因果关系	zhi jie yin guo guan xi
+退货责任规定	tui huo ze ren gui ding
+伪证罪	wei zheng zui
+国务院港澳办	guo wu yuan gang ao ban
+发行货币	fa xing huo bi
+一审判决书	yi shen pan jue shu
+住房货币化	zhu fang huo bi hua
+专利转让	zhuan li zhuan rang
+新闻监督	xin wen jian du
+终结执行	zhong jie zhi xing
+责任分担	ze ren fen dan
+拆迁补偿协议	chai qian bu chang xie yi
+诉前财产保全	su qian cai chan bao quan
+菲迪克	fei di ke
+不可抗力事件	bu ke kang li shi jian
+前置程序	qian zhi cheng xu
+对外友协	dui wai you xie
+死刑复核权	si xing fu he quan
+不安全行为	bu an quan xing wei
+审判程序合法	shen pan cheng xu he fa
+犯罪构成要件	fan zui gou cheng yao jian
+德沃金	de wo jin
+财产保全费	cai chan bao quan fei
+执行罚	zhi xing fa
+信访制度	xin fang zhi du
+改编作品	gai bian zuo pin
+指导性计划	zhi dao xing ji hua
+直接承认	zhi jie cheng ren
+依法登记成立	yi fa deng ji cheng li
+摩尔根	mo er gen
+沈家本	shen jia ben
+欠息	qian xi
+基层公安机关	ji ceng gong an ji guan
+能源委员会	neng yuan wei yuan hui
+配偶权	pei ou quan
+伪造文件	wei zao wen jian
+委付	wei fu
+经济监督	jing ji jian du
+时效中断	shi xiao zhong duan
+路政执法	lu zheng zhi fa
+房地产权利人	fang di chan quan li ren
+企业兼并重组	qi ye jian bing chong zu
+权利范围	quan li fan wei
+强制法	qiang zhi fa
+自己代理	zi ji dai li
+证券委员会	zheng quan wei yuan hui
+死刑缓期执行	si xing huan qi zhi xing
+非法经营数额	fei fa jing ying shu e
+理论法学	li lun fa xue
+职务作品	zhi wu zuo pin
+法律文书写作	fa lv wen shu xie zuo
+无责任底薪	wu ze ren di xin
+受人民监督	shou ren min jian du
+父母子女关系	fu mu zi nv guan xi
+独占权	du zhan quan
+刑事被告人	xing shi bei gao ren
+权利本位	quan li ben wei
+道奇凯领	dao qi kai ling
+集体合同规定	ji ti he tong gui ding
+非法提供	fei fa ti gong
+中转服务	zhong zhuan fu wu
+瑕疵担保	xia ci dan bao
+广播电视设施	guang bo dian shi she shi
+律师收费	lv shi shou fei
+税收保全措施	shui shou bao quan cuo shi
+完全知识产权	wan quan zhi shi chan quan
+各委员会主任	ge wei yuan hui zhu ren
+土地交易价格	tu di jiao yi jia ge
+开膛手杰克	kai tang shou jie ke
+聚众斗殴罪	ju zhong dou ou zui
+行政强制执行	xing zheng qiang zhi zhi xing
+犯罪目的	fan zui mu di
+煤炭法	mei tan fa
+夫妻共同债务	fu qi gong tong zhai wu
+规范权力	gui fan quan li
+保险监管机构	bao xian jian guan ji gou
+城建监察	cheng jian jian cha
+复合氨基酸	fu he an ji suan
+互相印证	hu xiang yin zheng
+牵连犯	qian lian fan
+港口作业	gang kou zuo ye
+生效要件	sheng xiao yao jian
+代位求偿权	dai wei qiu chang quan
+专利权转让	zhuan li quan zhuan rang
+资金汇划	zi jin hui hua
+不安抗辩权	bu an kang bian quan
+教育附加费	jiao yu fu jia fei
+法律事件	fa lv shi jian
+违章处理	wei zhang chu li
+铁路交通事故	tie lu jiao tong shi gu
+毒品原植物	du pin yuan zhi wu
+波普尔	bo pu er
+缺席审判	que xi shen pan
+欧洲法院	ou zhou fa yuan
+远期信用证	yuan qi xin yong zheng
+邮政普遍服务	you zheng pu bian fu wu
+房屋登记办法	fang wu deng ji ban fa
+偶犯	ou fan
+国营公司	guo ying gong si
+化学危险物品	hua xue wei xian wu pin
+遗产分割	yi chan fen ge
+离婚财产分割	li hun cai chan fen ge
+尊重社会公德	zun zhong she hui gong de
+止赎	zhi shu
+具体犯罪	ju ti fan zui
+委托人民法院	wei tuo ren min fa yuan
+土地国有	tu di guo you
+特别权	te bie quan
+国家补偿	guo jia bu chang
+商标抢注	shang biao qiang zhu
+违背妇女意志	wei bei fu nv yi zhi
+委托代理合同	wei tuo dai li he tong
+文件清单	wen jian qing dan
+冲突规范	chong tu gui fan
+破坏电力设备	po huai dian li she bei
+招摇撞骗罪	zhao yao zhuang pian zui
+间接法	jian jie fa
+供用电合同	gong yong dian he tong
+退一赔一	tui yi pei yi
+国家经济政策	guo jia jing ji zheng ce
+一级谋杀	yi ji mou sha
+业务分类	ye wu fen lei
+反渎职侵权局	fan du zhi qin quan ju
+感谢法	gan xie fa
+论法律	lun fa lv
+古埃及法	gu ai ji fa
+新经济增长点	xin jing ji zeng zhang dian
+贷款展期	dai kuan zhan qi
+加工承揽合同	jia gong cheng lan he tong
+转折关头	zhuan zhe guan tou
+企业登记代理	qi ye deng ji dai li
+轻工业局	qing gong ye ju
+军事检察院	jun shi jian cha yuan
+测绘法	ce hui fa
+助理审判员	zhu li shen pan yuan
+时效制度	shi xiao zhi du
+诉前保全	su qian bao quan
+非职务发明	fei zhi wu fa ming
+终局裁决	zhong ju cai jue
+分承包	fen cheng bao
+利息金	li xi jin
+典当物	dian dang wu
+自费出版	zi fei chu ban
+火灾保险	huo zai bao xian
+超越代理权	chao yue dai li quan
+法院改革	fa yuan gai ge
+性违法	xing wei fa
+抄袭剽窃	chao xi piao qie
+航空货运代理	hang kong huo yun dai li
+价格保护	jia ge bao hu
+商业欺诈行为	shang ye qi zha xing wei
+虐待罪	nve dai zui
+委托执行	wei tuo zhi xing
+专利文件	zhuan li wen jian
+法制日报社	fa zhi ri bao she
+电话计费	dian hua ji fei
+乱集资	luan ji zi
+母法	mu fa
+风险保证金	feng xian bao zheng jin
+有效文件	you xiao wen jian
+为权利而斗争	wei quan li er dou zheng
+重复保险	chong fu bao xian
+承包经营合同	cheng bao jing ying he tong
+约定解除	yue ding jie chu
+斯宾诺莎	si bin nuo sha
+时效中止	shi xiao zhong zhi
+专有出版权	zhuan you chu ban quan
+根本违约	gen ben wei yue
+一裁终局	yi cai zhong ju
+加权平均值	jia quan ping jun zhi
+贷款诈骗罪	dai kuan zha pian zui
+非法同居关系	fei fa tong ju guan xi
+品牌安全	pin pai an quan
+市价总值	shi jia zong zhi
+行政强制法	xing zheng qiang zhi fa
+提篮桥监狱	ti lan qiao jian yu
+第一审程序	di yi shen cheng xu
+有条件录取	you tiao jian lu qu
+非法行医罪	fei fa xing yi zui
+越权行为	yue quan xing wei
+获得报酬权	huo de bao chou quan
+恢复行使主权	hui fu xing shi zhu quan
+美国红十字会	mei guo hong shi zi hui
+事急从权	shi ji cong quan
+执业登记	zhi ye deng ji
+原裁定	yuan cai ding
+国家货币政策	guo jia huo bi zheng ce
+无效行为	wu xiao xing wei
+结构调整政策	jie gou tiao zheng zheng ce
+全部保险	quan bu bao xian
+司法局副局长	si fa ju fu ju zhang
+产供销一体化	chan gong xiao yi ti hua
+民用航空法	min yong hang kong fa
+挂失止付	gua shi zhi fu
+委托授权书	wei tuo shou quan shu
+法官职业化	fa guan zhi ye hua
+国家安全工作	guo jia an quan gong zuo
+危险犯	wei xian fan
+反对官僚主义	fan dui guan liao zhu yi
+告诉才处理	gao su cai chu li
+护肤护发品	hu fu hu fa pin
+统一会计制度	tong yi hui ji zhi du
+契约型基金	qi yue xing ji jin
+处理恰当	chu li qia dang
+实行国民待遇	shi xing guo min dai yu
+国家结构	guo jia jie gou
+强制执行效力	qiang zhi zhi xing xiao li
+儿童权利公约	er tong quan li gong yue
+共同危险行为	gong tong wei xian xing wei
+产权登记面积	chan quan deng ji mian ji
+拨改贷	bo gai dai
+地产权属登记	di chan quan shu deng ji
+潜在资源	qian zai zi yuan
+焦点网谈	jiao dian wang tan
+靳如超	jin ru chao
+空间权	kong jian quan
+取得后	qu de hou
+许诺销售	xu nuo xiao shou
+职能转换	zhi neng zhuan huan
+未成年罪犯	wei cheng nian zui fan
+国家法官学院	guo jia fa guan xue yuan
+兼职收入	jian zhi shou ru
+完全行为能力	wan quan xing wei neng li
+漂流物	piao liu wu
+信息披露规则	xin xi pi lu gui ze
+价值理性	jia zhi li xing
+无行为能力人	wu xing wei neng li ren
+物权效力	wu quan xiao li
+风暴眼	feng bao yan
+全进全出	quan jin quan chu
+自救行为	zi jiu xing wei
+永久居住权	yong jiu ju zhu quan
+专项应急预案	zhuan xiang ying ji yu an
+应当从重处罚	ying dang cong zhong chu fa
+有限责任合伙	you xian ze ren he huo
+违法行政行为	wei fa xing zheng xing wei
+成员权	cheng yuan quan
+法律移植	fa lv yi zhi
+治安联防队员	zhi an lian fang dui yuan
+直接调控	zhi jie tiao kong
+扣船	kou chuan
+沿海运输	yan hai yun shu
+版权转让	ban quan zhuan rang
+指定代理人	zhi ding dai li ren
+代位权诉讼	dai wei quan su song
+国家核安全局	guo jia he an quan ju
+瑕疵担保责任	xia ci dan bao ze ren
+个人代理人	ge ren dai li ren
+信号失真	xin hao shi zhen
+不告不理	bu gao bu li
+航空货运单	hang kong huo yun dan
+一般违法行为	yi ban wei fa xing wei
+遗嘱执行人	yi zhu zhi xing ren
+债权行为	zhai quan xing wei
+陈光中	chen guang zhong
+边复习	bian fu xi
+权利瑕疵	quan li xia ci
+人大代表议案	ren da dai biao yi an
+机械工业局	ji xie gong ye ju
+房地产权登记	fang di chan quan deng ji
+社保政策	she bao zheng ce
+一致表决	yi zhi biao jue
+现场笔录	xian chang bi lu
+医疗服务合同	yi liao fu wu he tong
+轻工总会	qing gong zong hui
+财产保险合同	cai chan bao xian he tong
+自愿辞职	zi yuan ci zhi
+巨灾保险制度	ju zai bao xian zhi du
+法院地	fa yuan di
+现收现付制	xian shou xian fu zhi
+不作为犯	bu zuo wei fan
+同时履行抗辩	tong shi lv xing kang bian
+专利合作条约	zhuan li he zuo tiao yue
+比较法研究	bi jiao fa yan jiu
+保单现金价值	bao dan xian jin jia zhi
+全员聘用制	quan yuan pin yong zhi
+文化全球化	wen hua quan qiu hua
+会计法律制度	kuai ji fa lv zhi du
+法定孳息	fa ding zi xi
+超越法定职权	chao yue fa ding zhi quan
+股份合作企业	gu fen he zuo qi ye
+陆岩	lu yan
+刑法志	xing fa zhi
+收购单位	shou gou dan wei
+四个一批	si ge yi pi
+委托招标	wei tuo zhao biao
+杀婴	sha ying
+日落复审	ri luo fu shen
+农业承包合同	nong ye cheng bao he tong
+刑事裁定书	xing shi cai ding shu
+增加农业投入	zeng jia nong ye tou ru
+现货交割	xian huo jiao ge
+洛迦诺	luo jia nuo
+一审裁定	yi shen cai ding
+医疗过失行为	yi liao guo shi xing wei
+代为清偿	dai wei qing chang
+伪造现场	wei zao xian chang
+渎职案	du zhi an
+总登记	zong deng ji
+佘祥林案	she xiang lin an
+沃尔芬森	wo er fen sen
+被裁定为	bei cai ding wei
+签订日期	qian ding ri qi
+双方自愿离婚	shuang fang zi yuan li hun
+执行费用	zhi xing fei yong
+缘坐	yuan zuo
+权责统一	quan ze tong yi
+注册商标权	zhu ce shang biao quan
+临时存储粮	lin shi cun chu liang
+空防安全	kong fang an quan
+城市合作银行	cheng shi he zuo yin hang
+免予处分	mian yu chu fen
+营利目的	ying li mu di
+土地产权制度	tu di chan quan zhi du
+农药残留物	nong yao can liu wu
+叶波	ye bo
+复员费	fu yuan fei
+编辑权	bian ji quan
+涉枪犯罪	she qiang fan zui
+中国刑事警察	zhong guo xing shi jing cha
+产权登记证	chan quan deng ji zheng
+国家公证	guo jia gong zheng
+行为犯	xing wei fan
+影子价格	ying zi jia ge
+枪支管理法	qiang zhi guan li fa
+企业名称权	qi ye ming cheng quan
+保险公估人	bao xian gong gu ren
+赵秉志	zhao bing zhi
+抵押权登记	di ya quan deng ji
+中国发明协会	zhong guo fa ming xie hui
+同住人	tong zhu ren
+作品登记	zuo pin deng ji
+产品责任保险	chan pin ze ren bao xian
+标书翻译	biao shu fan yi
+执行死刑命令	zhi xing si xing ming ling
+奸淫幼女罪	jian yin you nv zui
+预算级次	yu suan ji ci
+铁路法院	tie lu fa yuan
+全要素生产率	quan yao su sheng chan lv
+国家恐怖主义	guo jia kong bu zhu yi
+产品设计图	chan pin she ji tu
+仓单持有人	cang dan chi you ren
+诉讼标的额	su song biao di e
+平等就业权	ping deng jiu ye quan
+兽药管理条例	shou yao guan li tiao li
+中华法系	zhong hua fa xi
+企业维持	qi ye wei chi
+反贪污贿赂局	fan tan wu hui lu ju
+指定仲裁员	zhi ding zhong cai yuan
+缺乏后劲	que fa hou jin
+无权占有	wu quan zhan you
+诈伪	zha wei
+恶意占有	e yi zhan you
+没收非法财物	mo shou fei fa cai wu
+为政以德	wei zheng yi de
+金钱赔偿	jin qian pei chang
+专利保护范围	zhuan li bao hu fan wei
+转业费	zhuan ye fei
+独占许可	du zhan xu ke
+非法猎捕	fei fa lie bu
+办理存款业务	ban li cun kuan ye wu
+法官职业道德	fa guan zhi ye dao de
+加强劳动保护	jia qiang lao dong bao hu
+仓储合同	cang chu he tong
+收监执行	shou jian zhi xing
+委托创作	wei tuo chuang zuo
+中国普法网	zhong guo pu fa wang
+网络安全法	wang luo an quan fa
+死亡营	si wang ying
+无效民事行为	wu xiao min shi xing wei
+医疗事故赔	yi liao shi gu pei
+从属权利要求	cong shu quan li yao qiu
+委托拆迁	wei tuo chai qian
+私营工商业	si ying gong shang ye
+司法院校	si fa yuan xiao
+雅尔塔协定	ya er ta xie ding
+中英联合声明	zhong ying lian he sheng ming
+审查案件	shen cha an jian
+价格指标	jia ge zhi biao
+安全检查员	an quan jian cha yuan
+工业企业法	gong ye qi ye fa
+诉讼参加人	su song can jia ren
+联合兼并	lian he jian bing
+福利分房制度	fu li fen fang zhi du
+军委总政治部	jun wei zong zheng zhi bu
+审计案例	shen ji an li
+证券交易清算	zheng quan jiao yi qing suan
+效力终止	xiao li zhong zhi
+产权分割	chan quan fen ge
+身份证重号	shen fen zheng zhong hao
+实体法律	shi ti fa lv
+结构失调	jie gou shi tiao
+森林砍伐	sen lin kan fa
+诉讼时效中止	su song shi xiao zhong zhi
+侵占行为	qin zhan xing wei
+恢复性司法	hui fu xing si fa
+许可证协议	xu ke zheng xie yi
+医院评审	yi yuan ping shen
+红十字会法	hong shi zi hui fa
+送达回执	song da hui zhi
+权利质权	quan li zhi quan
+遗产管理人	yi chan guan li ren
+商事代理	shang shi dai li
+交叉补贴	jiao cha bu tie
+发遣	fa qian
+增值税纳税人	zeng zhi shui na shui ren
+履行不能	lv xing bu neng
+侵犯财产罪	qin fan cai chan zui
+乡村规划	xiang cun gui hua
+盲人协会	mang ren xie hui
+授信合同	shou xin he tong
+科研不端行为	ke yan bu duan xing wei
+机要文件	ji yao wen jian
+遗产继承权	yi chan ji cheng quan
+以出顶进	yi chu ding jin
+行为地法	xing wei di fa
+魔鬼岛	mo gui dao
+退回补充侦查	tui hui bu chong zhen cha
+直接占有	zhi jie zhan you
+指定辩护人	zhi ding bian hu ren
+同业竞争关系	tong ye jing zheng guan xi
+委员制	wei yuan zhi
+志愿兵役制	zhi yuan bing yi zhi
+空床费	kong chuang fei
+对偶婚	dui ou hun
+达鲁花赤	da lu hua chi
+登记国	deng ji guo
+委托拍卖合同	wei tuo pai mai he tong
+危险单位	wei xian dan wei
+城北派出所	cheng bei pai chu suo
+房屋产权单位	fang wu chan quan dan wei
+激情犯	ji qing fan
+录音制作者权	lu yin zhi zuo zhe quan
+推定全损	tui ding quan sun
+诈保	zha bao
+公室告	gong shi gao
+创新发展之路	chuang xin fa zhan zhi lu
+他项权利登记	ta xiang quan li deng ji
+宏观调控法	hong guan tiao kong fa
+争论点	zheng lun dian
+名优标志	ming you biao zhi
+城旦	cheng dan
+折价补偿	zhe jia bu chang
+责任竞合	ze ren jing he
+单位产权	dan wei chan quan
+典当管理办法	dian dang guan li ban fa
+啬夫	se fu
+承典人	cheng dian ren
+欧洲人权法	ou zhou ren quan fa
+直诉	zhi su
+载货清单	zai huo qing dan
+文化主权	wen hua zhu quan
+黎建飞	li jian fei
+产品责任法	chan pin ze ren fa
+执行回转	zhi xing hui zhuan
+摊丁入亩	tan ding ru mu
+失信成本	shi xin cheng ben
+介绍贿赂罪	jie shao hui lu zui
+赢之路	ying zhi lu
+农药管理条例	nong yao guan li tiao li
+胁从犯	xie cong fan
+单一来源采购	dan yi lai yuan cai gou
+截关	jie guan
+委托开发合同	wei tuo kai fa he tong
+扶贫开发办	fu pin kai fa ban
+强制执行法	qiang zhi zhi xing fa
+一般侵权行为	yi ban qin quan xing wei
+国际人权法	guo ji ren quan fa
+购房落户	gou fang luo hu
+加拿大法律	jia na da fa lv
+股权转让纠纷	gu quan zhuan rang jiu fen
+收汇风险	shou hui feng xian
+知识产权转让	zhi shi chan quan zhuan rang
+药事法	yao shi fa
+五不租	wu bu zu
+秋后问斩	qiu hou wen zhan
+商事关系	shang shi guan xi
+民商合一	min shang he yi
+自行回避	zi xing hui bi
+劳改场	lao gai chang
+普遍回升	pu bian hui sheng
+著作权使用费	zhu zuo quan shi yong fei
+肖建国	xiao jian guo
+转移所有权	zhuan yi suo you quan
+核工业总公司	he gong ye zong gong si
+倒签提单	dao qian ti dan
+实质性特点	shi zhi xing te dian
+法院执行案件	fa yuan zhi xing an jian
+国债专项资金	guo zhai zhuan xiang zi jin
+合同承担	he tong cheng dan
+中小企业政策	zhong xiao qi ye zheng ce
+独资经营企业	du zi jing ying qi ye
+中国反垄断法	zhong guo fan long duan fa
+行纪合同	xing ji he tong
+公债券	gong zhai quan
+宪法性法律	xian fa xing fa lv
+邓晓芒	deng xiao mang
+拿破仑法典	na po lun fa dian
+黑市价格	hei shi jia ge
+专利侵权行为	zhuan li qin quan xing wei
+强制保险合同	qiang zhi bao xian he tong
+宫泽喜一	gong ze xi yi
+防伪专用品	fang wei zhuan yong pin
+欠妥之处	qian tuo zhi chu
+舆论监督权	yu lun jian du quan
+国际习惯	guo ji xi guan
+制信息权	zhi xin xi quan
+设备管理制度	she bei guan li zhi du
+货币化安置	huo bi hua an zhi
+一签字	yi qian zi
+职业责任险	zhi ye ze ren xian
+租借法案	zu jie fa an
+旅客运输合同	lv ke yun shu he tong
+欧洲专利局	ou zhou zhuan li ju
+失效专利	shi xiao zhuan li
+广告佣金	guang gao yong jin
+非法就业	fei fa jiu ye
+专门人民法院	zhuan men ren min fa yuan
+法律议案	fa lv yi an
+普通刑事案件	pu tong xing shi an jian
+强行法	qiang xing fa
+梁家杰	liang jia jie
+结构化产品	jie gou hua chan pin
+同志研究	tong zhi yan jiu
+分级培训	fen ji pei xun
+结果加重犯	jie guo jia zhong fan
+董事会权限	dong shi hui quan xian
+空白背书	kong bai bei shu
+论文抄袭	lun wen chao xi
+非居民个人	fei ju min ge ren
+默示担保	mo shi dan bao
+预先披露制度	yu xian pi lu zhi du
+债务清欠	zhai wu qing qian
+从债权	cong zhai quan
+展览权	zhan lan quan
+公务员奖励	gong wu yuan jiang li
+分镜头剧本	fen jing tou ju ben
+排除危害	pai chu wei hai
+股权过户登记	gu quan guo hu deng ji
+任前公示制	ren qian gong shi zhi
+判后答疑	pan hou da yi
+长城保护条例	chang cheng bao hu tiao li
+涉外民事关系	she wai min shi guan xi
+拆迁安置费	chai qian an zhi fei
+植物检疫条例	zhi wu jian yi tiao li
+英文合同	ying wen he tong
+无效协议	wu xiao xie yi
+户口挂靠	hu kou gua kao
+仲裁协议效力	zhong cai xie yi xiao li
+公开承诺制	gong kai cheng nuo zhi
+吕忠梅	lv zhong mei
+分担损失	fen dan sun shi
+范长江新闻奖	fan chang jiang xin wen jiang
+注册商标转让	zhu ce shang biao zhuan rang
+保险案例	bao xian an li
+装卸费用	zhuang xie fei yong
+性越轨	xing yue gui
+证券回购	zheng quan hui gou
+委托加工合同	wei tuo jia gong he tong
+学习驾驶技术	xue xi jia shi ji shu
+农林特产税	nong lin te chan shui
+消费者权益法	xiao fei zhe quan yi fa
+自愿协议	zi yuan xie yi
+充分公开	chong fen gong kai
+信息共享系统	xin xi gong xiang xi tong
+联营协议	lian ying xie yi
+犯罪构成理论	fan zui gou cheng li lun
+纽约公约	niu yue gong yue
+民事裁判	min shi cai pan
+未经许可使用	wei jing xu ke shi yong
+中国轻工总会	zhong guo qing gong zong hui
+退役安置	tui yi an zhi
+执行担保	zhi xing dan bao
+一般授权	yi ban shou quan
+间接代理	jian jie dai li
+市场规范管理	shi chang gui fan guan li
+园冶	yuan ye
+电信安全	dian xin an quan
+国家公务员法	guo jia gong wu yuan fa
+债券罪	zhai quan zui
+特定义务	te ding yi wu
+住宅权	zhu zhai quan
+哑吧英语	ya ba ying yu
+外轮代理公司	wai lun dai li gong si
+宪法性文件	xian fa xing wen jian
+趋势加强	qu shi jia qiang
+医疗侵权	yi liao qin quan
+国家结构形式	guo jia jie gou xing shi
+台院	tai yuan
+国家财政政策	guo jia cai zheng zheng ce
+抽逃出资罪	chou tao chu zi zui
+破产终结	po chan zhong jie
+辩护制度	bian hu zhi du
+药事管理学	yao shi guan li xue
+香港公司法	xiang gang gong si fa
+招股章程	zhao gu zhang cheng
+广播权	guang bo quan
+相应权益	xiang ying quan yi
+转让债权	zhuan rang zhai quan
+驱逐鞑虏	qu zhu da lu
+父母权	fu mu quan
+文剑南	wen jian nan
+公证员协会	gong zheng yuan xie hui
+收回权	shou hui quan
+虚假广告罪	xu jia guang gao zui
+劳务分包合同	lao wu fen bao he tong
+海事强制令	hai shi qiang zhi ling
+国家审判机关	guo jia shen pan ji guan
+亚太贸易协定	ya tai mao yi xie ding
+机关法人	ji guan fa ren
+优先承租权	you xian cheng zu quan
+表示行为	biao shi xing wei
+法律是什么	fa lv shi shen me
+应收未收利息	ying shou wei shou li xi
+盗打电话	dao da dian hua
+土地登记办法	tu di deng ji ban fa
+承兑行	cheng dui xing
+占有制度	zhan you zhi du
+代执行	dai zhi xing
+专门业务培训	zhuan men ye wu pei xun
+发包与承包	fa bao yu cheng bao
+从传统到现代	cong chuan tong dao xian dai
+结构扭曲	jie gou niu qu
+司法协助条约	si fa xie zhu tiao yue
+自行拆迁	zi xing chai qian
+刑事违法性	xing shi wei fa xing
+船舶吨位	chuan bo dun wei
+出资额转让	chu zi e zhuan rang
+政治法律制度	zheng zhi fa lv zhi du
+维持原判决	wei chi yuan pan jue
+犯罪客观方面	fan zui ke guan fang mian
+宅基地纠纷	zhai ji di jiu fen
+出口退税制度	chu kou tui shui zhi du
+谢尔曼法	xie er man fa
+法学课程	fa xue ke cheng
+违法物品	wei fa wu pin
+社会优抚	she hui you fu
+普惠制待遇	pu hui zhi dai yu
+编辑作品	bian ji zuo pin
+全国教育工会	quan guo jiao yu gong hui
+排污收费制度	pai wu shou fei zhi du
+合营企业协议	he ying qi ye xie yi
+电子支付指引	dian zi zhi fu zhi yin
+辞职权	ci zhi quan
+方圆法治	fang yuan fa zhi
+扣除物价因素	kou chu wu jia yin su
+国务院组织法	guo wu yuan zu zhi fa
+信用卡挂失	xin yong ka gua shi
+土地抵押权	tu di di ya quan
+先履行抗辩权	xian lv xing kang bian quan
+政治成本	zheng zhi cheng ben
+劳动就业制度	lao dong jiu ye zhi du
+经济解释	jing ji jie shi
+人事代理制度	ren shi dai li zhi du
+国家保密法	guo jia bao mi fa
+一事不再理	yi shi bu zai li
+何怀宏	he huai hong
+行政相对方	xing zheng xiang dui fang
+文件透露	wen jian tou lu
+现货合约	xian huo he yue
+庞标	pang biao
+未决犯	wei jue fan
+婚姻登记所	hun yin deng ji suo
+债权请求权	zhai quan qing qiu quan
+合作社章程	he zuo she zhang cheng
+一参一控	yi can yi kong
+潜逃境外	qian tao jing wai
+矿业权管理	kuang ye quan guan li
+胡惟庸案	hu wei yong an
+二审判决书	er shen pan jue shu
+精神障碍者	jing shen zhang ai zhe
+授权签字人	shou quan qian zi ren
+普洱茶经	pu er cha jing
+主营业地	zhu ying ye di
+电子签名人	dian zi qian ming ren
+可得利益损失	ke de li yi sun shi
+博登海默	bo deng hai mo
+证券法律制度	zheng quan fa lv zhi du
+三高农业	san gao nong ye
+保险代位	bao xian dai wei
+职业分工	zhi ye fen gong
+法院程序	fa yuan cheng xu
+股市泡沫论	gu shi pao mo lun
+法民初字第	fa min chu zi di
+房地产制度	fang di chan zhi du
+非法逮捕	fei fa dai bu
+非企业法人	fei qi ye fa ren
+强行搭售	qiang xing da shou
+专利知识产权	zhuan li zhi shi chan quan
+约定财产制	yue ding cai chan zhi
+揭开公司面纱	jie kai gong si mian sha
+共同居住人	gong tong ju zhu ren
+网站侵权	wang zhan qin quan
+清算公司	qing suan gong si
+信贷协定	xin dai xie ding
+国家轻工业局	guo jia qing gong ye ju
+实际全损	shi ji quan sun
+非赢利性机构	fei ying li xing ji gou
+安全饮品	an quan yin pin
+公募法	gong mu fa
+滥伐林木罪	lan fa lin mu zui
+拐卖婴儿	guai mai ying er
+敲诈罪	qiao zha zui
+居港权	ju gang quan
+森林防火条例	sen lin fang huo tiao li
+金融恐慌	jin rong kong huang
+偶然所得税	ou ran suo de shui
+国家边界	guo jia bian jie
+站笼	zhan long
+杜钢建	du gang jian
+委托送达	wei tuo song da
+事故责任比例	shi gu ze ren bi li
+非法性行为	fei fa xing xing wei
+劳动保险金	lao dong bao xian jin
+化妆品标识	hua zhuang pin biao shi
+反渎局	fan du ju
+专利许可协议	zhuan li xu ke xie yi
+委员小组	wei yuan xiao zu
+盗窃枪支	dao qie qiang zhi
+印刷业管理	yin shua ye guan li
+市场规制法	shi chang gui zhi fa
+遗产范围	yi chan fan wei
+土地登记规则	tu di deng ji gui ze
+微软反垄断案	wei ruan fan long duan an
+法律现代化	fa lv xian dai hua
+无权代理行为	wu quan dai li xing wei
+情事变更原则	qing shi bian geng yuan ze
+性法学	xing fa xue
+转股协议	zhuan gu xie yi
+罢工权	ba gong quan
+海上保险合同	hai shang bao xian he tong
+农业协议	nong ye xie yi
+裁定权	cai ding quan
+回避决定	hui bi jue ding
+担保物权制度	dan bao wu quan zhi du
+蘑菇定律	mo gu ding lv
+藐视法庭罪	miao shi fa ting zui
+职业犯	zhi ye fan
+内幕交易者	nei mu jiao yi zhe
+大事纪	da shi ji
+地方行政机关	di fang xing zheng ji guan
+忠诚协议	zhong cheng xie yi
+非婚性行为	fei hun xing xing wei
+媒体法	mei ti fa
+企业注册局	qi ye zhu ce ju
+司法考试教材	si fa kao shi jiao cai
+民行科	min xing ke
+实行改制	shi xing gai zhi
+特别权力关系	te bie quan li guan xi
+承包承租	cheng bao cheng zu
+非法拆迁	fei fa chai qian
+直接客体	zhi jie ke ti
+对外贸易合同	dui wai mao yi he tong
+职业医闹	zhi ye yi nao
+秩序维护员	zhi xu wei hu yuan
+复议范围	fu yi fan wei
+变更产权	bian geng chan quan
+学校教育制度	xue xiao jiao yu zhi du
+法律文化研究	fa lv wen hua yan jiu
+非罪化	fei zui hua
+权益转让书	quan yi zhuan rang shu
+合理注意义务	he li zhu yi yi wu
+法定分保	fa ding fen bao
+中间媒介	zhong jian mei jie
+产品瑕疵	chan pin xia ci
+法治中国	fa zhi zhong guo
+委托监护	wei tuo jian hu
+企业挂靠	qi ye gua kao
+房地产典当	fang di chan dian dang
+秦半两	qin ban liang
+海事请求保全	hai shi qing qiu bao quan
+种植制度	zhong zhi zhi du
+陈华彬	chen hua bin
+营业秘密	ying ye mi mi
+陈俊平	chen jun ping
+盗伐林木罪	dao fa lin mu zui
+批判法学	pi pan fa xue
+公务员范围	gong wu yuan fan wei
+全国老龄委	quan guo lao ling wei
+撤销判决	che xiao pan jue
+德主刑辅	de zhu xing fu
+专门法院	zhuan men fa yuan
+法院地法	fa yuan di fa
+柯英	ke ying
+税收管理权限	shui shou guan li quan xian
+货款拖欠	huo kuan tuo qian
+不得担任国家	bu de dan ren guo jia
+华盛顿公约	hua sheng dun gong yue
+被申请执行人	bei shen qing zhi xing ren
+责任保险合同	ze ren bao xian he tong
+违宪审查权	wei xian shen cha quan
+承兑票据	cheng dui piao ju
+销售代理合同	xiao shou dai li he tong
+设立自治机关	she li zi zhi ji guan
+侵犯权利	qin fan quan li
+诺成合同	nuo cheng he tong
+房地产抵押权	fang di chan di ya quan
+出版发行权	chu ban fa xing quan
+执行根据	zhi xing gen ju
+仓库管理制度	cang ku guan li zhi du
+期指合约	qi zhi he yue
+执行终结	zhi xing zhong jie
+一般过失	yi ban guo shi
+苏泊尔并购案	su po er bing gou an
+司户参军	si hu can jun
+企业产权界定	qi ye chan quan jie ding
+宅基地证	zhai ji di zheng
+盆景作品	pen jing zuo pin
+浙江省专利	zhe jiang sheng zhuan li
+中国质量监督	zhong guo zhi liang jian du
+复议前置	fu yi qian zhi
+权利质押合同	quan li zhi ya he tong
+胁迫行为	xie po xing wei
+协议一方	xie yi yi fang
+索赔时效	suo pei shi xiao
+国家公诉人	guo jia gong su ren
+知情不举	zhi qing bu ju
+电信服务规范	dian xin fu wu gui fan
+等价有偿原则	deng jia you chang yuan ze
+杨兆全	yang zhao quan
+行贿黑名单	xing hui hei ming dan
+违约损害赔偿	wei yue sun hai pei chang
+逃避追缴欠税	tao bi zhui jiao qian shui
+性贿赂罪	xing hui lu zui
+反垄断政策	fan long duan zheng ce
+表外科目	biao wai ke mu
+助理执业医师	zhu li zhi ye yi shi
+自愿保险	zi yuan bao xian
+掉期合约	diao qi he yue
+信息安全法	xin xi an quan fa
+自行辩护	zi xing bian hu
+摘抄本	zhai chao ben
+拍案说法	pai an shuo fa
+诈骗他人钱财	zha pian ta ren qian cai
+木桩刑	mu zhuang xing
+清末四大奇案	qing mo si da qi an
+血缘婚	xue yuan hun
+跨类保护	kua lei bao hu
+一物一权	yi wu yi quan
+再保险分出人	zai bao xian fen chu ren
+大副收据	da fu shou ju
+二级谋杀罪	er ji mou sha zui
+一般担保	yi ban dan bao
+独占实施许可	du zhan shi shi xu ke
+公诉制度	gong su zhi du
+追加被告	zhui jia bei gao
+魏玛宪法	wei ma xian fa
+弹性学习制度	tan xing xue xi zhi du
+定日付款	ding ri fu kuan
+马基雅弗利	ma ji ya fu li
+扣押物品清单	kou ya wu pin qing dan
+电影法	dian ying fa
+涉法涉诉案件	she fa she su an jian
+四固定	si gu ding
+冶金工业局	ye jin gong ye ju
+结构价格	jie gou jia ge
+补充保障	bu chong bao zhang
+注意障碍	zhu yi zhang ai
+古籍普查	gu ji pu cha
+民事执行程序	min shi zhi xing cheng xu
+农业规划	nong ye gui hua
+证券交易佣金	zheng quan jiao yi yong jin
+权益回报率	quan yi hui bao lv
+信贷合同	xin dai he tong
+广播电视法	guang bo dian shi fa
+有害食品罪	you hai shi pin zui
+行为手段	xing wei shou duan
+扣除法	kou chu fa
+部门越权	bu men yue quan
+分别财产制	fen bie cai chan zhi
+审判监督制度	shen pan jian du zhi du
+酌定不起诉	zhuo ding bu qi su
+逾期违约金	yu qi wei yue jin
+中俄密约	zhong e mi yue
+医事法律	yi shi fa lv
+执行停止	zhi xing ting zhi
+强奸幼女罪	qiang jian you nv zui
+良好操作规范	liang hao cao zuo gui fan
+现货月份	xian huo yue fen
+犯罪地点	fan zui di dian
+药品管制	yao pin guan zhi
+专利权归属	zhuan li quan gui shu
+完全合并	wan quan he bing
+非全日制职工	fei quan ri zhi zhi gong
+小小偷	xiao xiao tou
+商标权转让	shang biao quan zhuan rang
+查缉走私	cha ji zou si
+私自接受委托	si zi jie shou wei tuo
+血站管理办法	xue zhan guan li ban fa
+私自开拆	si zi kai chai
+仿冒行为	fang mao xing wei
+影响性诉讼	ying xiang xing su song
+非现场稽核	fei xian chang ji he
+新出口商复审	xin chu kou shang fu shen
+报告及报表	bao gao ji bao biao
+效果意思	xiao guo yi si
+侦查监督处	zhen cha jian du chu
+未遂事故	wei sui shi gu
+船东互保协会	chuan dong hu bao xie hui
+中铁五局集团	zhong tie wu ju ji tuan
+国债法	guo zhai fa
+版权转让合同	ban quan zhuan rang he tong
+非公司制企业	fei gong si zhi qi ye
+员工培训制度	yuan gong pei xun zhi du
+三来一补企业	san lai yi bu qi ye
+虚功实做	xu gong shi zuo
+药品使用单位	yao pin shi yong dan wei
+时效延长	shi xiao yan chang
+行文规则	xing wen gui ze
+中国经济制度	zhong guo jing ji zhi du
+浑河站	hun he zhan
+行政复议范围	xing zheng fu yi fan wei
+合同保险金额	he tong bao xian jin e
+空间效力	kong jian xiao li
+进口食品标签	jin kou shi pin biao qian
+内部牵制制度	nei bu qian zhi zhi du
+独家代理合同	du jia dai li he tong
+煤矿工会	mei kuang gong hui
+无记名公司债	wu ji ming gong si zhai
+参加民兵组织	can jia min bing zu zhi
+指定部位	zhi ding bu wei
+债权人代位权	zhai quan ren dai wei quan
+专约	zhuan yue
+四个服从	si ge fu cong
+药品行政保护	yao pin xing zheng bao hu
+劳保医疗制度	lao bao yi liao zhi du
+信息产权	xin xi chan quan
+闭口合同	bi kou he tong
+陶景洲	tao jing zhou
+欺诈例外	qi zha li wai
+新经济体制	xin jing ji ti zhi
+房产变更登记	fang chan bian geng deng ji
+信访权	xin fang quan
+土地调查条例	tu di diao cha tiao li
+信息知情权	xin xi zhi qing quan
+刑事抗诉	xing shi kang su
+搬迁合同	ban qian he tong
+欧式期权	ou shi qi quan
+市场主体法	shi chang zhu ti fa
+规范与法律	gui fan yu fa lv
+持枪权	chi qiang quan
+业主大会规程	ye zhu da hui gui cheng
+价值形成过程	jia zhi xing cheng guo cheng
+媒氏	mei shi
+毛地出让	mao di chu rang
+软预算约束	ruan yu suan yue shu
+吃好好	chi hao hao
+非居民纳税人	fei ju min na shui ren
+供电营业规则	gong dian ying ye gui ze
+国家直接投资	guo jia zhi jie tou zi
+应该采纳	ying gai cai na
+合营企业章程	he ying qi ye zhang cheng
+诉辩交易	su bian jiao yi
+共负盈亏	gong fu ying kui
+无担保债权	wu dan bao zhai quan
+劳动合同违约	lao dong he tong wei yue
+中止谈判	zhong zhi tan pan
+速遣费	su qian fei
+农村用地	nong cun yong di
+宣布战争状态	xuan bu zhan zheng zhuang tai
+莫虎	mo hu
+法院法医	fa yuan fa yi
+公益法人	gong yi fa ren
+先行裁决	xian xing cai jue
+副主席若干人	fu zhu xi ruo gan ren
+谢在全	xie zai quan
+物权法研究	wu quan fa yan jiu
+兼业代理人	jian ye dai li ren
+商品化权	shang pin hua quan
+国有化政策	guo you hua zheng ce
+建设项目质量	jian she xiang mu zhi liang
+断事官	duan shi guan
+常设仲裁机构	chang she zhong cai ji gou
+尾山宏	wei shan hong
+雇佣合约	gu yong he yue
+审计调查项目	shen ji diao cha xiang mu
+国际发展援助	guo ji fa zhan yuan zhu
+豪宅税	hao zhai shui
+国际重复征税	guo ji chong fu zheng shui
+协商一致原则	xie shang yi zhi yuan ze
+叶亚飞	ye ya fei
+授权许可证	shou quan xu ke zheng
+占有改定	zhan you gai ding
+航班超售	hang ban chao shou
+定值保险合同	ding zhi bao xian he tong
+十字架刑	shi zi jia xing
+土地登记制度	tu di deng ji zhi du
+绝对不能犯	jue dui bu neng fan
+伪造单据	wei zao dan ju
+宋建中	song jian zhong
+互免签证协议	hu mian qian zheng xie yi
+汇票转	hui piao zhuan
+无知之幕	wu zhi zhi mu
+初始土地登记	chu shi tu di deng ji
+强世功	qiang shi gong
+委托作品	wei tuo zuo pin
+袭击罪	xi ji zui
+权益披露	quan yi pi lu
+专营政策	zhuan ying zheng ce
+魏振瀛	wei zhen ying
+日尔曼法	ri er man fa
+规矩方圆	gui ju fang yuan
+从债务人	cong zhai wu ren
+擅自采矿	shan zi cai kuang
+保险代位求偿	bao xian dai wei qiu chang
+权权交易	quan quan jiao yi
+最终控股公司	zui zhong kong gu gong si
+强制许可制度	qiang zhi xu ke zhi du
+不动产登记法	bu dong chan deng ji fa
+关键事件法	guan jian shi jian fa
+主客观相统一	zhu ke guan xiang tong yi
+法定强制保险	fa ding qiang zhi bao xian
+零售销售差值	ling shou xiao shou cha zhi
+济贫法	ji pin fa
+执行救济	zhi xing jiu ji
+消费者安全权	xiao fei zhe an quan quan
+航空安全管理	hang kong an quan guan li
+宏观调控权	hong guan tiao kong quan
+追加当事人	zhui jia dang shi ren
+中毒性精神病	zhong du xing jing shen bing
+治安行政处罚	zhi an xing zheng chu fa
+内地段	nei di duan
+房屋拆迁裁决	fang wu chai qian cai jue
+反要约	fan yao yue
+法律帝国	fa lv di guo
+拟建规模	ni jian gui mo
+一般权利	yi ban quan li
+合理性要求	he li xing yao qiu
+工业产权法	gong ye chan quan fa
+种子管理条例	zhong zi guan li tiao li
+滥用代理权	lan yong dai li quan
+除权判决	chu quan pan jue
+国务院外事办	guo wu yuan wai shi ban
+强迫购买	qiang po gou mai
+典当合同	dian dang he tong
+土地分等定级	tu di fen deng ding ji
+营利法人	ying li fa ren
+行政划拨用地	xing zheng hua bo yong di
+内海湾	nei hai wan
+接触说	jie chu shuo
+谋大逆	mou da ni
+债务为由	zhai wu wei you
+付款委托	fu kuan wei tuo
+船舶登记证书	chuan bo deng ji zheng shu
+履行迟延	lv xing chi yan
+执行赔偿	zhi xing pei chang
+客观归罪	ke guan gui zui
+强行性规范	qiang xing xing gui fan
+仓储保管合同	cang chu bao guan he tong
+债权形式主义	zhai quan xing shi zhu yi
+企业集团战略	qi ye ji tuan zhan lve
+债权人撤销权	zhai quan ren che xiao quan
+宅地法	zhai di fa
+另行委托辩护	ling xing wei tuo bian hu
+要式行为	yao shi xing wei
+言词原则	yan ci yuan ze
+控诉职能	kong su zhi neng
+宋英辉	song ying hui
+授权性规范	shou quan xing gui fan
+土地二轮延包	tu di er lun yan bao
+录囚	lu qiu
+转质权	zhuan zhi quan
+职工医疗费用	zhi gong yi liao fei yong
+刑事裁判文书	xing shi cai pan wen shu
+知识产权经营	zhi shi chan quan jing ying
+国家建设用地	guo jia jian she yong di
+代位权制度	dai wei quan zhi du
+失去时效	shi qu shi xiao
+脱媒现象	tuo mei xian xiang
+劫持船只	jie chi chuan zhi
+段和段	duan he duan
+河北法学	he bei fa xue
+预期违约制度	yu qi wei yue zhi du
+物权契约	wu quan qi yue
+判决权	pan jue quan
+一般附加险	yi ban fu jia xian
+人事监督	ren shi jian du
+公司歇业	gong si xie ye
+日净值增长率	ri jing zhi zeng zhang lv
+消防应急预案	xiao fang ying ji yu an
+主权外债	zhu quan wai zhai
+国家出版局	guo jia chu ban ju
+司法改革研究	si fa gai ge yan jiu
+广告发布合同	guang gao fa bu he tong
+在合同履行中	zai he tong lv xing zhong
+司法黄牛	si fa huang niu
+任职前公示制	ren zhi qian gong shi zhi
+承购包销	cheng gou bao xiao
+恐怖组织罪	kong bu zu zhi zui
+现地法人	xian di fa ren
+事后不能	shi hou bu neng
+村民自治法	cun min zi zhi fa
+审计案例分析	shen ji an li fen xi
+传播性病罪	chuan bo xing bing zui
+国际法院规约	guo ji fa yuan gui yue
+债权制度	zhai quan zhi du
+侵害肖像权	qin hai xiao xiang quan
+不作为侵权	bu zuo wei qin quan
+丞相史	cheng xiang shi
+财团抵押	cai tuan di ya
+要约失效	yao yue shi xiao
+营业员上岗证	ying ye yuan shang gang zheng
+律师文摘	lv shi wen zhai
+单独定价药品	dan du ding jia yao pin
+对单位行贿罪	dui dan wei xing hui zui
+后现代法学	hou xian dai fa xue
+婚姻登记制度	hun yin deng ji zhi du
+水资源所有权	shui zi yuan suo you quan
+主要债务人	zhu yao zhai wu ren
+规定行政措施	gui ding xing zheng cuo shi
+国家计量局	guo jia ji liang ju
+维斯比规则	wei si bi gui ze
+强制性公积金	qiang zhi xing gong ji jin
+党政分工	dang zheng fen gong
+设备租赁合同	she bei zu lin he tong
+谢雪梅	xie xue mei
+强制缔约	qiang zhi di yue
+空港服务	kong gang fu wu
+摩奴法典	mo nu fa dian
+目的犯	mu di fan
+土地注册处	tu di zhu ce chu
+硬贷款	ying dai kuan
+地方政府权力	di fang zheng fu quan li
+合众为一	he zhong wei yi
+审查判断证据	shen cha pan duan zheng ju
+营利性法人	ying li xing fa ren
+转让背书	zhuan rang bei shu
+贷款欺诈	dai kuan qi zha
+新合伙人入伙	xin he huo ren ru huo
+刑罚执行监督	xing fa zhi xing jian du
+借用合同	jie yong he tong
+危害人类罪	wei hai ren lei zui
+印花税法	yin hua shui fa
+维持判决	wei chi pan jue
+持有假币罪	chi you jia bi zui
+住宅保险	zhu zhai bao xian
+谢伟俊	xie wei jun
+商业贿赂罪	shang ye hui lu zui
+中国执业药师	zhong guo zhi ye yao shi
+外大陆架	wai da lu jia
+职位聘任	zhi wei pin ren
+公务员权利	gong wu yuan quan li
+肖像权纠纷	xiao xiang quan jiu fen
+跨境破产	kua jing po chan
+主体不符	zhu ti bu fu
+欺诈客户行为	qi zha ke hu xing wei
+虚假广告行为	xu jia guang gao xing wei
+美国专利法	mei guo zhuan li fa
+职务侵权	zhi wu qin quan
+合谋诈骗	he mou zha pian
+单方终止合同	dan fang zhong zhi he tong
+保险利益原则	bao xian li yi yuan ze
+辩护阶段	bian hu jie duan
+完全物权	wan quan wu quan
+一般累犯	yi ban lei fan
+笑刑	xiao xing
+毛泽东集	mao ze dong ji
+非讼案件	fei song an jian
+违法转包	wei fa zhuan bao
+可执行财产	ke zhi xing cai chan
+古城派出所	gu cheng pai chu suo
+国家人事局	guo jia ren shi ju
+伤残等级评定	shang can deng ji ping ding
+权利瑕疵担保	quan li xia ci dan bao
+围堵政策	wei du zheng ce
+论公正	lun gong zheng
+遗产继承纠纷	yi chan ji cheng jiu fen
+门晶	men jing
+遗产承办处	yi chan cheng ban chu
+产品销售权	chan pin xiao shou quan
+袁毓明	yuan yu ming
+申请回避权	shen qing hui bi quan
+抓捕器	zhua bu qi
+劳动仲裁程序	lao dong zhong cai cheng xu
+霍菲尔德	huo fei er de
+税种登记	shui zhong deng ji
+铁路检察院	tie lu jian cha yuan
+废除肉刑	fei chu rou xing
+从一重处断	cong yi zhong chu duan
+录音遗嘱	lu yin yi zhu
+养老保险法	yang lao bao xian fa
+民事程序法	min shi cheng xu fa
+刑事审判监督	xing shi shen pan jian du
+设定信托	she ding xin tuo
+违反诉讼程序	wei fan su song cheng xu
+育婴假	yu ying jia
+按揭抵押债券	an jie di ya zhai quan
+台谏官	tai jian guan
+土地发展权	tu di fa zhan quan
+录用合同	lu yong he tong
+经济建设支出	jing ji jian she zhi chu
+从属专利	cong shu zhuan li
+并将继续加强	bing jiang ji xu jia qiang
+农村公共物品	nong cun gong gong wu pin
+汽垫船	qi dian chuan
+保险代位权	bao xian dai wei quan
+专利审查指南	zhuan li shen cha zhi nan
+要式法律行为	yao shi fa lv xing wei
+债权保全	zhai quan bao quan
+一致裁决	yi zhi cai jue
+服务瑕疵	fu wu xia ci
+效律	xiao lv
+代位执行	dai wei zhi xing
+单位产权房	dan wei chan quan fang
+登记生效主义	deng ji sheng xiao zhu yi
+行为判定	xing wei pan ding
+惟终	wei zhong
+定向募集设立	ding xiang mu ji she li
+直系血缘关系	zhi xi xue yuan guan xi
+现场监督公证	xian chang jian du gong zheng
+战后中日关系	zhan hou zhong ri guan xi
+应当分工负责	ying dang fen gong fu ze
+免于刑事处分	mian yu xing shi chu fen
+食盐专营办法	shi yan zhuan ying ban fa
+窑灰	yao hui
+本地法院	ben di fa yuan
+预约保险合同	yu yue bao xian he tong
+合同台帐	he tong tai zhang
+损失分担	sun shi fen dan
+非法募捐	fei fa mu juan
+信访代理制	xin fang dai li zhi
+战役法	zhan yi fa
+经济法论丛	jing ji fa lun cong
+强制性规则	qiang zhi xing gui ze
+国际湿地公约	guo ji shi di gong yue
+尤溪县公安局	you xi xian gong an ju
+英国枢密院	ying guo shu mi yuan
+汽车运输船	qi che yun shu chuan
+品种保护权	pin zhong bao hu quan
+农业知识产权	nong ye zhi shi chan quan
+挪用公款行为	nuo yong gong kuan xing wei
+巡视官	xun shi guan
+中韩铁路轮渡	zhong han tie lu lun du
+侵权行为之债	qin quan xing wei zhi zhai
+电子代理人	dian zi dai li ren
+不履行合约	bu lv xing he yue
+飞行基本规则	fei xing ji ben gui ze
+住所搜查	zhu suo sou cha
+最长诉讼时效	zui zhang su song shi xiao
+投保险别	tou bao xian bie
+轻微缺陷	qing wei que xian
+进行国事活动	jin xing guo shi huo dong
+常用法律手册	chang yong fa lv shou ce
+证券违法犯罪	zheng quan wei fa fan zui
+冒领存款	mao ling cun kuan
+使用假币罪	shi yong jia bi zui
+摩西律法	mo xi lv fa
+大贺茂	da he mao
+不要式合同	bu yao shi he tong
+无效经济合同	wu xiao jing ji he tong
+经济指标体系	jing ji zhi biao ti xi
+总遗产税制	zong yi chan shui zhi
+部分抄袭	bu fen chao xi
+周林彬	zhou lin bin
+四不原则	si bu yuan ze
+越权无效	yue quan wu xiao
+盲人犯罪	mang ren fan zui
+政治参与权	zheng zhi can yu quan
+查封裁定	cha feng cai ding
+医疗技术事故	yi liao ji shu shi gu
+精神药物公约	jing shen yao wu gong yue
+野蛮对待	ye man dui dai
+参加承兑	can jia cheng dui
+独占实施权	du zhan shi shi quan
+特别诉讼时效	te bie su song shi xiao
+质次价高商品	zhi ci jia gao shang pin
+刑事辩护制度	xing shi bian hu zhi du
+权利用尽	quan li yong jin
+中华民国民法	zhong hua min guo min fa
+执行程序文件	zhi xing cheng xu wen jian
+泄密罪	xie mi zui
+达马托法	da ma tuo fa
+物上代位性	wu shang dai wei xing
+发展及其影响	fa zhan ji qi ying xiang
+国家厉行节约	guo jia li xing jie yue
+医疗保险法	yi liao bao xian fa
+音乐版权保护	yin yue ban quan bao hu
+一切可能措施	yi qie ke neng cuo shi
+涉外税收优惠	she wai shui shou you hui
+小野寺利孝	xiao ye si li xiao
+公布成文法	gong bu cheng wen fa
+直接侵权行为	zhi jie qin quan xing wei
+中国房地产法	zhong guo fang di chan fa
+职能管辖	zhi neng guan xia
+加强证据	jia qiang zheng ju
+会计信息产权	kuai ji xin xi chan quan
+死刑不引渡	si xing bu yin du
+隐性腐败	yin xing fu bai
+死刑复核裁定	si xing fu he cai ding
+拘传票	ju chuan piao
+欠税公告办法	qian shui gong gao ban fa
+共有财产分割	gong you cai chan fen ge
+民行处	min xing chu
+英国最高法院	ying guo zui gao fa yuan
+产品侵权责任	chan pin qin quan ze ren
+文化暴力	wen hua bao li
+农业技术体系	nong ye ji shu ti xi
+姐妹船	jie mei chuan
+秘密拘捕	mi mi ju bu
+民事特别法	min shi te bie fa
+三重标准	san chong biao zhun
+司法黄牛案	si fa huang niu an
+约定回购	yue ding hui gou
+随附义务	sui fu yi wu
+共同违法违纪	gong tong wei fa wei ji
+科托努协定	ke tuo nu xie ding
+检察院法医	jian cha yuan fa yi
+专门法庭	zhuan men fa ting
+国际信用担保	guo ji xin yong dan bao
+子女监护权	zi nv jian hu quan
+背书不连续	bei shu bu lian xu
+信托担保	xin tuo dan bao
+迈向和谐	mai xiang he xie
+反对解释	fan dui jie shi
+任意性规定	ren yi xing gui ding
+票据伪造	piao ju wei zao
+主任裁判官	zhu ren cai pan guan
+影子定价法	ying zi ding jia fa
+遗漏罪	yi lou zui
+行刑社会化	xing xing she hui hua
+登闻鼓院	deng wen gu yuan
+普遍优惠制	pu bian you hui zhi
+诺成性合同	nuo cheng xing he tong
+枪通条	qiang tong tiao
+片面共犯	pian mian gong fan
+一律予以没收	yi lv yu yi mo shou
+非法委托	fei fa wei tuo
+军人道德规范	jun ren dao de gui fan
+收继婚	shou ji hun
+中募委	zhong mu wei
+佟柔先生	tong rou xian sheng
+冷眼观潮	leng yan guan chao
+规划审批权	gui hua shen pi quan
+民事执行权	min shi zhi xing quan
+专利权终止	zhuan li quan zhong zhi
+血族复仇	xue zu fu chou
+优抚家庭子女	you fu jia ting zi nv
+就业有路	jiu ye you lu
+陈顾远	chen gu yuan
+版权侵权行为	ban quan qin quan xing wei
+民事欺诈行为	min shi qi zha xing wei
+执行承担	zhi xing cheng dan
+无效判决	wu xiao pan jue
+释放学习	shi fang xue xi
+失业保险法	shi ye bao xian fa
+一审终结	yi shen zhong jie
+陆新华	lu xin hua
+家事代理权	jia shi dai li quan
+专利许可贸易	zhuan li xu ke mao yi
+家长专制	jia zhang zhuan zhi
+资产收购合同	zi chan shou gou he tong
+文稿竞价	wen gao jing jia
+都服从国务院	dou fu cong guo wu yuan
+私营企业法	si ying qi ye fa
+旅游法学	lv you fa xue
+宣判笔录	xuan pan bi lu
+结清债权债务	jie qing zhai quan zhai wu
+奴隶制法	nu li zhi fa
+抵押放款	di ya fang kuan
+海事报告	hai shi bao gao
+辩护职能	bian hu zhi neng
+判决定罪准确	pan jue ding zui zhun que
+会展知识产权	hui zhan zhi shi chan quan
+属地管辖权	shu di guan xia quan
+专利保护期限	zhuan li bao hu qi xian
+幕府制度	mu fu zhi du
+介绍贿赂行为	jie shao hui lu xing wei
+非财产责任	fei cai chan ze ren
+浙江法制报	zhe jiang fa zhi bao
+专门管辖	zhuan men guan xia
+上诉得直	shang su de zhi
+不定期航班	bu ding qi hang ban
+漏洞层出	lou dong ceng chu
+法人章程	fa ren zhang cheng
+四级三审制	si ji san shen zhi
+中性货币政策	zhong xing huo bi zheng ce
+射幸合同	she xing he tong
+营业税条例	ying ye shui tiao li
+内含价值法	nei han jia zhi fa
+拒绝商业贿赂	ju jue shang ye hui lu
+土地初始登记	tu di chu shi deng ji
+法律起源	fa lv qi yuan
+特别法庭庭长	te bie fa ting ting zhang
+占用公物	zhan yong gong wu
+鹿特丹公约	lu te dan gong yue
+特别累犯	te bie lei fan
+委托监护人	wei tuo jian hu ren
+单位犯罪主体	dan wei fan zui zhu ti
+空气空间	kong qi kong jian
+记名有价证券	ji ming you jia zheng quan
+安全保障权	an quan bao zhang quan
+以刑去刑	yi xing qu xing
+欧盟普惠制	ou meng pu hui zhi
+自拆自建	zi chai zi jian
+交叉互换	jiao cha hu huan
+直接言词原则	zhi jie yan ci yuan ze
+文化事业费	wen hua shi ye fei
+请求恢复原状	qing qiu hui fu yuan zhuang
+一裁终局制度	yi cai zhong ju zhi du
+子目注释	zi mu zhu shi
+汇票签发	hui piao qian fa
+以德配天	yi de pei tian
+有形资产净值	you xing zi chan jing zhi
+交换配偶	jiao huan pei ou
+竞业禁止合同	jing ye jin zhi he tong
+禁止流通物	jin zhi liu tong wu
+金堂县公安局	jin tang xian gong an ju
+假冒专利罪	jia mao zhuan li zui
+分保险业务	fen bao xian ye wu
+外层空间法	wai ceng kong jian fa
+非公室告	fei gong shi gao
+间歇性神经病	jian xie xing shen jing bing
+剥夺公权	bo duo gong quan
+产权残缺	chan quan can que
+自行组织招标	zi xing zu zhi zhao biao
+企业债券罪	qi ye zhai quan zui
+证明责任倒置	zheng ming ze ren dao zhi
+无责底薪	wu ze di xin
+死刑复核制度	si xing fu he zhi du
+强奸妇女罪	qiang jian fu nv zui
+阅卷笔录	yue juan bi lu
+普遍管辖权	pu bian guan xia quan
+存单挂失	cun dan gua shi
+训政时期约法	xun zheng shi qi yue fa
+经济检察	jing ji jian cha
+新丰县公安局	xin feng xian gong an ju
+社会福利法	she hui fu li fa
+保全权	bao quan quan
+住房保障法	zhu fang bao zhang fa
+法律写作	fa lv xie zuo
+预谋故意	yu mou gu yi
+法定垄断	fa ding long duan
+经济法学家	jing ji fa xue jia
+家父权	jia fu quan
+奏定学堂章程	zou ding xue tang zhang cheng
+梅夏英	mei xia ying
+现金买卖	xian jin mai mai
+准契约	zhun qi yue
+无效约定	wu xiao yue ding
+法治快报	fa zhi kuai bao
+改进劳动组织	gai jin lao dong zu zhi
+缔约权	di yue quan
+盗掘古墓葬罪	dao jue gu mu zang zui
+后法优于前法	hou fa you yu qian fa
+植物卷	zhi wu juan
+法律行为无效	fa lv xing wei wu xiao
+强镇扩权	qiang zhen kuo quan
+护理文件书写	hu li wen jian shu xie
+可转债回售	ke zhuan zhai hui shou
+发明专利权人	fa ming zhuan li quan ren
+泡沫效应	pao mo xiao ying
+有偿行为	you chang xing wei
+市场秩序维护	shi chang zhi xu wei hu
+土地盐渍化	tu di yan zi hua
+土地房屋权证	tu di fang wu quan zheng
+人事聘用合同	ren shi pin yong he tong
+从给付义务	cong ji fu yi wu
+反虐待动物法	fan nve dai dong wu fa
+监督管理权限	jian du guan li quan xian
+邹忠臣	zou zhong chen
+刑事一体化	xing shi yi ti hua
+财产保全制度	cai chan bao quan zhi du
+吴丹红	wu dan hong
+登记主义	deng ji zhu yi
+婚前婚后财产	hun qian hun hou cai chan
+大面额纸币	da mian e zhi bi
+职业银行家	zhi ye yin hang jia
+要约文件	yao yue wen jian
+社保公积金	she bao gong ji jin
+也许正在发生	ye xu zheng zai fa sheng
+地方审判厅	di fang shen pan ting
+工业产权出资	gong ye chan quan chu zi
+国际支付手段	guo ji zhi fu shou duan
+推定行为	tui ding xing wei
+医疗保险合同	yi liao bao xian he tong
+欧共体竞争法	ou gong ti jing zheng fa
+债务合约	zhai wu he yue
+中华民国约法	zhong hua min guo yue fa
+邮电工作人员	you dian gong zuo ren yuan
+雇佣法律关系	gu yong fa lv guan xi
+重复处理行为	chong fu chu li xing wei
+特别附加险	te bie fu jia xian
+私营工商业者	si ying gong shang ye zhe
+古籍数字化	gu ji shu zi hua
+律母	lv mu
+肖小勇	xiao xiao yong
+法书要录	fa shu yao lu
+虐待动物罪	nve dai dong wu zui
+依法治党	yi fa zhi dang
+职业道德评价	zhi ye dao de ping jia
+中国专利制度	zhong guo zhuan li zhi du
+住房债券	zhu fang zhai quan
+洪范九畴	hong fan jiu chou
+物权登记制度	wu quan deng ji zhi du
+阴谋犯	yin mou fan
+单方允诺	dan fang yun nuo
+国际人权条约	guo ji ren quan tiao yue
+必须进行斗争	bi xu jin xing dou zheng
+税务稽查报告	shui wu ji cha bao gao
+民事纠纷解决	min shi jiu fen jie jue
+一物一权原则	yi wu yi quan yuan ze
+沈木珠	shen mu zhu
+民事管辖权	min shi guan xia quan
+股东总回报	gu dong zong hui bao
+二审裁定书	er shen cai ding shu
+转代理	zhuan dai li
+形成判决	xing cheng pan jue
+寄存保管	ji cun bao guan
+海事债权登记	hai shi zhai quan deng ji
+大陆法系刑法	da lu fa xi xing fa
+审计合谋	shen ji he mou
+复议参加人	fu yi can jia ren
+地方自治制度	di fang zi zhi zhi du
+强制辩护	qiang zhi bian hu
+保险中介制度	bao xian zhong jie zhi du
+专利维持	zhuan li wei chi
+开发经营部	kai fa jing ying bu
+警察圈套	jing cha quan tao
+相对法律关系	xiang dui fa lv guan xi
+保险危险	bao xian wei xian
+奥地利民法典	ao di li min fa dian
+准占有	zhun zhan you
+全民所有企业	quan min suo you qi ye
+股东代位诉讼	gu dong dai wei su song
+代物清偿	dai wu qing chang
+改好率	gai hao lv
+巴托鲁斯	ba tuo lu si
+稀缺经济	xi que jing ji
+除外规定	chu wai gui ding
+前门牌	qian men pai
+用户故事	yong hu gu shi
+樱木建二	ying mu jian er
+地方国家机构	di fang guo jia ji gou
+得减主义	de jian zhu yi
+查阅法条	cha yue fa tiao
+会社法	hui she fa
+大陆架公约	da lu jia gong yue
+千户制	qian hu zhi
+增收节支措施	zeng shou jie zhi cuo shi
+会计法律责任	kuai ji fa lv ze ren
+新合伙企业法	xin he huo qi ye fa
+主要办事处	zhu yao ban shi chu
+在险价值	zai xian jia zhi
+违约责任论	wei yue ze ren lun
+习惯国际法	xi guan guo ji fa
+侵华日军罪行	qin hua ri jun zui xing
+和谐权	he xie quan
+民事诉讼目的	min shi su song mu di
+信用保险合同	xin yong bao xian he tong
+规范性解释	gui fan xing jie shi
+宏观财政政策	hong guan cai zheng zheng ce
+英国大宪章	ying guo da xian zhang
+手工业管理局	shou gong ye guan li ju
+溢价股	yi jia gu
+过于自信过失	guo yu zi xin guo shi
+禁止规范	jin zhi gui fan
+执行变更	zhi xing bian geng
+适用除外制度	shi yong chu wai zhi du
+慕亚平	mu ya ping
+远离令	yuan li ling
+药品加成率	yao pin jia cheng lv
+边缘法学	bian yuan fa xue
+法人型联营	fa ren xing lian ying
+归分记忆法	gui fen ji yi fa
+规范法学	gui fan fa xue
+要式证券	yao shi zheng quan
+审核委托方	shen he wei tuo fang
+法律规范行为	fa lv gui fan xing wei
+参加承兑人	can jia cheng dui ren
+公安执法监督	gong an zhi fa jian du
+债券期权	zhai quan qi quan
+星野英一	xing ye ying yi
+授权性规则	shou quan xing gui ze
+一般共同犯罪	yi ban gong tong fan zui
+招标投标买卖	zhao biao tou biao mai mai
+多边国际公约	duo bian guo ji gong yue
+利息回收率	li xi hui shou lv
+国事犯	guo shi fan
+气候变化协议	qi hou bian hua xie yi
+永久居所	yong jiu ju suo
+单一客体	dan yi ke ti
+参照单位	can zhao dan wei
+德国物权法	de guo wu quan fa
+契约登记	qi yue deng ji
+股权执行	gu quan zhi xing
+公务员监督	gong wu yuan jian du
+合同生效要件	he tong sheng xiao yao jian
+忽里台大会	hu li tai da hui
+诉讼承担	su song cheng dan
+化性起伪	hua xing qi wei
+每日结算制度	mei ri jie suan zhi du
+组织越狱罪	zu zhi yue yu zui
+违法责任原则	wei fa ze ren yuan ze
+相对记载事项	xiang dui ji zai shi xiang
+基层建设年	ji ceng jian she nian
+责任保险赔偿	ze ren bao xian pei chang
+奥本海国际法	ao ben hai guo ji fa
+地方分权制	di fang fen quan zhi
+瑕疵出资	xia ci chu zi
+债权质权	zhai quan zhi quan
+律师伪证罪	lv shi wei zheng zui
+谈判主体	tan pan zhu ti
+证券自营商	zheng quan zi ying shang
+新编经济法	xin bian jing ji fa
+地方立法研究	di fang li fa yan jiu
+见习期制度	jian xi qi zhi du
+假冒他人姓名	jia mao ta ren xing ming
+执行笔录	zhi xing bi lu
+为吏之道	wei li zhi dao
+嗣后不能	si hou bu neng
+形成之诉	xing cheng zhi su
+不能犯未遂	bu neng fan wei sui
+伪造国家货币	wei zao guo jia huo bi
+诬告反坐	wu gao fan zuo
+开放登记	kai fang deng ji
+过失爆炸罪	guo shi bao zha zui
+幸发芬	xing fa fen
+被害人承诺	bei hai ren cheng nuo
+前置许可证	qian zhi xu ke zheng
+法院编制法	fa yuan bian zhi fa
+工效挂钩制	gong xiao gua gou zhi
+充分披露原则	chong fen pi lu yuan ze
+新闻报道失实	xin wen bao dao shi shi
+权力制约原则	quan li zhi yue yuan ze
+桶抓	tong zhua
+物权公示制度	wu quan gong shi zhi du
+转承责任	zhuan cheng ze ren
+无担保债权人	wu dan bao zhai quan ren
+要约撤回	yao yue che hui
+违反禁止标线	wei fan jin zhi biao xian
+法院志	fa yuan zhi
+有价支付凭证	you jia zhi fu ping zheng
+另一种和谐	ling yi zhong he xie
+设权证券	she quan zheng quan
+载驳船	zai bo chuan
+复议被申请人	fu yi bei shen qing ren
+请求排除妨碍	qing qiu pai chu fang ai
+套期保值合约	tao qi bao zhi he yue
+非法复制品	fei fa fu zhi pin
+品质机动幅度	pin zhi ji dong fu du
+中国盲人协会	zhong guo mang ren xie hui
+情报信息研判	qing bao xin xi yan pan
+犯罪客观要件	fan zui ke guan yao jian
+代位清偿	dai wei qing chang
+量刑规范化	liang xing gui fan hua
+远恶军州	yuan e jun zhou
+品种权代理	pin zhong quan dai li
+法律儒家化	fa lv ru jia hua
+房地产确权	fang di chan que quan
+安福俱乐部	an fu ju le bu
+生前行为	sheng qian xing wei
+偶然因果关系	ou ran yin guo guan xi
+税收撤销权	shui shou che xiao quan
+许可经营范围	xu ke jing ying fan wei
+强制卸货	qiang zhi xie huo
+伊斯兰委员会	yi si lan wei yuan hui
+破产债务人	po chan zhai wu ren
+大石音乐版权	da shi yin yue ban quan
+梅慎实	mei shen shi
+指纹破案	zhi wen po an
+商业会计法	shang ye kuai ji fa
+要求轻判	yao qiu qing pan
+三台县公安局	san tai xian gong an ju
+行政执行法	xing zheng zhi xing fa
+教育用房	jiao yu yong fang
+职权原则	zhi quan yuan ze
+诉前保全申请	su qian bao quan shen qing
+交钥匙合同	jiao yao shi he tong
+暂住制度	zan zhu zhi du
+违规提供担保	wei gui ti gong dan bao
+审查公诉	shen cha gong su
+农经人员	nong jing ren yuan
+国际航空法	guo ji hang kong fa
+扰乱办公秩序	rao luan ban gong zhi xu
+公司住址	gong si zhu zhi
+现代奴隶制	xian dai nu li zhi
+抗旱应急响应	kang han ying ji xiang ying
+乙方受让	yi fang shou rang
+现场检查制度	xian chang jian cha zhi du
+期后背书	qi hou bei shu
+纵向垄断协议	zong xiang long duan xie yi
+平等保护条款	ping deng bao hu tiao kuan
+台商故事	tai shang gu shi
+经济法律行为	jing ji fa lv xing wei
+网络发言人	wang luo fa yan ren
+特殊目的信托	te shu mu di xin tuo
+纸币流通规律	zhi bi liu tong gui lv
+终止用电	zhong zhi yong dian
+价格管理机构	jia ge guan li ji gou
+犯罪未完成	fan zui wei wan cheng
+民政优抚对象	min zheng you fu dui xiang
+黄村派出所	huang cun pai chu suo
+性价比法	xing jia bi fa
+越权经营	yue quan jing ying
+医诉	yi su
+女权主义法学	nv quan zhu yi fa xue
+法律程序文件	fa lv cheng xu wen jian
+国有财产法	guo you cai chan fa
+直接报告业务	zhi jie bao gao ye wu
+抵押担保债券	di ya dan bao zhai quan
+德国著作权法	de guo zhu zuo quan fa
+黄茂荣	huang mao rong
+版式权	ban shi quan
+止赎权	zhi shu quan
+转一种	zhuan yi zhong
+经营权租赁	jing ying quan zu lin
+尉杂	wei za
+信托财产登记	xin tuo cai chan deng ji
+船员劳务合同	chuan yuan lao wu he tong
+走进农民工	zou jin nong min gong
+商事合伙	shang shi he huo
+律师提前介入	lv shi ti qian jie ru
+郴州福康医院	chen zhou fu kang yi yuan
+授权规范	shou quan gui fan
+情妇准则	qing fu zhun ze
+防止义务	fang zhi yi wu
+一般地方立法	yi ban di fang li fa
+青山大乐队	qing shan da yue dui
+向单位行贿罪	xiang dan wei xing hui zui
+改法为律	gai fa wei lv
+信息安全条例	xin xi an quan tiao li
+土地发展公司	tu di fa zhan gong si
+复保险合同	fu bao xian he tong
+结算会员制度	jie suan hui yuan zhi du
+技术止损法	ji shu zhi sun fa
+公有技术	gong you ji shu
+国际贸易条约	guo ji mao yi tiao yue
+区域产业转移	qu yu chan ye zhuan yi
+公文证件印章	gong wen zheng jian yin zhang
+空舱费	kong cang fei
+非封闭阳台	fei feng bi yang tai
+防止贪污法	fang zhi tan wu fa
+债务移转	zhai wu yi zhuan
+诉讼对抗	su song dui kang
+澳大利亚宪法	ao da li ya xian fa
+承诺转质	cheng nuo zhuan zhi
+债务清偿率	zhai wu qing chang lv
+伪舆论监督	wei yu lun jian du
+居民自治章程	ju min zi zhi zhang cheng
+圆审	yuan shen
+经济合作合同	jing ji he zuo he tong
+谦抑原则	qian yi yuan ze
+集市交易税	ji shi jiao yi shui
+从法律行为	cong fa lv xing wei
+施塔姆勒	shi ta mu lei
+社会化用工	she hui hua yong gong
+多种纤维协议	duo zhong xian wei xie yi
+民事责任竞合	min shi ze ren jing he
+国家豁免权	guo jia huo mian quan
+反垄断法研究	fan long duan fa yan jiu
+协定贸易	xie ding mao yi
+国家管辖权	guo jia guan xia quan
+冷静时间	leng jing shi jian
+合约期权	he yue qi quan
+职工董事制度	zhi gong dong shi zhi du
+商业登记法	shang ye deng ji fa
+纳税影响法	na shui ying xiang fa
+职业特权	zhi ye te quan
+河津市检察院	he jin shi jian cha yuan
+俄国农奴制度	e guo nong nu zhi du
+行政诉讼裁定	xing zheng su song cai ding
+占有时效	zhan you shi xiao
+双边冲突规范	shuang bian chong tu gui fan
+债权证书	zhai quan zheng shu
+木腿正义	mu tui zheng yi
+道德概论	dao de gai lun
+工商财经	gong shang cai jing
+伤残鉴定标准	shang can jian ding biao zhun
+维护科学尊严	wei hu ke xue zun yan
+会展法	hui zhan fa
+谢文强	xie wen qiang
+刑事抗诉书	xing shi kang su shu
+解约日	jie yue ri
+精神药品罪	jing shen yao pin zui
+力拓案	li tuo an
+五荒地	wu huang di
+债务人迟延	zhai wu ren chi yan
+苏锦梁	su jin liang
+汉摩拉比法典	han mo la bi fa dian
+欧洲审计院	ou zhou shen ji yuan
+中国广告法	zhong guo guang gao fa
+表现犯	biao xian fan
+企业承包合同	qi ye cheng bao he tong
+刑事简易程序	xing shi jian yi cheng xu
+沉默方式	chen mo fang shi
+成品油定价权	cheng pin you ding jia quan
+浙江省监察厅	zhe jiang sheng jian cha ting
+五级三节制	wu ji san jie zhi
+主审裁判官	zhu shen cai pan guan
+侦查对策	zhen cha dui ce
+论科学发展观	lun ke xue fa zhan guan
+瑕疵证据	xia ci zheng ju
+保险经营规则	bao xian jing ying gui ze
+城市建设总局	cheng shi jian she zong ju
+规范与价值	gui fan yu jia zhi
+幕吏	mu li
+占有权能	zhan you quan neng
+贴现成本	tie xian cheng ben
+许诺人	xu nuo ren
+产量分成合同	chan liang fen cheng he tong
+仓储保管人	cang chu bao guan ren
+分割房地产	fen ge fang di chan
+停薪留职合同	ting xin liu zhi he tong
+检察官手记	jian cha guan shou ji
+经济公益诉讼	jing ji gong yi su song
+可调价格合同	ke tiao jia ge he tong
+一事一议制度	yi shi yi yi zhi du
+钦定西藏章程	qin ding xi zang zhang cheng
+妖书案	yao shu an
+国际法渊源	guo ji fa yuan yuan
+劳动用工权	lao dong yong gong quan
+第二次答辩	di er ci da bian
+禁止酷刑公约	jin zhi ku xing gong yue
+宪法修改案	xian fa xiu gai an
+章服制度	zhang fu zhi du
+出名营业人	chu ming ying ye ren
+房屋泡沫	fang wu pao mo
+下级法庭	xia ji fa ting
+水资源保护法	shui zi yuan bao hu fa
+代写文书	dai xie wen shu
+谦抑性原则	qian yi xing yuan ze
+职务侵权行为	zhi wu qin quan xing wei
+段爱群	duan ai qun
+公司合并分立	gong si he bing fen li
+重典治国	zhong dian zhi guo
+代理控告	dai li kong gao
+新保险法	xin bao xian fa
+贾东明	jia dong ming
+水资源勘察	shui zi yuan kan cha
+不可侵犯权	bu ke qin fan quan
+海关估价协议	hai guan gu jia xie yi
+怀邵衡铁路	huai shao heng tie lu
+重返犯罪现场	chong fan fan zui xian chang
+欧麦里	ou mai li
+专科学校法	zhuan ke xue xiao fa
+假冒商标罪	jia mao shang biao zui
+医疗药费	yi liao yao fei
+泉州市科技局	quan zhou shi ke ji ju
+效力未定合同	xiao li wei ding he tong
+文义证券	wen yi zheng quan
+实践性行为	shi jian xing xing wei
+城邦民主制	cheng bang min zhu zhi
+破坏性采矿罪	po huai xing cai kuang zui
+非商业性风险	fei shang ye xing feng xian
+嫡长继承制	di zhang ji cheng zhi
+中欧法学院	zhong ou fa xue yuan
+农村土地确权	nong cun tu di que quan
+平等和谐发展	ping deng he xie fa zhan
+国家总动员法	guo jia zong dong yuan fa
+海事担保	hai shi dan bao
+承包主体资格	cheng bao zhu ti zi ge
+余姚市公安局	yu yao shi gong an ju
+成都社保	cheng du she bao
+马来西亚海关	ma lai xi ya hai guan
+中国航空法	zhong guo hang kong fa
+特案减免	te an jian mian
+计量认证标志	ji liang ren zheng biao zhi
+工伤伤残等级	gong shang shang can deng ji
+价格监测规定	jia ge jian ce gui ding
+死刑复奏制	si xing fu zou zhi
+推定占有	tui ding zhan you
+司法信息技术	si fa xin xi ji shu
+职业年金制度	zhi ye nian jin zhi du
+公债制度	gong zhai zhi du
+这就是公民	zhe jiu shi gong min
+一般交易条件	yi ban jiao yi tiao jian
+现场勘查学	xian chang kan cha xue
+应付标价法	ying fu biao jia fa
+集体安全体制	ji ti an quan ti zhi
+牛津规则	niu jin gui ze
+株连式拆迁	zhu lian shi chai qian
+非基本当事人	fei ji ben dang shi ren
+表现代理	biao xian dai li
+行纪行为	xing ji xing wei
+翻译名义集	fan yi ming yi ji
+意思表达一致	yi si biao da yi zhi
+品牌独特性	pin pai du te xing
+先进性别文化	xian jin xing bie wen hua
+第一付款责任	di yi fu kuan ze ren
+交战团体	jiao zhan tuan ti
+专利代理费	zhuan li dai li fei
+终结罪恶	zhong jie zui e
+吞吐基础货币	tun tu ji chu huo bi
+女官制度	nv guan zhi du
+农会法	nong hui fa
+特定之债	te ding zhi zhai
+合同履行不能	he tong lv xing bu neng
+择业派遣期	ze ye pai qian qi
+废除治外法权	fei chu zhi wai fa quan
+执行拘传	zhi xing ju chuan
+完全产权房	wan quan chan quan fang
+美国住房政策	mei guo zhu fang zheng ce
+奸党罪	jian dang zui
+朴茨茅斯条约	pu ci mao si tiao yue
+委任合同	wei ren he tong
+房地产前沿	fang di chan qian yan
+神州华茂	shen zhou hua mao
+国内优先分保	guo nei you xian fen bao
+威廉姆斯法	wei lian mu si fa
+非劳动价值	fei lao dong jia zhi
+轮机日志	lun ji ri zhi
+能源宪章条约	neng yuan xian zhang tiao yue
+刑事法学研究	xing shi fa xue yan jiu
+佟连发	tong lian fa
+安全关照义务	an quan guan zhao yi wu
+无抵押债券	wu di ya zhai quan
+继子女关系	ji zi nv guan xi
+鹿弹	lu dan
+柬埔寨宪法	jian pu zhai xian fa
+一切合理措施	yi qie he li cuo shi
+自动出口限制	zi dong chu kou xian zhi
+古希腊法	gu xi la fa
+唐明律合编	tang ming lv he bian
+海事仲裁裁决	hai shi zhong cai cai jue
+资产价值法	zi chan jia zhi fa
+委任性规则	wei ren xing gui ze
+民事督促起诉	min shi du cu qi su
+硬预算约束	ying yu suan yue shu
+综合效益指标	zong he xiao yi zhi biao
+生效判决裁定	sheng xiao pan jue cai ding
+牵连管辖	qian lian guan xia
+祖父条款	zu fu tiao kuan
+债权人迟延	zhai quan ren chi yan
+债权约束	zhai quan yue shu
+商标专利版权	shang biao zhuan li ban quan
+使失效	shi shi xiao
+仓库租赁合同	cang ku zu lin he tong
+罪责自负原则	zui ze zi fu yuan ze
+重典治吏	zhong dian zhi li
+农业发展条例	nong ye fa zhan tiao li
+虚假存单	xu jia cun dan
+承包商违约	cheng bao shang wei yue
+十年观察	shi nian guan cha
+房屋拆迁案件	fang wu chai qian an jian
+楔形文字法	xie xing wen zi fa
+财产清偿顺序	cai chan qing chang shun xu
+服务对等	fu wu dui deng
+前科报告制度	qian ke bao gao zhi du
+莫急于盗贼	mo ji yu dao zei
+治安行政法	zhi an xing zheng fa
+发展权利宣言	fa zhan quan li xuan yan
+年海上保险法	nian hai shang bao xian fa
+奴隶制五刑	nu li zhi wu xing
+无纸交易	wu zhi jiao yi
+预算管理职权	yu suan guan li zhi quan
+土地生产潜力	tu di sheng chan qian li
+国家主席制度	guo jia zhu xi zhi du
+新分析法学	xin fen xi fa xue
+股权收购合同	gu quan shou gou he tong
+中表婚	zhong biao hun
+军队信访条例	jun dui xin fang tiao li
+改低档	gai di dang
+强行减仓	qiang xing jian cang
+研究生法学	yan jiu sheng fa xue
+普那卡条约	pu na ka tiao yue
+双层船壳	shuang ceng chuan ke
+有夫权婚姻	you fu quan hun yin
+代理出口合同	dai li chu kou he tong
+古董法规	gu dong fa gui
+朱三太子案	zhu san tai zi an
+私立学校法	si li xue xiao fa
+分仓交易	fen cang jiao yi
+手段错误	shou duan cuo wu
+单位违法违纪	dan wei wei fa wei ji
+专门检察院	zhuan men jian cha yuan
+远期外汇业务	yuan qi wai hui ye wu
+蚕种管理办法	can zhong guan li ban fa
+独占许可证	du zhan xu ke zheng
+普法运动	pu fa yun dong
+领事关系法	ling shi guan xi fa
+现行反革命犯	xian xing fan ge ming fan
+泰卢固语	tai lu gu yu
+司法协助制度	si fa xie zhu zhi du
+全风险代理	quan feng xian dai li
+专用记账凭证	zhuan yong ji zhang ping zheng
+产品缺陷责任	chan pin que xian ze ren
+特殊风险保险	te shu feng xian bao xian
+委托书收购	wei tuo shu shou gou
+忠诚与智慧	zhong cheng yu zhi hui
+广播组织权	guang bo zu zhi quan
+可转让票据	ke zhuan rang piao ju
+效率违约	xiao lv wei yue
+拒绝承付	ju jue cheng fu
+承印验证制度	cheng yin yan zheng zhi du
+产权瑕疵	chan quan xia ci
+芝加哥公约	zhi jia ge gong yue
+农药产业政策	nong yao chan ye zheng ce
+文化遗产法	wen hua yi chan fa
+婚姻登记地	hun yin deng ji di
+陈际红	chen ji hong
+居住区级道路	ju zhu qu ji dao lu
+非生息资产	fei sheng xi zi chan
+新拆迁条例	xin chai qian tiao li
+对合犯	dui he fan
+不单方接触	bu dan fang jie chu
+香港法概论	xiang gang fa gai lun
+概括移转	gai kuo yi zhuan
+国防专利条例	guo fang zhuan li tiao li
+可作多种解释	ke zuo duo zhong jie shi
+保险公司撤销	bao xian gong si che xiao
+清末预备立宪	qing mo yu bei li xian
+日元息差交易	ri yuan xi cha jiao yi
+猎捕量限额	lie bu liang xian e
+自发性负债	zi fa xing fu zhai
+汉漠拉比法典	han mo la bi fa dian
+损益相抵规则	sun yi xiang di gui ze
+黑市经济	hei shi jing ji
+外层空间武器	wai ceng kong jian wu qi
+讹诈行为	e zha xing wei
+小额诉讼制度	xiao e su song zhi du
+全体一致原则	quan ti yi zhi yuan ze
+空地税	kong di shui
+安全警示录	an quan jing shi lu
+新门监狱	xin men jian yu
+打经济官司	da jing ji guan si
+直诉制度	zhi su zhi du
+英国信托法	ying guo xin tuo fa
+保险代理权	bao xian dai li quan
+特殊标志权	te shu biao zhi quan
+御制大诰	yu zhi da gao
+商标反向假冒	shang biao fan xiang jia mao
+非法管制罪	fei fa guan zhi zui
+审计法律规范	shen ji fa lv gui fan
+审裁小组	shen cai xiao zu
+保险代理制度	bao xian dai li zhi du
+贪污罪共犯	tan wu zui gong fan
+单一之债	dan yi zhi zhai
+审计规范体系	shen ji gui fan ti xi
+登记地国	deng ji di guo
+协商性司法	xie shang xing si fa
+下关惨案	xia guan can an
+非转让背书	fei zhuan rang bei shu
+刑奴	xing nu
+野踩	ye cai
+比较法在中国	bi jiao fa zai zhong guo
+葫芦牌	hu lu pai
+毛璟文	mao jing wen
+知识薪酬	zhi shi xin chou
+医药卫生法	yi yao wei sheng fa
+劳动派遣合同	lao dong pai qian he tong
+网络犯罪公约	wang luo fan zui gong yue
+陈东坡	chen dong po
+分割论	fen ge lun
+协议离婚制度	xie yi li hun zhi du
+玻璃小鞋	bo li xiao xie
+国际发展法	guo ji fa zhan fa
+房屋部分产权	fang wu bu fen chan quan
+双重犯罪原则	shuang chong fan zui yuan ze
+参加付款人	can jia fu kuan ren
+法院与媒体	fa yuan yu mei ti
+录制权	lu zhi quan
+违反要件	wei fan yao jian
+民事调解制度	min shi tiao jie zhi du
+特恩权	te en quan
+陆志安	lu zhi an
+专利法研究	zhuan li fa yan jiu
+宪法制定权	xian fa zhi ding quan
+利息之债	li xi zhi zhai
+全民皆兵制	quan min jie bing zhi
+英国商标注册	ying guo shang biao zhu ce
+市场价格法	shi chang jia ge fa
+车不越线	che bu yue xian
+信用保障制度	xin yong bao zhang zhi du
+境内非居民	jing nei fei ju min
+国际法研究院	guo ji fa yan jiu yuan
+五朝会典	wu zhao hui dian
+预期违约责任	yu qi wei yue ze ren
+虚伪意思表示	xu wei yi si biao shi
+一般缓刑	yi ban huan xing
+一般担保责任	yi ban dan bao ze ren
+广东法学	guang dong fa xue
+国际强行法	guo ji qiang xing fa
+调解裁决	tiao jie cai jue
+统一实体规范	tong yi shi ti gui fan
+单一欧洲法	dan yi ou zhou fa
+国债发行价格	guo zhai fa xing jia ge
+战时自伤罪	zhan shi zi shang zui
+七出三不去	qi chu san bu qu
+变卖试行办法	bian mai shi xing ban fa
+棠景派出所	tang jing pai chu suo
+法律与习俗	fa lv yu xi su
+为实施权	wei shi shi quan
+功利主义法学	gong li zhu yi fa xue
+电影审查规定	dian ying shen cha gui ding
+变更企业性质	bian geng qi ye xing zhi
+判决婚姻无效	pan jue hun yin wu xiao
+禁治产宣告	jin zhi chan xuan gao
+缘法而治	yuan fa er zhi
+牛文军	niu wen jun
+当代世界法制	dang dai shi jie fa zhi
+农村实用法律	nong cun shi yong fa lv
+核电站保险	he dian zhan bao xian
+死亡宣告撤销	si wang xuan gao che xiao
+期前追索权	qi qian zhui suo quan
+票据收款人	piao ju shou kuan ren
+陆海空军刑法	lu hai kong jun xing fa
+海上财产	hai shang cai chan
+优先采矿权	you xian cai kuang quan
+保障安全权	bao zhang an quan quan
+第三人清偿	di san ren qing chang
+军事审判法	jun shi shen pan fa
+有担保债权人	you dan bao zhai quan ren
+信用代码	xin yong dai ma
+项目公司原则	xiang mu gong si yuan ze
+美国电力市场	mei guo dian li shi chang
+洪范评论	hong fan ping lun
+汇票兑付	hui piao dui fu
+电子版合同	dian zi ban he tong
+欧陆法系	ou lu fa xi
+专利法条约	zhuan li fa tiao yue
+渔业用海	yu ye yong hai
+非债清偿	fei zhai qing chang
+侦监处	zhen jian chu
+知识产权托管	zhi shi chan quan tuo guan
+船舶保险单	chuan bo bao xian dan
+执行调查令	zhi xing diao cha ling
+社会互助制度	she hui hu zhu zhi du
+代理席位	dai li xi wei
+对席判决	dui xi pan jue
+责任分散效应	ze ren fen san xiao ying
+非限制性债权	fei xian zhi xing zhai quan
+清苑县公安局	qing yuan xian gong an ju
+行政没收	xing zheng mo shou
+审判监督指导	shen pan jian du zhi dao
+限制出口商品	xian zhi chu kou shang pin
+货币防伪	huo bi fang wei
+有偿法律行为	you chang fa lv xing wei
+团体保险合同	tuan ti bao xian he tong
+远期交割月份	yuan qi jiao ge yue fen
+委托购买合同	wei tuo gou mai he tong
+恒生指数期权	heng sheng zhi shu qi quan
+股票升值权	gu piao sheng zhi quan
+瑕疵给付	xia ci ji fu
+预防性拘留	yu fang xing ju liu
+专利联营	zhuan li lian ying
+保险精算技术	bao xian jing suan ji shu
+诉中财产保全	su zhong cai chan bao quan
+专利无效诉讼	zhuan li wu xiao su song
+房屋共有产权	fang wu gong you chan quan
+安全泊位	an quan bo wei
+巴特尔比	ba te er bi
+诉前扣船	su qian kou chuan
+偷越国边境罪	tou yue guo bian jing zui
+推定过失责任	tui ding guo shi ze ren
+专利申请权人	zhuan li shen qing quan ren
+兽药注册办法	shou yao zhu ce ban fa
+法律调整过程	fa lv tiao zheng guo cheng
+赵虎林	zhao hu lin
+优楼频螺迦叶	you lou pin luo jia ye
+特别诉讼程序	te bie su song cheng xu
+事断于法	shi duan yu fa
+法医学鉴定人	fa yi xue jian ding ren
+模拟仲裁庭	mo ni zhong cai ting
+船舶经营管理	chuan bo jing ying guan li
+孙艺军	sun yi jun
+喜欢不是罪	xi huan bu shi zui
+独家购买协议	du jia gou mai xie yi
+政治排斥	zheng zhi pai chi
+委托创作作品	wei tuo chuang zuo zuo pin
+自保权	zi bao quan
+真正不作为犯	zhen zheng bu zuo wei fan
+实用国际贸易	shi yong guo ji mao yi
+千年回合	qian nian hui he
+旅游法研究	lv you fa yan jiu
+放弃承包权	fang qi cheng bao quan
+物价管理制度	wu jia guan li zhi du
+高级魔药制备	gao ji mo yao zhi bei
+延迟履行金	yan chi lv xing jin
+法治论丛	fa zhi lun cong
+非根本性违约	fei gen ben xing wei yue
+监督批评权	jian du pi ping quan
+默示授权	mo shi shou quan
+全部履行法	quan bu lv xing fa
+承包土地权	cheng bao tu di quan
+刑事案件律师	xing shi an jian lv shi
+危险责任原则	wei xian ze ren yuan ze
+新加坡刑法	xin jia po xing fa
+成套机电产品	cheng tao ji dian chan pin
+阻碍司法公正	zu ai si fa gong zheng
+风险代理律师	feng xian dai li lv shi
+商事代理法	shang shi dai li fa
+林木采伐权	lin mu cai fa quan
+合约一方	he yue yi fang
+涉外人员守则	she wai ren yuan shou ze
+法律防火墙	fa lv fang huo qiang
+次给付义务	ci ji fu yi wu
+劳动新法	lao dong xin fa
+作业性违章	zuo ye xing wei zhang
+壹刑	yi xing
+影子董事	ying zi dong shi
+日本专利法	ri ben zhuan li fa
+发行中介机构	fa xing zhong jie ji gou
+协力义务	xie li yi wu
+默示废止	mo shi fei zhi
+何谓法律	he wei fa lv
+没有书面凭证	mei you shu mian ping zheng
+环境信访办法	huan jing xin fang ban fa
+海事国际私法	hai shi guo ji si fa
+土地按揭	tu di an jie
+刑法界定	xing fa jie ding
+印花税法案	yin hua shui fa an
+可待因中毒	ke dai yin zhong du
+商改住	shang gai zhu
+法制浙江	fa zhi zhe jiang
+期后追索权	qi hou zhui suo quan
+全国和解令	quan guo he jie ling
+英法协约	ying fa xie yue
+参加优先股	can jia you xian gu
+有偿占有	you chang zhan you
+罚未遂	fa wei sui
+水权流转	shui quan liu zhuan
+贺梅法案	he mei fa an
+产品局部欺诈	chan pin ju bu qi zha
+民事决定书	min shi jue ding shu
+辩护要点	bian hu yao dian
+萧何定律	xiao he ding lv
+法律文盲	fa lv wen mang
+新莽钱	xin mang qian
+越权无效原则	yue quan wu xiao yuan ze
+可分之债	ke fen zhi zhai
+以卑犯尊	yi bei fan zun
+媒介暴力	mei jie bao li
+法理学论丛	fa li xue lun cong
+销售侵权作品	xiao shou qin quan zuo pin
+消费者监督权	xiao fei zhe jian du quan
+直接加害人	zhi jie jia hai ren
+同居财产	tong ju cai chan
+让路船	rang lu chuan
+改订商律草案	gai ding shang lv cao an
+要约效力	yao yue xiao li
+违法拘禁	wei fa ju jin
+刑事审判模式	xing shi shen pan mo shi
+性别与法律	xing bie yu fa lv
+新昌县司法局	xin chang xian si fa ju
+养殖合同书	yang zhi he tong shu
+恶意欠薪罪	e yi qian xin zui
+金融远期合约	jin rong yuan qi he yue
+意志刑法	yi zhi xing fa
+委托授权行为	wei tuo shou quan xing wei
+空间效力范围	kong jian xiao li fan wei
+危险故意	wei xian gu yi
+澳门报告	ao men bao gao
+盗贼重法	dao zei zhong fa
+器材管理制度	qi cai guan li zhi du
+本顿维尔监狱	ben dun wei er jian yu
+推拿功法学	tui na gong fa xue
+美国法律辞典	mei guo fa lv ci dian
+精神错乱辩护	jing shen cuo luan bian hu
+逃避商检罪	tao bi shang jian zui
+无人继承遗产	wu ren ji cheng yi chan
+配偶赡养费	pei ou shan yang fei
+迁出通知书	qian chu tong zhi shu
+现金储备账户	xian jin chu bei zhang hu
+非法占有罪	fei fa zhan you zui
+共谋共同正犯	gong mou gong tong zheng fan
+行政强制程序	xing zheng qiang zhi cheng xu
+清华法律评论	qing hua fa lv ping lun
+唐朝官制	tang chao guan zhi
+行政即时强制	xing zheng ji shi qiang zhi
+一支黑玫瑰	yi zhi hei mei gui
+维护尊严权	wei hu zun yan quan
+委任性规范	wei ren xing gui fan
+法律小全书	fa lv xiao quan shu
+远期交货合同	yuan qi jiao huo he tong
+中间判决	zhong jian pan jue
+产权设定	chan quan she ding
+协议交割	xie yi jiao ge
+受托保管人	shou tuo bao guan ren
+开明英文文法	kai ming ying wen wen fa
+自发辩证法	zi fa bian zheng fa
+国内经济公证	guo nei jing ji gong zheng
+委任统治权	wei ren tong zhi quan
+莫小莎	mo xiao sha
+默示担保义务	mo shi dan bao yi wu
+法律英语写作	fa lv ying yu xie zuo
+指定承接	zhi ding cheng jie
+偷税漏税罪	tou shui lou shui zui
+税收救济法	shui shou jiu ji fa
+不作为债务	bu zuo wei zhai wu
+一级漏电	yi ji lou dian
+息工待岗	xi gong dai gang
+违约行为形态	wei yue xing wei xing tai
+重法地法	zhong fa di fa
+无现金行权	wu xian jin xing quan
+专利流氓	zhuan li liu mang
+医女制度	yi nv zhi du
+乌尔纳木法典	wu er na mu fa dian
+国际电信公约	guo ji dian xin gong yue
+简单权益法	jian dan quan yi fa
+土地转让过户	tu di zhuan rang guo hu
+团队为赢	tuan dui wei ying
+禁用标志	jin yong biao zhi
+应诉管辖	ying su guan xia
+刑法一本通	xing fa yi ben tong
+诉讼保险制度	su song bao xian zhi du
+八千云月	ba qian yun yue
+权利耗尽原则	quan li hao jin yuan ze
+毒品犯罪研究	du pin fan zui yan jiu
+经营判断规则	jing ying pan duan gui ze
+舱口围板	cang kou wei ban
+扣额法	kou e fa
+蔺存宝	lin cun bao
+现货库存认证	xian huo ku cun ren zheng
+票据承兑人	piao ju cheng dui ren

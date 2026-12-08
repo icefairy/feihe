@@ -77,9 +77,6 @@
 小过	xiao guo
 既济	ji ji
 未济	wei ji
-六十四卦	liu shi si gua
-先天八卦	xian tian ba gua
-后天八卦	hou tian ba gua
 八纯卦	ba chun gua
 单卦	dan gua
 重卦	zhong gua
@@ -102,16 +99,13 @@
 序卦	xu gua
 杂卦	za gua
 十翼	shi yi
-卦象	gua xiang
 爻象	yao xiang
-卦名	gua ming
 卦序	gua xu
 阳爻	yang yao
 阴爻	yin yao
 初爻	chu yao
 上爻	shang yao
 爻位	yao wei
-六爻	liu yao
 动爻	dong yao
 静爻	jing yao
 世爻	shi yao
@@ -121,20 +115,15 @@
 装卦	zhuang gua
 起卦	qi gua
 断卦	duan gua
-解卦	jie gua
 卦身	gua shen
 卦宫	gua gong
 两仪	liang yi
 四象	si xiang
 生克	sheng ke
-相生	xiang sheng
-相克	xiang ke
-天干	tian gan
 地支	di zhi
 河图	he tu
 洛书	luo shu
 河图洛书	he tu luo shu
-梅花易数	mei hua yi shu
 象数	xiang shu
 义理	yi li
 易传	yi chuan

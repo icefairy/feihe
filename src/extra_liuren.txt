@@ -1,7 +1,6 @@
 # 自动生成的补充词表（liuren）
 # 由 tools/gen_extra.py 从 tools/wordlists/liuren*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
-大六壬	da liu ren
 六壬	liu ren
 六壬神课	liu ren shen ke
 四课	si ke
@@ -15,7 +14,6 @@
 占时	zhan shi
 月将	yue jiang
 十二天将	shi er tian jiang
-天将	tian jiang
 太常	tai chang
 昼夜贵人	zhou ye gui ren
 阳贵人	yang gui ren
@@ -33,7 +31,6 @@
 课体	ke ti
 课传	ke chuan
 发用	fa yong
-传神	chuan shen
 天地盘	tian di pan
 贼克法	zei ke fa
 比用法	bi yong fa

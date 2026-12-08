@@ -1,7 +1,6 @@
 # 自动生成的补充词表（ganzhi）
 # 由 tools/gen_extra.py 从 tools/wordlists/ganzhi*.txt 生成，格式：词<TAB>全拼
 # 只收词库里原本没有的词；改词请改 wordlists 里的源文件再重跑，不要手改本文件。
-甲子	jia zi
 乙丑	yi chou
 丙寅	bing yin
 丁卯	ding mao
@@ -17,27 +16,22 @@
 丁丑	ding chou
 戊寅	wu yin
 己卯	ji mao
-庚辰	geng chen
 辛巳	xin si
 壬午	ren wu
 癸未	gui wei
-甲申	jia shen
 乙酉	yi you
 丙戌	bing xu
-丁亥	ding hai
 戊子	wu zi
 己丑	ji chou
 庚寅	geng yin
 辛卯	xin mao
 壬辰	ren chen
 癸巳	gui si
-甲午	jia wu
 乙未	yi wei
 丙申	bing shen
 丁酉	ding you
 戊戌	wu xu
 己亥	ji hai
-庚子	geng zi
 辛丑	xin chou
 壬寅	ren yin
 癸卯	gui mao
@@ -48,7 +42,6 @@
 戊申	wu shen
 己酉	ji you
 庚戌	geng xu
-辛亥	xin hai
 壬子	ren zi
 癸丑	gui chou
 甲寅	jia yin
@@ -66,7 +59,6 @@
 干支纪月	gan zhi ji yue
 干支纪日	gan zhi ji ri
 干支纪时	gan zhi ji shi
-六十甲子	liu shi jia zi
 六十花甲	liu shi hua jia
 花甲之年	hua jia zhi nian
 旬空	xun kong
@@ -78,14 +70,12 @@
 九运	jiu yun
 值年	zhi nian
 值月	zhi yue
-值日	zhi ri
 值时	zhi shi
 当值	dang zhi
 本命年	ben ming nian
 大运	da yun
 小运	xiao yun
 起运	qi yun
-交运	jiao yun
 排大运	pai da yun
 二十四节气	er shi si jie qi
 立春	li chun
@@ -97,10 +87,8 @@
 芒种	mang zhong
 夏至	xia zhi
 小暑	xiao shu
-大暑	da shu
 立秋	li qiu
 处暑	chu shu
-白露	bai lu
 秋分	qiu fen
 寒露	han lu
 霜降	shuang jiang
@@ -108,7 +96,6 @@
 小寒	xiao han
 大寒	da han
 十二时辰	shi er shi chen
-子时	zi shi
 丑时	chou shi
 寅时	yin shi
 卯时	mao shi
@@ -123,9 +110,7 @@
 黄历	huang li
 老黄历	lao huang li
 通书	tong shu
-择日	ze ri
 择吉	ze ji
-吉日	ji ri
 良辰吉日	liang chen ji ri
 黄道吉日	huang dao ji ri
 黑道日	hei dao ri
@@ -133,7 +118,6 @@
 冲煞	chong sha
 属相	shu xiang
 本命佛	ben ming fu
-太岁	tai sui
 值太岁	zhi tai sui
 犯太岁	fan tai sui
 安太岁	an tai sui
