@@ -359,6 +359,14 @@ class FeiheIme : InputMethodService() {
      */
     private var emojiButton: TextView? = null
 
+    /**
+     * 状态条上的「导航」按钮（⌘）。
+     *
+     * 2026-12-11 严格对齐豆包 7 键底排：⌘ 键从字母页底排移除（豆包没有
+     * 导航键），入口搬到状态条——与 😊 表情入口同等待遇，任何页都能进。
+     */
+    private var navButton: TextView? = null
+
     /** 状态条上的「收起键盘」按钮。 */
     private var hideButton: TextView? = null
 
@@ -1026,6 +1034,13 @@ class FeiheIme : InputMethodService() {
             setOnClickListener { toggleEmojiPage() }
         }
 
+        // 导航入口（⌘）。原来在字母页底排（标点键右边），2026-12-11 对齐豆包
+        // 7 键底排时从底排移除（豆包没有导航键），搬到状态条——与表情入口
+        // 同等待遇：打字时状态条让位给候选栏，不打字时任何页都能点。
+        navButton = iconButton("⌘", "导航", 17f).apply {
+            setOnClickListener { showPage(Page.NAV) }
+        }
+
         // 收起键盘。放在最右边（拇指最远但按一次就消失，不需要高频）。
         //
         // 系统键盘底部有自己的收起按钮，但它是**系统手势条**上的小箭头，
@@ -1052,6 +1067,7 @@ class FeiheIme : InputMethodService() {
             addView(clipButton)
             addView(emojiButton)
             addView(micButton)
+            addView(navButton)
             addView(gear)
             addView(hideButton)
         }

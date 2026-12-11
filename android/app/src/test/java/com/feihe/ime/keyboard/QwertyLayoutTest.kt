@@ -1,6 +1,7 @@
 package com.feihe.ime.keyboard
 
 import org.junit.Assert.assertEquals
+import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -95,27 +96,29 @@ class QwertyLayoutTest {
         assertEquals(".", p.swipe)
     }
 
-    /** 空格两侧必须都是功能键：不许是打字键或标点，否则盲按空格会误上屏。 */
+    /**
+     * 底排结构 = 豆包 1.5.9 实测钉死：`123 | ，| / | ␣ | . | 中 | ↵` 共 7 键。
+     *
+     * 旧断言「空格两侧只留功能键」是自己布局时代的产物（防盲按空格蹭到标点）。
+     * 2026-12-11 起严格对齐豆包：豆包空格两侧本来就是 / 和 . 两个独立键
+     * （skin XML ButtonSymbol），用户要的就是这套肌肉记忆。
+     */
     @Test
-    fun `空格两侧只留功能键`() {
+    fun `底排 7 键结构对齐豆包实测`() {
         val bottom = QwertyLayout.rows.last()
+        assertEquals("豆包底排应该是 7 个键", 7, bottom.size)
+        assertEquals(
+            "底排顺序应为豆包实测排布",
+            listOf("123", "，", "/", "", ".", "中", "↵"),
+            bottom.map { it.label },
+        )
         val spaceIdx = bottom.indexOfFirst { it.kind == KeyKind.SPACE }
-        assertTrue("底排必须有空格", spaceIdx > 0)
-        // 左边必须是功能键：以前这里断言的是 PAGE，但「中」是 MODE——
-        // 它同样是功能键（不产生字符），旧断言写窄了。真正要防的是标点/字母。
-        val left = bottom[spaceIdx - 1]
-        assertTrue(
-            "空格左边是「${left.label}」，不该是打字键或标点",
-            left.kind in listOf(KeyKind.PAGE, KeyKind.MODE, KeyKind.DELETE),
-        )
-        val right = bottom.getOrNull(spaceIdx + 1)
-        assertTrue(
-            "空格右边是「${right?.label}」，不该是打字键或标点",
-            // MODE（中/英）是功能键，不产生字符。原来这里漏了它——
-            // 参照豆包把「中」挪到空格右边后，这条断言就误报了。
-            right == null || right.kind in
-                listOf(KeyKind.PAGE, KeyKind.ENTER, KeyKind.DELETE, KeyKind.MODE),
-        )
+        assertEquals("空格左边应是斜杠键", KeyKind.TEXT, bottom[spaceIdx - 1].kind)
+        assertEquals("空格右边应是句点键", KeyKind.TEXT, bottom[spaceIdx + 1].kind)
+        // 英文态结构相同，只标点键字符不同
+        val bottomEn = QwertyLayout.rowsOf(chinese = false).last()
+        assertEquals("英文底排也应 7 键", 7, bottomEn.size)
+        assertEquals("英文态标点键是半角逗号", ",", bottomEn[1].code)
     }
 
     /** 斜杠以前整个键盘都打不出来，现在必须在某个字母键的上滑里。 */
@@ -125,20 +128,23 @@ class QwertyLayoutTest {
         assertTrue("字母页上滑里必须有 /（输入网址、路径、日期都要它）", "/" in swipes)
     }
 
-    /** 中文断句四件套都要能在字母页上滑打出来。 */
+    /**
+     * 中文高频标点字母页上滑可达；《》已让位给符号页上滑
+     * （豆包 26 键上滑没有书名号——对齐豆包后，书名号在符号页
+     * 「（」「）」的上滑里，见 SymbolLayout）。
+     */
     @Test
-    fun `上滑能打出中文标点（逗号句号改由独立键承担）`() {
+    fun `上滑能打出中文标点`() {
         val rows = QwertyLayout.rows
         val swipes = rows.flatten().mapNotNull { it.swipe }
-        // 逗号句号已经从 c/v 上滑移到独立标点键上，这里只查剩下的
-        for (p in listOf("！", "？", "：", "；", "、")) {
+        for (p in listOf("！", "？", "：", "；", "、", "…")) {
             assertTrue("上滑里缺「$p」", p in swipes)
         }
-        // c/v 上滑让位给书名号，两个都要能打出来
+        val symSwipes = SymbolLayout.rowsOf(true).flatten().mapNotNull { it.swipe }
         for (p in listOf("《", "》")) {
-            assertTrue("上滑里缺「$p」", p in swipes)
+            assertTrue("符号页上滑缺「$p」", p in symSwipes)
         }
-        // 逗号句号仍然可达，只是换了位置：独立键本体 + 上滑
+        // 逗号句号仍由独立标点键承担：键本体 + 上滑
         val punct = rows.flatten().first { it.kind == KeyKind.PUNCT }
         assertEquals("，", punct.code)
         assertEquals("。", punct.swipe)
@@ -188,9 +194,11 @@ class QwertyLayoutTest {
     fun `英文态基准符号一个都不能少`() {
         val reachable = reachable(chinese = false)
         // 0.3.79 能打出的基准集合，只许增不许减。2026-11-14 重排后把
-        // `# $ * < = > \ _ ` { | } ~ & [ ]` 这批也钉进来——它们每一个都曾被
+        // `# $ * = \ _ ` { | } ~ & [ ]` 这批也钉进来——它们每一个都曾被
         // 「重排上滑表」顺手挤掉过（`$` 就是重排时真丢过一次，靠这条拦下的）。
-        val baseline = "!\"#'()*+,-./:;<=>?@\\_`{|}~…$%&[]".toList()
+        // 2026-12-11 对齐豆包：< > 让位给豆包行3（z=@ x=_ c=# v=&），英文态
+        // 暂不可达；* 由英文符号页 ' 键上滑承担（字母页 m 键上滑改 …）。
+        val baseline = "!\"#'()*+,-./:;=?@\\_`{|}~…$%&[]".toList()
         for (c in baseline) {
             assertTrue("英文态打不出「$c」了", c.toString() in reachable)
         }
@@ -246,28 +254,34 @@ class QwertyLayoutTest {
         assertEquals("26 个字母键都要有上滑", 26, QwertyLayout.swipeMap(chinese = true).size)
     }
 
-    /** 同一类标点必须落在同一个键上，只换全角/半角。 */
+    /**
+     * 上滑表**逐键钉死豆包 1.5.9 实测**（skin XML：input_kbd_pinyin26.xml /
+     * input_kbd_english26.xml 的 ficon_text 属性，2026-12-11 解包抄录）。
+     *
+     * 旧「同类标点中英同键、只换全角半角」原则被「严格参考豆包」覆盖：
+     * 豆包行3 中英**不同键不同符**（中文 x→. v→、，英文 x→_ v→&）。
+     * 以后谁改这张表，这里直接报出差异。
+     */
     @Test
-    fun `同类标点中英同键`() {
-        val zh = QwertyLayout.swipeMap(chinese = true)
-        val en = QwertyLayout.swipeMap(chinese = false)
-        val pairs = listOf(
-            'a' to ("—" to "-"),   // 破折/连字符
-            's' to ("/" to "/"),   // 斜杠
-            'd' to ("：" to ":"),   // 冒号
-            'f' to ("；" to ";"),   // 分号
-            'g' to ("（" to "("),   // 左括号
-            'h' to ("）" to ")"),   // 右括号
-            'z' to ("！" to "!"),   // 叹号
-            'x' to ("？" to "?"),   // 问号
-            'c' to ("《" to "<"),   // 左尖括号/书名号
-            'v' to ("》" to ">"),   // 右尖括号/书名号
-            'b' to ("、" to "_"),   // 顿号 / 下划线（下划线一级路径）
+    fun `上滑表逐键钉死豆包实测`() {
+        val zhExpected = mapOf(
+            'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
+            'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
+            'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
+            'h' to "）", 'j' to "～", 'k' to "\u201c", 'l' to "\u201d",
+            'z' to "@", 'x' to ".", 'c' to "#", 'v' to "、", 'b' to "？",
+            'n' to "！", 'm' to "…",
         )
-        for ((key, v) in pairs) {
-            assertEquals("中文 $key 应是「${v.first}」", v.first, zh[key])
-            assertEquals("英文 $key 应是「${v.second}」", v.second, en[key])
-        }
+        val enExpected = mapOf(
+            'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
+            'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
+            'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
+            'h' to ")", 'j' to "~", 'k' to "'", 'l' to "\"",
+            'z' to "@", 'x' to "_", 'c' to "#", 'v' to "&", 'b' to "?",
+            'n' to "!", 'm' to "…",
+        )
+        assertEquals("中文上滑表应与豆包 1.5.9 实测一致", zhExpected, QwertyLayout.SWIPE)
+        assertEquals("英文上滑表应与豆包 1.5.9 实测一致", enExpected, QwertyLayout.SWIPE_EN)
     }
 
     /** 下划线必须在字母区上滑可达（用户实测痛点：符号页翻不到）。 */
@@ -354,16 +368,25 @@ class QwertyLayoutTest {
         }
     }
 
-    /** 中文模式仍然出全角，两套互不污染。 */
+    /**
+     * 中文模式上滑仍以全角标点为主。
+     *
+     * 2026-12-11 对齐豆包后的调整：《》移到符号页上滑（不在字母页表里）；
+     * 豆包中文态 x 键上滑是半角句点（豆包实测就是 x→.），旧断言
+     * 「中文模式不该有半角句号」随之作废，改为钉豆包的例外。
+     */
     @Test
-    fun `中文模式上滑仍是全角`() {
+    fun `中文模式上滑是全角标点`() {
         val zh = QwertyLayout.rowsOf(chinese = true).flatten().mapNotNull { it.swipe }
-        // 逗号句号现在挂在独立标点键上（本体 ， / 上滑 。），见专门的用例
-        for (p in listOf("！", "？", "：", "；", "、", "《", "》")) {
+        for (p in listOf("！", "？", "：", "；", "、")) {
             assertTrue("中文模式上滑缺全角「$p」", p in zh)
         }
-        // 半角句号不该在中文模式里（邮箱是英文场景才要）
-        assertTrue("中文模式不该有半角句号", "." !in zh)
+        // 豆包设计例外：x 键上滑 = 半角句点（豆包实测 x→.）
+        assertTrue("中文态 x 上滑应是半角句点（豆包同款）", "." in zh)
+        // 两套互不污染：中文态不该有半角问号/叹号
+        for (p in listOf("?", "!")) {
+            assertTrue("中文模式上滑不该有半角「$p」", p !in zh)
+        }
     }
 
     /**
@@ -372,15 +395,10 @@ class QwertyLayoutTest {
      * 历史：这里原来断言左右权重**严格相等**。那是「底排只有 123/中/空格/😊/⌘/↵
      * 且回车=1.0」时的配平方式。
      *
-     * 现在参照豆包输入法改了两处，两个改动都把权重推向右边：
-     * - 回车从 1.0 提到 1.8（用户明确要求，原来太窄按不中）；
-     * - 「中」从空格左边挪到右边（豆包/iOS 的放法）。
-     *
-     * 右边自然比左边重，空格中心落在 44% 左右。豆包自己也是 46%，
-     * 实测没人觉得歪。硬要相等就得把回车压回 1.0，那是退步。
-     *
-     * 所以断言改成「偏左但不超过一个键宽」：中心在 40%~50%。
-     * 这条仍然能抓住真正的错配（比如权重写反、回车又变窄）。
+     * 2026-12-11 对齐豆包 7 键底排后：空格中心 =
+     * (1.66+0.88+0.84+3.13/2)/10.01 ≈ 49.4%，近乎完全居中（豆包实测同款）。
+     * 旧布局的 44%~46% 是历史。断言范围 40%~50% 不变，
+     * 仍然能抓住真正的错配（比如权重写反、回车又变窄）。
      */
     @Test
     fun `空格居中 但允许参照豆包略偏左`() {
@@ -414,14 +432,10 @@ class QwertyLayoutTest {
     fun `底排总权重和字母排一致`() {
         val bottom = QwertyLayout.rows.last()
         val sum = bottom.sumOf { it.weight.toDouble() }
-        // 原值 10.0 是「底排 6 个键」时的配平。用户要求加一个独立标点键后
-        // 变成 7 个键：
-        //   123(1.0) + ，(1.0) + 😊(0.7) + 空格(3.9) + 中(1.0) + ⌘(0.7) + ↵(1.8) = 10.1
-        //
-        // 为什么是 10.1 而不是回到 10.0：把空格再压 0.1 会让它窄 2.5%，
-        // 而 10.1 与第一排（10 个字母，总权重 10.0）只差 1%——键宽视觉上看不出，
-        // 又不牺牲空格手感。硬凑整数是形式主义。
-        assertEquals("底排总权重应≈10（字母排 10.0）", 10.1, sum, 0.001)
+        // 2026-12-11 豆包 7 键底排：skin 权重 70.6+37.6+35.6+133.6+35.6+38.6+74.6
+        // =426.2，÷42.62 换算成「字母键宽=1」体系：
+        //   123(1.66) + ，(0.88) + /(0.84) + 空格(3.13) + .(0.84) + 中(0.91) + ↵(1.75) = 10.01
+        assertEquals("底排总权重应≈10（字母排 10.0）", 10.01, sum, 0.001)
     }
 
     /**
@@ -465,23 +479,60 @@ class QwertyLayoutTest {
     }
 
     /**
-     * 用户 2026-11-14 反馈「第三行的上档键宽度缩小一点，让 zxc 那些按键整体
-     * 左移一点，不然容易误触」：⇧ 必须比旧的 1.5 窄，且 zxcvbnm 每个字母键
-     * 必须比普通字母键(1.0)宽——缩出来的权重确实摊给了字母区、左边界左移。
+     * 第三排 = 豆包 15/70/15 几何钉死（2026-12-11 严格对齐豆包）。
+     *
+     * 旧 2026-11-14「上档键缩窄到 1.2」是自定布局要求，被「严格参考豆包」
+     * 覆盖：豆包 skin 第三排是分词键(15) + 7 字母(70) + 退格(15)，
+     * 字母键宽与第一排完全一致。
      */
     @Test
-    fun `上档键缩窄且第三排字母键摊宽_字母区左移`() {
+    fun `第三排对齐豆包_上档退格1点5字母1`() {
         val third = QwertyLayout.rows[2]
         val shift = third.first { it.kind == KeyKind.SHIFT }
-        assertTrue("⇧ 应比旧的 1.5 窄", shift.weight < 1.5f)
-        assertTrue("⇧ 也不能窄到点不中（≥1.0）", shift.weight >= 1.0f)
+        val del = third.first { it.kind == KeyKind.DELETE }
+        assertEquals("⇧ 应 1.5（豆包 15/100）", 1.5f, shift.weight, 0.001f)
+        assertEquals("⌫ 应 1.5（豆包 15/100）", 1.5f, del.weight, 0.001f)
         val letters = third.filter { it.kind == KeyKind.CHAR }
         assertEquals("第三排应有 7 个字母键", 7, letters.size)
         for (k in letters) {
-            assertTrue("字母键 ${k.label} 应分摊到缩出来的宽度(>1.0)", k.weight > 1.0f)
+            assertEquals("字母键 ${k.label} 应 1.0（豆包 70/7）", 1.0f, k.weight, 0.001f)
         }
-        // 字母区左边界 = ⇧ 的宽度，比旧的 1.5 小 → 确实左移
         val first = QwertyLayout.rows[0].first()
         assertEquals("第一排字母键仍是基准 1.0", 1.0f, first.weight, 0.001f)
+    }
+
+    /**
+     * 第二排 = 豆包 A/L 边键 1.5 钉死（skin：loc_in_left/right +
+     * width_weight=15，贴屏幕边缘加宽好按），中间 7 键 1.0，合计 10。
+     */
+    @Test
+    fun `第二排边键AL加宽对齐豆包`() {
+        val row2 = QwertyLayout.rows[1]
+        assertEquals(9, row2.size)
+        assertEquals("A 键应 1.5", 1.5f, row2.first().weight, 0.001f)
+        assertEquals("L 键应 1.5", 1.5f, row2.last().weight, 0.001f)
+        for (k in row2.drop(1).dropLast(1)) {
+            assertEquals("中间键 ${k.label} 应 1.0", 1.0f, k.weight, 0.001f)
+        }
+        assertEquals("第二排合计应 10", 10.0, row2.sumOf { it.weight.toDouble() }, 0.001)
+        // 注意 rowsOf 默认带数字行（[0] 是 DIGIT_ROW），显式关掉再取第二排
+        val row2en = QwertyLayout.rowsOf(chinese = false, digitsRow = false)[1]
+        assertEquals("英文 A 键也应 1.5", 1.5f, row2en.first().weight, 0.001f)
+        assertEquals("英文 L 键也应 1.5", 1.5f, row2en.last().weight, 0.001f)
+    }
+
+    /**
+     * 数字行默认关（2026-12-11 对齐豆包 4 行结构）：豆包 26 键没有顶排
+     * 数字行，数字靠行1 上滑 1-0 + 123 页承担。设置里仍可打开。
+     */
+    @Test
+    fun `数字行默认关_对齐豆包四行结构`() {
+        assertEquals("数字行关时应 4 排", 4, QwertyLayout.rowsOf(chinese = true, digitsRow = false).size)
+        assertEquals("数字行开时应 5 排", 5, QwertyLayout.rowsOf(chinese = true, digitsRow = true).size)
+        val prefs = File("src/main/java/com/feihe/ime/UiPrefs.kt").readText()
+        assertTrue(
+            "showQwertyDigitsRow 默认值应为 false（防止有人改回开）",
+            prefs.contains("getBoolean(KEY_QWERTY_DIGITS_ROW, false)"),
+        )
     }
 }

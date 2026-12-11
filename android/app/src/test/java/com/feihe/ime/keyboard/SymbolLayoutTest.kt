@@ -88,12 +88,11 @@ class SymbolLayoutTest {
      */
     @Test
     fun `顿号在符号页有实体键，在字母页走上滑`() {
-        // 2026-11-12 改：字母页的独立顿号键被去掉了（用户要求空格旁不留标点），
-        // 但「顿号必须一按就到」这条不许退——它现在在 m 键的上滑里。
+        // 2026-12-11 对齐豆包后顿号在 v 键上滑（豆包实测 v→、）。
         val letters = QwertyLayout.rows.flatten().filter { it.label == "、" }
         assertEquals("字母页不该再有实体顿号键", 0, letters.size)
         assertTrue(
-            "字母页必须还能打出顿号（m 键上滑）",
+            "字母页必须还能打出顿号（v 键上滑）",
             QwertyLayout.rows.flatten().any { it.swipe == "、" },
         )
         val symbols = SymbolLayout.rows.flatten().filter { it.label == "、" }

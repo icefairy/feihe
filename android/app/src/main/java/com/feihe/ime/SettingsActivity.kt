@@ -240,7 +240,7 @@ class SettingsActivity : Activity() {
                 ) { UiPrefs.setShowNumberRow(this, it) },
                 switchRow(
                     "顶排数字行",
-                    "字母页最上面加一排 1-0 直按输数字（第一排上滑腾出放 @ 等常用符号）",
+                    "字母页最上面加一排 1-0 直按输数字（默认关，对齐豆包 4 行布局；数字走上滑或 123 页）",
                     UiPrefs.showQwertyDigitsRow(this),
                     alwaysEnabled = true,
                 ) { UiPrefs.setShowQwertyDigitsRow(this, it) },

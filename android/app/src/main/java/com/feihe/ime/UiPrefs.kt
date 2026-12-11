@@ -40,12 +40,14 @@ object UiPrefs {
     fun showNumberRow(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_NUMBER_ROW, true)
 
     /**
-     * 字母页顶排数字行（1-0 直按输入）是否显示。默认开。
+     * 字母页顶排数字行（1-0 直按输入）是否显示。**默认关**——
+     * 2026-12-11 严格对齐豆包 26 键：豆包没有顶排数字行（4 行结构），
+     * 数字靠 QWERTY 行1 上滑 1-0 + 123 页承担。想要实体数字排的用户可在此打开。
      * 与 [showNumberRow]（候选区数字选词行）是**两个不同的东西**：
      * 这个是键盘顶上一排实体数字键，那个是候选条上方按数字选词的行。
      */
     fun showQwertyDigitsRow(ctx: Context): Boolean =
-        prefs(ctx).getBoolean(KEY_QWERTY_DIGITS_ROW, true)
+        prefs(ctx).getBoolean(KEY_QWERTY_DIGITS_ROW, false)
 
     fun setShowQwertyDigitsRow(ctx: Context, on: Boolean) =
         prefs(ctx).edit().putBoolean(KEY_QWERTY_DIGITS_ROW, on).apply()
