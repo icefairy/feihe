@@ -26,6 +26,29 @@
 /// 数据目录（`paths`），跟平台无关。这里只留**平台相关的那一条**：前台窗口类名。
 pub use feihe_core::log::{log, log_change};
 
+/// 本地墙上时间来源，注册给 `feihe_core::clock`。
+///
+/// 为什么必须有这一条：`std` **故意不提供本地时间**，core 只能拿 UTC。以前
+/// 壳没注册 provider、也没设偏移，于是 Windows 上 `clock::now()` 一直是 UTC：
+/// 快捷输入的 `{hour}` / `{year}` 差了 8 小时（20 点写成 12 点），日志里也没法
+/// 打本地时间戳。这里把 `GetLocalTime()`（含夏令时）交给 core。
+///
+/// 只在 `DllMain` 里**登记函数指针**，真正调用发生在之后用户打字 / 写日志时
+/// ——`GetLocalTime` 在 loader lock 里调用是不必要的风险。
+pub fn local_now() -> feihe_core::clock::LocalTime {
+    use windows::Win32::System::SystemInformation::GetLocalTime;
+    let st = unsafe { GetLocalTime() };
+    feihe_core::clock::LocalTime {
+        year: st.wYear,
+        month: st.wMonth,
+        day: st.wDay,
+        weekday: st.wDayOfWeek,
+        hour: st.wHour,
+        minute: st.wMinute,
+        second: st.wSecond,
+    }
+}
+
 /// 前台窗口类名。用来确认「这次激活到底发生在哪个程序里」——
 /// 「记事本没候选」和「浏览器没候选」是两回事。
 pub fn fg_class() -> String {

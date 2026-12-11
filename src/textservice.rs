@@ -3092,7 +3092,15 @@ impl ITfTextInputProcessor_Impl for FeiheTextService_Impl {
     }
 
     fn Deactivate(&self) -> Result<()> {
-        crate::dlog!("Deactivate: tid={}", self.tid.get());
+        // 和 `Activate` 成对：老日志里 Activate 带 fg=、Deactivate 不带，
+        // 「切窗口后拼音残留」这类问题对不上账。code / segments 是半截编码的第一手线索。
+        crate::dlog!(
+            "Deactivate: tid={} code={:?} segments={} fg={}",
+            self.tid.get(),
+            self.code.borrow(),
+            self.segments.borrow().len(),
+            crate::diag::fg_class()
+        );
         KEY_REFUSE.store(255, std::sync::atomic::Ordering::Relaxed);
         self.deactivate_sink();
         // 浮窗、软键盘、设置窗都属于本 TIP，反激活时一并销毁，

@@ -23,12 +23,16 @@ import com.k2fsa.sherpa.onnx.VadModelConfig
 /**
  * 离线语音识别：sherpa-onnx + paraformer-zh-small + silero VAD。
  *
- * ## 为什么用 AssetManager 而不是把模型拷到 filesDir
+ * ## 模型从哪来（默认：App 内按需下载）
  *
- * 模型 81 MB，拷一份就是双倍占用，而 `OfflineRecognizer(assetManager, config)` 本来就
- * 支持从 assets 直接读（`newFromAsset`）。`build.gradle.kts` 的 `noCompress` 已经把
- * `onnx` / `bin` / `fst` 设为 STORED，AAssetManager 能拿到连续 fd，原生层可以直接 mmap。
- * 这也是 xingyu 那份验证过的样板用的路子。
+ * 发布包的 assets 里**不带** 81.8 MB 的 ASR 模型——语音是可选功能，不用它的人不该
+ * 替它背这 82 MB 的下载量。用户在「设置 → 语音」点下载，走 [ModelDownloader]
+ * 从魔搭拉一份到 `filesDir/asr/`（断点续传 + 大小/sha256 双校验），加载时用
+ * `OfflineRecognizer(assetManager = null, config)`，即 `newFromFile`。
+ *
+ * assets 内置路径仍保留（[Source] 的 ASSET 分支），只用于 `build-android.ps1 -WithAsr`
+ * 打的「完全离线版」包和开发时的本机调试。两条路文件名相同，只有前缀不同。
+ * `build.gradle.kts` 的 `noCompress` 里挂了 `onnx`，临时内置也不会被 deflate。
  *
  * ## 为什么懒加载 + 缓存
  *

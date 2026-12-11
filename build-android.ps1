@@ -6,6 +6,13 @@
 #   powershell -ExecutionPolicy Bypass -File build-android.ps1 -UnitTest    # 只跑 33 项 JVM 单测
 #   powershell -ExecutionPolicy Bypass -File build-android.ps1 -ShellCheck  # 只查环境/预检
 #   powershell -ExecutionPolicy Bypass -File build-android.ps1 -SkipRust    # 复用已有 .so
+#   powershell -ExecutionPolicy Bypass -File build-android.ps1 -WithAsr     # 把 81 MB ASR 模型打进包（完全离线版）
+#
+# 关于 ASR 模型打不打包：
+#   默认**不打进 APK**。模型 81.8 MB，占包体一半以上，而语音是可选功能——不用语音的
+#   用户不该替它背这 82 MB 的下载量。App 内「设置 → 语音 → 下载模型」按需从魔搭拉
+#   （voice/ModelDownloader.kt，sha256 与 tools/fetch_asr_model.py 钉的是同一份）。
+#   只有要「装上就能离线用语音」的包时才加 -WithAsr。
 #   powershell -ExecutionPolicy Bypass -File build-android.ps1 -Install     # 编完 adb install
 #   powershell -ExecutionPolicy Bypass -File build-android.ps1 -Jdk D:\x -Sdk D:\y -Gradle D:\z
 #
@@ -29,6 +36,7 @@ param(
     [switch]$UnitTest,
     [switch]$ShellCheck,
     [switch]$SkipRust,
+    [switch]$WithAsr,
     [switch]$Install,
     [string]$Jdk = 'D:\soft\jdk17',
     [string]$Sdk = 'D:\soft\asdk',
@@ -151,24 +159,38 @@ if ($missingLibs.Count -gt 0) {
 
 $asrDir = Join-Path $androidDir 'app\src\main\assets\asr'
 $asrFiles = @('model.int8.onnx', 'tokens.txt')
-$missingAsr = @($asrFiles | Where-Object { -not (Test-Path (Join-Path $asrDir $_)) })
 $vadModel = Join-Path $androidDir 'app\src\main\assets\silero_vad.onnx'
-if ($missingAsr.Count -gt 0 -or -not (Test-Path $vadModel)) {
-    Warn "缺 ASR 模型（$($missingAsr -join ', ')）或 silero_vad.onnx，跑 tools\fetch_asr_model.py 补"
-    $py = (Get-Command python -ErrorAction SilentlyContinue)
-    if ($py) {
-        # 只补 asr/ 那份；VAD 模型在 sherpa 那套里，fetch_asr_model.py 不管。
-        $rc = Invoke-Native $py.Source @((Join-Path $repo 'tools\fetch_asr_model.py'))
-        if ($rc -ne 0) { Die "fetch_asr_model.py 失败（退出码 $rc）" }
-    } else {
-        Die "没有 python，无法自动补 ASR 模型"
+if (-not (Test-Path $vadModel)) {
+    Die "缺 assets\silero_vad.onnx——这个从 tools\fetch_sherpa_libs.py 拷（同 VAD 那套）"
+}
+
+if ($WithAsr) {
+    # 离线版：模型必须在 assets 里，缺了就现拉
+    $missingAsr = @($asrFiles | Where-Object { -not (Test-Path (Join-Path $asrDir $_)) })
+    if ($missingAsr.Count -gt 0) {
+        Warn "缺 ASR 模型（$($missingAsr -join ', ')），跑 tools\fetch_asr_model.py 补"
+        $py = (Get-Command python -ErrorAction SilentlyContinue)
+        if ($py) {
+            # 只补 asr/ 那份；VAD 模型在 sherpa 那套里，fetch_asr_model.py 不管。
+            $rc = Invoke-Native $py.Source @((Join-Path $repo 'tools\fetch_asr_model.py'))
+            if ($rc -ne 0) { Die "fetch_asr_model.py 失败（退出码 $rc）" }
+        } else {
+            Die "没有 python，无法自动补 ASR 模型"
+        }
     }
-    if (-not (Test-Path $vadModel)) {
-        Die "仍缺 assets\silero_vad.onnx——这个从 tools\fetch_sherpa_libs.py 拷（同 VAD 那套）"
-    }
-} else {
     $asrMB = [math]::Round(((Get-Item (Join-Path $asrDir 'model.int8.onnx')).Length / 1MB), 1)
-    Ok "ASR 模型齐（model.int8.onnx $asrMB MB + tokens.txt + silero_vad.onnx）"
+    Ok "ASR 模型内置（-WithAsr：model.int8.onnx $asrMB MB + tokens.txt + silero_vad.onnx）"
+} else {
+    # 发布版：确保 assets/asr 是空的，别让上次遗留的 81 MB 悄悄被打进包
+    if (Test-Path $asrDir) {
+        $left = @(Get-ChildItem $asrDir -File -ErrorAction SilentlyContinue)
+        if ($left.Count -gt 0) {
+            Warn "assets\asr 下有遗留文件（$($left.Name -join ', ')），删掉——默认不内置 ASR 模型"
+            $left | ForEach-Object { Remove-Item $_.FullName -Force }
+            Ok "已清理 assets\asr\"
+        }
+    }
+    Ok 'ASR 模型不内置（按需在 App 内下载，约 81 MB）；VAD 模型随包（silero_vad.onnx）'
 }
 
 # ── 3. Rust 引擎（libfeihe_android.so） ────────────────────────────
@@ -353,9 +375,9 @@ if ($buildTools.Count -gt 0) {
         $onnxEntry = $zip.Entries | Where-Object { $_.FullName -like '*assets/asr/model.int8.onnx' } | Select-Object -First 1
         if ($onnxEntry) {
             $method = $onnxEntry.CompressedLength -eq $onnxEntry.Length
-            if ($method) { Ok "model.int8.onnx 在包里是 STORED（$(('{0:N1}' -f ($onnxEntry.Length/1MB))) MB）" }
+            if ($method) { Ok "model.int8.onnx 在包里是 STORED（$(('{0:N1}' -f ($onnxEntry.Length/1MB))) MB，-WithAsr 离线版）" }
             else { Warn "model.int8.onnx 被压缩了（$($onnxEntry.CompressedLength) / $($onnxEntry.Length)）——noCompress 没生效，冷启动会翻倍" }
-        } else { Warn 'APK 里没有 assets/asr/model.int8.onnx' }
+        } else { Ok 'APK 不带 ASR 模型（预期：App 内按需下载）' }
         $soEntry = $zip.Entries | Where-Object { $_.FullName -like 'lib/arm64-v8a/libfeihe_android.so' } | Select-Object -First 1
         if ($soEntry) { Ok "引擎 .so 在包里（$(('{0:N0}' -f ($soEntry.Length/1KB))) KB）" }
         else { Die 'APK 里没有 lib/arm64-v8a/libfeihe_android.so——preBuild 的 syncRustLib 没跑' }
