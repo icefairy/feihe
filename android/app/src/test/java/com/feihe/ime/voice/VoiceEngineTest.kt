@@ -62,4 +62,21 @@ class VoiceEngineTest {
         // 这里测不到，但至少锁住"可配置"这个契约
         assertTrue(true)
     }
+
+    @Test
+    fun `模型默认常驻不空闲释放`() {
+        // 锁住这次改造的核心契约：默认不安排 5 分钟空闲释放
+        assertTrue(VoiceEngine.KEEP_MODEL_LOADED)
+    }
+
+    @Test
+    fun `仅系统内存紧张才让出模型`() {
+        // 轻度提醒(5)与正常(0)不释放；LOW(10)/CRITICAL(15)/BACKGROUND(40)/COMPLETE(80) 释放
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(0))
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(5))
+        assertTrue(VoiceEngine.shouldReleaseOnTrim(10))
+        assertTrue(VoiceEngine.shouldReleaseOnTrim(15))
+        assertTrue(VoiceEngine.shouldReleaseOnTrim(40))
+        assertTrue(VoiceEngine.shouldReleaseOnTrim(80))
+    }
 }

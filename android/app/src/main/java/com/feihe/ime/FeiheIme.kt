@@ -4153,6 +4153,17 @@ class FeiheIme : InputMethodService() {
         }
     }
 
+    /**
+     * 系统内存紧张时让语音模型让出内存。
+     *
+     * 语音模型默认常驻（避免每次识别冷加载 2.7s），但系统级回收信号来了就得放手，
+     * 否则整个 IME 进程被杀，打字状态全丢。转发给 VoiceEngine 统一处理。
+     */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        VoiceEngine.onTrimMemory(level)
+    }
+
 
     companion object {
         private const val TAG = "FeiheIme"

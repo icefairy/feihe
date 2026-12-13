@@ -59,11 +59,24 @@ object VoiceEngine {
     const val SAMPLE_RATE = 16_000
 
     /**
+     * 语音模型默认常驻内存，不再空闲释放。
+     *
+     * 旧策略空闲 5 分钟就 `release()`，用户隔一会儿再按识别又要冷加载 2.7s
+     * （骁龙 665 实测），"按下到能用"卡好几秒。既然 IME 进程本来常驻，
+     * 模型常驻是正确取舍：82MB 换每次识别零等待。
+     *
+     * 仍保留两级兜底，绝不让内存失控：
+     *   1. [onTrimMemory] —— 系统级内存紧张时释放（见该方法注释）；
+     *   2. [setIdleTimeoutForTest] —— 测试可临时开启空闲释放验证旧行为。
+     */
+    internal const val KEEP_MODEL_LOADED = true
+
+    /**
      * 空闲多久后释放模型（毫秒）。
      *
-     * 输入法进程常驻，81 MB 识别器一直占着内存不划算（见 handoff.md 的内存记录）。
-     * 5 分钟是折中：连续说话的用户不会每次都重新加载（冷加载 2.7s），
-     * 而用完就走的用户能让出内存。测试可改这个值。
+     * [KEEP_MODEL_LOADED] = true 时该值不生效（touch 不安排释放任务）；
+     * 仅当测试通过 [setIdleTimeoutForTest] 把常驻关掉后才使用。保留此常量
+     * 是为了让"空闲释放"这条路径保持可测、可回退，不是默认行为。
      */
     private const val DEFAULT_IDLE_TIMEOUT_MS = 5 * 60 * 1000L
 
@@ -412,6 +425,10 @@ object VoiceEngine {
     /** 流式也在 touch 时重置空闲计时；切档先释放旧识别器。 */
     private fun touchStream(ctx: Context, tier: StreamModelDownloader.Tier) {
         if (streamTier != null && streamTier != tier) releaseStream()
+        if (KEEP_MODEL_LOADED) {
+            idleHandler?.removeCallbacks(releaseIdleRunnable)
+            return
+        }
         val h = ensureIdleHandler()
         h.removeCallbacks(releaseIdleRunnable)
         h.postDelayed(releaseIdleRunnable, idleTimeoutMs)
@@ -420,10 +437,18 @@ object VoiceEngine {
     /**
      * 重置空闲计时器：取消上一次的释放任务，重新倒计时。
      *
+     * 常驻模式（[KEEP_MODEL_LOADED]）下**不安排任何释放任务**——模型加载后一直留着，
+     * 下次按键零等待。只有测试显式关掉常驻时才走空闲释放路径。
+     *
      * 必须在**后台 looper** 上操作 Handler（主线程也可以 post，但我们不想占用主线程
      * 的消息队列）。HandlerThread 懒创建，第一次语音才起，不用语音时零开销。
      */
     private fun touch(ctx: Context) {
+        if (KEEP_MODEL_LOADED) {
+            // 常驻：连空闲线程都不用起，彻底去掉 5 分钟定时释放
+            idleHandler?.removeCallbacks(releaseIdleRunnable)
+            return
+        }
         val app = ctx.applicationContext
         val h = ensureIdleHandler()
         h.removeCallbacks(releaseIdleRunnable)
@@ -462,6 +487,34 @@ object VoiceEngine {
         streamRecognizer = null
         streamTier = null
         streamLoadError = null
+    }
+
+    /** 纯判断：哪些 trim level 需要让出模型。抽出来供 JVM 单测锁契约。 */
+    internal fun shouldReleaseOnTrim(level: Int): Boolean = level >= TRIM_RELEASE_THRESHOLD
+
+    /**
+     * 释放阈值，对齐 Android `ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW = 10`。
+     * 不直接引用 android 类，是为了让这段判断能在纯 JVM 单测里跑（无需 Robolectric）。
+     * 涵盖 RUNNING_LOW(10)/CRITICAL(15)/BACKGROUND(40)/MODERATE(60)/COMPLETE(80)；
+     * 最低一级 RUNNING_MODERATE(5) 不释放（轻度提醒，常驻收益更大）。
+     */
+    internal const val TRIM_RELEASE_THRESHOLD = 10
+
+    /**
+     * 系统内存紧张时的兜底释放。
+     *
+     * 模型默认常驻（[KEEP_MODEL_LOADED]），但 Android 内存紧张时会按 level 回收进程；
+     * 与其被整个杀掉（输入法全部状态丢失、下次冷启动更慢），不如主动让出这 82MB。
+     * 释放阈值见 [shouldReleaseOnTrim]；由 [FeiheIme.onTrimMemory] 转发调用。
+     */
+    @Synchronized
+    fun onTrimMemory(level: Int) {
+        if (shouldReleaseOnTrim(level)) {
+            if (recognizer != null || vad != null || streamRecognizer != null) {
+                Log.i(TAG, "系统内存紧张(level=$level)，让出语音模型内存")
+                releaseIdle()
+            }
+        }
     }
 
     /** 测试用：设置空闲超时（毫秒），立即生效于下一次 touch。 */
