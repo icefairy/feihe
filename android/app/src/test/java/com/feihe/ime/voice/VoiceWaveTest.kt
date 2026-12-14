@@ -4,80 +4,75 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * 逐帧音量 → 停顿检测的行为锁。
+ * 逐帧音量 → 音频切点的行为锁。
  *
- * [VoiceWave.detectPauses] 不碰 Android API，能在 JVM 单测里跑。
+ * [VoiceWave.findSplitPoints] 不碰 Android API，能在 JVM 单测里跑。
  * 一帧的语义由调用方保证（录音循环里每 VAD_WINDOW 一帧），这里只认「帧序号」。
  */
 class VoiceWaveTest {
 
     private val speech = 0.6f
     private val silence = 0.05f
+    private val window = 512
 
     private fun levels(vararg parts: Pair<Int, Float>): FloatArray =
         parts.flatMap { (n, v) -> List(n) { v } }.toFloatArray()
 
     @Test
-    fun `全语音没有停顿`() {
-        val pauses = VoiceWave.detectPauses(levels(60 to speech))
-        assertEquals(0, pauses.size)
+    fun `全语音没有切点`() {
+        assertEquals(0, VoiceWave.findSplitPoints(levels(60 to speech), windowSize = window).size)
     }
 
     @Test
-    fun `句中一段静音被检测为一个停顿`() {
-        // 20 帧语音 + 15 帧静音 + 20 帧语音
-        val pauses = VoiceWave.detectPauses(levels(20 to speech, 15 to silence, 20 to speech))
-        assertEquals(1, pauses.size)
-        assertEquals(20, pauses[0].startFrame)
-        assertEquals(35, pauses[0].endFrame)
+    fun `句中一段静音产生一个切点 落在静音中点`() {
+        // 20 帧语音 + 14 帧静音 + 20 帧语音 → 静音帧 20..33，中点帧 27 → 采样 27*512
+        val cuts = VoiceWave.findSplitPoints(levels(20 to speech, 14 to silence, 20 to speech), windowSize = window)
+        assertEquals(1, cuts.size)
+        assertEquals(27 * window, cuts[0])
     }
 
     @Test
-    fun `开头静音不算停顿`() {
-        // 静音在前、后面只有一段语音 → 低音量段后面没有语音，不是句中停顿
-        val pauses = VoiceWave.detectPauses(levels(15 to silence, 30 to speech))
-        assertEquals(0, pauses.size)
+    fun `开头静音不算切点`() {
+        val cuts = VoiceWave.findSplitPoints(levels(15 to silence, 30 to speech), windowSize = window)
+        assertEquals(0, cuts.size)
     }
 
     @Test
-    fun `结尾静音不算停顿`() {
-        // 语音在前、静音收尾 → 低音量段前面是语音但后面没有，不算
-        val pauses = VoiceWave.detectPauses(levels(30 to speech, 15 to silence))
-        assertEquals(0, pauses.size)
+    fun `结尾静音不算切点`() {
+        val cuts = VoiceWave.findSplitPoints(levels(30 to speech, 15 to silence), windowSize = window)
+        assertEquals(0, cuts.size)
     }
 
     @Test
-    fun `太短的静音不算停顿`() {
-        // 只有 5 帧静音，低于默认 minSilenceFrames
-        val pauses = VoiceWave.detectPauses(levels(20 to speech, 5 to silence, 20 to speech))
-        assertEquals(0, pauses.size)
+    fun `太短的静音不算切点`() {
+        val cuts = VoiceWave.findSplitPoints(levels(20 to speech, 5 to silence, 20 to speech), windowSize = window)
+        assertEquals(0, cuts.size)
     }
 
     @Test
-    fun `多处停顿都被检出`() {
-        val pauses = VoiceWave.detectPauses(
+    fun `多处停顿产生多个切点且有序`() {
+        val cuts = VoiceWave.findSplitPoints(
             levels(15 to speech, 14 to silence, 15 to speech, 16 to silence, 15 to speech),
+            windowSize = window,
         )
-        assertEquals(2, pauses.size)
-        assertEquals(15, pauses[0].startFrame)
-        assertEquals(29, pauses[0].endFrame)
-        assertEquals(44, pauses[1].startFrame)
-        assertEquals(60, pauses[1].endFrame)
+        assertEquals(2, cuts.size)
+        // 第一段静音帧 15..28 → 中点 22；第二段静音帧 44..59 → 中点 52
+        assertEquals(22 * window, cuts[0])
+        assertEquals(52 * window, cuts[1])
     }
 
     @Test
-    fun `自适应底噪 安静段整体抬高仍能检测`() {
-        // 麦克风底噪 level 约 0.35，语音 0.9：固定阈值会失效，自适应阈值要能挡住底噪
+    fun `自适应底噪 安静段整体抬高仍能找切点`() {
         val noise = 0.35f
         val loud = 0.9f
-        val pauses = VoiceWave.detectPauses(levels(20 to loud, 15 to noise, 20 to loud))
-        assertEquals(1, pauses.size)
-        assertEquals(20, pauses[0].startFrame)
+        val cuts = VoiceWave.findSplitPoints(levels(20 to loud, 14 to noise, 20 to loud), windowSize = window)
+        assertEquals(1, cuts.size)
+        assertEquals(27 * window, cuts[0])
     }
 
     @Test
     fun `空输入和极短输入返回空`() {
-        assertEquals(0, VoiceWave.detectPauses(floatArrayOf()).size)
-        assertEquals(0, VoiceWave.detectPauses(levels(5 to speech)).size)
+        assertEquals(0, VoiceWave.findSplitPoints(floatArrayOf(), windowSize = window).size)
+        assertEquals(0, VoiceWave.findSplitPoints(levels(5 to speech), windowSize = window).size)
     }
 }

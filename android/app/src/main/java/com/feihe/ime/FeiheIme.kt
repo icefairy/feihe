@@ -789,12 +789,14 @@ class FeiheIme : InputMethodService() {
      * - 候选展开 → 收起。展开态会吃满整屏并藏掉键盘，留着等于「键盘不见了」。
      * - 横向滚动 → 归零。横滑位置是上次找某个候选留下的，新会话从第一个看起。
      * - 翻页 → 第一页。
+     * - 键盘页 → 字母页（数字/符号是临时用的页，不该跨会话残留）。
      *
      * `chinese`（中英）**不在这里重置**：它是用户的输入意图，不是呈现状态。
      * 用户在微信里切成英文，切到浏览器仍想打英文——每次弹键盘强制回中文比
      * 「记住上次」更烦人。这一点和搜狗/微信输入法一致。
      */
     private fun resetTransientUiState() {
+        resetKeyboardPage()
         candidateExpanded = false
         candPage = 0
         // scrollTo 要在布局完成后才生效：刚弹窗时 candidateColumn 还没量过宽度，
@@ -813,6 +815,20 @@ class FeiheIme : InputMethodService() {
                 it.layoutParams = lp
             }
         }
+    }
+
+    /**
+     * 键盘每次弹出都回到字母页（汉字模式）。
+     *
+     * 数字/符号/表情/导航页是临时用的，用户收起键盘或切走 App 再回来时，
+     * 不该还停在上次那页（用户 2026-12-14 反馈）。只在页真的不是字母页时
+     * 才重建键盘——已经在字母页就零开销，避免每次弹窗都闪一下。
+     */
+    private fun resetKeyboardPage() {
+        if (page == Page.LETTERS) return
+        // 键盘视图还没建时不重建（onCreateInputView 末尾本来就会 showPage(LETTERS)）；
+        // 建好了才重建，避免每次弹窗白闪一下。showPage 内部会把 page 设回 LETTERS。
+        if (keyboardHost != null) showPage(Page.LETTERS) else page = Page.LETTERS
     }
 
     /**
@@ -874,6 +890,9 @@ class FeiheIme : InputMethodService() {
         readClipboard()
         refreshSmsCode(render = false)
         startSmsObserver()
+        // 同一个输入框里收起再弹出可能只走这里（不走 onStartInputView）：
+        // 键盘页也要回字母页，和 onStartInputView 保持一致（重复调用安全）。
+        resetKeyboardPage()
         refreshCandidates()
         refreshStatus()
     }

@@ -236,10 +236,12 @@ class VoiceRecorder(
 
         // VAD 是全局复用的，每次录音前 reset，否则上一段的端点状态会带进来。
         val speech = ArrayList<Float>()
-        // 停顿检测要的是**原始时间轴**上的逐帧音量：VAD 会把长停顿切成多段并丢掉
-        // 中间静音，speech 里已经没有停顿了。所以每帧都记 level（512 点平方和，
-        // 开销极小），与给波形用的节流 onLevel 是两码事。
+        // 按停顿断句要的是**原始时间轴**上的音频和音量：VAD 会把长停顿切成多段
+        // 并丢掉中间静音，speech 里已经没有停顿了。所以每帧的原始 PCM 全留下
+        // （rawPcm），音量也逐帧记（levels）。切点落在静音中点，切开各段独立识别，
+        // 静音里没有字，切了不丢字。
         val levels = ArrayList<Float>()
+        val rawPcm = ArrayList<Float>()
         val pcm = ShortArray(VoiceEngine.VAD_WINDOW)
         try {
             record.startRecording()
@@ -258,6 +260,7 @@ class VoiceRecorder(
                     onLevel(level)
                 }
                 val frame = VoiceEngine.pcm16ToFloat(pcm.copyOf(n))
+                rawPcm.addAll(frame.asList())
                 VoiceEngine.withEngine(ctx) { _, vad ->
                     vad.acceptWaveform(frame)
                     while (!vad.empty()) {
@@ -291,31 +294,36 @@ class VoiceRecorder(
         }
 
         main.post { onState(State.RECOGNIZING) }
-        val samples = speech.toFloatArray()
-        val text = VoiceEngine.withEngine(ctx) { recognizer, _ ->
-            val stream = recognizer.createStream()
-            try {
-                stream.acceptWaveform(samples, VoiceEngine.SAMPLE_RATE)
-                recognizer.decode(stream)
-                recognizer.getResult(stream).text
-            } finally {
-                stream.release()
+        // 在长静音中点切开原始 PCM，各段独立识别。无切点时退化为整段一次。
+        val cuts = VoiceWave.findSplitPoints(levels.toFloatArray(), VoiceEngine.VAD_WINDOW)
+        val boundaries = listOf(0) + cuts + listOf(rawPcm.size)
+        val segments = ArrayList<FloatArray>()
+        for (i in 1 until boundaries.size) {
+            val from = boundaries[i - 1]
+            val to = boundaries[i]
+            if (to > from) segments.add(rawPcm.slice(from until to).toFloatArray())
+        }
+        val texts = VoiceEngine.withEngine(ctx) { recognizer, _ ->
+            segments.map { seg ->
+                val stream = recognizer.createStream()
+                try {
+                    stream.acceptWaveform(seg, VoiceEngine.SAMPLE_RATE)
+                    recognizer.decode(stream)
+                    recognizer.getResult(stream).text
+                } finally {
+                    stream.release()
+                }
             }
         }
-        // 停顿从整段录音的原始音量序列里找（VAD 切段会把静音丢掉，speech 里没有）。
-        val pauses = VoiceWave.detectPauses(levels.toFloatArray()).map {
-            VoicePunctuator.Pause(it.at, it.seconds)
-        }
         main.post {
-            val raw = text.orEmpty()
-            if (raw.isBlank()) {
+            val result = VoicePunctuator.punctuateSegments(texts.orEmpty())
+            if (result.isBlank()) {
                 // 区分「确实是引擎报错」和「识别出来是空的」：
                 // 前者要给出原因（用户能照做），后者多半是没说话/麦克风没收到声音。
                 val err = VoiceEngine.lastError()
                 onState(if (err != null) State.FAILED else State.EMPTY)
             } else {
-                // paraformer 不出标点：按语音停顿在句中插逗号，句末标点照例补。
-                onResult(VoicePunctuator.punctuateByBreaks(raw.trim(), pauses))
+                onResult(result)
                 onState(State.IDLE)
             }
         }

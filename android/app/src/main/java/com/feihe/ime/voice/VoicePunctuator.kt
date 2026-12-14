@@ -1,7 +1,5 @@
 package com.feihe.ime.voice
 
-import kotlin.math.abs
-
 /**
  * 语音识别结果的「句末补标点」。
  *
@@ -48,55 +46,29 @@ object VoicePunctuator {
     /** 有没有汉字。有汉字走中文标点，纯 ASCII 走英文标点。 */
     private val CJK = Regex("[\\u3400-\\u4dbf\\u4e00-\\u9fff]")
 
-    // ===== 按语音停顿的句中断句（2026-12-14，替代失效的 timestamps 方案） =====
-    // 实测：内置 paraformer 的 ONNX 只有 logits/token_num 两个输出，不产出时间戳，
-    // OfflineRecognizerResult.timestamps 恒为空 → 基于 token 间隔的断句永远回退。
-    // 改由逐帧音量检测句中停顿（VoiceWave.detectPauses），停顿位置按语音时间占比
-    // 映射到文本字符位置——paraformer 无时间戳，这是唯一可得的定位信号。
-
-    /** 停顿时长 ≥ 这个（秒）才算句中断点 → 插逗号。短于此的多半是换气。 */
-    private const val GAP_COMMA = 0.5f
-
-    /** 一串话最多插几个逗号，防止异常切碎。 */
-    const val MAX_BREAKS = 10
-
-    /** 语音停顿。at=句中位置占比 0..1，seconds=停顿时长。 */
-    data class Pause(val at: Float, val seconds: Float)
+    // ===== 按停顿分段拼接（2026-12-14，替代失效的时间戳/占比方案） =====
+    // paraformer 不产出时间戳，识别字数又≠说话字数，按时间占比定位停顿必然错位。
+    // 正解：在静音中点切开原始音频（VoiceWave.findSplitPoints），各段独立识别，
+    // 段间直接拼逗号——静音里没有字，切了不丢字，标点落点天然就是段边界。
 
     /**
-     * 按语音停顿给识别结果加逗号，句末标点照例由 [punctuate] 补（句号/问号）。
+     * 把分段识别结果拼成一句话：段间逗号，句末由 [punctuate] 补标点。
      *
-     * 长停顿和短停顿都只插逗号——用户要的就是「中间有逗号」，不在句中猜句号。
-     * 纯函数、不碰 Android API，能在 JVM 单测里跑。保守策略：
-     * - 停顿太短 → 忽略；已有标点 → 回退 [punctuate]，整段不再切碎。
-     * - 位置按占比映射到字符，夹到 [1, length-1]，绝不插到开头或已有标点旁。
-     * - 相邻太近的插入点去重，最多插 [MAX_BREAKS] 个。
+     * 纯函数、不碰 Android API，能在 JVM 单测里跑。- 空段（静音识别成空串）过滤掉，
+     * 不留空逗号位；- 已经是单段时等价于 [punctuate]。用户约定句中只加逗号，
+     * 长停顿也只给逗号，句末标点（句号/问号）照旧补。
      *
-     * @param raw 识别出的原文（通常是连续无标点的汉字串）
-     * @param pauses [VoiceWave.detectPauses] 检出的停顿
+     * @param segments 按语音顺序排列的各段识别文本
      */
-    fun punctuateByBreaks(raw: String, pauses: List<Pause>): String {
-        val text = raw.trimEnd()
-        if (text.isEmpty()) return text
-        if (ENDINGS.any { it in text }) return punctuate(text)
-        if (text.length < 3) return punctuate(text)
-
-        val positions = ArrayList<Int>()
-        for (p in pauses) {
-            if (p.seconds < GAP_COMMA) continue
-            val pos = (p.at * text.length).toInt().coerceIn(1, text.length - 1)
-            // 相邻位置去重：同一个停顿簇只插一个逗号
-            if (positions.any { abs(it - pos) <= 1 }) continue
-            positions.add(pos)
-            if (positions.size >= MAX_BREAKS) break
+    fun punctuateSegments(segments: List<String>): String {
+        val parts = segments.map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.isEmpty()) return ""
+        if (parts.size == 1) return punctuate(parts[0])
+        val joined = parts.joinToString("，") { part ->
+            // 段内若已有标点（模型偶尔出），去掉收尾标点再拼，避免「。，」
+            part.trimEnd(*ENDINGS.toCharArray())
         }
-        if (positions.isEmpty()) return punctuate(text)
-
-        val sb = StringBuilder(text)
-        for (pos in positions.sortedDescending()) {
-            if (sb[pos - 1] !in ENDINGS && sb[pos] !in ENDINGS) sb.insert(pos, '，')
-        }
-        return punctuate(sb.toString())
+        return punctuate(joined)
     }
 
     /**
