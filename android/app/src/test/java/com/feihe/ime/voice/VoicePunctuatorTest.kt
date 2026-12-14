@@ -4,9 +4,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * 句末标点的行为锁。这些断言就是规格——改 [VoicePunctuator] 之前先看它们。
+ * 句末标点 + 按语音停顿断句的行为锁。这些断言就是规格——改 [VoicePunctuator] 之前先看它们。
  */
 class VoicePunctuatorTest {
+
+    // ===== 句末标点（不变）=====
 
     @Test
     fun `空串保持空串`() {
@@ -49,8 +51,6 @@ class VoicePunctuatorTest {
 
     @Test
     fun `呢结尾仍是句号，不当疑问句`() {
-        // 「呢」在陈述句里太常见（我在家呢），判成问号是错的。
-        // 判成句号只是不够好，不是错——两害相权。
         assertEquals("我在家呢。", VoicePunctuator.punctuate("我在家呢"))
     }
 
@@ -81,82 +81,103 @@ class VoicePunctuatorTest {
         assertEquals("我今天用 main 分支。", VoicePunctuator.punctuate("我今天用 main 分支"))
     }
 
-    // ===== 基于时间戳的句中断句（2026-12-14） =====
-    // tokens/timestamps 来自 sherpa 的 OfflineRecognizerResult，一一对应、单位秒。
+    // ===== 按语音停顿断句（2026-12-14，替代失效的时间戳方案） =====
+    // paraformer 不产出 timestamps，改由逐帧音量检测停顿；VoiceRecorder 把
+    // 停顿在语音里的时间占比(Pause.at, 0..1)和时长(Pause.seconds)交给这里。
+
+    private val sentence = "今天天气不错然后我们一起去吃饭" // 15 字
 
     @Test
-    fun `没有时间戳时回退到句末句号`() {
+    fun `没有停顿只补句末句号`() {
         assertEquals(
             "今天天气不错。",
-            VoicePunctuator.punctuateByPauses("今天天气不错", emptyArray(), floatArrayOf()),
+            VoicePunctuator.punctuateByBreaks("今天天气不错", emptyList()),
         )
-    }
-
-    @Test
-    fun `tokens 与 timestamps 长度不符时回退`() {
-        // 3 个 token 却只有 2 个时间戳 → 判定不可信，回退到只补句末
-        assertEquals(
-            "今天天气不错。",
-            VoicePunctuator.punctuateByPauses(
-                "今天天气不错", arrayOf("今", "天", "天"), floatArrayOf(0.1f, 0.2f),
-            ),
-        )
-    }
-
-    @Test
-    fun `语速均匀没有停顿时只补句末句号`() {
-        val tokens = arrayOf("今", "天", "天", "气", "不", "错")
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f, 0.8f, 1.0f, 1.2f) // 每字间隔 0.2s，都 < 0.35
-        assertEquals("今天天气不错。", VoicePunctuator.punctuateByPauses("今天天气不错", tokens, ts))
     }
 
     @Test
     fun `中等停顿插逗号`() {
-        val tokens = arrayOf("今", "天", "天", "气", "不", "错")
-        // gap[4] = 1.3 - 0.8 = 0.5s → 逗号；落在第 5 个字「不」之前（「今天天气」之后）
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f, 0.8f, 1.3f, 1.5f)
-        assertEquals("今天天气，不错。", VoicePunctuator.punctuateByPauses("今天天气不错", tokens, ts))
-    }
-
-    @Test
-    fun `长停顿插句号`() {
-        val tokens = arrayOf("今", "天", "天", "气", "不", "错")
-        // gap[4] = 1.7 - 0.8 = 0.9s → 句号，同样落在「不」之前
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f, 0.8f, 1.7f, 1.9f)
-        assertEquals("今天天气。不错。", VoicePunctuator.punctuateByPauses("今天天气不错", tokens, ts))
-    }
-
-    @Test
-    fun `token 是词不是字时按比例映射定位停顿点`() {
-        // 3 个 token 对应 6 个字（每 token 2 字）。gap[2]=0.7s → 句号，插在第 3 个 token 之前
-        val tokens = arrayOf("今天", "天气", "不错")
-        val ts = floatArrayOf(0.4f, 0.5f, 1.2f)
-        assertEquals("今天天气。不错。", VoicePunctuator.punctuateByPauses("今天天气不错", tokens, ts))
-    }
-
-    @Test
-    fun `文本已有标点时不重复加工`() {
-        val tokens = arrayOf("今", "天", "，", "天", "气", "不", "错")
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f, 1.4f, 1.6f, 1.8f, 2.0f)
-        // 已有一个逗号 → 回退到只补句末句号
+        // at=6/15 → 落在「不错」之后；0.6s 属中等停顿 → 逗号
+        val pauses = listOf(VoicePunctuator.Pause(6f / 15, 0.6f))
         assertEquals(
-            "今天，天气不错。",
-            VoicePunctuator.punctuateByPauses("今天，天气不错", tokens, ts),
+            "今天天气不错，然后我们一起去吃饭。",
+            VoicePunctuator.punctuateByBreaks(sentence, pauses),
         )
     }
 
     @Test
-    fun `疑问句末尾用问号`() {
-        val tokens = arrayOf("你", "去", "吗")
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f) // 无停顿
-        assertEquals("你去吗？", VoicePunctuator.punctuateByPauses("你去吗", tokens, ts))
+    fun `长停顿也只插逗号 句末才是句号`() {
+        val pauses = listOf(VoicePunctuator.Pause(6f / 15, 1.2f))
+        assertEquals(
+            "今天天气不错，然后我们一起去吃饭。",
+            VoicePunctuator.punctuateByBreaks(sentence, pauses),
+        )
+    }
+
+    @Test
+    fun `多处停顿都插逗号`() {
+        val pauses = listOf(
+            VoicePunctuator.Pause(6f / 15, 0.6f),   // 「不错」后
+            VoicePunctuator.Pause(10f / 15, 1.1f),  // 「我们」后
+        )
+        assertEquals(
+            "今天天气不错，然后我们，一起去吃饭。",
+            VoicePunctuator.punctuateByBreaks(sentence, pauses),
+        )
+    }
+
+    @Test
+    fun `太短的停顿忽略`() {
+        val pauses = listOf(VoicePunctuator.Pause(6f / 15, 0.2f))
+        assertEquals(sentence + "。", VoicePunctuator.punctuateByBreaks(sentence, pauses))
+    }
+
+    @Test
+    fun `文本已有标点时不重复加工`() {
+        // 已有逗号 → 回退到只补句末，整段不再按停顿切碎
+        assertEquals(
+            "今天，天气不错。",
+            VoicePunctuator.punctuateByBreaks("今天，天气不错", listOf(VoicePunctuator.Pause(0.5f, 1f))),
+        )
+    }
+
+    @Test
+    fun `停顿位置在开头被夹到不越界`() {
+        // at=0 → 夹到第 1 个字之后，绝不在文本最前面插标点
+        val result = VoicePunctuator.punctuateByBreaks("今天天气不错", listOf(VoicePunctuator.Pause(0f, 0.6f)))
+        assertEquals("今，天天气不错。", result)
+    }
+
+    @Test
+    fun `疑问句末尾仍用问号`() {
+        // at=3/7 → 「你今天」之后插逗号，句末「吗」由 punctuate 判问号
+        val pauses = listOf(VoicePunctuator.Pause(3f / 7, 0.6f))
+        assertEquals(
+            "你今天，去吃饭吗？",
+            VoicePunctuator.punctuateByBreaks("你今天去吃饭吗", pauses),
+        )
+    }
+
+    @Test
+    fun `句末停顿不会插出连续标点`() {
+        // at 接近 1 → 夹到最后一个字前，不能出现「，，」或「，。」
+        val result = VoicePunctuator.punctuateByBreaks("今天天气不错", listOf(VoicePunctuator.Pause(0.99f, 1.2f)))
+        assert(!result.contains("，，") && !result.contains("，。")) { "出现连续标点：$result" }
     }
 
     @Test
     fun `幂等 带标点的结果再处理一次不变`() {
-        val tokens = arrayOf("今", "天", "天", "气", "不", "错")
-        val ts = floatArrayOf(0.2f, 0.4f, 0.6f, 1.1f, 1.3f, 1.5f)
-        val once = VoicePunctuator.punctuateByPauses("今天天气不错", tokens, ts)
-        assertEquals(once, VoicePunctuator.punctuateByPauses(once, tokens, ts))
+        val pauses = listOf(VoicePunctuator.Pause(6f / 15, 0.9f))
+        val once = VoicePunctuator.punctuateByBreaks(sentence, pauses)
+        assertEquals(once, VoicePunctuator.punctuateByBreaks(once, pauses))
+    }
+
+    @Test
+    fun `最多插入标点数有上限，防异常切碎`() {
+        // 大量停顿落在句中，插入数必须被 MAX_BREAKS 卡住（相邻位置还会去重）
+        val pauses = (1..20).map { VoicePunctuator.Pause(it / 21f, 0.6f) }
+        val result = VoicePunctuator.punctuateByBreaks(sentence, pauses)
+        val inserted = result.length - sentence.length - 1 // 减去句末标点
+        assert(inserted in 1..VoicePunctuator.MAX_BREAKS) { "插入数越界：$inserted" }
     }
 }

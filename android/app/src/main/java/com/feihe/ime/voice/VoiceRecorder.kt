@@ -236,6 +236,10 @@ class VoiceRecorder(
 
         // VAD 是全局复用的，每次录音前 reset，否则上一段的端点状态会带进来。
         val speech = ArrayList<Float>()
+        // 停顿检测要的是**原始时间轴**上的逐帧音量：VAD 会把长停顿切成多段并丢掉
+        // 中间静音，speech 里已经没有停顿了。所以每帧都记 level（512 点平方和，
+        // 开销极小），与给波形用的节流 onLevel 是两码事。
+        val levels = ArrayList<Float>()
         val pcm = ShortArray(VoiceEngine.VAD_WINDOW)
         try {
             record.startRecording()
@@ -243,13 +247,15 @@ class VoiceRecorder(
             while (recording && speech.size < maxSamples) {
                 val n = record.read(pcm, 0, pcm.size)
                 if (n <= 0) continue
+                val level = VoiceWave.levelOf(pcm, n)
+                levels.add(level)
                 // 音量给波形。**节流到约 30ms 一次**：AudioRecord 一帧 512 点只有
                 // 16ms，每帧都 post 到主线程等于每秒 60 次跨线程唤醒 + 一次重绘，
                 // 录音期间把 UI 拖卡不值得，30ms 已经看不出顿。
                 val now = System.currentTimeMillis()
                 if (now - lastLevelAt >= LEVEL_INTERVAL_MS) {
                     lastLevelAt = now
-                    onLevel(VoiceWave.levelOf(pcm, n))
+                    onLevel(level)
                 }
                 val frame = VoiceEngine.pcm16ToFloat(pcm.copyOf(n))
                 VoiceEngine.withEngine(ctx) { _, vad ->
@@ -286,37 +292,30 @@ class VoiceRecorder(
 
         main.post { onState(State.RECOGNIZING) }
         val samples = speech.toFloatArray()
-        // 保留 tokens + timestamps：paraformer 输出的是连续无标点汉字串，
-        // .token 结束时刻之间的停顿是断句信号（见 VoicePunctuator.punctuateByPauses）。
-        // 拿不到就回退成只有句末句号，不改变旧行为。
-        data class Asr(val text: String, val tokens: Array<String>, val stamps: FloatArray)
-        val asr = VoiceEngine.withEngine(ctx) { recognizer, _ ->
+        val text = VoiceEngine.withEngine(ctx) { recognizer, _ ->
             val stream = recognizer.createStream()
             try {
                 stream.acceptWaveform(samples, VoiceEngine.SAMPLE_RATE)
                 recognizer.decode(stream)
-                val r = recognizer.getResult(stream)
-                Asr(r.text, r.tokens, r.timestamps)
+                recognizer.getResult(stream).text
             } finally {
                 stream.release()
             }
         }
+        // 停顿从整段录音的原始音量序列里找（VAD 切段会把静音丢掉，speech 里没有）。
+        val pauses = VoiceWave.detectPauses(levels.toFloatArray()).map {
+            VoicePunctuator.Pause(it.at, it.seconds)
+        }
         main.post {
-            val raw = asr?.text.orEmpty()
+            val raw = text.orEmpty()
             if (raw.isBlank()) {
                 // 区分「确实是引擎报错」和「识别出来是空的」：
                 // 前者要给出原因（用户能照做），后者多半是没说话/麦克风没收到声音。
                 val err = VoiceEngine.lastError()
                 onState(if (err != null) State.FAILED else State.EMPTY)
             } else {
-                // paraformer 不出标点：按语音停顿在句中插逗号/句号，句末再补一个。
-                // 时间戳异常时 punctuateByPauses 内部安全回退到只补句末。
-                onResult(
-                    if (asr != null)
-                        VoicePunctuator.punctuateByPauses(raw.trim(), asr.tokens, asr.stamps)
-                    else
-                        VoicePunctuator.punctuate(raw.trim()),
-                )
+                // paraformer 不出标点：按语音停顿在句中插逗号，句末标点照例补。
+                onResult(VoicePunctuator.punctuateByBreaks(raw.trim(), pauses))
                 onState(State.IDLE)
             }
         }

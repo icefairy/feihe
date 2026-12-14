@@ -1,82 +1,83 @@
 package com.feihe.ime.voice
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
 
 /**
- * 波形音量计算。
+ * 逐帧音量 → 停顿检测的行为锁。
  *
- * 这个函数是纯计算，所以能直接测——而它必须被测，因为「波形跳」是用户判断
- * 「麦克风有没有在收音」的唯一依据。算错了（比如全返回 0）不会崩，只会让
- * 用户对着手机喊半天然后以为输入法坏了。
+ * [VoiceWave.detectPauses] 不碰 Android API，能在 JVM 单测里跑。
+ * 一帧的语义由调用方保证（录音循环里每 VAD_WINDOW 一帧），这里只认「帧序号」。
  */
 class VoiceWaveTest {
 
-    private fun pcm(vararg v: Int): ShortArray = ShortArray(v.size) { v[it].toShort() }
+    private val speech = 0.6f
+    private val silence = 0.05f
+
+    private fun levels(vararg parts: Pair<Int, Float>): FloatArray =
+        parts.flatMap { (n, v) -> List(n) { v } }.toFloatArray()
 
     @Test
-    fun `静音贴底`() {
-        assertEquals(0f, VoiceWave.levelOf(pcm(0, 0, 0, 0), 4), 1e-6f)
+    fun `全语音没有停顿`() {
+        val pauses = VoiceWave.detectPauses(levels(60 to speech))
+        assertEquals(0, pauses.size)
     }
 
     @Test
-    fun `正常说话有明显高度`() {
-        // 振幅 3000 约是正常说话的 PCM 值（满量程 32767）
-        val lv = VoiceWave.levelOf(pcm(3000, -3000, 3000, -3000), 4)
-        // 必须明显离开底部，否则波形看起来像没收到声音
-        assertTrue("正常说话音量应 > 0.1，实际 $lv", lv > 0.1f)
+    fun `句中一段静音被检测为一个停顿`() {
+        // 20 帧语音 + 15 帧静音 + 20 帧语音
+        val pauses = VoiceWave.detectPauses(levels(20 to speech, 15 to silence, 20 to speech))
+        assertEquals(1, pauses.size)
+        assertEquals(20, pauses[0].startFrame)
+        assertEquals(35, pauses[0].endFrame)
     }
 
     @Test
-    fun `喊话接近满量程`() {
-        val lv = VoiceWave.levelOf(pcm(30000, -30000, 30000, -30000), 4)
-        assertTrue("满量程应接近 1，实际 $lv", lv > 0.8f)
+    fun `开头静音不算停顿`() {
+        // 静音在前、后面只有一段语音 → 低音量段后面没有语音，不是句中停顿
+        val pauses = VoiceWave.detectPauses(levels(15 to silence, 30 to speech))
+        assertEquals(0, pauses.size)
     }
 
     @Test
-    fun `音量越大结果越大`() {
-        val quiet = VoiceWave.levelOf(pcm(500, -500, 500, -500), 4)
-        val normal = VoiceWave.levelOf(pcm(3000, -3000, 3000, -3000), 4)
-        val loud = VoiceWave.levelOf(pcm(20000, -20000, 20000, -20000), 4)
-        assertTrue("静<正常 失败：$quiet / $normal", quiet < normal)
-        assertTrue("正常<响 失败：$normal / $loud", normal < loud)
+    fun `结尾静音不算停顿`() {
+        // 语音在前、静音收尾 → 低音量段前面是语音但后面没有，不算
+        val pauses = VoiceWave.detectPauses(levels(30 to speech, 15 to silence))
+        assertEquals(0, pauses.size)
     }
 
     @Test
-    fun `峰值不主导 单个爆音不该顶满`() {
-        // 真实一帧是 512 点。一个满幅尖峰混在 511 个静音里，RMS ≈ 0.044，
-        // 这正是「关门声 / 手指碰麦」的量级——它不该让波形看起来像在正常说话。
-        val frame = ShortArray(512)
-        frame[100] = 32767
-        val lv = VoiceWave.levelOf(frame, 512)
-        assertTrue("单点爆音应偏低，实际 $lv", lv < 0.5f)
+    fun `太短的静音不算停顿`() {
+        // 只有 5 帧静音，低于默认 minSilenceFrames
+        val pauses = VoiceWave.detectPauses(levels(20 to speech, 5 to silence, 20 to speech))
+        assertEquals(0, pauses.size)
     }
 
     @Test
-    fun `永远落在 0 到 1`() {
-        // 全满幅方波也不能超过 1
-        val lv = VoiceWave.levelOf(ShortArray(64) { if (it % 2 == 0) 32767 else -32768 }, 64)
-        assertTrue("应在 [0,1]，实际 $lv", lv in 0f..1f)
+    fun `多处停顿都被检出`() {
+        val pauses = VoiceWave.detectPauses(
+            levels(15 to speech, 14 to silence, 15 to speech, 16 to silence, 15 to speech),
+        )
+        assertEquals(2, pauses.size)
+        assertEquals(15, pauses[0].startFrame)
+        assertEquals(29, pauses[0].endFrame)
+        assertEquals(44, pauses[1].startFrame)
+        assertEquals(60, pauses[1].endFrame)
     }
 
     @Test
-    fun `空帧返回 0`() {
-        assertEquals(0f, VoiceWave.levelOf(pcm(1000), 0), 1e-6f)
+    fun `自适应底噪 安静段整体抬高仍能检测`() {
+        // 麦克风底噪 level 约 0.35，语音 0.9：固定阈值会失效，自适应阈值要能挡住底噪
+        val noise = 0.35f
+        val loud = 0.9f
+        val pauses = VoiceWave.detectPauses(levels(20 to loud, 15 to noise, 20 to loud))
+        assertEquals(1, pauses.size)
+        assertEquals(20, pauses[0].startFrame)
     }
 
     @Test
-    fun `count 超出数组长度不越界`() {
-        // 防御：调用方给的 count 大于实际数组时必须夹住，不能 ArrayIndexOutOfBounds
-        val lv = VoiceWave.levelOf(pcm(1000, -1000), 999)
-        assertTrue(lv >= 0f)
-    }
-
-    @Test
-    fun `负值也能算出正音量`() {
-        val a = VoiceWave.levelOf(pcm(2000, 2000, 2000, 2000), 4)
-        val b = VoiceWave.levelOf(pcm(-2000, -2000, -2000, -2000), 4)
-        assertTrue("正负振幅应得到相近音量", abs(a - b) < 1e-6f)
+    fun `空输入和极短输入返回空`() {
+        assertEquals(0, VoiceWave.detectPauses(floatArrayOf()).size)
+        assertEquals(0, VoiceWave.detectPauses(levels(5 to speech)).size)
     }
 }

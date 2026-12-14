@@ -1020,7 +1020,7 @@ class SettingsActivity : Activity() {
                 "模型来源：$src\n文件：$files\n\n" +
                     "识别全程在本机离线完成，录音不会上传、不会保存，也不经过任何网络请求。" +
                     "关闭「语音输入」后本输入法不再申请录音权限。\n\n" +
-                    "标点：按说话停顿自动在句中加逗号/句号，句末也会补（停顿时长按说慢一点，断句更准）。"
+                    "标点：按说话停顿自动在句中加逗号，句末补句号/问号（说慢一点、停顿明显些断句更准）。"
             )
             .setPositiveButton("知道了", null)
             .setNeutralButton("删除模型") { _, _ -> confirmDeleteModel() }
