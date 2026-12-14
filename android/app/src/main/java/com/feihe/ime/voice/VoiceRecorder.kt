@@ -286,26 +286,37 @@ class VoiceRecorder(
 
         main.post { onState(State.RECOGNIZING) }
         val samples = speech.toFloatArray()
-        val text = VoiceEngine.withEngine(ctx) { recognizer, _ ->
+        // 保留 tokens + timestamps：paraformer 输出的是连续无标点汉字串，
+        // .token 结束时刻之间的停顿是断句信号（见 VoicePunctuator.punctuateByPauses）。
+        // 拿不到就回退成只有句末句号，不改变旧行为。
+        data class Asr(val text: String, val tokens: Array<String>, val stamps: FloatArray)
+        val asr = VoiceEngine.withEngine(ctx) { recognizer, _ ->
             val stream = recognizer.createStream()
             try {
                 stream.acceptWaveform(samples, VoiceEngine.SAMPLE_RATE)
                 recognizer.decode(stream)
-                recognizer.getResult(stream).text
+                val r = recognizer.getResult(stream)
+                Asr(r.text, r.tokens, r.timestamps)
             } finally {
                 stream.release()
             }
         }
         main.post {
-            val raw = text.orEmpty()
+            val raw = asr?.text.orEmpty()
             if (raw.isBlank()) {
                 // 区分「确实是引擎报错」和「识别出来是空的」：
                 // 前者要给出原因（用户能照做），后者多半是没说话/麦克风没收到声音。
                 val err = VoiceEngine.lastError()
                 onState(if (err != null) State.FAILED else State.EMPTY)
             } else {
-                // paraformer 不出标点，句末补一个（规则保守，见 VoicePunctuator）。
-                onResult(VoicePunctuator.punctuate(raw.trim()))
+                // paraformer 不出标点：按语音停顿在句中插逗号/句号，句末再补一个。
+                // 时间戳异常时 punctuateByPauses 内部安全回退到只补句末。
+                onResult(
+                    if (asr != null)
+                        VoicePunctuator.punctuateByPauses(raw.trim(), asr.tokens, asr.stamps)
+                    else
+                        VoicePunctuator.punctuate(raw.trim()),
+                )
                 onState(State.IDLE)
             }
         }

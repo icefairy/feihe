@@ -493,12 +493,18 @@ object VoiceEngine {
     internal fun shouldReleaseOnTrim(level: Int): Boolean = level >= TRIM_RELEASE_THRESHOLD
 
     /**
-     * 释放阈值，对齐 Android `ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW = 10`。
+     * 释放阈值，对齐 Android `ComponentCallbacks2.TRIM_MEMORY_BACKGROUND = 40`。
      * 不直接引用 android 类，是为了让这段判断能在纯 JVM 单测里跑（无需 Robolectric）。
-     * 涵盖 RUNNING_LOW(10)/CRITICAL(15)/BACKGROUND(40)/MODERATE(60)/COMPLETE(80)；
-     * 最低一级 RUNNING_MODERATE(5) 不释放（轻度提醒，常驻收益更大）。
+     *
+     * 为什么是 40 而不是 10（2026-12-14 抬高）：
+     * 原先 10（RUNNING_LOW）太敏感——系统只要轻微紧张（后台有 App 活动、键盘收起、
+     * 隔夜被系统整理内存）就会触发，模型被让出后第二天第一次按语音又要冷加载 2.7s，
+     * 「默认常驻」名存实亡。RUNNING_LOW(10)/CRITICAL(15)/UI_HIDDEN(20) 现在**都不释放**，
+     * 只在进程真进后台 LRU(40) 或更危险(60/80)时才让出——那时用户没在打字，让出正合适。
+     * 轻度等级不释放省下的常驻收益，大于多占 82MB 带来的被杀概率（IME 进程 adj 高，
+     * 真到系统要杀时 60/80 这两级还会给一次主动让出的机会）。
      */
-    internal const val TRIM_RELEASE_THRESHOLD = 10
+    internal const val TRIM_RELEASE_THRESHOLD = 40
 
     /**
      * 系统内存紧张时的兜底释放。

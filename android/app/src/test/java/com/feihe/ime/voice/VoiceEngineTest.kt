@@ -71,12 +71,18 @@ class VoiceEngineTest {
 
     @Test
     fun `仅系统内存紧张才让出模型`() {
-        // 轻度提醒(5)与正常(0)不释放；LOW(10)/CRITICAL(15)/BACKGROUND(40)/COMPLETE(80) 释放
+        // 2026-12-14 抬高阈值到 BACKGROUND(40)：前台相关的等级都保留常驻，
+        // 只有进程真退到后台 LRU 或更危险时才让出 82MB。
+        // 前台/轻度：0/5/RUNNING_LOW(10)/CRITICAL(15)/UI_HIDDEN(20) 都不释放
         assertTrue(!VoiceEngine.shouldReleaseOnTrim(0))
         assertTrue(!VoiceEngine.shouldReleaseOnTrim(5))
-        assertTrue(VoiceEngine.shouldReleaseOnTrim(10))
-        assertTrue(VoiceEngine.shouldReleaseOnTrim(15))
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(10))
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(15))
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(20))
+        // 后台 LRU 及更危险：BACKGROUND(40)/MODERATE(60)/COMPLETE(80) 释放
+        assertTrue(!VoiceEngine.shouldReleaseOnTrim(39))
         assertTrue(VoiceEngine.shouldReleaseOnTrim(40))
+        assertTrue(VoiceEngine.shouldReleaseOnTrim(60))
         assertTrue(VoiceEngine.shouldReleaseOnTrim(80))
     }
 }
