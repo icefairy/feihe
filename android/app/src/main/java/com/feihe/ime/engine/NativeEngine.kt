@@ -363,6 +363,21 @@ object NativeEngine {
     private fun filesDirPath(): String = dataDir
 
     /**
+     * 查某个全拼读音下的高频词（常用词语音纠错的候选来源）。
+     *
+     * 复用已有 encodePhrase（全拼→双拼码）+ lookupInput（按码查词，core 侧按词频
+     * 排好序），不新增 JNI：省一次 Rust/Kotlin 序列化。引擎没加载/读音不合法 →
+     * 空表（宁可不纠，也不拿错读音改用户的话）。
+     */
+    fun homophones(pinyin: String, limit: Int = 6): List<String> {
+        if (pinyin.isEmpty() || !ensureLoaded()) return emptyList()
+        val code = encodePhrase(pinyin)
+        if (code.isEmpty()) return emptyList()
+        return runCatching { lookupInput(code, false, limit).words }.getOrDefault(emptyList())
+    }
+
+
+    /**
      * 一批单字 → 各自的全拼读音（`退` → `tui`）。
      *
      * **不能走 `pinyinOf(code, word)`**：那个要先用拼音编出码才能反查，

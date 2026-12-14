@@ -97,28 +97,29 @@ class QwertyLayoutTest {
     }
 
     /**
-     * 底排结构 = 豆包 1.5.9 实测钉死：`123 | ，| / | ␣ | . | 中 | ↵` 共 7 键。
+     * 底排结构：2026-12-14 起 5 键 `123 | ，/,(上滑 。/.) | 空格 | 中/英 | ↵`。
      *
-     * 旧断言「空格两侧只留功能键」是自己布局时代的产物（防盲按空格蹭到标点）。
-     * 2026-12-11 起严格对齐豆包：豆包空格两侧本来就是 / 和 . 两个独立键
-     * （skin XML ButtonSymbol），用户要的就是这套肌肉记忆。
+     * 用户要求去掉空格左右两个独立键（斜杠 → S 上滑、英文点 → X 上滑），
+     * 空出的宽度全并给空格。旧「7 键对齐豆包」断言作废。
      */
     @Test
-    fun `底排 7 键结构对齐豆包实测`() {
+    fun `底排 5 键 空格两侧无独立斜杠句点键`() {
         val bottom = QwertyLayout.rows.last()
-        assertEquals("豆包底排应该是 7 个键", 7, bottom.size)
+        assertEquals("底排应该是 5 个键", 5, bottom.size)
         assertEquals(
-            "底排顺序应为豆包实测排布",
-            listOf("123", "，", "/", "", ".", "中", "↵"),
+            "底排顺序",
+            listOf("123", "，", "", "中", "↵"),
             bottom.map { it.label },
         )
         val spaceIdx = bottom.indexOfFirst { it.kind == KeyKind.SPACE }
-        assertEquals("空格左边应是斜杠键", KeyKind.TEXT, bottom[spaceIdx - 1].kind)
-        assertEquals("空格右边应是句点键", KeyKind.TEXT, bottom[spaceIdx + 1].kind)
+        assertEquals("空格左边应是标点键，不是斜杠", KeyKind.PUNCT, bottom[spaceIdx - 1].kind)
+        assertEquals("空格右边应是中英切换键", KeyKind.MODE, bottom[spaceIdx + 1].kind)
         // 英文态结构相同，只标点键字符不同
         val bottomEn = QwertyLayout.rowsOf(chinese = false).last()
-        assertEquals("英文底排也应 7 键", 7, bottomEn.size)
+        assertEquals("英文底排也应 5 键", 5, bottomEn.size)
         assertEquals("英文态标点键是半角逗号", ",", bottomEn[1].code)
+        // 空格必须明显比旧 3.13 更宽（吃进两个键的 0.84）
+        assertTrue("空格应变宽", QwertyLayout.rows.flatten().first { it.kind == KeyKind.SPACE }.weight > 4.5f)
     }
 
     /** 斜杠以前整个键盘都打不出来，现在必须在某个字母键的上滑里。 */
@@ -255,15 +256,13 @@ class QwertyLayoutTest {
     }
 
     /**
-     * 上滑表**逐键钉死豆包 1.5.9 实测**（skin XML：input_kbd_pinyin26.xml /
-     * input_kbd_english26.xml 的 ficon_text 属性，2026-12-11 解包抄录）。
-     *
-     * 旧「同类标点中英同键、只换全角半角」原则被「严格参考豆包」覆盖：
-     * 豆包行3 中英**不同键不同符**（中文 x→. v→、，英文 x→_ v→&）。
+     * 上滑表逐键钉死。基线是豆包 1.5.9 实测（skin XML ficon_text，2026-12-11 抄录），
+     * 但 2026-12-14 起按用户要求改了两处：中文 s→/（英文本就是 /）、英文 x→.
+     * （原豆包 x→_，为把英文点从底排删掉让位给空格；_ 移到英文符号页主键）。
      * 以后谁改这张表，这里直接报出差异。
      */
     @Test
-    fun `上滑表逐键钉死豆包实测`() {
+    fun `上滑表逐键钉死`() {
         val zhExpected = mapOf(
             'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
@@ -277,20 +276,17 @@ class QwertyLayoutTest {
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
             'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
             'h' to ")", 'j' to "~", 'k' to "'", 'l' to "\"",
-            'z' to "@", 'x' to "_", 'c' to "#", 'v' to "&", 'b' to "?",
+            'z' to "@", 'x' to ".", 'c' to "#", 'v' to "&", 'b' to "?",
             'n' to "!", 'm' to "…",
         )
-        assertEquals("中文上滑表应与豆包 1.5.9 实测一致", zhExpected, QwertyLayout.SWIPE)
-        assertEquals("英文上滑表应与豆包 1.5.9 实测一致", enExpected, QwertyLayout.SWIPE_EN)
+        assertEquals("中文上滑表应与钉死的基线一致", zhExpected, QwertyLayout.SWIPE)
+        assertEquals("英文上滑表应与钉死的基线一致", enExpected, QwertyLayout.SWIPE_EN)
     }
 
-    /** 下划线必须在字母区上滑可达（用户实测痛点：符号页翻不到）。 */
+    /** 英文点改由 X 上滑（底排 . 键已删），必须可达。 */
     @Test
-    fun `英文上滑能打出下划线`() {
-        assertTrue(
-            "英文上滑里必须有 _",
-            "_" in QwertyLayout.swipeMap(chinese = false).values,
-        )
+    fun `英文上滑能打出英文点`() {
+        assertTrue("英文上滑里必须有 .", "." in QwertyLayout.swipeMap(chinese = false).values)
     }
 
     /**

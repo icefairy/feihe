@@ -176,4 +176,62 @@ class VoiceCorrectTest {
         val r = VoiceCorrect.correct("退革", listOf(phrase("退格", "tui")), pinyinOf)
         assertEquals("退革", r.text)
     }
+
+    // ---- 常用词纳入纠错（2026-12-14，用户选「保守」） ----
+
+    /** 假同音查词：按读音返回词库高频词（词频序）。 */
+    private fun lookup(vararg map: Pair<String, List<String>>) =
+        VoiceCorrect.HomophoneLookup { py, limit -> (map.toMap()[py] ?: emptyList()).take(limit) }
+
+    @Test
+    fun `常用词 退格 能纠正同音错字`() {
+        val readings = mapOf("退" to listOf("tui"), "革" to listOf("ge"))
+        val cands = VoiceCorrect.commonCandidates("退革", readings, lookup("tui ge" to listOf("退格", "退革")))
+        // 「退革」查同音，词库最高频是「退格」→ 候选；原片段自己也在候选里但不改变结果
+        val r = VoiceCorrect.correct("退革", cands, pinyinOf)
+        assertEquals("退格", r.text)
+    }
+
+    @Test
+    fun `自造词永远优先于高频常用词`() {
+        val readings = mapOf("菲" to listOf("fei"), "和" to listOf("he"))
+        val cands = VoiceCorrect.commonCandidates("菲和", readings, lookup("fei he" to listOf("飞和")))
+        // 词库最高频「飞和」，但用户自造词「飞鹤」(priority=1) 必须赢
+        val all = cands + phrase("飞鹤", "fei he", 1)
+        val r = VoiceCorrect.correct("菲和", all, pinyinOf)
+        assertEquals("飞鹤", r.text)
+    }
+
+    @Test
+    fun `多音字跳过不生成候选`() {
+        val readings = mapOf("重" to listOf("chong", "zhong"), "量" to listOf("liang"), "退" to listOf("tui"))
+        // 「重量」的「重」多音 → 跳过，不生成 2 字候选；只有单字不生成 → 空
+        val cands = VoiceCorrect.commonCandidates("重量", readings, lookup("chong liang" to listOf("冲量")))
+        assertTrue(cands.isEmpty())
+    }
+
+    @Test
+    fun `不生成单字候选`() {
+        val readings = mapOf("的" to listOf("de"), "地" to listOf("di"))
+        val cands = VoiceCorrect.commonCandidates("的", readings, lookup("de" to listOf("地")))
+        assertTrue(cands.isEmpty())
+    }
+
+    @Test
+    fun `只取每个读音的高频前N个`() {
+        val readings = mapOf("退" to listOf("tui"), "革" to listOf("ge"))
+        val many = (1..10).map { "同音$it" }
+        val cands = VoiceCorrect.commonCandidates("退革", readings, lookup("tui ge" to many), topPerReading = 3)
+        assertTrue("最多 3 个候选，实际 ${cands.size}", cands.size <= 3)
+    }
+
+    @Test
+    fun `候选词的长度必须与原文片段一致`() {
+        val readings = mapOf("退" to listOf("tui"), "革" to listOf("ge"))
+        val cands = VoiceCorrect.commonCandidates(
+            "退革", readings,
+            lookup("tui ge" to listOf("退格键", "退格")), // 三字词必须被过滤
+        )
+        assertTrue(cands.all { it.word.length == 2 })
+    }
 }

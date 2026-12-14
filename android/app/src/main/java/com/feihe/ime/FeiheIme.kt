@@ -209,9 +209,17 @@ class FeiheIme : InputMethodService() {
      */
     private var voiceUndo: com.feihe.ime.voice.VoiceCorrect.Result? = null
 
-    /** 录音波形，显示在候选条位置。空闲时应为 GONE。 */
+    /** 录音波形（在录音面板里居中）。 */
     private var voiceWave: com.feihe.ime.voice.VoiceWaveView? = null
-    /** 流式识别的实时文字面板（与 voiceWave 同槽，最多一个可见）。 */
+    /**
+     * 录音面板：与状态条**同一个槽位**，两者互斥。
+     *
+     * 录音时把工具栏（状态条）的按钮全隐藏，这一行改成居中波形 + 一行小字提示，
+     * 点这一栏任意位置 = 停止录音开始识别。不再像旧版那样“额外多出一条波形栏”。
+     */
+    private var voiceBar: LinearLayout? = null
+    private var voiceHint: TextView? = null
+    /** 流式识别的实时文字面板（占候选条槽位；流式当前停用）。 */
     private var voiceLiveText: com.feihe.ime.voice.VoiceLiveText? = null
 
     /** 英文单词建议（系统拼写检查器给的）。只在英文组合态非空。 */
@@ -390,7 +398,7 @@ class FeiheIme : InputMethodService() {
                 if (fixed.changed) {
                     Toast.makeText(
                         this,
-                        "已按自造词纠正：${fixed.replaced.joinToString(" ") { "${it.first}→${it.second}" }}",
+                        "已按词库纠正：${fixed.replaced.joinToString(" ") { "${it.first}→${it.second}" }}",
                         Toast.LENGTH_SHORT,
                     ).show()
                 }
@@ -1176,28 +1184,13 @@ class FeiheIme : InputMethodService() {
             ),
         )
 
-        // 录音波形：占用和候选条**同一个槽位**（第三个并列子 View）。
-        //
-        // 不和候选条叠放、也不插在候选条上下：录音时用户不看候选，
-        // 而候选条的高度是固定的（CANDIDATE_ROW_DP），波形用同一格高度
-        // 就不会让整个键盘在录音瞬间跳一下。
-        //
-        // 三个容器永远最多一个可见：候选（收起）/ 展开候选 / 波形。
+        // 录音波形本体。它不再单独挂在 root 上，而是放进下面的 voiceBar（录音面板）
+        // 里居中显示——录音时整条工具栏让位给这一栏，不再“多出一条波形栏”。
         voiceWave = com.feihe.ime.voice.VoiceWaveView(this).apply {
             visibility = View.GONE
-            setPadding(dp(10f).toInt(), dp(6f).toInt(), dp(10f).toInt(), dp(6f).toInt())
+            setPadding(dp(10f).toInt(), dp(2f).toInt(), dp(10f).toInt(), dp(2f).toInt())
             setTint(Palette.of(this@FeiheIme).accent)
         }
-        // 波形只在候选框**中间**画一条，宽度约屏宽的三分之一
-        // （用户 2026-11-14 反馈「只在候选框中间显示就行，宽度大约三分之一」）。
-        // 原来 MATCH_PARENT 铺满整行，看着像一整条进度条占掉整个候选区。
-        // root 是 VERTICAL LinearLayout，子 View 的水平位置由 layoutParams.gravity
-        // 决定；给固定宽度 + CENTER_HORIZONTAL 即居中，不用多套一层容器。
-        val waveW = resources.displayMetrics.widthPixels / 3
-        val waveLp = LinearLayout.LayoutParams(waveW, dp(CANDIDATE_ROW_DP)).apply {
-            gravity = Gravity.CENTER_HORIZONTAL
-        }
-        root.addView(voiceWave, waveLp)
 
         // 流式识别的实时文字面板：和波形占同一个槽位，两者最多一个可见。
         // 说话时把中间结果显示在这里（不写输入框——聚焦时外部 setText 刷不出来）。
@@ -1210,6 +1203,47 @@ class FeiheIme : InputMethodService() {
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(CANDIDATE_ROW_DP),
+            ),
+        )
+
+        // 录音面板：和状态条占同一个槽位，录音时顶替状态条。
+        // 结构 = 居中波形 + 下方一行小字提示；整条可点（点哪儿都是「停止录音」）。
+        voiceHint = TextView(this).apply {
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setTextColor(statusPalette.sub)
+            text = "正在录音，点一下结束"
+        }
+        voiceBar = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            isClickable = true
+            setBackgroundColor(statusPalette.statusBg)
+            setPadding(dp(8f), dp(2f), dp(8f), dp(2f))
+            addView(
+                voiceWave,
+                LinearLayout.LayoutParams(
+                    resources.displayMetrics.widthPixels * 2 / 3,
+                    dp(28f),
+                ).apply { gravity = Gravity.CENTER_HORIZONTAL },
+            )
+            addView(
+                voiceHint,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ),
+            )
+            // 点这一栏 = 停止录音开始识别（和点状态条麦克风同一个动作）。
+            setOnClickListener { toggleVoice() }
+            visibility = View.GONE
+        }
+        // 占状态条同样的高度槽位，顶替显示而不是另加一行（键盘不会再“多出一条”）。
+        root.addView(
+            voiceBar,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
             ),
         )
 
@@ -1471,73 +1505,70 @@ class FeiheIme : InputMethodService() {
         voiceState = s
         val listening = s == VoiceRecorder.State.RECORDING
         val busy = listening || s == VoiceRecorder.State.RECOGNIZING || s == VoiceRecorder.State.LOADING
-        micButton?.text = when {
-            listening -> "⏹"
-            busy -> "…"
-            else -> "🎤"
-        }
-        // 波形/实时文字只在这三态下露头：正在收音/正在识别/加载模型。
-        // 其余状态藏起来，让候选条回到正常位置。
-        // 流式模式显示实时文字面板（边说边出字），离线模式显示波形。
-        val streaming = UiPrefs.voiceMode(this) == UiPrefs.VoiceMode.STREAM
-        voiceWave?.visibility = if (busy && !streaming) View.VISIBLE else View.GONE
-        voiceLiveText?.visibility = if (busy && streaming) View.VISIBLE else View.GONE
-        if (!busy) voiceLiveText?.clear()
-        // 录音时不显示候选：候选条和波形是同一个高度槽位，同时出现会叠在一起。
-        // 这里的 visibility 会被 updateTopSlot 覆盖，所以 updateTopSlot 里也要认
-        // 「正在录音」这个条件（见那里的注释）。
-        if (busy) {
-            candidateScroll?.visibility = View.GONE
-            expandedColumn?.visibility = View.GONE
-        }
-        when (s) {
-            VoiceRecorder.State.LOADING -> refreshStatus("正在加载语音模型…")
-            // 改成交互开关后，提示语必须改：以前是「松手上屏」，现在松手什么也不会发生
-            VoiceRecorder.State.RECORDING -> refreshStatus("正在录音，再点一下结束")
-            VoiceRecorder.State.RECOGNIZING -> {
-                refreshStatus("正在识别…")
-                // 识别阶段不再收音，波形定格并调暗——这是「我说完了、它在算」的信号
-                voiceWave?.freeze()
-            }
-            VoiceRecorder.State.NO_PERMISSION -> {
-                refreshStatus("需要麦克风权限，请在设置里开启语音输入")
-                Toast.makeText(this, "请先授权麦克风权限", Toast.LENGTH_SHORT).show()
-            }
-            VoiceRecorder.State.NO_MODEL -> refreshStatus("语音模型缺失")
+        // 录音流程里工具栏（状态条）整条让位给录音面板：波形居中 + 小字提示。
+        // 状态提示也改写到 voiceHint，不再写状态条（那时它是 GONE）。
+        val hint = when (s) {
+            VoiceRecorder.State.LOADING -> "正在加载语音模型…"
+            VoiceRecorder.State.RECORDING -> "正在录音，点一下结束"
+            VoiceRecorder.State.RECOGNIZING -> "正在识别…"
+            VoiceRecorder.State.NO_PERMISSION -> "需要麦克风权限，请在设置里开启语音输入"
+            VoiceRecorder.State.NO_MODEL -> "语音模型缺失"
             VoiceRecorder.State.FAILED -> {
-                // 把引擎给的原因带出来。「语音识别失败」这五个字对用户没有任何
-                // 行动价值——他既不知道是没权限、模型坏了，还是引擎崩了。
                 val why = VoiceEngine.lastError()
-                refreshStatus(if (why.isNullOrBlank()) "语音识别失败" else "语音识别失败：$why")
+                if (why.isNullOrBlank()) "语音识别失败" else "语音识别失败：$why"
             }
-            VoiceRecorder.State.EMPTY -> refreshStatus("没听到声音，再说一次")
-            VoiceRecorder.State.IDLE -> refreshStatus()
+            VoiceRecorder.State.EMPTY -> "没听到声音，再说一次"
+            VoiceRecorder.State.IDLE -> ""
+        }
+        if (busy) {
+            // 只有录音/加载/识别三态才顶替工具栏：波形居中 + 小字提示。
+            voiceHint?.text = hint
+            micButton?.text = "…"
+        } else {
+            // 错误/空结果态顶替状态条会一直占着槽位（这些态不会自动回 IDLE），
+            // 用户想直接打字都退不出来。所以提示写回状态条，工具栏正常显示。
+            micButton?.text = "🎤"
+            refreshStatus(if (s == VoiceRecorder.State.IDLE) null else hint)
+        }
+        updateTopSlot() // 让状态条/录音面板按新的 voiceState 切换显隐
+        if (s == VoiceRecorder.State.NO_PERMISSION) {
+            Toast.makeText(this, "请先授权麦克风权限", Toast.LENGTH_SHORT).show()
+        }
+        if (s == VoiceRecorder.State.RECOGNIZING) {
+            voiceWave?.freeze() // 波形定格变暗 = 在算不再听
         }
     }
 
     /**
-     * 对语音识别结果做自造词纠错。
+     * 对语音识别结果做词库纠错。
      *
      * 开关默认关（见 [UiPrefs.voiceCorrect]）：这功能会改写用户说的话，
      * 不主动打开就一次都不该触发。关着时原样返回，调用方据此判断要不要留撤销入口。
      *
      * 判据全在 [com.feihe.ime.voice.VoiceCorrect] 里（拼音完全吻合、长度一致），
-     * 这里只负责「把自造词库和查拼音的能力喂给它」。
+     * 这里把「自造词库 + 常用词高频候选 + 查拼音能力」喂给它。
      */
     private fun correctVoiceText(text: String): com.feihe.ime.voice.VoiceCorrect.Result {
         val unchanged = com.feihe.ime.voice.VoiceCorrect.Result(text, text)
         if (!UiPrefs.voiceCorrect(this)) return unchanged
         if (text.isEmpty()) return unchanged
-        // 自造词库就是「用户天天用的词」，ASR 最容易认错的正是它们
-        // third = phrases.txt 里的使用次数，喂给纠错器做同音同长时的优先级
-        val phrases = NativeEngine.phrases().map {
-            com.feihe.ime.voice.VoiceCorrect.Phrase(it.first, it.second, it.third)
-        }
-        if (phrases.isEmpty()) return unchanged
         // 逐字读音**只查一次**：把原文里所有汉字一次交给引擎批量反查，
         // 比每个字调一次 JNI 快一个量级（纠错在识别完成的回调里跑，
         // 卡住就是「点了麦克风半天没反应」）。
         val readings = NativeEngine.readings(text)
+        if (readings.isEmpty()) return unchanged
+
+        // ① 自造词（priority=1）：用户亲手教过的词，永远优先
+        val phrases = NativeEngine.phrases().map {
+            com.feihe.ime.voice.VoiceCorrect.Phrase(it.first, it.second, it.third)
+        }.toMutableList()
+
+        // ② 常用词（priority=0）：每个读音取词库高频前 N 个；保守策略（多音字跳过、
+        //    只取 2~3 字）全在 commonCandidates 里。自造词为空时它也能独立纠错。
+        val lookup = com.feihe.ime.voice.VoiceCorrect.HomophoneLookup { py, n -> NativeEngine.homophones(py, n) }
+        phrases += com.feihe.ime.voice.VoiceCorrect.commonCandidates(text, readings, lookup)
+        if (phrases.isEmpty()) return unchanged
+
         val of = com.feihe.ime.voice.VoiceCorrect.PinyinOf { ch ->
             // 多音字取第一条：纠错只做「完全吻合」，取错读音的后果是**这条不纠**，
             // 而不是纠错——安全的失败方向。
@@ -3333,22 +3364,23 @@ class FeiheIme : InputMethodService() {
     private fun updateTopSlot() {
         val typing = quickMode || pending.isNotEmpty() || candidates.isNotEmpty() ||
             suggestions.isNotEmpty() || segmentState != null || otpCode != null
-        // 语音占着这个槽位时（录音/识别/加载模型），候选和状态条都不该露面：
-        // 三者是同一个位置，同时可见会叠在一起。
+        // 语音流程占着这个槽位时（录音/识别/加载模型，以及权限/失败等终态），
+        // 工具栏整条让位给录音面板：居中波形 + 小字提示，点这一栏 = 停止/重试。
+        // 旧版是「状态条 + 额外多一条波形栏」，用户明确要求改成互斥顶替（2026-12-14）。
         val voiceBusy = voiceState == VoiceRecorder.State.RECORDING ||
             voiceState == VoiceRecorder.State.RECOGNIZING ||
             voiceState == VoiceRecorder.State.LOADING
         if (voiceBusy) {
-            // **只让出候选条，不能让状态条消失。**
-            //
-            // 状态条上有麦克风按钮和「正在录音，再点一下结束」这句提示：
-            // 隐藏它等于把唯一的操作入口和反馈一起藏了，用户只能等录音自己结束。
-            // 波形和候选条是同一个槽位，两者才需要互斥。
-            statusBar?.visibility = View.VISIBLE
+            // 录音/加载/识别：工具栏整条让位给录音面板（波形居中 + 小字提示）。
+            statusBar?.visibility = View.GONE
+            voiceBar?.visibility = View.VISIBLE
+            voiceWave?.visibility = View.VISIBLE
             candidateScroll?.visibility = View.GONE
             expandedColumn?.visibility = View.GONE
             return
         }
+        // 错误/空结果态不顶替工具栏：提示写回状态条，状态条正常显示，用户能退出来。
+        voiceBar?.visibility = View.GONE
         statusBar?.visibility = if (typing) View.GONE else View.VISIBLE
         // 展开态下这一槽由 expandedColumn 接管，candidateScroll 必须保持 GONE，
         // 否则两个容器同时 VISIBLE，一个固定一行高、一个吃掉剩余高度，视觉上叠在一起。
