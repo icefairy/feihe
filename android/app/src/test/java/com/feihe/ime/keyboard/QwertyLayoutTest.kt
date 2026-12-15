@@ -257,8 +257,8 @@ class QwertyLayoutTest {
 
     /**
      * 上滑表逐键钉死。基线是豆包 1.5.9 实测（skin XML ficon_text，2026-12-11 抄录），
-     * 但 2026-12-14 起按用户要求改了两处：中文 s→/（英文本就是 /）、英文 x→.
-     * （原豆包 x→_，为把英文点从底排删掉让位给空格；_ 移到英文符号页主键）。
+     * 但 2026-12-14 起按用户要求改了中文 s→/（英文本就是 /）；
+     * 2026-12-16 起 x→_（英文下划线，中英一致）——这是用户明确要求，非豆包实测。
      * 以后谁改这张表，这里直接报出差异。
      */
     @Test
@@ -268,7 +268,7 @@ class QwertyLayoutTest {
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
             'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
             'h' to "）", 'j' to "～", 'k' to "\u201c", 'l' to "\u201d",
-            'z' to "@", 'x' to ".", 'c' to "#", 'v' to "、", 'b' to "？",
+            'z' to "@", 'x' to "_", 'c' to "#", 'v' to "、", 'b' to "？",
             'n' to "！", 'm' to "…",
         )
         val enExpected = mapOf(
@@ -276,17 +276,20 @@ class QwertyLayoutTest {
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
             'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
             'h' to ")", 'j' to "~", 'k' to "'", 'l' to "\"",
-            'z' to "@", 'x' to ".", 'c' to "#", 'v' to "&", 'b' to "?",
+            'z' to "@", 'x' to "_", 'c' to "#", 'v' to "&", 'b' to "?",
             'n' to "!", 'm' to "…",
         )
         assertEquals("中文上滑表应与钉死的基线一致", zhExpected, QwertyLayout.SWIPE)
         assertEquals("英文上滑表应与钉死的基线一致", enExpected, QwertyLayout.SWIPE_EN)
     }
 
-    /** 英文点改由 X 上滑（底排 . 键已删），必须可达。 */
+    /** x 键上滑改成英文下划线（2026-12-16 用户要求，中英一致）。英文点由底排标点键上滑承担，见 350 行测试。 */
     @Test
-    fun `英文上滑能打出英文点`() {
-        assertTrue("英文上滑里必须有 .", "." in QwertyLayout.swipeMap(chinese = false).values)
+    fun `x 键上滑是英文下划线`() {
+        assertEquals("_", QwertyLayout.SWIPE['x'])
+        assertEquals("_", QwertyLayout.SWIPE_EN['x'])
+        assertTrue("英文上滑里必须有下划线 _", "_" in QwertyLayout.swipeMap(chinese = false).values)
+        assertTrue("中文上滑里必须有下划线 _", "_" in QwertyLayout.swipeMap(chinese = true).values)
     }
 
     /**
@@ -368,8 +371,7 @@ class QwertyLayoutTest {
      * 中文模式上滑仍以全角标点为主。
      *
      * 2026-12-11 对齐豆包后的调整：《》移到符号页上滑（不在字母页表里）；
-     * 豆包中文态 x 键上滑是半角句点（豆包实测就是 x→.），旧断言
-     * 「中文模式不该有半角句号」随之作废，改为钉豆包的例外。
+     * 2026-12-16 起 x 键上滑按用户要求改成英文下划线 _（中英一致）。
      */
     @Test
     fun `中文模式上滑是全角标点`() {
@@ -377,8 +379,8 @@ class QwertyLayoutTest {
         for (p in listOf("！", "？", "：", "；", "、")) {
             assertTrue("中文模式上滑缺全角「$p」", p in zh)
         }
-        // 豆包设计例外：x 键上滑 = 半角句点（豆包实测 x→.）
-        assertTrue("中文态 x 上滑应是半角句点（豆包同款）", "." in zh)
+        // 2026-12-16：x 键上滑 = 英文下划线 _（用户要求，中英一致）
+        assertTrue("中文态 x 上滑应是下划线 _", "_" in zh)
         // 两套互不污染：中文态不该有半角问号/叹号
         for (p in listOf("?", "!")) {
             assertTrue("中文模式上滑不该有半角「$p」", p !in zh)
