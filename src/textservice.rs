@@ -1483,6 +1483,20 @@ impl FeiheTextService {
         // 硬塞进来等于把用户刚做的那道筛选当没发生。
         if assist_prefix.is_empty() {
             FeiheTextService::append_wrong_reading(&mut list, query, config::pinyin_mode());
+            // 全拼次优切分候选（xian → 西安）：插到第一候选之后，与手机端共用 core
+            // 一份真值。以「错音容错之后、降级流之前」的 list 为去重基准，取词频最高
+            // 的前 3 条插到 [1]，保住第一候选（退格拆字判据只看它）。只在全拼生效。
+            if config::pinyin_mode() {
+                let alt = feihe_core::dict::alt_split_candidates(
+                    query,
+                    true,
+                    &list,
+                    3usize.min(limit),
+                );
+                if !alt.is_empty() {
+                    list.splice(1..1, alt);
+                }
+            }
             // 候选降级流：词翻完之后接「整句拆字 + 首音节全部候选字」，
             // 一路翻页就能从词走到字，不用反复退格拆码（对齐搜狗 / 豆包手感）。
             // 与手机端共用 core 的 fallback_candidates 一份真值——同一串码两端

@@ -675,6 +675,65 @@ pub fn split_pinyin(s: &str) -> Option<Vec<String>> {
     Some(out)
 }
 
+/// 全拼串 → **所有**合法音节切分（含 [`split_pinyin`] 的最长优先那一种）。
+///
+/// 给「次优切分候选」用：`xian` 返回 `[["xian"], ["xi","an"]]`。和 `split_pinyin`
+/// 共用同一份 `is_syllable` / `ok[]` 可行性判断，只是回溯时**枚举全部**走法而不是
+/// 贪心取最长——避免又出现第二份切分真值。
+///
+/// 切不出来（还没敲完 / 拼错）返回 `None`。切分数量对正常拼音串很小（音节边界
+/// 歧义有限），但为防 `aaaa…` 之类病态输入，设一个总量上限。
+pub fn split_pinyin_all(s: &str) -> Option<Vec<Vec<String>>> {
+    if s.is_empty() || !s.chars().all(|c| c.is_ascii_alphabetic()) {
+        return None;
+    }
+    const MAX_SPLITS: usize = 64;
+    let chars: Vec<char> = s.chars().collect();
+    let n = chars.len();
+    let at = |i: usize, len: usize| -> String { chars[i..i + len].iter().collect() };
+    let mut ok = vec![false; n + 1];
+    ok[n] = true;
+    for i in (0..n).rev() {
+        for len in 1..=MAX_SYLLABLE_LEN.min(n - i) {
+            if ok[i + len] && is_syllable(&at(i, len)) {
+                ok[i] = true;
+                break;
+            }
+        }
+    }
+    if !ok[0] {
+        return None;
+    }
+    let mut out = Vec::new();
+    let mut cur = Vec::new();
+    fn walk(
+        i: usize,
+        chars: &[char],
+        ok: &[bool],
+        cur: &mut Vec<String>,
+        out: &mut Vec<Vec<String>>,
+    ) {
+        if out.len() >= MAX_SPLITS {
+            return;
+        }
+        if i == chars.len() {
+            out.push(cur.clone());
+            return;
+        }
+        // 从长到短枚举，让最长优先切分排第一（与 split_pinyin 一致）。
+        for len in (1..=MAX_SYLLABLE_LEN.min(chars.len() - i)).rev() {
+            let seg: String = chars[i..i + len].iter().collect();
+            if ok[i + len] && is_syllable(&seg) {
+                cur.push(seg);
+                walk(i + len, chars, ok, cur, out);
+                cur.pop();
+            }
+        }
+    }
+    walk(0, &chars, &ok, &mut cur, &mut out);
+    Some(out)
+}
+
 /// 全拼串 → 双拼码（一个音节气两键）。
 ///
 /// 和 [`encode_pinyin`] 的区别：那个按**空格**切音节（给词库这种规范输入用），
@@ -715,6 +774,19 @@ mod split_tests {
         );
         assert_eq!(split_pinyin("nihao").unwrap(), vec!["ni", "hao"]);
         assert_eq!(split_pinyin("zhongguo").unwrap(), vec!["zhong", "guo"]);
+    }
+
+    /// 次优切分候选（方案 B）依赖它枚举出全部切法，且最长那一种排第一、与
+    /// `split_pinyin` 一致——这样生产包装里 `filter(|s| primary != s)` 才删得对。
+    #[test]
+    fn split_pinyin_all_lists_every_syllabification() {
+        let all = split_pinyin_all("xian").unwrap();
+        assert_eq!(all[0], vec!["xian"], "第一种必须是最长优先切分");
+        assert!(all.contains(&vec!["xi".to_string(), "an".to_string()]),
+            "必须枚举出 xi+an（西安那条路），实际 {:?}", all);
+        // 和 split_pinyin 共用可行性判断：切不出来的串两边都返回 None
+        assert!(split_pinyin_all("zzz").is_none());
+        assert!(split_pinyin("zzz").is_none());
     }
 
     /// 切不干净就返回 `None`——用户还没打完（`nih`）或者拼了不存在的音节（`zzz`）。
