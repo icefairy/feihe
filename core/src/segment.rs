@@ -15,7 +15,8 @@ use crate::shuangpin;
 /// 用户强制指定的音节边界（`vh'sjli` 里的那个撇号）。
 ///
 /// 键盘上不显示这个键，但它是「我说这里断」的唯一手段，桌面端一直支持。
-pub const SEP: char = '\'';
+/// 真值定义在更底层的 `shuangpin`（build script 会把那个文件单独编译），这里只转出。
+pub use crate::shuangpin::SEP;
 
 /// 双拼码 → 音节序列（每两键一个音节）。
 ///

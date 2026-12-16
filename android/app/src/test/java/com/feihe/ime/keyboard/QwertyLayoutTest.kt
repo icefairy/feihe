@@ -230,12 +230,27 @@ class QwertyLayoutTest {
         assertTrue("英文上滑缺双引号 \"", "\"" in en)
     }
 
-    /** 中文模式仍要保留弯引号——中文排版里直引号是错的。 */
+    /**
+     * 中文右弯引号仍在上滑（l 键）；左弯引号 `“` 2026-12-16 起把字母区 k 上滑
+     * 让给了全拼隔音符 `'`，但 `“` 仍是中文符号页主键（见 reachable 那条不丢符号
+     * 的测试），中文排版照样能打。
+     */
     @Test
-    fun `中文上滑保留中文双引号`() {
+    fun `中文上滑保留中文右弯引号`() {
         val zh = QwertyLayout.swipeMap(chinese = true).values
-        assertTrue("中文上滑缺左弯引号 “", "“" in zh)
         assertTrue("中文上滑缺右弯引号 ”", "”" in zh)
+        assertTrue("中文态仍要能打出左弯引号 “（符号页主键）", reachable(chinese = true).contains("“"))
+    }
+
+    /** 中文 k 上滑是全拼隔音符 `'`（进组合串拆拼音），并标记成 SEPARATOR kind。 */
+    @Test
+    fun `中文 k 上滑是隔音符`() {
+        assertEquals("中文 k 上滑应是隔音符 '", "'", QwertyLayout.SWIPE['k'])
+        val kKey = QwertyLayout.rows.flatten().first { it.kind == KeyKind.CHAR && it.code == "k" }
+        assertEquals("中文 k 上滑应走 SEPARATOR（进组合串）", KeyKind.SEPARATOR, kKey.swipeKind)
+        // 英文 k 上滑也是 '，但那是字面单引号，走默认 TEXT（swipeKind 为 null）
+        val enMap = QwertyLayout.swipeMap(chinese = false)
+        assertEquals("英文 k 上滑也是单引号", "'", enMap['k'])
     }
 
     /**
@@ -267,7 +282,8 @@ class QwertyLayoutTest {
             'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
             'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
-            'h' to "）", 'j' to "～", 'k' to "\u201c", 'l' to "\u201d",
+            // 2026-12-16 起中文 k 上滑 = 全拼隔音符 '（用户要求），不再是左引号
+            'h' to "）", 'j' to "～", 'k' to "'", 'l' to "\u201d",
             'z' to "@", 'x' to "_", 'c' to "#", 'v' to "、", 'b' to "？",
             'n' to "！", 'm' to "…",
         )

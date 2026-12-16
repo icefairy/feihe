@@ -1874,6 +1874,28 @@ class FeiheIme : InputMethodService() {
                 }
             }
 
+            KeyKind.SEPARATOR -> {
+                // 全拼隔音符 `'`（中文 k 上滑）：进组合串当音节边界，不直接上屏。
+                // `xi` + 上滑k + `an` → pending="xi'an" → 引擎按 SEP 强制切成 xi+an
+                // → 码 xian → 第一候选「西安」（见 core shuangpin::encode_phrase）。
+                // 只在中文态有意义：英文 k 上滑走 TEXT 字面单引号，不产生 SEPARATOR。
+                // 英文态若真收到（防御）：退化为普通字符上屏，别把 `'` 塞进英文账本。
+                if (!chinese) {
+                    commitText(key.code)
+                    forgetContext()
+                    return
+                }
+                // 快捷输入态下隔音符无意义（`'` 不是命令字符）：当普通字符处理。
+                if (quickMode) {
+                    if (quickWords.isNotEmpty()) commitQuick(quickWords.first()) else commitPending()
+                    commitText(key.code)
+                    forgetContext()
+                    return
+                }
+                pending.append(key.code)
+                pushComposing()
+            }
+
             KeyKind.PUNCT -> {
                 // 快捷输入态：和拼音同一个次序——先把命令结果上屏，再粘标点。
                 // 这样「/rq，」得到「2024-06-01，」，而不是「/rq」+「，」。

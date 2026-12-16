@@ -15,6 +15,13 @@
 use std::collections::HashSet;
 use std::sync::OnceLock;
 
+/// 用户强制指定的音节边界（`xi'an` 里的那个撇号）。
+///
+/// 定义在这里而不是 `segment`，是因为 build script 会把本文件单独 `#[path]`
+/// 拉进去编译（见 `build.rs`），那份上下文里没有 `segment` 模块。放在最底层，
+/// `segment` 反过来引用它，既自包含又只有一份真值。
+pub const SEP: char = '\'';
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Scheme {
     Xiaohe,
@@ -742,6 +749,24 @@ pub fn split_pinyin_all(s: &str) -> Option<Vec<Vec<String>>> {
 ///
 /// 切不出合法音节（还没打完、或者拼错）返回 `None`。
 pub fn encode_phrase(scheme: Scheme, pinyin: &str) -> Option<String> {
+    // 隔音符 `'` 是用户手动指定的音节边界：按它切段，每段各自走最长优先切分，
+    // 再把各段的码拼起来。`xi'an` → 段 `xi`(`xi`) + 段 `an`(`an`) → 码 `xian`。
+    // 不先切段就直接喂 `split_pinyin`，它会因 `'` 非字母而拒整个串。
+    if pinyin.contains(SEP) {
+        let mut out = String::with_capacity(pinyin.len());
+        for group in pinyin.split(SEP) {
+            if group.is_empty() {
+                continue; // 连续 / 首尾多敲的分隔符
+            }
+            let syllables = split_pinyin(group)?;
+            for syl in &syllables {
+                let (a, b) = encode_chars(scheme, syl)?;
+                out.push(a);
+                out.push(b);
+            }
+        }
+        return if out.is_empty() { None } else { Some(out) };
+    }
     let syllables = split_pinyin(pinyin)?;
     let mut out = String::with_capacity(syllables.len() * 2);
     for syl in &syllables {
@@ -799,6 +824,11 @@ mod split_tests {
 
     /// 键盘上敲出来的是**没有空格**的一串，这正是 `encode_phrase` 存在的理由：
     /// `encode_pinyin` 按空格切，喂它 `nihao` 会当成一个音节而失败。
+    ///
+    /// 也接受**隔音符 `'`**（[`SEP`]）：`xi'an` 里的 `'` 是用户手动
+    /// 指定的音节边界，逐段编码再拼起来（→ `xi`+`an` → 码 `xian` → 西安）。桌面端
+    /// 走 `query_code` 去分隔符，手机端没有那个键、直接把 `'` 送进来，两边在这条
+    /// 入口汇合，共用同一份「分隔符 = 强制断音节」的语义。
     #[test]
     fn encode_phrase_takes_unspaced_input() {
         assert_eq!(encode_phrase(Scheme::Xiaohe, "nihao").as_deref(), Some("nihc"));
@@ -808,6 +838,28 @@ mod split_tests {
         );
         // 带空格反而应该走不通——那条路是 `encode_pinyin` 的
         assert!(encode_phrase(Scheme::Xiaohe, "ni hao").is_none());
+    }
+
+    /// 隔音符 `'`：强制在它处断音节。`xi'an` 必须编成 `xi`+`an`（码 `xian`），
+    /// 而不是把 `xian` 当一个最长音节编成 `xm`（先）——这正是隔音符的全部意义。
+    #[test]
+    fn encode_phrase_honors_separator() {
+        assert_eq!(
+            encode_phrase(Scheme::Xiaohe, "xi'an").as_deref(),
+            Some("xian"),
+            "xi'an 强制切成 xi+an → 西安的码 xian，不是先的码 xm"
+        );
+        // 不加分隔符则是最长优先的「先」
+        assert_eq!(encode_phrase(Scheme::Xiaohe, "xian").as_deref(), Some("xm"));
+        // 连续 / 首尾分隔符是用户多敲的，忽略空段
+        assert_eq!(encode_phrase(Scheme::Xiaohe, "xi''an").as_deref(), Some("xian"));
+        assert_eq!(encode_phrase(Scheme::Xiaohe, "'xian'").as_deref(), Some("xm"));
+        // 尾部多敲的分隔符被忽略 → 就是 `xi`（与桌面 query_code 去分隔符一致：
+        // 分隔符只是「我说这里断」，用户还没打后半截，候选照出 xi 的字）
+        assert_eq!(
+            encode_phrase(Scheme::Xiaohe, "xi'").as_deref(),
+            Some(xh("xi").as_str())
+        );
     }
 
     // ── 码 → 全拼（自造词落库用）──────────────────────────────

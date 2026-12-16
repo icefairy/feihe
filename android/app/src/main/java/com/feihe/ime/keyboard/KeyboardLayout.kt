@@ -24,6 +24,12 @@ data class Key(
      */
     val swipe: String? = null,
     /**
+     * 上滑走的 kind。默认 null = 沿用原键 kind 的既有规则（PUNCT→PUNCT，其余→TEXT）。
+     * 只有中文 k 键的隔音符上滑会覆盖成 [KeyKind.SEPARATOR]：让 `'` 进组合串拆拼音
+     * （`xi'an`→西安），而不是当普通字符直接上屏。
+     */
+    val swipeKind: KeyKind? = null,
+    /**
      * 本行高度（dp）。默认 null 跟容器 [rowHeightDp]（46dp 字母行）。
      * 顶排数字行设为 36——加一排数字不能把整块键盘顶出屏，矮一档最稳。
      */
@@ -68,6 +74,13 @@ enum class KeyKind {
 
     /** 中文标点直出（不走引擎）：`，` `。` */
     PUNCT,
+
+    /**
+     * 全拼隔音符 `'`（中文 k 键上滑）：进组合串当音节边界，不直接上屏。
+     * `xi` + 上滑k + `an` → pending `xi'an` → 引擎强制切成 xi+an → 西安。
+     * 和 [TEXT] 的区别：TEXT 直接上屏字符，SEPARATOR 参与拼音编码。
+     */
+    SEPARATOR,
 
     /** 中英切换 */
     MODE,
@@ -129,7 +142,9 @@ object QwertyLayout {
      *
      * 排布（豆包 1.5.9 实测）：
      * - 行1 QWERTYUIOP 上滑 = **数字 1-0**（Q→1 … P→0）
-     * - 行2 ASDFGHJKL 上滑 = `- / ： ； （ ） ～ “ ”`（A 是半角连字符，不是破折号——）
+     // 第二排 ASDFGHJKL 上滑 = `- / ： ； （ ） ～ 隔音符 ”`
+     // 2026-12-16 起按用户要求，中文 k 上滑由左弯引号 `“` 改为全拼隔音符 `'`
+     // （进组合串拆拼音，见 KeyKind.SEPARATOR；左引号 `“` 仍在中文符号页主键可达）。
      * - 行3 ZXCVBNM 上滑 = `@ . # 、 ？ ！ …`（@ 在 z：拇指自然落点）
      * - 《》—— 等让位给符号页（符号页上滑可达，见 SymbolLayout）
      *
@@ -142,7 +157,7 @@ object QwertyLayout {
         'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
         // 第二排 a..l：豆包中文态实测（J 是全角～，K/L 弯引号）
         'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
-        'h' to "）", 'j' to "～", 'k' to "“", 'l' to "”",
+        'h' to "）", 'j' to "～", 'k' to "'", 'l' to "”",
         // 第三排 z..m：豆包中文态实测（@ . # 、 ？ ！ …）
         // x 键上滑按用户要求 2026-12-16 改为英文下划线 _（中英一致）
         'z' to "@", 'x' to "_", 'c' to "#", 'v' to "、", 'b' to "？",
@@ -178,7 +193,12 @@ object QwertyLayout {
     fun swipeMap(chinese: Boolean): Map<Char, String> =
         if (chinese) SWIPE else SWIPE_EN
 
-        private fun ch(c: Char, chinese: Boolean = true, weight: Float = 1f) =
+        private fun ch(
+        c: Char,
+        chinese: Boolean = true,
+        weight: Float = 1f,
+        swipeKind: KeyKind? = null,
+    ) =
         Key(
             c.uppercaseChar().toString(),
             KeyKind.CHAR,
@@ -187,6 +207,7 @@ object QwertyLayout {
             // zxcvbnm，让字母区整体左移又不破坏「第三排合计 = 第一排」的键宽对齐。
             weight = weight,
             swipe = swipeMap(chinese)[c],
+            swipeKind = if (chinese && c == 'k') KeyKind.SEPARATOR else swipeKind,
         )
 
     /**

@@ -648,7 +648,11 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
                         // 字母键的上滑仍然走 TEXT：那些是 `1` `！` `，` 这类独立符号，
                         // 语义上确实不该触发候选上屏（打 `q` 上滑出 `1` 时把半截拼音
                         // 顶上去反而更怪）。只有 PUNCT 键需要保序语义。
-                        val kind = if (key.kind == KeyKind.PUNCT) KeyKind.PUNCT else KeyKind.TEXT
+                        // 默认跟随原键（PUNCT→PUNCT，其余→TEXT）。中文 k 的隔音符
+                        // 上滑由 Key.swipeKind 覆盖成 SEPARATOR：把 `'` 送进组合串拆
+                        // 拼音（`xi'an`→西安），而不是当字符直接上屏。
+                        val kind = key.swipeKind
+                            ?: if (key.kind == KeyKind.PUNCT) KeyKind.PUNCT else KeyKind.TEXT
                         key.swipe?.let { onKey(Key(it, kind, it)) }
                     } else {
                         v.performClick()
@@ -736,6 +740,7 @@ private const val VOICE_CANCEL_SLOP_DP = 24f
         KeyKind.SPACE -> "语音输入（长按说话，点击输入空格）"
         KeyKind.ENTER -> "换行"
         KeyKind.PUNCT -> key.label
+        KeyKind.SEPARATOR -> "隔音符 ${key.label}（分隔拼音音节）"
         KeyKind.MODE -> "切换中英文"
         KeyKind.SELECT -> "选第 ${key.code} 个候选"
         // 按钮上写的是「123」/「ABC」/「符」/「😊」，读屏念这些没意义，念出「切到哪」才行
