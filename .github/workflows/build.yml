@@ -243,10 +243,16 @@ jobs:
 
       - name: Gradle 单测 + assembleRelease
         run: |
-          # Gradle wrapper 默认走腾讯镜像（国内快）；GitHub 机器上直接连 services.gradle.org
-          # 更稳。只改工作区里的副本，不进版本库。
+          # 只改工作区里的副本（不进版本库）：这两处都是为「国内本机」调的，GitHub 机器上
+          # 反而会拖后腿甚至报错——
+          #   1. wrapper 走腾讯镜像（国内快）→ 这里直连 services.gradle.org；
+          #   2. settings.gradle.kts 优先用 aliyun 镜像。aliyun 在 Azure 上不稳定，实测
+          #      lint 要的 com.google.guava:listenablefuture 返回 502，而 Gradle 遇到 5xx
+          #      **不会**回落到下一个仓库，直接整个构建失败。这里把 aliyun 那几行删掉，
+          #      google() / mavenCentral() / gradlePluginPortal() 本来就排在后面，够用。
           sed -i 's#mirrors\.cloud\.tencent\.com/gradle/#services.gradle.org/distributions/#g' \
             android/gradle/wrapper/gradle-wrapper.properties
+          sed -i '/maven.aliyun.com/d' android/settings.gradle.kts
           cd android
           ./gradlew --no-daemon --stacktrace \
             :app:testReleaseUnitTest :app:assembleRelease -x buildRust
