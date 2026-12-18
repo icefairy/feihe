@@ -74,6 +74,28 @@ def correct_by_dict(py: str, name: str, readings: dict) -> str:
     return " ".join(fixed)
 
 
+# db 的 py 字段偶尔把词根和剂型连在一起写（`Naodesheng W a n` → `nao w sheng wan`、
+# `yinianjin`），出来的「音节」不是合法拼音。飞鹤按空格拆音节，一个音节编不出码
+# 整条词就编不出码——词等于不存在，而 core 的 `generated_words_are_all_searchable`
+# 正是钉这件事的（2026-12-18 CI 第一次跑就被它红着，1469 条）。
+# 判定用 ASCII 音节表，不引第三方拼音库：音节 ≤6 字母、全小写、首字母是声母表里的。
+SYL = re.compile(r"^[bpmfdtnlgkhjqxrzcsyw](?:[uioaeüvng]{0,5})$")
+
+
+def syllables_ok(py: str, name: str, readings: dict) -> bool:
+    """db 拼音能不能被飞鹤编码：空格分词后每个音节都得是合法拼音。
+
+    只在音节数 == 字数时才顺带做逐字校验（多音字不拦，词级判断通常比单字准，
+    这一点和 `correct_by_dict` 的取舍一致）。
+    """
+    toks = py.split()
+    if not toks or not all(SYL.match(t) for t in toks):
+        return False
+    if len(toks) != len(name):
+        return True
+    return all(ch not in readings or t in readings[ch] for ch, t in zip(name, toks))
+
+
 def clean_formula(name: str) -> str:
     """方剂名去书名号与出处括号：'《金匮》六味地黄丸（景岳全书）' → '六味地黄丸'。"""
     s = re.sub(r"《[^》]*》", "", name)
@@ -121,6 +143,7 @@ def main():
     }
 
     overrides = {}
+    skipped = []
     readings = load_char_readings()
     for cat, items in groups.items():
         seen = set()
@@ -135,6 +158,11 @@ def main():
                 plain = strip_tone(py)
                 if plain:
                     plain = correct_by_dict(plain, name, readings)
+                    if not syllables_ok(plain, name, readings):
+                        # 编不出码就别钉进读音表：宁可让 gen_extra.py 用 pypinyin 现算，
+                        # 也不要一个「词编不出码」的读音进词库。
+                        skipped.append((name, plain))
+                        continue
                     overrides[name] = plain
                     with_py += 1
         path = os.path.join(WL, f"dajia_{cat}.txt")
@@ -143,6 +171,17 @@ def main():
             for w in out:
                 f.write(w + "\n")
         print(f"{cat:18} {len(out):6} 词（其中 {with_py} 条带 db 拼音）→ tools/wordlists/{cat}.txt")
+
+    # 被跳过的词单独留一份清单：它们没被钉死读音，改由 gen_extra.py 用 pypinyin 现算。
+    rv = os.path.join(WL, "_review_tcm_db.txt")
+    with open(rv, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# db 自带拼音过不了「可编码」校验、被 import_tcm_db.py 跳过的词"
+                "（由 tools/import_tcm_db.py 生成）。\n")
+        f.write("# 这些词没有钉死读音，改由 tools/gen_extra.py 用 pypinyin 现算；\n"
+                "# 要收就复核拼音后钉进 tools/pinyin_overrides.txt。\n")
+        for w, py in sorted(skipped):
+            f.write(f"{w}\t{py}\n")
+    print(f"拼音不可编码、已跳过: {len(skipped)} 条 → tools/wordlists/_review_tcm_db.txt")
 
     ov_path = os.path.join(WL, "_overrides_tcm_db.txt")
     with open(ov_path, "w", encoding="utf-8", newline="\n") as f:

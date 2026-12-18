@@ -59,16 +59,12 @@ env:
 jobs:
   # ── 平台无关的核心逻辑单测（core::双拼/纠错/数字/词库…）────────────────
   #
-  # ⚠️ 目前**不挡出包**（continue-on-error）：`dict::tests::generated_words_are_all_searchable`
-  # 在 main 上就是红的——`tools/wordlists/_overrides_tcm_db.txt` 里有一批中医宝典导入
-  # 的拼音是坏的（如「上迎香 → exhn」），编不出码。那是词库数据问题，不是编译问题，
-  # 修它要重跑 tools/gen_extra.py 并复核读音，属于另一件事。
-  # 出包流程不能因为这个卡死，但**也别把它当绿灯**：修完数据后把 continue-on-error 去掉，
-  # 让它重新成为出包的硬门槛。
+  # 这个 job 是**硬门槛**：词库拼音坏了（编不出码）就是词丢了，`generated_words_
+  # are_all_searchable` 会直接红。2026-12-18 首跑红过一次（中医宝典导入的 1469 条
+  # 拼音连写编不出码），修完在 tools/import_tcm_db.py + tools/pinyin_overrides.txt。
   test-core:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -283,7 +279,7 @@ jobs:
   # ── 打 tag 才发布：把两端产物挂到 GitHub Release ───────────────────────
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, android]
+    needs: [test-core, windows, android]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
