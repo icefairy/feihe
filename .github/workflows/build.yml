@@ -1,0 +1,281 @@
+# build.yml — 飞鹤输入法 CI：桌面 DLL / 安装包 + Android APK
+#
+# 两端各自的产物：
+#   windows-latest：llvm-mingw 路线编 64/32 位 feihe.dll → NSIS 安装包
+#                   （Feihe-Setup-<版本>.exe），并跑 installer\build_setup.ps1 -SelfTest
+#                   （静默装到 %TEMP%、比对 SHA256，防「空壳安装包」）。
+#   ubuntu-latest ：Rust 编 aarch64 .so → Gradle 打 release APK（arm64-v8a，含 33 项 JVM 单测）。
+# 打 tag `v*` 时两端的产物自动挂到 GitHub Release。
+#
+# 为什么 Android 的 sherpa-onnx 原生库（约 31 MB）不在 git 里：
+# 和 tools/fetch_sherpa_libs.py 的说法一致——它们是**构建输入**，不是源码，放进 git
+# 历史里删不掉。这里从本仓库的 `vendor-deps` 预发布（release asset）下载，再交给
+# `tools/fetch_sherpa_libs.py --from` 按脚本里钉住的 SHA256 校验，和本机走同一条路。
+# 缺了它 APK 也能打出来，只是不带语音识别（运行期 dlopen 失败）——所以必须拉。
+#
+# 为什么 Android 用 `-x buildRust` 跳过 Gradle 里的 cargo：
+# 仓库根的 rust-toolchain.toml 钉的是 `stable-x86_64-pc-windows-gnu`（桌面 llvm-mingw
+# 那条路需要），这个 toolchain 在 Linux 上根本跑不起来。所以 .so 由本 workflow 用
+# Linux 宿主 toolchain 先编好，Gradle 只跑 syncRustLib（把 .so 拷成 jniLibs 形状）。
+#
+# 版本号唯一真相仍是根 Cargo.toml（和 build.ps1 / build_setup.ps1 / app/build.gradle.kts
+# 一条规矩），workflow 里只读不写。
+
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  # ── 平台无关的核心逻辑单测（core::双拼/纠错/数字/词库…）────────────────
+  test-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 工具链（Linux 宿主）
+        # rust-toolchain.toml 钉的是 windows-gnu 宿主，Linux 上跑不了，显式覆盖。
+        env:
+          RUSTUP_TOOLCHAIN: stable-x86_64-unknown-linux-gnu
+        run: |
+          rustc --version
+          cargo --version
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: cargo test -p feihe-core
+        env:
+          RUSTUP_TOOLCHAIN: stable-x86_64-unknown-linux-gnu
+        run: cargo test -p feihe-core --target x86_64-unknown-linux-gnu
+
+  # ── Windows：TSF DLL（x64 + x86）+ NSIS 安装包 ─────────────────────────
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 版本号
+        id: version
+        shell: powershell
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"' |
+                Select-Object -First 1).Matches[0].Groups[1].Value
+          if (-not $v) { throw "读不到 Cargo.toml 里的 version" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "版本 $v"
+
+      - name: Rust 目标（gnullvm ×2）
+        shell: powershell
+        run: |
+          # rust-toolchain.toml 把工具链钉成 windows-gnu 宿主（llvm-mingw 路线），
+          # 在仓库目录里跑 rustup 才会解析到它。
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          rustup target add --toolchain stable-x86_64-pc-windows-gnu `
+            x86_64-pc-windows-gnullvm i686-pc-windows-gnullvm
+          rustup show active-toolchain
+
+      - name: 下载 llvm-mingw（构建输入，不入库）
+        shell: powershell
+        run: |
+          $rel = Invoke-RestMethod -Headers @{ 'User-Agent' = 'feihe-ci' } `
+            'https://api.github.com/repos/mstorsjo/llvm-mingw/releases/latest'
+          $asset = $rel.assets | Where-Object { $_.name -like '*ucrt-x86_64.zip' } |
+                   Select-Object -First 1
+          if (-not $asset) { throw 'llvm-mingw 最新 release 里没有 *ucrt-x86_64.zip' }
+          Write-Host "llvm-mingw: $($asset.name) ($([math]::Round($asset.size/1MB,1)) MB)"
+          New-Item -ItemType Directory -Force -Path C:\llvm-mingw | Out-Null
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile llvm-mingw.zip
+          Expand-Archive -Path llvm-mingw.zip -DestinationPath C:\llvm-mingw -Force
+          # build.ps1 会自己在 C:\llvm-mingw 下找 llvm-mingw-*-ucrt-x86_64，这里只确认落地了
+          Get-ChildItem C:\llvm-mingw | Select-Object -ExpandProperty Name
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: 构建 DLL（发布模式：排除个人词库）
+        # build.ps1 会：装 libgcc/libgcc_eh 垫片、禁用 libunwind.dll.a、编两个架构、
+        # 校验 PE Machine、再用 shim\loadtest.exe 做 LoadLibrary + DllGetClassObject 冒烟。
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Arch both -NoUserDict
+
+      - name: 安装 NSIS
+        shell: powershell
+        run: |
+          choco install nsis -y --no-progress
+          if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) {
+            throw 'NSIS 没装上（C:\Program Files (x86)\NSIS\makensis.exe 不存在）'
+          }
+
+      - name: 打安装包（含端到端自检）
+        # -SelfTest：额外打一个「不提权、装到 %TEMP%」的包，静默装一次再逐字节比对，
+        # 挡住「makensis 不报错但打出空壳」这类事故。
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass `
+            -File installer\build_setup.ps1 -SkipBuild -SelfTest `
+            -NsisDir 'C:\Program Files (x86)\NSIS'
+
+      - name: 整理产物
+        shell: powershell
+        run: |
+          $v = '${{ steps.version.outputs.version }}'
+          $dist = 'ci-dist'
+          New-Item -ItemType Directory -Force -Path $dist | Out-Null
+          Copy-Item "dist\Feihe-Setup-$v.exe" $dist
+          # 不用 -NoUserDict 的构建绝不能到这；build_check 已经拦过，这里再记录一次大小
+          Copy-Item 'target\x86_64-pc-windows-gnullvm\release\feihe.dll' "$dist\feihe-$v-x64.dll"
+          Copy-Item 'target\i686-pc-windows-gnullvm\release\feihe.dll'   "$dist\feihe-$v-x86.dll"
+          Get-ChildItem $dist | ForEach-Object { Write-Host ("{0}  {1:N2} MB" -f $_.Name, ($_.Length/1MB)) }
+          Get-ChildItem $dist | ForEach-Object {
+            "   SHA256 {0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.Substring(0,16), $_.Name
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ci-dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  # ── Android：Rust 引擎 + release APK ──────────────────────────────────
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 版本号
+        id: version
+        run: |
+          v=$(sed -n 's/^version *= *"\([0-9][0-9.]*\)".*/\1/p' Cargo.toml | head -n1)
+          [ -n "$v" ] || { echo '读不到 Cargo.toml 里的 version'; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "版本 $v"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'   # AGP 8.5.2 硬性要求 JDK 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: SDK / NDK（版本和 app/build.gradle.kts 的 ndkVersion 对齐）
+        run: |
+          sdkmanager --install \
+            'platforms;android-34' 'build-tools;34.0.0' \
+            'ndk;26.3.11579264' 'platform-tools'
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --list_installed
+
+      - name: 补齐 sherpa-onnx 原生库 + silero VAD（release asset，SHA256 钉住）
+        run: |
+          curl -fsSL -o /tmp/feihe-android-deps.zip \
+            https://github.com/${{ github.repository }}/releases/download/vendor-deps/feihe-android-deps.zip
+          rm -rf /tmp/feihe-deps && mkdir -p /tmp/feihe-deps
+          unzip -q /tmp/feihe-android-deps.zip -d /tmp/feihe-deps
+          # 只认文件名 + SHA256（EXPECTED 里那张表），来源不关心
+          python3 tools/fetch_sherpa_libs.py --from /tmp/feihe-deps
+
+      - name: Rust 工具链（Linux 宿主）+ aarch64 目标
+        env:
+          RUSTUP_TOOLCHAIN: stable-x86_64-unknown-linux-gnu
+        run: |
+          rustup target add aarch64-linux-android
+          rustc --version
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            android/jni -> target
+
+      - name: 编 Android 引擎 .so（Gradle 的 buildRust 走不了，见文件头注释）
+        env:
+          RUSTUP_TOOLCHAIN: stable-x86_64-unknown-linux-gnu
+          FEIHE_NO_USER_DICT: '1'   # 发布构建：绝不把个人词库并进 base.bin
+        run: |
+          NDK_CLANG=$(ls -d "$ANDROID_HOME"/ndk/26.3.11579264/toolchains/llvm/prebuilt/*/bin/clang | head -n1)
+          [ -x "$NDK_CLANG" ] || { echo "找不到 NDK clang"; exit 1; }
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$NDK_CLANG"
+          export RUSTFLAGS="-Clink-arg=--target=aarch64-linux-android24"
+          cd android/jni
+          cargo build --release --target aarch64-linux-android
+          ls -l "target/aarch64-linux-android/release/libfeihe_android.so"
+
+      - name: Gradle 单测 + assembleRelease
+        run: |
+          # Gradle wrapper 默认走腾讯镜像（国内快）；GitHub 机器上直接连 services.gradle.org
+          # 更稳。只改工作区里的副本，不进版本库。
+          sed -i 's#mirrors\.cloud\.tencent\.com/gradle/#services.gradle.org/distributions/#g' \
+            android/gradle/wrapper/gradle-wrapper.properties
+          cd android
+          ./gradlew --no-daemon --stacktrace \
+            :app:testReleaseUnitTest :app:assembleRelease -x buildRust
+
+      - name: 校验 APK 并整理产物
+        run: |
+          set -e
+          v='${{ steps.version.outputs.version }}'
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          mkdir -p ci-dist
+          cp "$apk" "ci-dist/feihe-$v-arm64-release.apk"
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          # 版本号 / ABIs / 引擎 so / sherpa so 都得对得上，否则说明哪一步悄悄没生效
+          "$BT/aapt" dump badging "$apk" | grep -E "^package:|^application-label" | head -n 2
+          unzip -l "$apk" | grep -E "lib/arm64-v8a/|assets/(asr|silero)" || true
+          unzip -l "$apk" | grep -q 'lib/arm64-v8a/libfeihe_android.so' || { echo 'APK 里没有引擎 .so'; exit 1; }
+          unzip -l "$apk" | grep -q 'lib/arm64-v8a/libsherpa-onnx-jni.so' || { echo 'APK 里没有 sherpa-onnx'; exit 1; }
+          "$BT/apksigner" verify --print-certs "$apk" | head -n 3
+          ls -lh ci-dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: ci-dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  # ── 打 tag 才发布：把两端产物挂到 GitHub Release ───────────────────────
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test-core, windows, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: 建 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -lh dist
+          gh release create "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --title "飞鹤输入法 ${{ github.ref_name }}" \
+            --generate-notes \
+            dist/*
