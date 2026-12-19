@@ -25,6 +25,10 @@ object UiPrefs {
     private const val KEY_DEBUG_BIG_KEYS = "debug_big_keys"
     private const val KEY_VOICE_MODE = "voice_mode"
     private const val KEY_STREAM_TIER = "stream_tier"
+    private const val KEY_AI_CORRECT = "ai_correct"
+    private const val KEY_AI_KEY = "ai_correct_key"
+    private const val KEY_AI_MODEL = "ai_correct_model"
+    private const val KEY_AI_BASE_URL = "ai_correct_base_url"
 
     /** 语音识别模式。流式=边说边出字；离线=说完一句整段识别。 */
     enum class VoiceMode { OFFLINE, STREAM }
@@ -82,6 +86,41 @@ object UiPrefs {
 
     fun setVoiceCorrect(ctx: Context, on: Boolean) =
         prefs(ctx).edit().putBoolean(KEY_VOICE_CORRECT, on).apply()
+
+    // ── AI 纠错（直连硅基流动等 OpenAI 兼容接口，用户自带 key）──────────
+    //
+    // 默认关，且只在**用户主动打开 + 填了 key 和模型**后才发任何一个网络请求。
+    // key 存在应用私有 SharedPreferences（MODE_PRIVATE），不进 config.ini、不进备份。
+
+    /** AI 纠错开关，默认关。 */
+    fun aiCorrect(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_AI_CORRECT, false)
+
+    fun setAiCorrect(ctx: Context, on: Boolean) =
+        prefs(ctx).edit().putBoolean(KEY_AI_CORRECT, on).apply()
+
+    /** 用户填的 API Key（存在应用私有 SharedPreferences，设置页用密码框显示）。 */
+    fun aiKey(ctx: Context): String = prefs(ctx).getString(KEY_AI_KEY, "") ?: ""
+
+    fun setAiKey(ctx: Context, key: String) =
+        prefs(ctx).edit().putString(KEY_AI_KEY, key.trim()).apply()
+
+    /**
+     * 模型名称。默认给硅基流动上真实可用的免费小模型 `Qwen/Qwen2.5-7B-Instruct`
+     * （璇玑网关 request_log 里有 200 的成功记录）。
+     */
+    fun aiModel(ctx: Context): String =
+        prefs(ctx).getString(KEY_AI_MODEL, "Qwen/Qwen2.5-7B-Instruct") ?: "Qwen/Qwen2.5-7B-Instruct"
+
+    fun setAiModel(ctx: Context, model: String) =
+        prefs(ctx).edit().putString(KEY_AI_MODEL, model.trim()).apply()
+
+    /** OpenAI 兼容接口根地址，默认硅基流动。 */
+    fun aiBaseUrl(ctx: Context): String =
+        prefs(ctx).getString(KEY_AI_BASE_URL, com.feihe.ime.voice.AiCorrectClient.DEFAULT_BASE_URL)
+            ?: com.feihe.ime.voice.AiCorrectClient.DEFAULT_BASE_URL
+
+    fun setAiBaseUrl(ctx: Context, url: String) =
+        prefs(ctx).edit().putString(KEY_AI_BASE_URL, url.trim()).apply()
 
     /**
      * 从短信读取验证码。**默认关**。

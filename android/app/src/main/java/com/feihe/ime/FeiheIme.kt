@@ -220,6 +220,15 @@ class FeiheIme : InputMethodService() {
      */
     private var voiceUndo: com.feihe.ime.voice.VoiceCorrect.Result? = null
 
+    /**
+     * AI 纠错在途标记：记录刚上屏、等待云端返回的原文。
+     *
+     * 异步期间用户一旦又敲了键，原文末尾就不再是那段话，回来时**必须放弃替换**——
+     * 否则 deleteSurroundingText 会删掉用户新打的字（和 voiceUndo 同一个风险，
+     * 但 AI 请求要等好几秒，窗口更长）。按键路径会把这个标记清掉。
+     */
+    private var aiPending: String? = null
+
     /** 录音波形（在录音面板里居中）。 */
     private var voiceWave: com.feihe.ime.voice.VoiceWaveView? = null
     /**
@@ -402,16 +411,19 @@ class FeiheIme : InputMethodService() {
                 clearComposing()
                 val fixed = correctVoiceText(text)
                 commitText(fixed.text)
-                // 被纠错过就挂一个撤销入口：这是机器改的，用户没说「要改」，
-                // 必须给一条退路。撤销状态在下一次输入时清掉。
-                voiceUndo = fixed.takeIf { it.changed }
                 forgetContext()
-                if (fixed.changed) {
-                    Toast.makeText(
-                        this,
-                        "已按词库纠正：${fixed.replaced.joinToString(" ") { "${it.first}→${it.second}" }}",
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                // AI 纠错（默认关）：开启且配好 key/模型时由它接管，异步完成后才会
+                // 替换已上屏文本并挂撤销入口。没接管就走原来的本地词库撤销逻辑。
+                val aiTookOver = applyAiCorrect(fixed.text)
+                if (!aiTookOver) {
+                    voiceUndo = fixed.takeIf { it.changed }
+                    if (fixed.changed) {
+                        Toast.makeText(
+                            this,
+                            "已按词库纠正：${fixed.replaced.joinToString(" ") { "${it.first}→${it.second}" }}",
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
                 }
             },
             // 音量回调在录音线程，必须切主线程再动 View
@@ -1590,6 +1602,47 @@ class FeiheIme : InputMethodService() {
     }
 
     /**
+     * AI 纠错：开关默认关、key/模型没填也不发请求。开启时把刚上屏的原文交给
+     * [com.feihe.ime.voice.AiCorrectClient] 在后台线程纠错；成功后用「回删原文 +
+     * commit 新文」替换屏幕上的那段，并挂撤销入口；失败静默、保留原文。
+     *
+     * @return true 表示已接管（调用方不要再走本地词库撤销逻辑）
+     */
+    private fun applyAiCorrect(original: String): Boolean {
+        if (!UiPrefs.aiCorrect(this) || original.isEmpty()) return false
+        val cfg = com.feihe.ime.voice.AiCorrectClient.Config(
+            enabled = true,
+            apiKey = UiPrefs.aiKey(this),
+            model = UiPrefs.aiModel(this),
+            baseUrl = UiPrefs.aiBaseUrl(this),
+        )
+        if (!cfg.configured) return false
+        aiPending = original
+        Thread {
+            var corrected: String? = null
+            try {
+                corrected = com.feihe.ime.voice.AiCorrectClient.correct(cfg, original)
+            } catch (_: Exception) {
+                // 锦上添花的功能：网络/key/模型任何失败都静默回落，不打扰用户。
+            }
+            voiceUiHandler.post {
+                val pending = aiPending
+                aiPending = null
+                if (corrected.isNullOrBlank() || pending != original) return@post
+                val result = com.feihe.ime.voice.AiCorrect.decideResult(original, corrected)
+                if (!result.changed) return@post
+                val ic = currentInputConnection ?: return@post
+                ic.deleteSurroundingText(original.length, 0)
+                ic.commitText(result.text, 1)
+                voiceUndo = result
+                refreshEmailSuggest()
+                Toast.makeText(this@FeiheIme, "已用 AI 纠错，长按麦克风可还原", Toast.LENGTH_SHORT).show()
+            }
+        }.start()
+        return true
+    }
+
+    /**
      * 撤销上一次语音纠错：把纠正过的文字还原成 ASR 原文。
      *
      * ## 为什么用 deleteSurroundingText 而不是选区块
@@ -1599,8 +1652,9 @@ class FeiheIme : InputMethodService() {
      * `deleteSurroundingText(前删, 后删)` 是相对**光标**的，光标刚在纠错词的末尾，
      * 往前删 len 个正好是那段——不需要知道绝对位置。
      *
-     * 纠错前后**长度必然相同**（这是 VoiceCorrect 的硬约束），所以删 len 补 len
-     * 不会让后续文字错位。
+     * 删多长取决于**屏幕上现在是什么**：本地词库纠错前后等长，AI 纠错会加标点
+     * 导致变长——两种都用 `u.text.length`（当前屏幕文本长度）回删，补回 `u.original`。
+     * 位置全相对光标，不需要知道宿主里的绝对下标。
      */
     private fun undoVoiceCorrect() {
         val u = voiceUndo ?: return
@@ -1650,6 +1704,8 @@ class FeiheIme : InputMethodService() {
         // 那个位置就不再是纠错词了，这时撤销会改到不该动的文字上。
         // 宁可让他撤销失败，也不能改错。
         voiceUndo = null
+        // AI 纠错在途时用户敲了键：放弃替换，免得回删到新打的内容。
+        aiPending = null
         when (key.kind) {
             KeyKind.CHAR -> {
                 // 打了新字母 → 「连续前缀选字」的链断了（不是同一次余码接着选了）

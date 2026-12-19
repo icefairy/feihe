@@ -280,6 +280,15 @@ class SettingsActivity : Activity() {
                     UiPrefs.voiceCorrect(this),
                     alwaysEnabled = true,
                 ) { UiPrefs.setVoiceCorrect(this, it) },
+                switchRow(
+                    "AI 纠错（联网）",
+                    aiCorrectSummary(),
+                    UiPrefs.aiCorrect(this),
+                    alwaysEnabled = true,
+                ) { UiPrefs.setAiCorrect(this, it); rebuildUi() },
+                actionRow("配置 AI 纠错 / 测试效果", "填 API Key 和模型名；提供测试按钮验证效果") {
+                    showAiCorrectConfig()
+                },
                 actionRow("语音模型", voiceModelSummary()) { showVoiceInfo() },
                 // 流式（边说边出字）暂时停用：入口整个收起来，见 UiPrefs.STREAM_ENABLED。
                 // 留一份 patch 级的开关而不是删代码——调好了改回 true 这些行自动回来。
@@ -899,6 +908,108 @@ class SettingsActivity : Activity() {
         }.start()
     }
 
+    // ── AI 纠错（联网，默认关，用户自带 key）────────────────────────────
+
+    /** 设置页那行的摘要：开没开、key/模型填没填，一眼看清。 */
+    private fun aiCorrectSummary(): String {
+        if (!UiPrefs.aiCorrect(this)) return "默认关。开启后语音识别结果会发给在线模型纠错"
+        val model = UiPrefs.aiModel(this)
+        val key = UiPrefs.aiKey(this)
+        return when {
+            key.isBlank() -> "已开启，但未填 API Key（点此配置）"
+            model.isBlank() -> "已开启，但未填模型名称（点此配置）"
+            else -> "已开启：$model（点此修改 / 测试）"
+        }
+    }
+
+    /**
+     * AI 纠错配置面板：API Key + 模型 + 接口地址 + 测试按钮。
+     *
+     * 输入框用代码构造 `EditText` 塞进 AlertDialog，和设置页 buildUi 同一个理由——
+     * 不为三个输入框另开 XML 布局。**测试按钮**开一个线程真发一次请求，用固定的
+     * 错别字样例看效果；不改任何上屏内容，纯粹验证 key/模型/网络通不通。
+     */
+    private fun showAiCorrectConfig() {
+        val ctx = this
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val pad = dp(16f)
+        box.setPadding(pad, dp(4f), pad, dp(4f))
+
+        val keyInput = android.widget.EditText(this).apply {
+            hint = "API Key（sk-…）"
+            setText(UiPrefs.aiKey(ctx))
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val modelInput = android.widget.EditText(this).apply {
+            hint = "模型名，如 Qwen/Qwen2.5-7B-Instruct"
+            setText(UiPrefs.aiModel(ctx))
+        }
+        val baseInput = android.widget.EditText(this).apply {
+            hint = "接口地址"
+            setText(UiPrefs.aiBaseUrl(ctx))
+        }
+        val sample = "今天我去超市买了苹果，和同学约好明天一起聚餐"
+        val status = TextView(this).apply {
+            text = "测试样例：$sample"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setTextColor(SUB)
+            setPadding(0, dp(8f), 0, 0)
+        }
+        fun label(s: String) = TextView(this).apply { text = s }
+        box.addView(label("API Key"))
+        box.addView(keyInput)
+        box.addView(label("模型名称"))
+        box.addView(modelInput)
+        box.addView(label("接口地址（OpenAI 兼容）"))
+        box.addView(baseInput)
+        box.addView(status)
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("AI 纠错（联网）")
+            .setView(box)
+            .setPositiveButton("保存") { _, _ ->
+                UiPrefs.setAiKey(this, keyInput.text.toString())
+                UiPrefs.setAiModel(this, modelInput.text.toString())
+                UiPrefs.setAiBaseUrl(this, baseInput.text.toString())
+                toast("已保存")
+                rebuildUi()
+            }
+            .setNegativeButton("取消", null)
+            .setNeutralButton("测试效果", null) // 下面覆盖监听，避免点测试就关闭对话框
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                val key = keyInput.text.toString().trim()
+                val model = modelInput.text.toString().trim()
+                val base = baseInput.text.toString().trim().ifEmpty {
+                    com.feihe.ime.voice.AiCorrectClient.DEFAULT_BASE_URL
+                }
+                if (key.isEmpty() || model.isEmpty()) {
+                    status.text = "请先填写 API Key 和模型名称"
+                    return@setOnClickListener
+                }
+                status.text = "测试中…"
+                Thread {
+                    var msg: String
+                    try {
+                        val cfg = com.feihe.ime.voice.AiCorrectClient.Config(
+                            enabled = true, apiKey = key, model = model, baseUrl = base,
+                        )
+                        val out = com.feihe.ime.voice.AiCorrectClient.correct(cfg, sample)
+                        msg = "原文：$sample\n纠错：$out"
+                    } catch (e: com.feihe.ime.voice.AiCorrectClient.AiCorrectException) {
+                        msg = "测试失败（${e.kind}）：${e.message}"
+                    } catch (e: Exception) {
+                        msg = "测试失败：${e.message}"
+                    }
+                    runOnUiThread { status.text = msg }
+                }.start()
+            }
+        }
+        dialog.show()
+    }
+
     private fun toast(text: String) {
         Toast.makeText(this, text, Toast.LENGTH_LONG).show()
     }
@@ -1020,6 +1131,8 @@ class SettingsActivity : Activity() {
                 "模型来源：$src\n文件：$files\n\n" +
                     "识别全程在本机离线完成，录音不会上传、不会保存，也不经过任何网络请求。" +
                     "关闭「语音输入」后本输入法不再申请录音权限。\n\n" +
+                    "注意：如果开启了「AI 纠错（联网）」，识别出的**文字**会发给用户自己配置的" +
+                    "在线模型做纠错（录音本身仍不上传）。关闭该功能则完全离线。\n\n" +
                     "标点：按说话停顿自动在句中加逗号，句末补句号/问号（说慢一点、停顿明显些断句更准）。"
             )
             .setPositiveButton("知道了", null)
