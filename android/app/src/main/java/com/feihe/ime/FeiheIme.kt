@@ -31,6 +31,7 @@ import com.feihe.ime.clip.OtpCode
 import com.feihe.ime.clip.SmsOtp
 import com.feihe.ime.engine.NativeEngine
 import com.feihe.ime.engine.PhraseLearning
+import com.feihe.ime.engine.PrefixPhraseAccumulator
 import com.feihe.ime.segment.SegmentState
 import com.feihe.ime.suggest.EmailSuggest
 import com.feihe.ime.suggest.HostContext
@@ -122,6 +123,15 @@ class FeiheIme : InputMethodService() {
      * ——那些动作已经把上下文断开了，再拿旧词联想就是猜。
      */
     private var prevWord: String = ""
+
+    /**
+     * 连续前缀选单字的累积器：打 `djyc` 翻页分别点「丹」「药」两个单字上屏时，
+     * 把这两次攒成「丹药 ← dan yao」自动记成自造词（见 [recordPrefixPick]）。
+     *
+     * 严格模式：只攒同一次连续输入里挑出的单字，打新字母 / 退格 / 标点 / 空格 /
+     * 切窗都 reset。双拼才走这条（全拼的码不是双拼码段）。
+     */
+    private val prefixPhrase = PrefixPhraseAccumulator()
 
     /** 中/英态。 */
     private var chinese = true
@@ -465,6 +475,7 @@ class FeiheIme : InputMethodService() {
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         super.onStartInput(info, restarting)
         clearComposing()
+        prefixPhrase.reset() // 换输入框 = 新的输入会话，连续选字链不跨输入框
         fieldType = info?.inputType ?: 0
         fieldHint = info?.hintText
         fieldAction = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_NONE
@@ -1641,6 +1652,8 @@ class FeiheIme : InputMethodService() {
         voiceUndo = null
         when (key.kind) {
             KeyKind.CHAR -> {
+                // 打了新字母 → 「连续前缀选字」的链断了（不是同一次余码接着选了）
+                prefixPhrase.reset()
                 // 形码态：字母归形码，不延长编码。打满之后多按的直接吞掉——放它去
                 // 延长编码会重新分段/重查，刚筛出来的那一段就没了（桌面端同一条规则）。
                 if (assistActive) {
@@ -1721,6 +1734,7 @@ class FeiheIme : InputMethodService() {
                 // 宿主会 clamp 到实际长度，等价于清空整个输入框。
                 // 同时清 IME 内部态（组合区/候选/分段），否则残留拼音会重新弹候选。
                 val ic = currentInputConnection ?: return
+                prefixPhrase.reset()
                 pending.setLength(0)
                 segmentState = null
                 englishWords = emptyList()
@@ -1730,6 +1744,7 @@ class FeiheIme : InputMethodService() {
             }
 
             KeyKind.DELETE -> {
+                prefixPhrase.reset() // 退格 = 用户改主意了，前面攒的连续选字作废
                 // **英文组合态：退格删掉未确认的最后一个字母。**
                 //
                 // 必须放在最前面：中文那条路会「整词 → 单字」拆段，对英文字母
@@ -3862,6 +3877,8 @@ class FeiheIme : InputMethodService() {
         // 拿整串记会把「学」挂到 `xtxirfhenwrs` 上，下次打这串时它反而排到整句前面。
         NativeEngine.learn(eaten, word)
         rememberPhraseIfNew(eaten, word)
+        // 连续前缀选字攒词：记下这次「单字 + 吃掉的那段码」（见 [recordPrefixPick]）
+        recordPrefixPick(word, eaten)
 
         // 余码回到组合串：用户接着选下一个词，或者直接按空格要第一候选。
         pending.delete(0, used)
@@ -3917,6 +3934,11 @@ class FeiheIme : InputMethodService() {
         NativeEngine.learn(code, word)
         // 词库里没有的词要单独记成「自造词」，否则下次它连候选都进不来（见下）。
         rememberPhraseIfNew(code, word)
+        // 连续前缀选字攒词：前缀选字在 [commitPrefixCandidate] 里记，这里记的是
+        // 「余码整串上屏的最后一个字」（如 dj→丹 之后 yc→药 的「药」）。
+        // 只在正常选词路径累积：逐段整句 / 标点收尾（thenSuggest=false）传的是整句，
+        // 不是单字，本来也不会命中，这里显式 gate 一下更清楚。
+        if (thenSuggest) recordPrefixPick(word, code)
 
         pending.setLength(0)
         code = ""
@@ -4095,9 +4117,27 @@ class FeiheIme : InputMethodService() {
     /** 上下文断了（标点 / 空格 / 回车 / 删字 / 切模式）：联想和它的依据一起清掉。 */
     private fun forgetContext() {
         prevWord = ""
+        prefixPhrase.reset() // 连续选字的链也断了（和 prevWord 同一个「上下文」口径）
         if (suggestions.isEmpty()) return
         suggestions = emptyList()
         renderCandidates()
+    }
+
+    /**
+     * 把一次「前缀选字」喂进累积器，够了就合成自造词落库。
+     *
+     * 只处理双拼：全拼模式手上没有双拼码段，解不出全拼，直接跳过。
+     * 判重交给 core 的 `pinyinOf`（词库已有该整词就不重复学）。
+     */
+    private fun recordPrefixPick(word: String, code: String) {
+        if (pinyinMode) return
+        val learned = prefixPhrase.onPick(
+            word,
+            code,
+            { NativeEngine.decodePinyin(it) },
+            { c, w -> NativeEngine.pinyinOf(c, w).isNotEmpty() },
+        ) ?: return
+        NativeEngine.learnPhrase(learned.word, learned.pinyin)
     }
 
     private fun commitText(text: CharSequence) {
