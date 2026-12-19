@@ -30,6 +30,7 @@ import com.feihe.ime.clip.ClipHistory
 import com.feihe.ime.clip.OtpCode
 import com.feihe.ime.clip.SmsOtp
 import com.feihe.ime.engine.NativeEngine
+import com.feihe.ime.engine.PhraseLearning
 import com.feihe.ime.segment.SegmentState
 import com.feihe.ime.suggest.EmailSuggest
 import com.feihe.ime.suggest.HostContext
@@ -3790,38 +3791,21 @@ class FeiheIme : InputMethodService() {
      * Windows 端靠 `compose_phrase` 走分段流程解决；Android 没有分段 UI，走的是
      * 「打码 → 从候选里挑字」，所以判定条件换成：**这个词库里查不到，就按自造词记**。
      *
-     * 全拼必须反查得到，任何一环失败就整体放弃——`phrase` 按全拼建索引，拿不到
-     * 可靠的全拼，记下来的词换方案/切全拼之后就再也打不出来，比不记更糟。
+     * 全拼由整串码直接解出（`fwhe` → `fei he`），不再逐字反查——逐字那条路拿
+     * `encodePhrase(汉字)` 当码，对汉字恒返回空，等于永远放弃造词。解不出来
+     * 就放弃：`phrase` 按全拼建索引，拿不到可靠全拼，换方案/切全拼后词就打不出来。
      */
     private fun rememberPhraseIfNew(code: String, word: String) {
-        // 单字不叫「组词」：单字的排序已经由 `freq` 管，记成自造词只会灌垃圾。
-        if (code.isEmpty() || word.length < 2) return
         // 词库里查得到 → 不是新词，别记（会给表里灌重复数据）
         if (NativeEngine.pinyinOf(code, word).isNotEmpty()) return
-        // 反查每个字的全拼。拿不到就放弃：存不进全拼，这个词以后就捞不出来。
-        val syllables = StringBuilder()
-        var i = 0
-        while (i < word.length) {
-            // 按 code point 走，别把 emoji / 生僻字的代理对劈开
-            val cp = word.codePointAt(i)
-            val ch = String(Character.toChars(cp))
-            i += Character.charCount(cp)
-            val py = NativeEngine.pinyinOf(syllableCodeFor(ch), ch)
-            if (py.isEmpty()) return
-            if (syllables.isNotEmpty()) syllables.append(' ')
-            syllables.append(py)
-        }
-        NativeEngine.learnPhrase(word, syllables.toString())
+        // 整串码直接解成全拼。以前这里逐字 encodePhrase(汉字) 反查，
+        // 但 encodePhrase 只吃拼音字母、对汉字恒返回空，逐字那条路永远放弃——
+        // 正是「组过的词下次还是没有」的根因。逻辑抽进 PhraseLearning 纯函数好单测。
+        val full = PhraseLearning.fullPinyinForNewPhrase(code, word) {
+            NativeEngine.decodePinyin(it)
+        } ?: return
+        NativeEngine.learnPhrase(word, full)
     }
-
-    /**
-     * 一个字单独打出来时的码。双拼下是它的两个键，全拼下就是它的拼音。
-     *
-     * 用 `encodePhrase`（引擎里和 Windows 端同一套逻辑）而不是自己拼字符，
-     * 方案切换（小鹤/微软）时不用改这里。
-     */
-    private fun syllableCodeFor(ch: String): String =
-        NativeEngine.encodePhrase(ch).ifEmpty { ch }
 
     /**
      * 前缀候选：只吃掉它对应的那段码，剩下的拼音留在组合串里继续打。
