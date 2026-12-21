@@ -12,6 +12,7 @@ mod dpi;
 mod dllcount;
 mod font;
 mod fullscreen;
+mod ime;
 mod insert;
 mod nls;
 mod quick;
@@ -106,6 +107,8 @@ extern "system" fn DllMain(
         // `clock::now()` 会一直返回 UTC：快捷输入的 `{hour}` 差 8 小时，
         // 日志也打不出本地时间戳。
         feihe_core::clock::set_provider(diag::local_now);
+        // IMM32（老式 IME）兼容层：给 ImeInquire 用的 UI 窗口类注册窗口类
+        ime::register_ui_class();
     }
     BOOL::from(true)
 }

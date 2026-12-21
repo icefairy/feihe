@@ -340,6 +340,7 @@ Section "主程序" SecMain
   ; 注册脚本一起装上：卸载要用，出问题时也能手工重跑
   File "install_tip.ps1"
   File "uninstall_tip.ps1"
+  File "install_ime.ps1"
 
   ; 修复工具：注册状态坏了（语言列表里看不到、添加键盘也没有）时，用户在安装
   ; 目录里双击它就能重写注册，不用重装、不动任何数据文件。
@@ -361,6 +362,11 @@ Section "主程序" SecMain
   !ifndef SELFTEST
   DetailPrint "注册 COM / TSF 组件…"
   StrCpy $R7 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\install_tip.ps1" -DllPath "$INSTDIR\feihe.dll" -DllPath32 "$INSTDIR\feihe32.dll"'
+  Call RunPs
+
+  ; ── IMM32 兼容层（老式 IME，给 IE 之类只认旧接口的程序用）──
+  DetailPrint "注册 IMM32 兼容层…"
+  StrCpy $R7 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\install_ime.ps1" -DllPath "$INSTDIR\feihe.dll" -DllPath32 "$INSTDIR\feihe32.dll"'
   Call RunPs
 
   ; ── 清理老的 ProgramData 副本（register.cmd 时代留下的）──
@@ -421,6 +427,13 @@ Section "Uninstall"
     ${EndIf}
   ${EndIf}
 
+  ${If} ${FileExists} "$INSTDIR\install_ime.ps1"
+    DetailPrint "注销 IMM32 兼容层…"
+    StrCpy $R7 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\install_ime.ps1" -Uninstall'
+    nsExec::ExecToLog '$R7'
+    Pop $R6
+  ${EndIf}
+
   ; 同样不用 /REBOOTOK。uninstall_tip.ps1 末尾已经杀过 ctfmon，映射一释放这里
   ; 当场就能删；万一 32 位宿主还占着，就留着文件并说清楚——绝不能为删一个文件
   ; 弹「要重启吗」，卸载时多这一步最招人烦。
@@ -432,6 +445,7 @@ Section "Uninstall"
   ${EndIf}
   Delete "$INSTDIR\install_tip.ps1"
   Delete "$INSTDIR\uninstall_tip.ps1"
+  Delete "$INSTDIR\install_ime.ps1"
   Delete "$INSTDIR\Feihe-Repair.exe"
   Delete "$INSTDIR\使用帮助.md"
   Delete "$INSTDIR\*.old"

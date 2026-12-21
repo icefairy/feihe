@@ -39,11 +39,13 @@ if exist "%SRC32%" (
   echo [dll] %DEST32%
   REM --- Registry work is done in PowerShell (UTF-8 BOM keeps the Chinese name intact) ---
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install_tip.ps1" -DllPath "%DEST64%" -DllPath32 "%DEST32%"
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install_ime.ps1" -DllPath "%DEST64%" -DllPath32 "%DEST32%"
 ) else (
   echo [warn] 32-bit DLL not found: %SRC32%
   echo        Only 64-bit hosts will work. To build it:
   echo            powershell -ExecutionPolicy Bypass -File build.ps1 -Arch x86
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install_tip.ps1" -DllPath "%DEST64%"
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install_ime.ps1" -DllPath "%DEST64%"
 )
 if errorlevel 1 (
   echo [ERROR] registration failed.

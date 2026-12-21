@@ -32,6 +32,8 @@ windows = { version = "0.62", features = [
     "Win32_System_SystemServices",
     # TSF 核心
     "Win32_UI_TextServices",
+    # IMM32（老式 IME）兼容层：Ime* 入口 + Imm* 上下文结构，见 src/ime.rs
+    "Win32_UI_Input_Ime",
     # GetKeyState：判断 Ctrl/Alt/Win 修饰键
     "Win32_UI_Input_KeyboardAndMouse",
     # 候选窗：自绘 popup 窗口

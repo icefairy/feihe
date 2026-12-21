@@ -131,7 +131,7 @@ struct Segment {
 /// 是为了让「这个键需要状态」这件事在类型上就看得见——调用点必须走
 /// `resolve_punct`，绕不过交替逻辑。
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Punct {
+pub(crate) enum Punct {
     /// 固定文本（破折号/省略号是两个码位，所以不是 `char`）
     One(&'static str),
     /// 成对交替：`(左, 右)`
@@ -367,14 +367,14 @@ impl FeiheTextService {
         candidate::destroy();
     }
 
-    fn modifiers_down() -> bool {
+    pub(crate) fn modifiers_down() -> bool {
         unsafe {
             let down = |vk: u16| (GetKeyState(vk as i32) as u16) & 0x8000 != 0;
             down(VK_CONTROL.0) || down(VK_MENU.0) || down(VK_LWIN.0) || down(VK_RWIN.0)
         }
     }
 
-    fn shift_down() -> bool {
+    pub(crate) fn shift_down() -> bool {
         unsafe { (GetKeyState(VK_SHIFT.0 as i32) as u16) & 0x8000 != 0 }
     }
 
@@ -390,14 +390,15 @@ impl FeiheTextService {
     }
 
     /// 手动分隔符。内部统一存成 `'`，组合串里也原样显示。
-    const SEP: char = '\'';
+    pub(crate) const SEP: char = '\'';
 
     /// 这个虚拟键是不是「手动分隔」键。
     ///
-    /// 全拼和小鹤双拼用分号键（`;`）——它们的编码里没有分号；
-    /// 微软双拼的分号被 `ing` 韵母占用，只能用单引号键顶替，否则 `ing` 打不出来。
-    fn is_separator_key(vk: u8) -> bool {
-        if config::pinyin_mode() || dict::scheme() != Scheme::Ms {
+    /// 全拼和微软双拼用单引号键（`'`）——全拼的 `xi'an` 是老习惯，
+    /// 微软双拼的分号被 `ing` 韵母占用（`;` = ing），也只能用 `'`。
+    /// 小鹤双拼的分号空闲，仍用分号键（`;`）。
+    pub(crate) fn is_separator_key(vk: u8) -> bool {
+        if !config::pinyin_mode() && dict::scheme() != Scheme::Ms {
             vk == VK_OEM_1.0 as u8
         } else {
             vk == VK_OEM_7.0 as u8
@@ -436,7 +437,7 @@ impl FeiheTextService {
     ///
     /// 分隔符只影响**怎么切**，不影响**查什么**：`nihao'ma` 和 `nihaoma`
     /// 查的是同一批候选，只是前者强制在 `hao` 后面断一刀。
-    fn query_code(code: &str) -> Cow<'_, str> {
+    pub(crate) fn query_code(code: &str) -> Cow<'_, str> {
         if code.contains(Self::SEP) {
             Cow::Owned(code.replace(Self::SEP, ""))
         } else {
@@ -785,7 +786,7 @@ impl FeiheTextService {
     /// 能出候选的位置。
     ///
     /// 切不出音节（还没打完）时退一个字符，保证退格永远有反应。
-    fn drop_last_syllable(code: &str) -> String {
+    pub(crate) fn drop_last_syllable(code: &str) -> String {
         // 末尾是分隔符就先删它——那是用户上一步刚敲的键，不该连音节一起吞掉
         if let Some(s) = code.strip_suffix(Self::SEP) {
             return s.to_string();
@@ -1079,7 +1080,7 @@ impl FeiheTextService {
     /// 返回 `Punct` 而不是字符串：双引号要交替，解析（翻转 `quote_open`）必须发生在
     /// **真正要上屏**的那一刻——`OnTestKeyDown` 只是「让我看一眼」，它要是也跟着
     /// 解析，每次按键都会白翻一次，用户拿到的引号方向就反了。
-    fn chinese_shift_punct(
+    pub(crate) fn chinese_shift_punct(
         vk: u8,
         layout_ok: impl FnOnce(u8, char) -> bool,
     ) -> Option<Punct> {
@@ -1118,7 +1119,7 @@ impl FeiheTextService {
     /// 4 = Alt，`AltGr` 是 2|4。要求高字节**恰好等于 1**：德语布局的 `$` 要 AltGr、
     /// 法语 AZERTY 的数字键要 Shift 才出数字，那些布局按 `Shift+这个键` 本来就不是
     /// 这个 ASCII，不该被我们换掉。
-    fn layout_shift_char_is(vk: u8, want: char) -> bool {
+    pub(crate) fn layout_shift_char_is(vk: u8, want: char) -> bool {
         unsafe {
             let r = VkKeyScanExW(want as u16, GetKeyboardLayout(0));
             // 负值 = 这个布局根本打不出这个字符
@@ -1145,7 +1146,7 @@ impl FeiheTextService {
     ///
     /// 返回 `Punct` 是给上屏路径用的——多字符的符号（破折号/省略号）和需要交替的
     /// 引号都得靠它，`Option<char>` 表达不了。
-    fn chinese_punct_for(vk: u8) -> Option<Punct> {
+    pub(crate) fn chinese_punct_for(vk: u8) -> Option<Punct> {
         if Self::shift_down() {
             return None;
         }
@@ -1224,7 +1225,7 @@ impl FeiheTextService {
     }
 
     /// 虚拟键 → 编码字符
-    fn code_char(vk: u8) -> Option<char> {
+    pub(crate) fn code_char(vk: u8) -> Option<char> {
         if vk.is_ascii_uppercase() {
             return Some((vk as char).to_ascii_lowercase());
         }
@@ -1371,7 +1372,7 @@ impl FeiheTextService {
     /// 三种情况没有信息量，直接吞掉：编码为空、已经有分隔符结尾、快捷输入态。
     /// 双拼额外要求断在**完整音节**之后（音节定长 2），否则 `vh'sj` 这种
     /// 半截音节会让整串切不出来，反而更难用。
-    fn can_insert_sep(code: &str) -> bool {
+    pub(crate) fn can_insert_sep(code: &str) -> bool {
         if code.is_empty() || code.ends_with(Self::SEP) || code.starts_with(quick::PREFIX) {
             return false;
         }
@@ -5416,6 +5417,37 @@ mod tests {
         config::set_pinyin_mode(true);
         assert!(FeiheTextService::can_insert_sep("niha"));
         config::set_pinyin_mode(false);
+    }
+
+    /// 分隔键的键位表：全拼 / 微软双拼用 `'`，小鹤双拼用 `;`。
+    /// 全拼以前用 `;`——按用户要求改成 `'`（`xi'an` 的老习惯），`;` 还原成「；」。
+    #[test]
+    fn separator_key_by_mode() {
+        let _g = crate::config::test_guard();
+        let _g = lock();
+        let semi = VK_OEM_1.0 as u8;
+        let quote = VK_OEM_7.0 as u8;
+
+        // 小鹤双拼：分号
+        dict::set_scheme(Scheme::Xiaohe);
+        config::set_pinyin_mode(false);
+        assert!(FeiheTextService::is_separator_key(semi));
+        assert!(!FeiheTextService::is_separator_key(quote));
+        assert_eq!(FeiheTextService::code_char(semi), Some(FeiheTextService::SEP));
+
+        // 全拼：单引号，分号不再是分隔键（归中文标点「；」）
+        config::set_pinyin_mode(true);
+        assert!(FeiheTextService::is_separator_key(quote));
+        assert!(!FeiheTextService::is_separator_key(semi));
+        assert_eq!(FeiheTextService::code_char(quote), Some(FeiheTextService::SEP));
+        assert_eq!(FeiheTextService::code_char(semi), None);
+        config::set_pinyin_mode(false);
+
+        // 微软双拼：单引号（分号是 ing）
+        dict::set_scheme(Scheme::Ms);
+        assert!(FeiheTextService::is_separator_key(quote));
+        assert!(!FeiheTextService::is_separator_key(semi));
+        dict::set_scheme(Scheme::Xiaohe);
     }
 
     #[test]

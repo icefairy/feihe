@@ -41,10 +41,24 @@ pub fn resolve() -> PathBuf {
         return fallback;
     };
     if !writable(&exe_dir) {
+        // IMM32 兼容层那份副本装在 System32 / SysWOW64（imm32 按文件名从系统目录加载，
+        // 那里不可写）：别退回 %APPDATA% 另起一份配置——真正的安装目录是
+        // %LOCALAPPDATA%\Feihe，读它才能跟 TSF 那边共用同一份 config.ini / freq.txt。
+        if let Some(local) = local_dir() {
+            if local.is_dir() && writable(&local) {
+                return local;
+            }
+        }
         return fallback;
     }
     migrate(&fallback, &exe_dir);
     exe_dir
+}
+
+/// 安装器默认的安装目录：`%LOCALAPPDATA%\Feihe`。
+fn local_dir() -> Option<PathBuf> {
+    let base = std::env::var("LOCALAPPDATA").ok()?;
+    Some(PathBuf::from(base).join("Feihe"))
 }
 
 /// 本 DLL 所在目录（不是宿主 EXE 的目录）。
