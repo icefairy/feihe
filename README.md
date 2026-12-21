@@ -1193,6 +1193,26 @@ unregister.cmd    :: 全部移除
 安装后到 `设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘` 里应出现「飞鹤拼音」，
 用 `Win+Space` 或 `Ctrl+Shift` 切换。**若列表未刷新，注销重登一次**（输入法列表由 shell 缓存）。
 
+### 老软件兼容层：IMM32（给 IE 之类只认旧接口的程序）
+
+TSF 只对 TSF-aware 的宿主有效。**IE 的老编辑控件、更老的 Win32 程序**只认老一套：
+系统去 `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts` 里按 KLID 找 `IME File`，
+再用 `ImeInquire` / `ImeProcessKey` / `ImeToAsciiEx` 这套回调来问它。
+
+安装包会顺带装一个**同引擎的 IMM32 兼容层**（`src/ime.rs`，和 TSF 同一个 `feihe.dll`）：
+
+- 键盘列表里多一项 **「飞鹤拼音 (兼容)」**（KLID `E0F10804`）。`Win+Space` 切到它，
+  IE 里打字就走 IMM32 通道；词库 / 双拼 / 全拼 / 候选窗跟 TSF 模式同一份（配置也读同一个
+  `%LOCALAPPDATA%\Feihe`）；
+- 注册时会把 64 位 DLL 拷成 `%WINDIR%\System32\feihe_ime.dll`、32 位拷成
+  `%WINDIR%\SysWOW64\feihe_ime.dll`（imm32 按文件名从系统目录加载 IME，WOW64
+  重定向让 32/64 位宿主各取各的）；
+- 只做**主路**：字母编码 → 候选 → 数字/空格上屏、退格、Esc、翻页、中文标点；
+  TSF 模式里的辅助码 / 分词 / 快捷输入 / 联想在这一层没有接；
+- 脚本：`installer/install_ime.ps1 -DllPath <feihe.dll> -DllPath32 <feihe32.dll>`
+  （管理员；`-Uninstall` 卸载）。安装器和 `register.cmd` 会自动调用；
+- 自测工具在 `tools/imehost/`（`ime_direct_test.c` 协议级自检，不用注册）。
+
 **注册状态坏了不用重装**：安装目录里有 `Feihe-Repair.exe`，双击就重新写一遍
 COM / TSF 注册和键盘列表（几秒钟，**不动任何文件**，不碰词库和个人设置）。它内嵌了
 `install_tip.ps1`，所以安装目录里那份被删了也能跑。

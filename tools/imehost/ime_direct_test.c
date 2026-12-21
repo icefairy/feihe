@@ -91,9 +91,14 @@ static void key(HIMC himc, UINT vk, const char *tag) {
             BYTE *b = (BYTE *)malloc(need);
             CANDIDATELIST *cl = (CANDIDATELIST *)b;
             ImmGetCandidateListW(himc, 0, cl, need);
-            printf("   cand count=%lu sel=%lu pageStart=%lu pageSize=%lu first=[%ls]\n",
-                   cl->dwCount, cl->dwSelection, cl->dwPageStart, cl->dwPageSize,
-                   cl->dwCount ? (wchar_t *)(b + cl->dwOffset[0]) : L"");
+            if (cl->dwCount) {
+                wchar_t *w0 = (wchar_t *)(b + cl->dwOffset[0]);
+                printf("   cand count=%lu sel=%lu pageStart=%lu pageSize=%lu first0=%04x %04x\n",
+                       cl->dwCount, cl->dwSelection, cl->dwPageStart, cl->dwPageSize,
+                       (unsigned)w0[0], (unsigned)w0[1]);
+            } else {
+                printf("   cand count=0\n");
+            }
             free(b);
         }
     }
