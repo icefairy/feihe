@@ -49,4 +49,49 @@ object VoiceWave {
         // rms^(2/3) 再乘 2.0
         return min(1f, (rms * rms).pow(1.0 / 3.0).toFloat() * 2f)
     }
+
+    /**
+     * 从逐帧音量序列里找出**音频切点**（长静音段的中点，采样下标）。
+     *
+     * 为什么是切点而不是「停顿位置占比」：paraformer 识别字数 ≠ 说话字数，
+     * 按占比把停顿映射到文本字符必然错位（实测「语音输入|能不能」被插到
+     * 「能不|能」后）。正解是**在静音中点切开原始音频，各段独立识别**——
+     * 静音里没有字，切了不丢字，标点落点天然就是段边界。
+     *
+     * 阈值取 (min+max)/2 自适应，抗麦克风底噪；连续低音量 ≥10 帧（≈0.32s）
+     * 才算切点，首尾静音不算。纯函数，不碰 Android API。
+     *
+     * @param levels 逐帧音量（[levelOf] 的输出），一帧对应录音循环里一次 read
+     * @param windowSize 一帧的采样点数（VAD_WINDOW = 512 @16k）
+     * @return 每个切点在原始 PCM 里的采样下标（升序）
+     */
+    fun findSplitPoints(levels: FloatArray, windowSize: Int = 512): List<Int> {
+        if (levels.size < 3) return emptyList()
+        var min = Float.MAX_VALUE
+        var max = -Float.MAX_VALUE
+        for (v in levels) {
+            if (v < min) min = v
+            if (v > max) max = v
+        }
+        val threshold = (min + max) / 2f
+        val minSilenceFrames = 10 // 10 帧 ≈ 0.32s，短于此的多半是换气
+        val out = ArrayList<Int>()
+        var lowStart = -1
+        for (i in levels.indices) {
+            if (levels[i] < threshold) {
+                if (lowStart < 0) lowStart = i
+            } else if (lowStart >= 0) {
+                val len = i - lowStart
+                // 前后都有语音才算句中切点：开头按下麦到开口、结尾松手的静音都不切
+                val before = lowStart > 0
+                if (len >= minSilenceFrames && before) {
+                    // 静音段中点 → 采样下标，落在静音中央，绝不切到字
+                    out.add((lowStart + len / 2) * windowSize)
+                }
+                lowStart = -1
+            }
+        }
+        // 结尾的低音段不处理：后面没语音，不是句中停顿
+        return out
+    }
 }

@@ -114,3 +114,17 @@
 小畜卦	xiao xu gua
 大畜卦	da xu gua
 噬嗑卦	shi he gua
+
+# ── 中医宝典（db）中成药：2026-12-18 CI 里 `generated_words_are_all_searchable` 报的
+# 「编码失败」逐个钉。原因是 db 把词根和剂型连写（`Naodesheng W a n` → nao w sheng wan），
+# 这类读音已从 _overrides_tcm_db.txt 移出、改由 pypinyin 现算，但现算会撞上多音字：
+#   护肝片 → pypinyin 给 hu gan pian（肝 gān 不读 gàn）、拗 只给 niu（这里是 ào）、
+#   娥 只给 e（这里读 é 但无声调差别，pypinyin 给的 e 编不出码）。
+# db 自带的词级读音比字级猜测准，所以按 db 原意钉死。
+护肝丸	hu gan wan
+护肝片	hu gan pian
+利膈丸	li ge wan
+青娥丸	qing e wan
+三拗片	san ao pian
+四逆汤	si ni tang
+妇宁康片	fu ning kang pian

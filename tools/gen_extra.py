@@ -144,7 +144,12 @@ def load_overrides():
     文件名以 `_` 开头，所以不会被当成词表扫进分类。
     """
     m = {}
-    paths = [OVERRIDES] + sorted(glob.glob(os.path.join(WL, "_overrides_*.txt")))
+    paths = sorted(glob.glob(os.path.join(WL, "_overrides_*.txt"))) + [OVERRIDES]
+    # 注意顺序：**后读的覆盖先读的**，所以人工的 `tools/pinyin_overrides.txt` 放最后，
+    # 它永远压过机器生成的 `_overrides_*.txt`。`_overrides_tcm_db.txt` 里有一批 db 自带
+    # 读音编不出码（词根和剂型连写，如 `Naodesheng W a n`），人工钉的就是这批——
+    # 顺序反了的话人工钉的那条会被机器生成的那条盖掉，而且现象是「拼音明明是对的、
+    # 词还是编不出码」，非常难查。
     for path in paths:
         for line in read_lines(path):
             if "\t" not in line:

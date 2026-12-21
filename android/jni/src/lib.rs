@@ -265,7 +265,28 @@ pub extern "system" fn Java_com_feihe_ime_engine_NativeEngine_lookupInputNative<
             return String::new();
         }
         let mut out = r.code;
-        for w in &r.words {
+        // 第一候选原样保留——退格拆字 / 空格上屏都只看它，位置绝不能动。
+        if let Some(first) = r.words.first() {
+            out.push('\n');
+            out.push_str(first.as_ref());
+        }
+        // 全拼次优切分候选（xian → 西安）：紧跟第一候选之后。
+        // 主码 `xm` 的同码词有几百条，若把「西安」追加到末尾用户要翻十几页才
+        // 看得到，等于没修。core 的 lookup 按词频排，「西安」是最高频的一条。
+        // 只取前 3 条：再多会把「现/线」这些高频单字挤走，反而倒退。
+        // 只在全拼模式生效，双拼返回空；和 Windows 端共用 core 一份真值。
+        let alt = feihe_core::dict::alt_split_candidates(
+            &input,
+            pinyin_mode != 0,
+            &r.words,
+            3usize.min(n),
+        );
+        for w in &alt {
+            out.push('\n');
+            out.push_str(w.as_ref());
+        }
+        // 其余主候选（从第 2 条起）。
+        for w in r.words.iter().skip(1) {
             out.push('\n');
             out.push_str(w.as_ref());
         }

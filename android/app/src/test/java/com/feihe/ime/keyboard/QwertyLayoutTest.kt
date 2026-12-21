@@ -97,28 +97,29 @@ class QwertyLayoutTest {
     }
 
     /**
-     * 底排结构 = 豆包 1.5.9 实测钉死：`123 | ，| / | ␣ | . | 中 | ↵` 共 7 键。
+     * 底排结构：2026-12-14 起 5 键 `123 | ，/,(上滑 。/.) | 空格 | 中/英 | ↵`。
      *
-     * 旧断言「空格两侧只留功能键」是自己布局时代的产物（防盲按空格蹭到标点）。
-     * 2026-12-11 起严格对齐豆包：豆包空格两侧本来就是 / 和 . 两个独立键
-     * （skin XML ButtonSymbol），用户要的就是这套肌肉记忆。
+     * 用户要求去掉空格左右两个独立键（斜杠 → S 上滑、英文点 → X 上滑），
+     * 空出的宽度全并给空格。旧「7 键对齐豆包」断言作废。
      */
     @Test
-    fun `底排 7 键结构对齐豆包实测`() {
+    fun `底排 5 键 空格两侧无独立斜杠句点键`() {
         val bottom = QwertyLayout.rows.last()
-        assertEquals("豆包底排应该是 7 个键", 7, bottom.size)
+        assertEquals("底排应该是 5 个键", 5, bottom.size)
         assertEquals(
-            "底排顺序应为豆包实测排布",
-            listOf("123", "，", "/", "", ".", "中", "↵"),
+            "底排顺序",
+            listOf("123", "，", "", "中", "↵"),
             bottom.map { it.label },
         )
         val spaceIdx = bottom.indexOfFirst { it.kind == KeyKind.SPACE }
-        assertEquals("空格左边应是斜杠键", KeyKind.TEXT, bottom[spaceIdx - 1].kind)
-        assertEquals("空格右边应是句点键", KeyKind.TEXT, bottom[spaceIdx + 1].kind)
+        assertEquals("空格左边应是标点键，不是斜杠", KeyKind.PUNCT, bottom[spaceIdx - 1].kind)
+        assertEquals("空格右边应是中英切换键", KeyKind.MODE, bottom[spaceIdx + 1].kind)
         // 英文态结构相同，只标点键字符不同
         val bottomEn = QwertyLayout.rowsOf(chinese = false).last()
-        assertEquals("英文底排也应 7 键", 7, bottomEn.size)
+        assertEquals("英文底排也应 5 键", 5, bottomEn.size)
         assertEquals("英文态标点键是半角逗号", ",", bottomEn[1].code)
+        // 空格必须明显比旧 3.13 更宽（吃进两个键的 0.84）
+        assertTrue("空格应变宽", QwertyLayout.rows.flatten().first { it.kind == KeyKind.SPACE }.weight > 4.5f)
     }
 
     /** 斜杠以前整个键盘都打不出来，现在必须在某个字母键的上滑里。 */
@@ -229,12 +230,27 @@ class QwertyLayoutTest {
         assertTrue("英文上滑缺双引号 \"", "\"" in en)
     }
 
-    /** 中文模式仍要保留弯引号——中文排版里直引号是错的。 */
+    /**
+     * 中文右弯引号仍在上滑（l 键）；左弯引号 `“` 2026-12-16 起把字母区 k 上滑
+     * 让给了全拼隔音符 `'`，但 `“` 仍是中文符号页主键（见 reachable 那条不丢符号
+     * 的测试），中文排版照样能打。
+     */
     @Test
-    fun `中文上滑保留中文双引号`() {
+    fun `中文上滑保留中文右弯引号`() {
         val zh = QwertyLayout.swipeMap(chinese = true).values
-        assertTrue("中文上滑缺左弯引号 “", "“" in zh)
         assertTrue("中文上滑缺右弯引号 ”", "”" in zh)
+        assertTrue("中文态仍要能打出左弯引号 “（符号页主键）", reachable(chinese = true).contains("“"))
+    }
+
+    /** 中文 k 上滑是全拼隔音符 `'`（进组合串拆拼音），并标记成 SEPARATOR kind。 */
+    @Test
+    fun `中文 k 上滑是隔音符`() {
+        assertEquals("中文 k 上滑应是隔音符 '", "'", QwertyLayout.SWIPE['k'])
+        val kKey = QwertyLayout.rows.flatten().first { it.kind == KeyKind.CHAR && it.code == "k" }
+        assertEquals("中文 k 上滑应走 SEPARATOR（进组合串）", KeyKind.SEPARATOR, kKey.swipeKind)
+        // 英文 k 上滑也是 '，但那是字面单引号，走默认 TEXT（swipeKind 为 null）
+        val enMap = QwertyLayout.swipeMap(chinese = false)
+        assertEquals("英文 k 上滑也是单引号", "'", enMap['k'])
     }
 
     /**
@@ -255,21 +271,20 @@ class QwertyLayoutTest {
     }
 
     /**
-     * 上滑表**逐键钉死豆包 1.5.9 实测**（skin XML：input_kbd_pinyin26.xml /
-     * input_kbd_english26.xml 的 ficon_text 属性，2026-12-11 解包抄录）。
-     *
-     * 旧「同类标点中英同键、只换全角半角」原则被「严格参考豆包」覆盖：
-     * 豆包行3 中英**不同键不同符**（中文 x→. v→、，英文 x→_ v→&）。
+     * 上滑表逐键钉死。基线是豆包 1.5.9 实测（skin XML ficon_text，2026-12-11 抄录），
+     * 但 2026-12-14 起按用户要求改了中文 s→/（英文本就是 /）；
+     * 2026-12-16 起 x→_（英文下划线，中英一致）——这是用户明确要求，非豆包实测。
      * 以后谁改这张表，这里直接报出差异。
      */
     @Test
-    fun `上滑表逐键钉死豆包实测`() {
+    fun `上滑表逐键钉死`() {
         val zhExpected = mapOf(
             'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
             'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
             'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
-            'h' to "）", 'j' to "～", 'k' to "\u201c", 'l' to "\u201d",
-            'z' to "@", 'x' to ".", 'c' to "#", 'v' to "、", 'b' to "？",
+            // 2026-12-16 起中文 k 上滑 = 全拼隔音符 '（用户要求），不再是左引号
+            'h' to "）", 'j' to "～", 'k' to "'", 'l' to "\u201d",
+            'z' to "@", 'x' to "_", 'c' to "#", 'v' to "、", 'b' to "？",
             'n' to "！", 'm' to "…",
         )
         val enExpected = mapOf(
@@ -280,17 +295,17 @@ class QwertyLayoutTest {
             'z' to "@", 'x' to "_", 'c' to "#", 'v' to "&", 'b' to "?",
             'n' to "!", 'm' to "…",
         )
-        assertEquals("中文上滑表应与豆包 1.5.9 实测一致", zhExpected, QwertyLayout.SWIPE)
-        assertEquals("英文上滑表应与豆包 1.5.9 实测一致", enExpected, QwertyLayout.SWIPE_EN)
+        assertEquals("中文上滑表应与钉死的基线一致", zhExpected, QwertyLayout.SWIPE)
+        assertEquals("英文上滑表应与钉死的基线一致", enExpected, QwertyLayout.SWIPE_EN)
     }
 
-    /** 下划线必须在字母区上滑可达（用户实测痛点：符号页翻不到）。 */
+    /** x 键上滑改成英文下划线（2026-12-16 用户要求，中英一致）。英文点由底排标点键上滑承担，见 350 行测试。 */
     @Test
-    fun `英文上滑能打出下划线`() {
-        assertTrue(
-            "英文上滑里必须有 _",
-            "_" in QwertyLayout.swipeMap(chinese = false).values,
-        )
+    fun `x 键上滑是英文下划线`() {
+        assertEquals("_", QwertyLayout.SWIPE['x'])
+        assertEquals("_", QwertyLayout.SWIPE_EN['x'])
+        assertTrue("英文上滑里必须有下划线 _", "_" in QwertyLayout.swipeMap(chinese = false).values)
+        assertTrue("中文上滑里必须有下划线 _", "_" in QwertyLayout.swipeMap(chinese = true).values)
     }
 
     /**
@@ -372,8 +387,7 @@ class QwertyLayoutTest {
      * 中文模式上滑仍以全角标点为主。
      *
      * 2026-12-11 对齐豆包后的调整：《》移到符号页上滑（不在字母页表里）；
-     * 豆包中文态 x 键上滑是半角句点（豆包实测就是 x→.），旧断言
-     * 「中文模式不该有半角句号」随之作废，改为钉豆包的例外。
+     * 2026-12-16 起 x 键上滑按用户要求改成英文下划线 _（中英一致）。
      */
     @Test
     fun `中文模式上滑是全角标点`() {
@@ -381,8 +395,8 @@ class QwertyLayoutTest {
         for (p in listOf("！", "？", "：", "；", "、")) {
             assertTrue("中文模式上滑缺全角「$p」", p in zh)
         }
-        // 豆包设计例外：x 键上滑 = 半角句点（豆包实测 x→.）
-        assertTrue("中文态 x 上滑应是半角句点（豆包同款）", "." in zh)
+        // 2026-12-16：x 键上滑 = 英文下划线 _（用户要求，中英一致）
+        assertTrue("中文态 x 上滑应是下划线 _", "_" in zh)
         // 两套互不污染：中文态不该有半角问号/叹号
         for (p in listOf("?", "!")) {
             assertTrue("中文模式上滑不该有半角「$p」", p !in zh)

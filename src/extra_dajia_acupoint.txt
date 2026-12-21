@@ -9,12 +9,12 @@
 上廉	shang lian
 上星	shang xing
 上脘	shang wan
-上迎香	exhn
+上迎香	shang ying xiang
 上髎	shang liao
 下关	xia guan
 下巨虚	xia ju xu
 下廉	xia lian
-下极俞	exb
+下极俞	xia ji yu
 下脘	xia wan
 下髎	xia liao
 丘墟	qiu xu
@@ -24,7 +24,7 @@
 中府	zhong fu
 中庭	zhong ting
 中极	zhong ji
-中泉	exue
+中泉	zhong quan
 中注	zhong zhu
 中渎	zhong du
 中渚	zhong zhu
@@ -32,11 +32,11 @@
 中膂俞	zhong lv yu
 中都	zhong du
 中髎	zhong liao
-中魁	exue
+中魁	zhong kui
 丰隆	feng long
 乳中	ru zhong
 乳根	ru gen
-二白	exue
+二白	er bai
 二间	er jian
 云门	yun men
 五处	wu chu
@@ -54,24 +54,24 @@
 俞府	yu fu
 偏历	pian li
 兑端	dui duan
-八邪	exue
-八风	exle
+八邪	ba xie
+八风	ba feng
 关元俞	guan yuan yu
 关元	guan yuan
 关冲	guan chong
 内关	nei guan
 内庭	nei ting
-内膝眼	exle
-内踝尖	exle
-内迎香	exhn
+内膝眼	nei xi yan
+内踝尖	nei huai jian
+内迎香	nei ying xiang
 冲门	chong men
 冲阳	chong yang
 列缺	lie que
 前谷	qian gu
 前顶	qian ding
 劳宫	lao gong
-十七椎	exb
-十宣	exue
+十七椎	shi qi chui
+十宣	shi xuan
 华盖	hua gai
 印堂	gv
 厉兑	li dui
@@ -91,8 +91,8 @@
 四渎	si du
 四满	si man
 四白	si bai
-四神聪	exhn
-四缝	exue
+四神聪	si shen cong
+四缝	si feng
 囟会	xin hui
 地五会	di wu hui
 地仓	di cang
@@ -100,8 +100,8 @@
 复溜	fu liu
 外丘	wai qiu
 外关	wai guan
-外劳宫	exue
-外踝尖	exle
+外劳宫	wai lao gong
+外踝尖	wai huai jian
 外陵	wai ling
 大巨	da ju
 大敦	da dun
@@ -113,7 +113,7 @@
 大迎	da ying
 大钟	da zhong
 大陵	da ling
-大骨空	exue
+大骨空	da gu kong
 天冲	tian chong
 天宗	tian zong
 天容	tian rong
@@ -132,16 +132,16 @@
 头临泣	tou lin qi
 头窍阴	tou qiao yin
 头维	tou wei
-夹脊	exb
+夹脊	jia ji
 委中	wei zhong
 委阳	wei yang
 孔最	kong zui
 安眠	an mian
 完骨	wan gu
-定喘	exb
+定喘	ding chuan
 小海	xiao hai
 小肠俞	xiao chang yu
-小骨空	exue
+小骨空	xiao gu kong
 少冲	shao chong
 少商	shao shang
 少府	shao fu
@@ -159,7 +159,7 @@
 廉泉	lian quan
 建里	jian li
 强间	qiang jian
-当阳	exhn
+当阳	dang yang
 彧中	yu zhong
 心俞	xin yu
 志室	zhi shi
@@ -209,13 +209,13 @@
 气海俞	qi hai yu
 气海	qi hai
 气穴	qi xue
-气端	exle
+气端	qi duan
 气舍	qi she
 水泉	shui quan
 水突	shui tu
 浮白	fu bai
 浮郄	fu qie
-海泉	exhn
+海泉	hai quan
 消泺	xiao luo
 涌泉	yong quan
 液门	ye men
@@ -231,18 +231,18 @@
 照海	zhao hai
 牵正	qian zheng
 犊鼻	du bi
-独阴	exle
+独阴	du yin
 率谷	lv gu
 玉堂	yu tang
 玉枕	yu zhen
-玉液	exhn
+玉液	yu ye
 环跳	huan tiao
-球后	exhn
+球后	qiu hou
 申脉	shen mai
-痞根	exb
+痞根	pi gen
 白环俞	bai huan yu
 百会	bai hui
-百虫窝	exle
+百虫窝	bai chong wo
 目窗	mu chuang
 眉冲	mei chong
 睛明	jing ming
@@ -268,15 +268,15 @@
 络却	luo que
 维道	wei dao
 缺盆	que pen
-翳明	exhn
+翳明	yi ming
 翳风	yi feng
 耳和髎	er he liao
-耳尖	exhn
+耳尖	er jian
 耳门	er men
-聚泉	exhn
+聚泉	ju quan
 肓俞	huang yu
 肓门	huang men
-肘尖	exue
+肘尖	zhou jian
 肘髎	zhou liao
 肝俞	gan yu
 肩中俞	jian zhong yu
@@ -290,7 +290,7 @@
 肾俞	shen yu
 胃仓	wei cang
 胃俞	wei yu
-胃脘下俞	exb
+胃脘下俞	wei wan xia yu
 胆俞	dan yu
 胞肓	bao huang
 胸乡	xiong xiang
@@ -300,10 +300,10 @@
 脾俞	pi yu
 腕骨	wan gu
 腰俞	yao yu
-腰奇	exb
-腰宜	exb
-腰痛点	exue
-腰眼	exb
+腰奇	yao qi
+腰宜	yao yi
+腰痛点	yao tong dian
+腰眼	yao yan
 腰阳关	yao yang guan
 腹哀	fu ai
 腹结	fu jie
@@ -339,10 +339,10 @@
 通里	tong li
 郄门	qie men
 里内庭	li nei ting
-金津	exhn
+金津	jin jin
 长强	zhang qiang
 间使	jian shi
-阑尾	exle
+阑尾	lan wei
 阳交	yang jiao
 阳池	yang chi
 阳溪	yang xi
@@ -365,7 +365,7 @@
 隐白	yin bai
 青灵	qing ling
 颅息	lu xi
-颈百劳	exhn
+颈百劳	jing bai lao
 颊车	jia che
 颔厌	han yan
 颧髎	quan liao
@@ -375,13 +375,13 @@
 风门	feng men
 食窦	shi dou
 髀关	bi guan
-髋骨	exle
+髋骨	kuan gu
 魂门	hun men
 魄户	po hu
-鱼腰	exhn
+鱼腰	yu yao
 鱼际	yu ji
 鸠尾	jiu wei
-鹤顶	exle
+鹤顶	he ding
 龈交	ken jiao
 大间穴	da jian xue
 小间穴	xiao jian xue
@@ -394,7 +394,7 @@
 三眼穴	san yan xue
 复原穴	fu yuan xue
 木炎穴	mu yan xue
-还巢穴	huan chao xue
+还巢穴	hai chao xue
 眼黄穴	yan huang xue
 火膝穴	huo xi xue
 指肾穴	zhi shen xue
@@ -416,7 +416,7 @@
 正宗穴	zheng zong xue
 正士穴	zheng shi xue
 搏球穴	bo qiu xue
-一重穴	yi chong xue
+一重穴	yi zhong xue
 二重穴	er chong xue
 三重穴	san chong xue
 四花上穴	si hua shang xue
@@ -464,7 +464,7 @@
 水耳穴	shui er xue
 耳背穴	er bei xue
 耳三穴	er san xue
-重子穴	chong zi xue
+重子穴	zhong zi xue
 重仙穴	zhong xian xue
 上白穴	shang bai xue
 大白穴	da bai xue
@@ -555,7 +555,7 @@
 州金穴	zhou jin xue
 州水穴	zhou shui xue
 分金穴	fen jin xue
-后椎穴	hou zhui xue
+后椎穴	hou chui xue
 首英穴	shou ying xue
 富顶穴	fu ding xue
 后枝穴	hou zhi xue

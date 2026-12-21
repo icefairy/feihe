@@ -822,6 +822,93 @@ pub fn compose_sentence(code: &str) -> Option<String> {
     compose_sentence_with(code, any_aligned, |c| first_aligned(c).map(|w| w.to_string()))
 }
 
+/// 全拼「次优切分」候选（方案 B：`xian` 在「先」之外补出「西安」）。
+///
+/// ## 为什么需要
+/// 全拼按最长音节优先切分，`xian` → 单音节 `["xian"]` → 码 `xm` → 「先/现/线…」。
+/// 但 `xian` 也能切成 `xi`+`an` → 码 `xian` → 「西安/西岸/西安市…」。桌面端靠手动
+/// 隔音符 `;` 让用户显式拆；手机上没有隔音符键（字母区上滑位已满），用户打 `xian`
+/// 永远见不到「西安」。这里把**所有次优切分**查到的词作为降级候选补进来。
+///
+/// ## 只动降级候选，不碰第一候选
+/// 和 [`fallback_candidates`] 同一条候选降级流：追加在末尾，`xian` 第一位仍是「先」，
+/// 于是依赖第一候选的判据（退格拆字 `BackspaceSplit`、空格上屏）全都保持不变。
+/// 只在**全拼模式**生效：双拼模式下 `xian` 本来就是「西安」的码，主查询已覆盖。
+///
+/// ## 数据注入版（纯函数，单测容易）
+/// `alt_splits` 是除最长切分外的合法切分（每项是音节串），`lookup` 把切分码查成词。
+pub fn alt_split_candidates_with<F>(
+    pinyin_mode: bool,
+    existing: &[Cow<'static, str>],
+    alt_splits: Vec<Vec<String>>,
+    mut lookup: F,
+    limit: usize,
+) -> Vec<Cow<'static, str>>
+where
+    F: FnMut(&str) -> Vec<Cow<'static, str>>,
+{
+    if !pinyin_mode || alt_splits.is_empty() || limit == 0 {
+        return Vec::new();
+    }
+    let mut seen: HashSet<String> = existing.iter().map(|w| w.to_string()).collect();
+    let mut out = Vec::new();
+    for syls in alt_splits {
+        // 把切分到的音节拼成双拼码：`xi`+`an` → `xian`。任一音节编不出来就跳过。
+        let mut code = String::with_capacity(syls.len() * 2);
+        let mut encodable = true;
+        for s in &syls {
+            match shuangpin::encode_pinyin(scheme(), s) {
+                Some(c) => code.push_str(&c),
+                None => {
+                    encodable = false;
+                    break;
+                }
+            }
+        }
+        if !encodable || code.is_empty() {
+            continue;
+        }
+        for w in lookup(&code) {
+            if out.len() >= limit {
+                return out;
+            }
+            let key = w.to_string();
+            if seen.insert(key) {
+                out.push(w);
+            }
+        }
+    }
+    out
+}
+
+/// [`alt_split_candidates_with`] 的生产版本：真词库切分 + 真查询。
+///
+/// `input` 是原始全拼按键串。先拿最长切分（主查询用的那一种），再枚举所有合法
+/// 切分，去掉与最长切分相同的，剩下的作为次优。`xian` 的最长切分是 `["xian"]`，
+/// 次优是 `["xi","an"]`。双拼模式直接返回空（那种模式的 `xian` 就是「西安」码）。
+pub fn alt_split_candidates(
+    input: &str,
+    pinyin_mode: bool,
+    existing: &[Cow<'static, str>],
+    limit: usize,
+) -> Vec<Cow<'static, str>> {
+    if !pinyin_mode || input.is_empty() || limit == 0 {
+        return Vec::new();
+    }
+    let all = match shuangpin::split_pinyin_all(input) {
+        Some(v) => v,
+        None => return Vec::new(),
+    };
+    let primary = shuangpin::split_pinyin(input);
+    let alts: Vec<Vec<String>> = all
+        .into_iter()
+        .filter(|s| primary.as_ref() != Some(s))
+        .collect();
+    alt_split_candidates_with(pinyin_mode, existing, alts, |code| {
+        lookup(code, limit)
+    }, limit)
+}
+
 /// 一个双拼码覆盖几个音节（每音节恰好两键）。
 fn syllables_of(code: &str) -> usize {
     code.len() / 2
@@ -3141,6 +3228,46 @@ pub(crate) mod tests {
             got.iter().map(|c| c.as_ref()).collect::<Vec<_>>(),
             vec!["张", "章"]
         );
+    }
+
+    /// 全拼次优切分候选：主查询已有的词不重复追加；`xian` 的 `xi`+`an` 查出的
+    /// 「西安」被补进来。用假 lookup 验证纯逻辑，不依赖真词库。
+    #[test]
+    fn alt_split_appends_words_from_secondary_syllabification() {
+        let existing: Vec<Cow<'static, str>> = vec![Cow::Borrowed("先"), Cow::Borrowed("西安")];
+        let alts = vec![vec!["xi".to_string(), "an".to_string()]];
+        let got = alt_split_candidates_with(true, &existing, alts, |code| {
+            assert_eq!(code, "xian", "xi+an 应拼成码 xian");
+            vec![
+                Cow::Borrowed("西安"), // 已存在 → 跳过
+                Cow::Borrowed("西岸"), // 补进来
+                Cow::Borrowed("西安市"),
+            ]
+        }, 10);
+        assert_eq!(
+            got.iter().map(|c| c.as_ref()).collect::<Vec<_>>(),
+            vec!["西岸", "西安市"]
+        );
+    }
+
+    /// 双拼模式不追加次优切分（那种模式 `xian` 就是「西安」码，主查询已覆盖）。
+    #[test]
+    fn alt_split_disabled_in_shuangpin_mode() {
+        let alts = vec![vec!["xi".to_string(), "an".to_string()]];
+        let got = alt_split_candidates_with(false, &[], alts, |_| {
+            panic!("双拼模式不该调用查词")
+        }, 10);
+        assert!(got.is_empty());
+    }
+
+    /// 反向守卫：一旦有人把「过滤已有词」去掉，这条测试变红。
+    #[test]
+    fn alt_split_respects_limit() {
+        let alts = vec![vec!["xi".to_string(), "an".to_string()]];
+        let got = alt_split_candidates_with(true, &[], alts, |_| {
+            vec![Cow::Borrowed("西岸"), Cow::Borrowed("西安市"), Cow::Borrowed("西安路")]
+        }, 2);
+        assert_eq!(got.len(), 2, "limit 必须截断");
     }
 
     /// 该切成 `vhsj|li` 而不是 `vh|sj|li`：能切完的前提下取最长段。

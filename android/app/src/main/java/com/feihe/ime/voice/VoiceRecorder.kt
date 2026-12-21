@@ -236,6 +236,12 @@ class VoiceRecorder(
 
         // VAD 是全局复用的，每次录音前 reset，否则上一段的端点状态会带进来。
         val speech = ArrayList<Float>()
+        // 按停顿断句要的是**原始时间轴**上的音频和音量：VAD 会把长停顿切成多段
+        // 并丢掉中间静音，speech 里已经没有停顿了。所以每帧的原始 PCM 全留下
+        // （rawPcm），音量也逐帧记（levels）。切点落在静音中点，切开各段独立识别，
+        // 静音里没有字，切了不丢字。
+        val levels = ArrayList<Float>()
+        val rawPcm = ArrayList<Float>()
         val pcm = ShortArray(VoiceEngine.VAD_WINDOW)
         try {
             record.startRecording()
@@ -243,15 +249,18 @@ class VoiceRecorder(
             while (recording && speech.size < maxSamples) {
                 val n = record.read(pcm, 0, pcm.size)
                 if (n <= 0) continue
+                val level = VoiceWave.levelOf(pcm, n)
+                levels.add(level)
                 // 音量给波形。**节流到约 30ms 一次**：AudioRecord 一帧 512 点只有
                 // 16ms，每帧都 post 到主线程等于每秒 60 次跨线程唤醒 + 一次重绘，
                 // 录音期间把 UI 拖卡不值得，30ms 已经看不出顿。
                 val now = System.currentTimeMillis()
                 if (now - lastLevelAt >= LEVEL_INTERVAL_MS) {
                     lastLevelAt = now
-                    onLevel(VoiceWave.levelOf(pcm, n))
+                    onLevel(level)
                 }
                 val frame = VoiceEngine.pcm16ToFloat(pcm.copyOf(n))
+                rawPcm.addAll(frame.asList())
                 VoiceEngine.withEngine(ctx) { _, vad ->
                     vad.acceptWaveform(frame)
                     while (!vad.empty()) {
@@ -285,38 +294,36 @@ class VoiceRecorder(
         }
 
         main.post { onState(State.RECOGNIZING) }
-        val samples = speech.toFloatArray()
-        // 保留 tokens + timestamps：paraformer 输出的是连续无标点汉字串，
-        // .token 结束时刻之间的停顿是断句信号（见 VoicePunctuator.punctuateByPauses）。
-        // 拿不到就回退成只有句末句号，不改变旧行为。
-        data class Asr(val text: String, val tokens: Array<String>, val stamps: FloatArray)
-        val asr = VoiceEngine.withEngine(ctx) { recognizer, _ ->
-            val stream = recognizer.createStream()
-            try {
-                stream.acceptWaveform(samples, VoiceEngine.SAMPLE_RATE)
-                recognizer.decode(stream)
-                val r = recognizer.getResult(stream)
-                Asr(r.text, r.tokens, r.timestamps)
-            } finally {
-                stream.release()
+        // 在长静音中点切开原始 PCM，各段独立识别。无切点时退化为整段一次。
+        val cuts = VoiceWave.findSplitPoints(levels.toFloatArray(), VoiceEngine.VAD_WINDOW)
+        val boundaries = listOf(0) + cuts + listOf(rawPcm.size)
+        val segments = ArrayList<FloatArray>()
+        for (i in 1 until boundaries.size) {
+            val from = boundaries[i - 1]
+            val to = boundaries[i]
+            if (to > from) segments.add(rawPcm.slice(from until to).toFloatArray())
+        }
+        val texts = VoiceEngine.withEngine(ctx) { recognizer, _ ->
+            segments.map { seg ->
+                val stream = recognizer.createStream()
+                try {
+                    stream.acceptWaveform(seg, VoiceEngine.SAMPLE_RATE)
+                    recognizer.decode(stream)
+                    recognizer.getResult(stream).text
+                } finally {
+                    stream.release()
+                }
             }
         }
         main.post {
-            val raw = asr?.text.orEmpty()
-            if (raw.isBlank()) {
+            val result = VoicePunctuator.punctuateSegments(texts.orEmpty())
+            if (result.isBlank()) {
                 // 区分「确实是引擎报错」和「识别出来是空的」：
                 // 前者要给出原因（用户能照做），后者多半是没说话/麦克风没收到声音。
                 val err = VoiceEngine.lastError()
                 onState(if (err != null) State.FAILED else State.EMPTY)
             } else {
-                // paraformer 不出标点：按语音停顿在句中插逗号/句号，句末再补一个。
-                // 时间戳异常时 punctuateByPauses 内部安全回退到只补句末。
-                onResult(
-                    if (asr != null)
-                        VoicePunctuator.punctuateByPauses(raw.trim(), asr.tokens, asr.stamps)
-                    else
-                        VoicePunctuator.punctuate(raw.trim()),
-                )
+                onResult(result)
                 onState(State.IDLE)
             }
         }

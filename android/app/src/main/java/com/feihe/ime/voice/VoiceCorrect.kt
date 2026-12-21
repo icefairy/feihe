@@ -38,7 +38,17 @@ object VoiceCorrect {
      *   多个候选里，频率高的优先——用户天天打的词更可能是他真想说的。
      *   默认 0 兼容老调用点/单测（没有频率信息时退化为原始的稳定排序）。
      */
-    data class Phrase(val word: String, val pinyin: String, val freq: Long = 0) {
+    data class Phrase(
+        val word: String,
+        val pinyin: String,
+        val freq: Long = 0,
+        /**
+         * 候选来源优先级：越大越优先。自造词 = 1（默认），常用词 = 0。
+         * 同音同长时自造词永远排在常用词前面——用户自己教过的词比词库高频词
+         * 更可能是他想说的。默认 1 兼容老调用点/单测（都当自造词）。
+         */
+        val priority: Int = 1,
+    ) {
         /** 按音节的列表形式，比对时用。 */
         val syllables: List<String>
             get() = pinyin.split(' ').filter { it.isNotEmpty() }
@@ -64,6 +74,79 @@ object VoiceCorrect {
     }
 
     /**
+     * 查「某个全拼读音下的高频词」：给 `tui ge`，返回同音的词（词频序，越靠前越高）。
+     * 实现走引擎的 encodePhrase + lookupInput，这里只抽象成接口，便于 JVM 单测。
+     */
+    fun interface HomophoneLookup {
+        fun top(pinyin: String, limit: Int): List<String>
+    }
+
+    /**
+     * 从 ASR 文本里生成「常用词候选」。
+     *
+     * 原理：ASR 听错的字与正确词**同音**（这是 VoiceCorrect 的硬前提）。所以对文本里
+     * 每个连续片段取读音，查出词库里同音的高频词，作为候选喂给 [correct]。这样
+     * 「退革」能纠成常用词「退格」，即使它不是用户自造词。
+     *
+     * 保守策略（用户 2026-12-14 选「保守」）：
+     * - 只取 2~3 字词：单字同音太多（的/地/得）几乎必错，不碰。
+     * - 每个读音最多取 [topPerReading] 个最高频词。
+     * - **多音字跳过**：读音不唯一时不猜，宁可这条不纠。
+     * - 返回的词 priority=0（常用词），freq 用排名换算——都低于自造词的 priority=1，
+     *   保证自造词永远排在常用词前面（见 [Phrase.priority]）。
+     * - 与原片段相同、长度不符、重复的词都丢掉。
+     *
+     * 纯函数，不碰 Android/JNI，能在 JVM 单测里跑。
+     */
+    fun commonCandidates(
+        text: String,
+        readings: Map<String, List<String>>,
+        lookup: HomophoneLookup,
+        topPerReading: Int = 5,
+        maxWordLen: Int = 3,
+    ): List<Phrase> {
+        val out = ArrayList<Phrase>()
+        val seen = HashSet<String>()
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            val ch = String(Character.toChars(cp))
+            val width = Character.charCount(cp)
+            if (isHan(ch)) {
+                // 2~3 字片段：从 i 起拼读音，要求每字恰好一个读音（多音字跳过）
+                for (n in 2..maxWordLen) {
+                    if (i + n > text.length) break
+                    val slice = text.substring(i, i + n)
+                    if (slice.any { !isHan(it.toString()) }) break
+                    val sylls = ArrayList<String>()
+                    var ok = true
+                    for (k in 0 until n) {
+                        val rs = readings[slice[k].toString()]
+                        if (rs == null || rs.size != 1) { ok = false; break }
+                        sylls.add(rs[0])
+                    }
+                    if (!ok) continue
+                    val pinyin = sylls.joinToString(" ")
+                    val words = lookup.top(pinyin, topPerReading)
+                    var taken = 0
+                    for (w in words) {
+                        // **不能跳过 w == slice**：正确片段的最高频词往往就是它自己，
+                        // 把它留在候选里占住第 1 位，correct 命中后输出原样（no-op）；
+                        // 若跳过它，第 2 名同音词就会上位把正确的词改错。
+                        if (w.length != n || !seen.add(w)) continue
+                        // freq 用「剩余额度」换算：越靠前越高，但数值恒 < topPerReading，
+                        // 配合 priority=0 永远排在自造词（priority=1）之后。
+                        out.add(Phrase(w, pinyin, (topPerReading - taken).toLong(), 0))
+                        taken++
+                    }
+                }
+            }
+            i += width
+        }
+        return out
+    }
+
+    /**
      * 对 [text] 里的每一段连续汉字做纠正。
      *
      * ## 匹配策略：最长优先
@@ -81,11 +164,16 @@ object VoiceCorrect {
         // 只留「能查到每个字拼音」的词，其余参与不了比对
         val usable = phrases.filter { it.syllables.isNotEmpty() && it.word.isNotEmpty() }
         if (usable.isEmpty()) return Result(text, text)
-        // 长词优先（避免短词抢走长词前缀）；**同长按使用频率降序**（用户
-        // 2026-11-14 反馈「频率高的比低的更优先」）。Kotlin 排序稳定，同长同频
-        // 保持词库文件原序，不带频率信息时行为与旧版完全一致。
+        // 排序键（全部降序）：词长 → 来源优先级（自造词 > 常用词）→ 使用频率。
+        // - 长词优先：避免短词抢走长词前缀。
+        // - 优先级：常用词词频动辄几百万，数值上碾压自造词的个位数次数，
+        //   不隔离的话一条高频常用词会顶掉用户亲手教过的自造词。
+        // - 频率：同音同长同来源时，用户打得多的优先（2026-11-14 反馈）。
+        // Kotlin 排序稳定，全相同保持原序；老调用点（都是 priority=1 自造词）
+        // 行为与旧版完全一致。
         val byLen = usable.sortedWith(
             compareByDescending<Phrase> { it.word.length }
+                .thenByDescending { it.priority }
                 .thenByDescending { it.freq }
         )
 

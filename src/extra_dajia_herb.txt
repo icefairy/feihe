@@ -73,7 +73,7 @@
 赤芍	chi shao
 赤芍药	chi shao yao
 车前子	che qian zi
-重楼	chong lou
+重楼	zhong lou
 雌黄	ci huang
 冬瓜子	dong gua zi
 冬葵子	dong kui zi
@@ -323,13 +323,11 @@
 石榴皮	shi liu pi
 石菖蒲	shi chang pu
 石韦	shi wei
-石香葇	shi xiang rou
 石龙子	shi long zi
 砂仁	sha ren
 神曲	shen qu
 苏合香	su he xiang
 苏木	su mu
-蒴藋	shuo diao
 蛇床子	she chuang zi
 蛇蜕	she tui
 蜀漆	shu qi
@@ -389,14 +387,14 @@
 夏枯草	xia ku cao
 小茴香	xiao hui xiang
 小蓟	xiao ji
-徐长卿	xu chang qing
+徐长卿	xu zhang qing
 旋覆花	xuan fu hua
 旋鸡尾	xuan ji wei
 星宿菜	xing xiu cai
 熊胆	xiong dan
 熊脂	xiong zhi
 犀角	xi jiao
-玄参	xuan shen
+玄参	xuan can
 硝石	xiao shi
 细辛	xi xin
 续断	xu duan
@@ -422,7 +420,6 @@
 淫羊藿	yin yang huo
 玉竹	yu zhu
 益母草	yi mu cao
-礜石	yu shi
 禹余粮	yu yu liang
 禹州漏芦	yu zhou lou lu
 芫花	yuan hua
@@ -456,7 +453,7 @@
 竹沥	zhu li
 竹节三七	zhu jie san qi
 竹茹	zhu ru
-紫参	zi shen
+紫参	zi can
 紫河车	zi he che
 紫石英	zi shi ying
 紫苏叶	zi su ye
@@ -473,7 +470,7 @@
 钟乳石	zhong ru shi
 安息香	an xi xiang
 艾叶	ai ye
-莪术	e zhu
+莪术	e shu
 阿魏	a wei
 鹅掌金星草	e zhang jin xing cao
 丁香油	ding xiang you

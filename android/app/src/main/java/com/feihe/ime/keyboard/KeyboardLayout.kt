@@ -24,6 +24,12 @@ data class Key(
      */
     val swipe: String? = null,
     /**
+     * 上滑走的 kind。默认 null = 沿用原键 kind 的既有规则（PUNCT→PUNCT，其余→TEXT）。
+     * 只有中文 k 键的隔音符上滑会覆盖成 [KeyKind.SEPARATOR]：让 `'` 进组合串拆拼音
+     * （`xi'an`→西安），而不是当普通字符直接上屏。
+     */
+    val swipeKind: KeyKind? = null,
+    /**
      * 本行高度（dp）。默认 null 跟容器 [rowHeightDp]（46dp 字母行）。
      * 顶排数字行设为 36——加一排数字不能把整块键盘顶出屏，矮一档最稳。
      */
@@ -68,6 +74,13 @@ enum class KeyKind {
 
     /** 中文标点直出（不走引擎）：`，` `。` */
     PUNCT,
+
+    /**
+     * 全拼隔音符 `'`（中文 k 键上滑）：进组合串当音节边界，不直接上屏。
+     * `xi` + 上滑k + `an` → pending `xi'an` → 引擎强制切成 xi+an → 西安。
+     * 和 [TEXT] 的区别：TEXT 直接上屏字符，SEPARATOR 参与拼音编码。
+     */
+    SEPARATOR,
 
     /** 中英切换 */
     MODE,
@@ -129,7 +142,9 @@ object QwertyLayout {
      *
      * 排布（豆包 1.5.9 实测）：
      * - 行1 QWERTYUIOP 上滑 = **数字 1-0**（Q→1 … P→0）
-     * - 行2 ASDFGHJKL 上滑 = `- / ： ； （ ） ～ “ ”`（A 是半角连字符，不是破折号——）
+     // 第二排 ASDFGHJKL 上滑 = `- / ： ； （ ） ～ 隔音符 ”`
+     // 2026-12-16 起按用户要求，中文 k 上滑由左弯引号 `“` 改为全拼隔音符 `'`
+     // （进组合串拆拼音，见 KeyKind.SEPARATOR；左引号 `“` 仍在中文符号页主键可达）。
      * - 行3 ZXCVBNM 上滑 = `@ . # 、 ？ ！ …`（@ 在 z：拇指自然落点）
      * - 《》—— 等让位给符号页（符号页上滑可达，见 SymbolLayout）
      *
@@ -142,9 +157,10 @@ object QwertyLayout {
         'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
         // 第二排 a..l：豆包中文态实测（J 是全角～，K/L 弯引号）
         'a' to "-", 's' to "/", 'd' to "：", 'f' to "；", 'g' to "（",
-        'h' to "）", 'j' to "～", 'k' to "“", 'l' to "”",
+        'h' to "）", 'j' to "～", 'k' to "'", 'l' to "”",
         // 第三排 z..m：豆包中文态实测（@ . # 、 ？ ！ …）
-        'z' to "@", 'x' to ".", 'c' to "#", 'v' to "、", 'b' to "？",
+        // x 键上滑按用户要求 2026-12-16 改为英文下划线 _（中英一致）
+        'z' to "@", 'x' to "_", 'c' to "#", 'v' to "、", 'b' to "？",
         'n' to "！", 'm' to "…",
     )
 
@@ -155,6 +171,7 @@ object QwertyLayout {
      * 行3 豆包英文态与中文态**不同键不同符**：x→_（下划线编程刚需）、
      * v→&（中文态是 、）——豆包就是这么排的，用户要的就是豆包的肌肉记忆，
      * 旧「中英同键同位」原则（2026-11-14）被「严格对齐豆包」（2026-12-11）覆盖。
+     * 2026-12-16 起按用户要求 x 上滑中英都是 _（中文态也改成 _）。
      *
      * 底排逗号句号键仍由 punctKey 承担（英文态：本体 , / 上滑 .），
      * 与中文态同键同位——豆包 XML 英文态该键显示 "."（上滑 ","）且疑似与
@@ -164,10 +181,10 @@ object QwertyLayout {
         // 第一排：与中文态相同（数字 1-0）
         'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
         'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
-        // 第二排：半角
+        // 第二排：半角（s 上滑斜杠，中文态也是 /，保持同键同位）
         'a' to "-", 's' to "/", 'd' to ":", 'f' to ";", 'g' to "(",
         'h' to ")", 'j' to "~", 'k' to "'", 'l' to "\"",
-        // 第三排：豆包英文态实测（@ _ # & ? ! …；x→_ v→& 与中文态不同）
+        // 第三排：x 上滑恢复英文下划线 _（2026-12-16 用户要求；中英一致）
         'z' to "@", 'x' to "_", 'c' to "#", 'v' to "&", 'b' to "?",
         'n' to "!", 'm' to "…",
     )
@@ -176,7 +193,12 @@ object QwertyLayout {
     fun swipeMap(chinese: Boolean): Map<Char, String> =
         if (chinese) SWIPE else SWIPE_EN
 
-        private fun ch(c: Char, chinese: Boolean = true, weight: Float = 1f) =
+        private fun ch(
+        c: Char,
+        chinese: Boolean = true,
+        weight: Float = 1f,
+        swipeKind: KeyKind? = null,
+    ) =
         Key(
             c.uppercaseChar().toString(),
             KeyKind.CHAR,
@@ -185,6 +207,7 @@ object QwertyLayout {
             // zxcvbnm，让字母区整体左移又不破坏「第三排合计 = 第一排」的键宽对齐。
             weight = weight,
             swipe = swipeMap(chinese)[c],
+            swipeKind = if (chinese && c == 'k') KeyKind.SEPARATOR else swipeKind,
         )
 
     /**
@@ -233,24 +256,19 @@ object QwertyLayout {
     /**
      * 底排（中英共用结构，只有标点键的语言不同）。
      *
-     * **2026-12-11 起严格对齐豆包 1.5.9 的 7 键底排**。豆包 skin XML 权重实测：
-     * 123=70.6、，=37.6、/=35.6、空格=133.6、.=35.6、中/英=38.6、↵=74.6，
-     * 合计 426.2；换算「字母键宽=1」体系（各权重 ÷ 42.62）：
+     * **2026-12-14 起 5 键底排**：`123 | ，/,(上滑 。/.) | 空格 | 中/英 | ↵`。
+     * 用户要求去掉空格左右两个独立键——斜杠改由 S 键上滑（中英态都是 `/`）、
+     * 英文点改由 X 键上滑（英文态）；空出的宽度全部并给空格（盲按更不容易误触）。
+     * 逗号/句号仍由标点键本体+上滑承担，一个都没丢。
      *
-     *   123(1.66) | ，(0.88) | /(0.84) | 空格(3.13) | .(0.84) | 中(0.91) | ↵(1.75)
-     *
-     * 变化（对比旧 6 键底排）：
-     * - ⌘（导航）键移除——豆包没有它；导航入口搬到状态条（与 😊 表情同等待遇，
-     *   2026-11-14 表情搬家先例）。
-     * - 新增 / 和 . 两个独立键（豆包本来就有，空格两侧）。
-     * - 空格中心 49.4%（豆包同款近乎居中；旧布局 46%）。
+     * 权重沿用豆包换算（字母键宽=1），只是把 /（0.84）和 .（0.84）并进空格：
+     *   123(1.66) | ，(0.88) | 空格(4.81) | 中(0.91) | ↵(1.75)
      */
     private fun functionRow(chinese: Boolean): List<Key> = listOf(
         Key("123", KeyKind.PAGE, "digits", weight = 1.66f),
         punctKey(chinese),
-        Key("/", KeyKind.TEXT, "/", weight = 0.84f),
-        Key("", KeyKind.SPACE, weight = 3.13f),
-        Key(".", KeyKind.TEXT, ".", weight = 0.84f),
+        // 3.13(旧空格) + 0.84(/) + 0.84(.) = 4.81，腾出的位置全给空格
+        Key("", KeyKind.SPACE, weight = 4.81f),
         Key("中", KeyKind.MODE, weight = 0.91f),
         Key("↵", KeyKind.ENTER, weight = 1.75f),
     )
