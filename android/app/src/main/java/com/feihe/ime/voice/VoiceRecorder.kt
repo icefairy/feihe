@@ -294,29 +294,47 @@ class VoiceRecorder(
         }
 
         main.post { onState(State.RECOGNIZING) }
-        // 在长静音中点切开原始 PCM，各段独立识别。无切点时退化为整段一次。
-        val cuts = VoiceWave.findSplitPoints(levels.toFloatArray(), VoiceEngine.VAD_WINDOW)
-        val boundaries = listOf(0) + cuts + listOf(rawPcm.size)
-        val segments = ArrayList<FloatArray>()
-        for (i in 1 until boundaries.size) {
-            val from = boundaries[i - 1]
-            val to = boundaries[i]
-            if (to > from) segments.add(rawPcm.slice(from until to).toFloatArray())
-        }
-        val texts = VoiceEngine.withEngine(ctx) { recognizer, _ ->
-            segments.map { seg ->
+        // 识别器实际加载的就是 SenseVoice 时，整段一次识别（自带标点与数字规整）；
+        // 旧 paraformer 无标点，仍按静音中点切原始 PCM 分段识别拼逗号。
+        val isSenseVoice = VoiceEngine.loadedOfflineModel() == UiPrefs.OfflineModel.SENSE_VOICE
+        // SenseVoice 自带标点与数字规整，整段一次识别即可，不需要按静音中点切分；
+        // 旧 paraformer 无标点，仍需切原始 PCM 分段识别拼逗号。
+        val texts: List<String> = if (isSenseVoice) {
+            VoiceEngine.withEngine(ctx) { recognizer, _ ->
                 val stream = recognizer.createStream()
                 try {
-                    stream.acceptWaveform(seg, VoiceEngine.SAMPLE_RATE)
+                    stream.acceptWaveform(rawPcm.toFloatArray(), VoiceEngine.SAMPLE_RATE)
                     recognizer.decode(stream)
-                    recognizer.getResult(stream).text
+                    listOf(recognizer.getResult(stream).text)
                 } finally {
                     stream.release()
                 }
+            }.orEmpty()
+        } else {
+            // 在长静音中点切开原始 PCM，各段独立识别。无切点时退化为整段一次。
+            val cuts = VoiceWave.findSplitPoints(levels.toFloatArray(), VoiceEngine.VAD_WINDOW)
+            val boundaries = listOf(0) + cuts + listOf(rawPcm.size)
+            val segments = ArrayList<FloatArray>()
+            for (i in 1 until boundaries.size) {
+                val from = boundaries[i - 1]
+                val to = boundaries[i]
+                if (to > from) segments.add(rawPcm.slice(from until to).toFloatArray())
             }
+            VoiceEngine.withEngine(ctx) { recognizer, _ ->
+                segments.map { seg ->
+                    val stream = recognizer.createStream()
+                    try {
+                        stream.acceptWaveform(seg, VoiceEngine.SAMPLE_RATE)
+                        recognizer.decode(stream)
+                        recognizer.getResult(stream).text
+                    } finally {
+                        stream.release()
+                    }
+                }
+            }.orEmpty()
         }
         main.post {
-            val result = VoicePunctuator.punctuateSegments(texts.orEmpty())
+            val result = VoicePunctuator.punctuateSegments(texts)
             if (result.isBlank()) {
                 // 区分「确实是引擎报错」和「识别出来是空的」：
                 // 前者要给出原因（用户能照做），后者多半是没说话/麦克风没收到声音。

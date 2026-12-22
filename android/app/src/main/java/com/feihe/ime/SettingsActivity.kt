@@ -22,6 +22,7 @@ import androidx.core.view.doOnLayout
 import com.feihe.ime.engine.NativeEngine
 import com.feihe.ime.voice.ModelDownloadService
 import com.feihe.ime.voice.ModelDownloader
+import com.feihe.ime.voice.SenseVoiceDownloader
 import com.feihe.ime.voice.StreamModelDownloader
 import com.feihe.ime.voice.VoiceEngine
 import java.io.File
@@ -125,6 +126,7 @@ class SettingsActivity : Activity() {
                     val pct = if (total > 0) (done * 100 / total).toInt() else 0
                     val mb = done / 1024 / 1024
                     voiceModelDesc?.text = "下载中 $pct%（$mb MB）"
+                    rebuildUi()
                 }
                 // 结束态才重建一次：布局要变回「已就绪」或显示失败原因
                 ModelDownloadService.STATE_OK -> {
@@ -290,6 +292,26 @@ class SettingsActivity : Activity() {
                     showAiCorrectConfig()
                 },
                 actionRow("语音模型", voiceModelSummary()) { showVoiceInfo() },
+                choiceRow(
+                    "离线模型：SenseVoice（自带标点，更准，约 228 MB）",
+                    UiPrefs.offlineModel(this) == UiPrefs.OfflineModel.SENSE_VOICE,
+                    enabled = true,
+                    desc = if (VoiceEngine.offlineModelReady(this, UiPrefs.OfflineModel.SENSE_VOICE)) "已下载" else "未下载，点下方下载",
+                ) {
+                    UiPrefs.setOfflineModel(this, UiPrefs.OfflineModel.SENSE_VOICE)
+                    VoiceEngine.invalidate()
+                    rebuildUi()
+                },
+                choiceRow(
+                    "离线模型：轻量 paraformer（81 MB，旧版）",
+                    UiPrefs.offlineModel(this) == UiPrefs.OfflineModel.PARAFORMER,
+                    enabled = true,
+                    desc = if (VoiceEngine.offlineModelReady(this, UiPrefs.OfflineModel.PARAFORMER)) "已下载" else "未下载，点下方下载",
+                ) {
+                    UiPrefs.setOfflineModel(this, UiPrefs.OfflineModel.PARAFORMER)
+                    VoiceEngine.invalidate()
+                    rebuildUi()
+                },
                 // 流式（边说边出字）暂时停用：入口整个收起来，见 UiPrefs.STREAM_ENABLED。
                 // 留一份 patch 级的开关而不是删代码——调好了改回 true 这些行自动回来。
                 *if (UiPrefs.STREAM_ENABLED) arrayOf<View>(
@@ -1082,12 +1104,18 @@ class SettingsActivity : Activity() {
      * 未下载 / 下载中（带百分比）/ 已就绪。
      */
     private fun voiceModelSummary(): String {
-        if (ModelDownloadService.running) {
-            val p = ModelDownloader.presentFiles(this).sumOf { it.bytes }
-            val pct = (p * 100 / ModelDownloader.totalBytes).toInt()
-            return "下载中 $pct%"
+        val mb = when (UiPrefs.offlineModel(this)) {
+            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
+            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
         }
-        if (!VoiceEngine.modelReady(this)) return "未下载，点此下载（约 81 MB）"
+        if (ModelDownloadService.running) {
+            val total = ModelDownloadService.lastTotal
+            val pct = if (total > 0) (ModelDownloadService.lastDone * 100 / total).toInt() else 0
+            return "下载中 $pct%（$mb MB）"
+        }
+        if (!VoiceEngine.offlineModelReady(this, UiPrefs.offlineModel(this))) {
+            return "未下载，点此下载（约 $mb MB）"
+        }
         return if (VoiceEngine.fromDownload(this)) "已就绪（已下载）" else "已就绪（内置）"
     }
 
@@ -1118,55 +1146,67 @@ class SettingsActivity : Activity() {
     }
 
     private fun showVoiceInfo() {
-        if (!VoiceEngine.modelReady(this)) {
+        val model = UiPrefs.offlineModel(this)
+        if (!VoiceEngine.offlineModelReady(this, model)) {
             showModelDownload()
             return
         }
         val src = if (VoiceEngine.fromDownload(this)) "已下载（魔搭 ModelScope）" else "内置"
-        val files = ModelDownloader.presentFiles(this).joinToString(", ") { it.remote }
-            .ifEmpty { assets.list("asr")?.joinToString(", ") ?: "（缺失）" }
+        val files = when (model) {
+            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.presentFiles(this).map { it.remote }
+            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.presentFiles(this).map { it.remote }
+        }.joinToString(", ").ifEmpty { assets.list("asr")?.joinToString(", ") ?: "（缺失）" }
         AlertDialog.Builder(this)
             .setTitle("语音模型")
             .setMessage(
-                "模型来源：$src\n文件：$files\n\n" +
+                "当前模型：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "SenseVoiceSmall q8" else "paraformer-zh-small"}\n" +
+                    "模型来源：$src\n文件：$files\n\n" +
                     "识别全程在本机离线完成，录音不会上传、不会保存，也不经过任何网络请求。" +
                     "关闭「语音输入」后本输入法不再申请录音权限。\n\n" +
                     "注意：如果开启了「AI 纠错（联网）」，识别出的**文字**会发给用户自己配置的" +
                     "在线模型做纠错（录音本身仍不上传）。关闭该功能则完全离线。\n\n" +
-                    "标点：按说话停顿自动在句中加逗号，句末补句号/问号（说慢一点、停顿明显些断句更准）。"
+                    "标点：" + if (model == UiPrefs.OfflineModel.SENSE_VOICE)
+                        "SenseVoice 自带标点与数字规整，直接整句识别。" else
+                        "按说话停顿自动在句中加逗号，句末补句号/问号（说慢一点、停顿明显些断句更准）。"
             )
             .setPositiveButton("知道了", null)
-            .setNeutralButton("删除模型") { _, _ -> confirmDeleteModel() }
+            .setNeutralButton("下载/删除模型") { _, _ -> confirmDeleteModel() }
             .show()
     }
 
     /**
      * 下载语音模型。
      *
-     * 模型 81 MB，没打进 APK——所有人替「不用语音」的用户背 81 MB 不合理。这里给
-     * 一个国内能直连的源（魔搭），点了就进前台服务下载，通知栏看进度。
+     * SenseVoice 约 228 MB / 轻量 paraformer 约 81 MB，都没打进 APK——所有人替
+     * 「不用语音」的用户背这几百 MB 不合理。这里给一个国内能直连的源（魔搭），
+     * 点了就进前台服务下载，通知栏看进度。
      *
-     * **必须让用户看到「多大、从哪下、下到哪」**：80 MB 流量在移动网络下不是小事，
+     * **必须让用户看到「多大、从哪下、下到哪」**：大流量在移动网络下不是小事，
      * 静默下载是真会被骂的。
      */
     private fun showModelDownload() {
-        // 统一用同一个算法算 MB：之前一处写死 81、一处按字节除，同一屏出现
-        // 78 MB / 81 MB 两个数字——用户会以为其中一个错了，进而怀疑整个功能。
-        val mb = ModelDownloader.totalBytes / 1024 / 1024
-        val partial = ModelDownloader.presentFiles(this).sumOf { it.bytes }
+        val model = UiPrefs.offlineModel(this)
+        val mb = when (model) {
+            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
+            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
+        }
+        val partial = when (model) {
+            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.presentFiles(this).sumOf { it.bytes }
+            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.presentFiles(this).sumOf { it.bytes }
+        }
         val resumed = if (partial > 0) "\n\n已下载 ${partial / 1024 / 1024} MB，将继续续传。" else ""
         AlertDialog.Builder(this)
             .setTitle("下载语音模型")
             .setMessage(
-                "大小：约 $mb MB\n来源：魔搭社区（ModelScope）\n" +
-                    "仓库：pengzhendong/sherpa-onnx-paraformer-zh-small\n\n" +
+                "模型：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "SenseVoiceSmall q8（自带标点）" else "paraformer-zh-small（轻量）"}\n" +
+                    "大小：约 $mb MB\n来源：魔搭社区（ModelScope）\n" +
+                    "仓库：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "xiaowangge/sherpa-onnx-sense-voice-small" else "pengzhendong/sherpa-onnx-paraformer-zh-small"}\n\n" +
                     "下载后可以离线语音输入，录音不出本机、不联网。" +
                     "建议在 Wi-Fi 下进行。$resumed"
             )
             .setPositiveButton("开始下载") { _, _ ->
                 VoiceEngine.invalidate()
-                ModelDownloadService.start(this)
-                // 重新画一遍，让「下载中」的状态显示出来
+                ModelDownloadService.start(this, model.name)
                 rebuildUi()
             }
             .setNegativeButton("取消", null)
@@ -1174,11 +1214,19 @@ class SettingsActivity : Activity() {
     }
 
     private fun confirmDeleteModel() {
+        val model = UiPrefs.offlineModel(this)
+        val mb = when (model) {
+            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
+            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
+        }
         AlertDialog.Builder(this)
             .setTitle("删除语音模型")
-            .setMessage("删掉之后语音输入会不可用，需要重新下载（约 81 MB）。")
+            .setMessage("删掉当前档位模型后语音输入会不可用，需要重新下载（约 $mb MB）。")
             .setPositiveButton("删除") { _, _ ->
-                ModelDownloader.dir(this).deleteRecursively()
+                when (model) {
+                    UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.dir(this).deleteRecursively()
+                    UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.dir(this).deleteRecursively()
+                }
                 VoiceEngine.invalidate()
                 toast("已删除")
                 rebuildUi()

@@ -6,10 +6,13 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.util.Log
+import com.feihe.ime.UiPrefs
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineParaformerModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OfflineSenseVoiceModelConfig
+import com.k2fsa.sherpa.onnx.FeatureConfig
 import com.k2fsa.sherpa.onnx.OnlineModelConfig
 import com.k2fsa.sherpa.onnx.OnlineRecognizer
 import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
@@ -21,14 +24,15 @@ import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
 
 /**
- * 离线语音识别：sherpa-onnx + paraformer-zh-small + silero VAD。
+ * 离线语音识别：sherpa-onnx + SenseVoiceSmall q8（默认）/ paraformer-zh-small + silero VAD。
  *
  * ## 模型从哪来（默认：App 内按需下载）
  *
- * 发布包的 assets 里**不带** 81.8 MB 的 ASR 模型——语音是可选功能，不用它的人不该
- * 替它背这 82 MB 的下载量。用户在「设置 → 语音」点下载，走 [ModelDownloader]
- * 从魔搭拉一份到 `filesDir/asr/`（断点续传 + 大小/sha256 双校验），加载时用
- * `OfflineRecognizer(assetManager = null, config)`，即 `newFromFile`。
+ * 发布包的 assets 里**不带** ASR 模型——语音是可选功能，不用它的人不该替它背
+ * 82~228 MB 的下载量。用户在「设置 → 语音」点下载，走 [SenseVoiceDownloader]（默认，
+ * 228 MB，自带标点与数字规整）或 [ModelDownloader]（旧 paraformer，81 MB），
+ * 从魔搭拉到 `filesDir/asr_sensevoice/` / `filesDir/asr/`（断点续传 + 大小/sha256 双校验），
+ * 加载时用 `OfflineRecognizer(assetManager = null, config)`，即 `newFromFile`。
  *
  * assets 内置路径仍保留（[Source] 的 ASSET 分支），只用于 `build-android.ps1 -WithAsr`
  * 打的「完全离线版」包和开发时的本机调试。两条路文件名相同，只有前缀不同。
@@ -36,14 +40,14 @@ import com.k2fsa.sherpa.onnx.VadModelConfig
  *
  * ## 为什么懒加载 + 缓存
  *
- * 81 MB 模型在骁龙 665 上冷加载约 2.7s（实测，见 `docs/Android-方案.md`）。放在按键
- * 回调里同步初始化 = 按住说话两秒没反应，用户会以为坏了。所以第一次用时在后台线程建
+ * 81 MB 模型在骁龙 665 上冷加载约 2.7s（实测，见 `docs/Android-方案.md`），228 MB 更久。
+ * 放在按键回调里同步初始化 = 按住说话两秒没反应，用户会以为坏了。所以第一次用时在后台线程建
  * 一次，之后复用；**识别器不是线程安全的**，所有调用都走 [withEngine] 串行化。
  *
  * ## 声纹 / 热词 / 标点模型一律不要
  *
- * 项目方案 §4 明确砍掉声纹。paraformer 不出标点，句末那一个字符由 [VoicePunctuator]
- * 补（13 项 JVM 单测），不引 280 MB 的 CT-Transformer。
+ * 项目方案 §4 明确砍掉声纹。默认 SenseVoice 自带标点与 ITN；切回旧 paraformer 时
+ * 句末标点由 [VoicePunctuator] 补，不引 280 MB 的 CT-Transformer。
  */
 object VoiceEngine {
 
@@ -83,6 +87,10 @@ object VoiceEngine {
     @Volatile
     private var idleTimeoutMs: Long = DEFAULT_IDLE_TIMEOUT_MS
 
+    /** 当前加载的离线识别器类型，null = 未加载。切换模型档位时据此重建。 */
+    @Volatile
+    private var offlineModel: UiPrefs.OfflineModel? = null
+
     @Volatile
     private var recognizer: OfflineRecognizer? = null
 
@@ -115,15 +123,15 @@ object VoiceEngine {
     /**
      * 模型从哪来。
      *
-     * 两条路：内置 assets（老版本）或用户下载到 filesDir 的（新版本）。
+     * 三条路：SenseVoice 下载（默认）、旧 paraformer 下载、老内置 assets。
      * **下载的优先**：用户既然下过一次，说明他想要语音功能，而下载的版本可以更新，
      * 内置的那份永远停在编译时。
      */
-    private enum class Source { ASSET, FILE, NONE }
+    private enum class Source { SENSE_VOICE_FILE, PARAFORMER_FILE, ASSET, NONE }
 
     private fun source(ctx: Context): Source {
-        // 下载来的：两个 ASR 文件都在 filesDir/asr 下且大小对
-        if (ModelDownloader.isComplete(ctx)) return Source.FILE
+        if (SenseVoiceDownloader.isComplete(ctx)) return Source.SENSE_VOICE_FILE
+        if (ModelDownloader.isComplete(ctx)) return Source.PARAFORMER_FILE
         // 内置的：assets/asr 下有这两个文件
         val present = runCatching { ctx.assets.list("asr")?.toSet() }.getOrNull() ?: emptySet()
         return if ("model.int8.onnx" in present && "tokens.txt" in present) {
@@ -142,24 +150,41 @@ object VoiceEngine {
     fun modelReady(ctx: Context): Boolean = source(ctx) != Source.NONE
 
     /** 模型是否来自下载（用户自己装的），设置页显示来源用。 */
-    fun fromDownload(ctx: Context): Boolean = source(ctx) == Source.FILE
+    fun fromDownload(ctx: Context): Boolean = source(ctx) != Source.ASSET
+
+    /** 指定档位是否已下好（含内置 assets 的旧 paraformer 兜底）。 */
+    fun offlineModelReady(ctx: Context, model: UiPrefs.OfflineModel): Boolean {
+        if (model == UiPrefs.OfflineModel.SENSE_VOICE) return SenseVoiceDownloader.isComplete(ctx)
+        return ModelDownloader.isComplete(ctx) ||
+            runCatching { ctx.assets.list("asr")?.toSet() }.getOrNull()
+                ?.let { "model.int8.onnx" in it && "tokens.txt" in it } == true
+    }
+
+    /** 当前实际加载/就绪的离线模型类型（设置页展示用）。 */
+    fun activeOfflineModel(ctx: Context): UiPrefs.OfflineModel =
+        if (source(ctx) == Source.SENSE_VOICE_FILE) UiPrefs.OfflineModel.SENSE_VOICE
+        else UiPrefs.OfflineModel.PARAFORMER
+
+    /** 当前已加载进内存的识别器类型（录音路径据此决定要不要分段识别）。 */
+    @Synchronized
+    fun loadedOfflineModel(): UiPrefs.OfflineModel? = offlineModel
 
     /** 上一次加载失败的原因，`null` = 没试过或成功。只给诊断用。 */
     fun lastError(): String? = loadError
 
     /**
-     * 加载前校验下载来的模型文件（assets 内置的不校验——它跟 APK 一起被签名保护）。
+     * 加载前校验收到的模型文件（assets 内置的不校验——它跟 APK 一起被签名保护）。
      *
      * 返回 `null` = 全部通过；否则返回给用户的错误描述，并**删掉坏文件**让
-     * `ModelDownloader.isComplete()` 变 false，这样设置页会显示「未就绪」引导重下，
+     * `isComplete()` 变 false，这样设置页会显示「未就绪」引导重下，
      * 而不是每次点麦克风都加载一个损坏的模型再失败。
      *
-     * 注意：这里算 81 MB 的 sha256 约 2 秒（实测），只在**真正要加载**时做，不放进
+     * 注意：算 228 MB 的 sha256 约 5 秒（实测），只在**真正要加载**时做，不放进
      * `modelReady()` 这种每次 UI 刷新都调的路径。
      */
-    private fun verifyDownloaded(ctx: Context): String? {
-        val dir = ModelDownloader.dir(ctx)
-        for (f in ModelDownloader.FILES) {
+    private fun verifyDownloaded(ctx: Context, sv: Boolean): String? {
+        val dir = if (sv) SenseVoiceDownloader.dir(ctx) else ModelDownloader.dir(ctx)
+        for (f in if (sv) SenseVoiceDownloader.FILES else ModelDownloader.FILES) {
             val p = java.io.File(dir, f.remote)
             if (!p.isFile) return "${f.remote} 缺失，请重新下载模型"
             if (p.length() != f.bytes) {
@@ -194,16 +219,40 @@ object VoiceEngine {
      */
     @Synchronized
     private fun ensure(ctx: Context) {
+        val desired = UiPrefs.offlineModel(ctx)
+        // 用户切了档位：先释放旧识别器再按新档位加载
+        if (recognizer != null && offlineModel != desired) {
+            runCatching { recognizer?.release() }
+            recognizer = null
+            offlineModel = null
+        }
         if (recognizer != null && vad != null) return
         val src = source(ctx)
         if (src == Source.NONE) {
             loadError = "模型未下载"
             return
         }
+        // 用户选了 SenseVoice 但只下了旧 paraformer：明确提示，别偷偷用错模型
+        if (desired == UiPrefs.OfflineModel.SENSE_VOICE &&
+            src != Source.SENSE_VOICE_FILE &&
+            SenseVoiceDownloader.FILES.any { SenseVoiceDownloader.target(ctx, it.remote).isFile }
+        ) {
+            loadError = "SenseVoice 模型未下全，请重新下载或切回轻量模型"
+            return
+        }
+        // 用户选了旧 paraformer 但只下了 SenseVoice：同样提示
+        if (desired == UiPrefs.OfflineModel.PARAFORMER &&
+            src == Source.SENSE_VOICE_FILE &&
+            ModelDownloader.FILES.any { ModelDownloader.target(ctx, it.remote).isFile }
+        ) {
+            loadError = "轻量模型未下全，请重新下载或切回 SenseVoice"
+            return
+        }
+        val useSenseVoice = src == Source.SENSE_VOICE_FILE
         // 下载来的模型加载前验一次哈希：文件被截断/篡改/换源时，大小检查可能
         // 依然通过（攻击者补齐长度就行），只有哈希能发现。assets 内置的跳过。
-        if (src == Source.FILE) {
-            verifyDownloaded(ctx)?.let { reason ->
+        if (src != Source.ASSET) {
+            verifyDownloaded(ctx, useSenseVoice)?.let { reason ->
                 loadError = reason
                 recognizer = null
                 vad = null
@@ -235,38 +284,62 @@ object VoiceEngine {
             if (recognizer == null) {
                 // 下载来的走**绝对路径**（assetManager = null → newFromFile），
                 // 内置的走 assets。两条路给的文件名相同，只有前缀不同。
-                val fileBase = ModelDownloader.dir(ctx).absolutePath
-                fun p(name: String) = if (src == Source.FILE) "$fileBase/$name" else "asr/$name"
+                val fileBase = when (src) {
+                    Source.SENSE_VOICE_FILE -> SenseVoiceDownloader.dir(ctx).absolutePath
+                    Source.PARAFORMER_FILE -> ModelDownloader.dir(ctx).absolutePath
+                    Source.ASSET -> "asr"
+                    Source.NONE -> ""
+                }
+                fun p(name: String) = if (src == Source.ASSET) "asr/$name" else "$fileBase/$name"
                 // 加载前把路径和实际文件大小打到日志：识别失败时最需要区分的是
                 // 「文件没下全」和「模型本身不兼容」，而这两种在 UI 上都是同一句
                 // 「语音识别失败」。用 `ls` 看不出来，只有这里能看到路径对不对。
-                if (src == Source.FILE) {
-                    for (n in listOf("model.int8.onnx", "tokens.txt")) {
+                if (src != Source.ASSET) {
+                    for (n in if (useSenseVoice) listOf("model_q8.onnx", "tokens.txt")
+                               else listOf("model.int8.onnx", "tokens.txt")) {
                         val f = java.io.File("$fileBase/$n")
                         Log.i(TAG, "加载 $n：存在=${f.exists()} 大小=${f.length()} 可读=${f.canRead()}")
                     }
                 }
-                Log.i(TAG, "识别器配置：model=${p("model.int8.onnx")} tokens=${p("tokens.txt")}")
-                val model = OfflineModelConfig(
-                    paraformer = OfflineParaformerModelConfig(model = p("model.int8.onnx")),
-                    tokens = p("tokens.txt"),
-                    modelType = "paraformer",
-                    numThreads = 2,
-                    debug = false,
-                    provider = "cpu",
-                )
+                val model = if (useSenseVoice) {
+                    Log.i(TAG, "识别器配置：SenseVoice model=${p("model_q8.onnx")} tokens=${p("tokens.txt")}")
+                    OfflineModelConfig(
+                        senseVoice = OfflineSenseVoiceModelConfig(
+                            model = p("model_q8.onnx"),
+                            language = "zh",
+                            useInverseTextNormalization = true,
+                        ),
+                        tokens = p("tokens.txt"),
+                        numThreads = 2,
+                        debug = false,
+                        provider = "cpu",
+                    )
+                } else {
+                    Log.i(TAG, "识别器配置：paraformer model=${p("model.int8.onnx")} tokens=${p("tokens.txt")}")
+                    OfflineModelConfig(
+                        paraformer = OfflineParaformerModelConfig(model = p("model.int8.onnx")),
+                        tokens = p("tokens.txt"),
+                        modelType = "paraformer",
+                        numThreads = 2,
+                        debug = false,
+                        provider = "cpu",
+                    )
+                }
                 val config = OfflineRecognizerConfig(
+                    featConfig = FeatureConfig(sampleRate = SAMPLE_RATE, featureDim = 80),
                     modelConfig = model,
                     decodingMethod = "greedy_search",
                 )
-                recognizer = if (src == Source.FILE) {
-                    OfflineRecognizer(assetManager = null, config = config)
-                } else {
+                recognizer = if (src == Source.ASSET) {
                     OfflineRecognizer(assetManager = ctx.applicationContext.assets, config = config)
+                } else {
+                    OfflineRecognizer(assetManager = null, config = config)
                 }
+                offlineModel = if (useSenseVoice) UiPrefs.OfflineModel.SENSE_VOICE
+                               else UiPrefs.OfflineModel.PARAFORMER
             }
             loadError = null
-            Log.i(TAG, "模型加载完成（来源：${if (src == Source.FILE) "下载" else "内置"}）")
+            Log.i(TAG, "模型加载完成（来源：${if (src == Source.ASSET) "内置" else "下载"}，模型：$offlineModel）")
         } catch (e: Throwable) {
             // 原生层加载失败可能是 UnsatisfiedLinkError / RuntimeException，
             // 不能让它冒到按键回调里把输入法带崩。
@@ -285,6 +358,7 @@ object VoiceEngine {
         idleHandler?.removeCallbacks(releaseIdleRunnable)
         runCatching { recognizer?.release() }
         recognizer = null
+        offlineModel = null
         runCatching { vad?.release() }
         vad = null
         loadError = null
@@ -478,6 +552,7 @@ object VoiceEngine {
         Log.i(TAG, "空闲 ${idleTimeoutMs / 1000}s，释放语音模型（离线+流式）")
         runCatching { recognizer?.release() }
         recognizer = null
+        offlineModel = null
         // Vad 也持有原生指针，一起释放
         runCatching { vad?.release() }
         vad = null

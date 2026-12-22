@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import com.feihe.ime.UiPrefs
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -45,9 +46,10 @@ class ModelDownloadService : Service() {
         const val ACTION_CANCEL = "com.feihe.ime.MODEL_DOWNLOAD_CANCEL"
 
         /**
-         * 要下哪个流式档位（BASE/HQ）。不传 = 下离线 paraformer。
-         * 见 [StreamModelDownloader.Tier]。
+         * 要下哪个模型档位：`SENSE_VOICE` / `PARAFORMER`（离线），或流式档位 BASE/HQ。
+         * 不传 = 下当前 UiPrefs.offlineModel 对应的离线模型。
          */
+        const val EXTRA_MODEL = "model"
         const val EXTRA_TIER = "tier"
 
         /** 下载状态广播（只给本应用内部用，SettingsActivity 订阅着刷新 UI）。 */
@@ -67,9 +69,19 @@ class ModelDownloadService : Service() {
         var running: Boolean = false
             private set
 
-        /** @param tier 流式档位名（BASE/HQ），null = 下离线模型。 */
-        fun start(ctx: Context, tier: String? = null) {
+        /** 最近一次进度广播的字节数，给设置页刷新行文字用。 */
+        @Volatile
+        var lastDone: Long = 0
+            private set
+
+        @Volatile
+        var lastTotal: Long = 1
+            private set
+
+        /** @param model 离线模型名（SENSE_VOICE/PARAFORMER），null = 下当前档位；@param tier 流式档位名。 */
+        fun start(ctx: Context, model: String? = null, tier: String? = null) {
             val i = Intent(ctx, ModelDownloadService::class.java).setAction(ACTION_START)
+            if (model != null) i.putExtra(EXTRA_MODEL, model)
             if (tier != null) i.putExtra(EXTRA_TIER, tier)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 ctx.startForegroundService(i)
@@ -90,9 +102,15 @@ class ModelDownloadService : Service() {
     @Volatile
     private var tier: StreamModelDownloader.Tier? = null
 
+    /** 本次下载的离线模型档位，null = 走流式。 */
+    @Volatile
+    private var offlineModel: UiPrefs.OfflineModel = UiPrefs.OfflineModel.SENSE_VOICE
+
     /** 当前任务的总字节（离线或流式）。 */
     private val taskTotal: Long
-        get() = tier?.let { StreamModelDownloader.totalBytes(it) } ?: ModelDownloader.totalBytes
+        get() = tier?.let { StreamModelDownloader.totalBytes(it) }
+            ?: if (offlineModel == UiPrefs.OfflineModel.SENSE_VOICE)
+                SenseVoiceDownloader.totalBytes else ModelDownloader.totalBytes
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -105,6 +123,10 @@ class ModelDownloadService : Service() {
             ACTION_START -> {
                 if (running) return START_NOT_STICKY
                 tier = intent.getStringExtra(EXTRA_TIER)?.let { runCatching { StreamModelDownloader.Tier.valueOf(it) }.getOrNull() }
+                offlineModel = intent.getStringExtra(EXTRA_MODEL)?.let {
+                    runCatching { UiPrefs.OfflineModel.valueOf(it) }.getOrNull()
+                } ?: UiPrefs.offlineModel(this)
+                VoiceEngine.invalidate()
                 // **进前台失败就必须放弃下载。**
                 //
                 // 系统对 `startForegroundService()` 有 5 秒倒计时：到点没调到
@@ -196,6 +218,8 @@ class ModelDownloadService : Service() {
     }
 
     private fun notifyProgress(done: Long, total: Long, name: String) {
+        lastDone = done
+        lastTotal = total
         val nm = getSystemService(NotificationManager::class.java) ?: return
         runCatching { nm.notify(NOTIF_ID, buildNotification(done, total, name)) }
         // 广播给设置页：它可能正开着，进度条要跟着动
@@ -219,6 +243,12 @@ class ModelDownloadService : Service() {
                     onProgress = { done, total, name -> notifyProgress(done, total, name) },
                     isCancelled = { cancelled.get() },
                 )
+            } else if (offlineModel == UiPrefs.OfflineModel.SENSE_VOICE) {
+                SenseVoiceDownloader.downloadAll(
+                    this,
+                    onProgress = { done, total, name -> notifyProgress(done, total, name) },
+                    isCancelled = { cancelled.get() },
+                )
             } else {
                 ModelDownloader.downloadAll(
                     this,
@@ -235,7 +265,9 @@ class ModelDownloadService : Service() {
             val doneFinal = if (currentTier != null) {
                 if (StreamModelDownloader.isComplete(this, currentTier)) StreamModelDownloader.totalBytes(currentTier) else 0L
             } else {
-                ModelDownloader.presentFiles(this).sumOf { it.bytes }
+                (if (offlineModel == UiPrefs.OfflineModel.SENSE_VOICE)
+                    SenseVoiceDownloader.presentFiles(this) else ModelDownloader.presentFiles(this))
+                    .sumOf { it.bytes }
             }
             sendBroadcast(
                 Intent(ACTION_PROGRESS)
