@@ -296,7 +296,9 @@ class VoiceRecorder(
         main.post { onState(State.RECOGNIZING) }
         // 识别器实际加载的就是 SenseVoice 时，整段一次识别（自带标点与数字规整）；
         // 旧 paraformer 无标点，仍按静音中点切原始 PCM 分段识别拼逗号。
-        val isSenseVoice = VoiceEngine.loadedOfflineModel() == UiPrefs.OfflineModel.SENSE_VOICE
+        val isSenseVoice = VoiceEngine.loadedOfflineModel().let {
+            it == UiPrefs.OfflineModel.SENSE_VOICE || it == UiPrefs.OfflineModel.SENSE_VOICE_Q4
+        }
         // SenseVoice 自带标点与数字规整，整段一次识别即可，不需要按静音中点切分；
         // 旧 paraformer 无标点，仍需切原始 PCM 分段识别拼逗号。
         val texts: List<String> = if (isSenseVoice) {

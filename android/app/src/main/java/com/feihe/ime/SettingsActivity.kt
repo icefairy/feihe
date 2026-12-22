@@ -300,12 +300,22 @@ class SettingsActivity : Activity() {
                 },
                 actionRow("语音模型", voiceModelSummary()) { showVoiceInfo() },
                 choiceRow(
-                    "离线模型：SenseVoice（自带标点，更准，约 228 MB）",
+                    "离线模型：SenseVoice q8（中英微调、自带标点，约 228 MB）",
                     UiPrefs.offlineModel(this) == UiPrefs.OfflineModel.SENSE_VOICE,
                     enabled = true,
                     desc = if (VoiceEngine.offlineModelReady(this, UiPrefs.OfflineModel.SENSE_VOICE)) "已下载" else "未下载，点下方下载",
                 ) {
                     UiPrefs.setOfflineModel(this, UiPrefs.OfflineModel.SENSE_VOICE)
+                    VoiceEngine.invalidate()
+                    rebuildUi()
+                },
+                choiceRow(
+                    "离线模型：SenseVoice q4（省流量，约 124 MB）",
+                    UiPrefs.offlineModel(this) == UiPrefs.OfflineModel.SENSE_VOICE_Q4,
+                    enabled = true,
+                    desc = if (VoiceEngine.offlineModelReady(this, UiPrefs.OfflineModel.SENSE_VOICE_Q4)) "已下载" else "未下载，点下方下载",
+                ) {
+                    UiPrefs.setOfflineModel(this, UiPrefs.OfflineModel.SENSE_VOICE_Q4)
                     VoiceEngine.invalidate()
                     rebuildUi()
                 },
@@ -1104,6 +1114,26 @@ class SettingsActivity : Activity() {
         requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 1)
     }
 
+    /** 各档位大小（MB）。 */
+    private fun offlineMb(model: UiPrefs.OfflineModel): Long = when (model) {
+        UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.Tier.Q8.totalBytes
+        UiPrefs.OfflineModel.SENSE_VOICE_Q4 -> SenseVoiceDownloader.Tier.Q4.totalBytes
+        UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes
+    } / 1024 / 1024
+
+    private fun offlineFiles(ctx: Context, model: UiPrefs.OfflineModel): List<String> = when (model) {
+        UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.presentFiles(ctx, SenseVoiceDownloader.Tier.Q8)
+        UiPrefs.OfflineModel.SENSE_VOICE_Q4 -> SenseVoiceDownloader.presentFiles(ctx, SenseVoiceDownloader.Tier.Q4)
+        UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.presentFiles(ctx)
+    }.map { it.remote }
+
+    /** 当前 sensevoice 档位显示名。 */
+    private fun offlineLabel(model: UiPrefs.OfflineModel): String = when (model) {
+        UiPrefs.OfflineModel.SENSE_VOICE -> "SenseVoiceSmall q8（中英微调，自带标点）"
+        UiPrefs.OfflineModel.SENSE_VOICE_Q4 -> "SenseVoiceSmall q4（中英微调，省流量）"
+        UiPrefs.OfflineModel.PARAFORMER -> "paraformer-zh-small（轻量）"
+    }
+
     /**
      * 「语音模型」那一行右侧的状态文字。
      *
@@ -1111,10 +1141,7 @@ class SettingsActivity : Activity() {
      * 未下载 / 下载中（带百分比）/ 已就绪。
      */
     private fun voiceModelSummary(): String {
-        val mb = when (UiPrefs.offlineModel(this)) {
-            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
-            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
-        }
+        val mb = offlineMb(UiPrefs.offlineModel(this))
         if (ModelDownloadService.running) {
             val total = ModelDownloadService.lastTotal
             val pct = if (total > 0) (ModelDownloadService.lastDone * 100 / total).toInt() else 0
@@ -1159,20 +1186,17 @@ class SettingsActivity : Activity() {
             return
         }
         val src = if (VoiceEngine.fromDownload(this)) "已下载（魔搭 ModelScope）" else "内置"
-        val files = when (model) {
-            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.presentFiles(this).map { it.remote }
-            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.presentFiles(this).map { it.remote }
-        }.joinToString(", ").ifEmpty { assets.list("asr")?.joinToString(", ") ?: "（缺失）" }
+        val files = offlineFiles(this, model).joinToString(", ").ifEmpty { assets.list("asr")?.joinToString(", ") ?: "（缺失）" }
         AlertDialog.Builder(this)
             .setTitle("语音模型")
             .setMessage(
-                "当前模型：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "SenseVoiceSmall q8" else "paraformer-zh-small"}\n" +
+                "当前模型：${offlineLabel(model)}\n" +
                     "模型来源：$src\n文件：$files\n\n" +
                     "识别全程在本机离线完成，录音不会上传、不会保存，也不经过任何网络请求。" +
                     "关闭「语音输入」后本输入法不再申请录音权限。\n\n" +
                     "注意：如果开启了「AI 纠错（联网）」，识别出的**文字**会发给用户自己配置的" +
                     "在线模型做纠错（录音本身仍不上传）。关闭该功能则完全离线。\n\n" +
-                    "标点：" + if (model == UiPrefs.OfflineModel.SENSE_VOICE)
+                    "标点：" + if (model == UiPrefs.OfflineModel.SENSE_VOICE || model == UiPrefs.OfflineModel.SENSE_VOICE_Q4)
                         "SenseVoice 自带标点与数字规整，直接整句识别。" else
                         "按说话停顿自动在句中加逗号，句末补句号/问号（说慢一点、停顿明显些断句更准）。"
             )
@@ -1193,21 +1217,23 @@ class SettingsActivity : Activity() {
      */
     private fun showModelDownload() {
         val model = UiPrefs.offlineModel(this)
-        val mb = when (model) {
-            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
-            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
-        }
-        val partial = when (model) {
-            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.presentFiles(this).sumOf { it.bytes }
-            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.presentFiles(this).sumOf { it.bytes }
+        val mb = offlineMb(model)
+        val partial = offlineFiles(this, model).sumOf { name ->
+            val f = when (model) {
+                UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.target(this, name, SenseVoiceDownloader.Tier.Q8)
+                UiPrefs.OfflineModel.SENSE_VOICE_Q4 -> SenseVoiceDownloader.target(this, name, SenseVoiceDownloader.Tier.Q4)
+                UiPrefs.OfflineModel.PARAFORMER -> java.io.File(ModelDownloader.dir(this), name)
+            }
+            if (f.isFile) f.length() else 0L
         }
         val resumed = if (partial > 0) "\n\n已下载 ${partial / 1024 / 1024} MB，将继续续传。" else ""
         AlertDialog.Builder(this)
             .setTitle("下载语音模型")
             .setMessage(
-                "模型：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "SenseVoiceSmall q8（自带标点）" else "paraformer-zh-small（轻量）"}\n" +
+                "模型：${offlineLabel(model)}\n" +
                     "大小：约 $mb MB\n来源：魔搭社区（ModelScope）\n" +
-                    "仓库：${if (model == UiPrefs.OfflineModel.SENSE_VOICE) "xiaowangge/sherpa-onnx-sense-voice-small" else "pengzhendong/sherpa-onnx-paraformer-zh-small"}\n\n" +
+                    "仓库：${if (model == UiPrefs.OfflineModel.PARAFORMER) "pengzhendong/sherpa-onnx-paraformer-zh-small"
+                             else "icefair2026/sensevoice-small-codeswitch-q8"}\n\n" +
                     "下载后可以离线语音输入，录音不出本机、不联网。" +
                     "建议在 Wi-Fi 下进行。$resumed"
             )
@@ -1224,16 +1250,16 @@ class SettingsActivity : Activity() {
 
     private fun confirmDeleteModel() {
         val model = UiPrefs.offlineModel(this)
-        val mb = when (model) {
-            UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.totalBytes / 1024 / 1024
-            UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.totalBytes / 1024 / 1024
-        }
+        val mb = offlineMb(model)
         AlertDialog.Builder(this)
             .setTitle("删除语音模型")
             .setMessage("删掉当前档位模型后语音输入会不可用，需要重新下载（约 $mb MB）。")
             .setPositiveButton("删除") { _, _ ->
                 when (model) {
-                    UiPrefs.OfflineModel.SENSE_VOICE -> SenseVoiceDownloader.dir(this).deleteRecursively()
+                    UiPrefs.OfflineModel.SENSE_VOICE ->
+                        SenseVoiceDownloader.dir(this, SenseVoiceDownloader.Tier.Q8).deleteRecursively()
+                    UiPrefs.OfflineModel.SENSE_VOICE_Q4 ->
+                        SenseVoiceDownloader.dir(this, SenseVoiceDownloader.Tier.Q4).deleteRecursively()
                     UiPrefs.OfflineModel.PARAFORMER -> ModelDownloader.dir(this).deleteRecursively()
                 }
                 VoiceEngine.invalidate()

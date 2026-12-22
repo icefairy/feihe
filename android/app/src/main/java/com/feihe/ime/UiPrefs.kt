@@ -32,7 +32,7 @@ object UiPrefs {
     private const val KEY_OFFLINE_MODEL = "offline_model"
 
     /** 离线 ASR 模型档位（都不进 APK，用户按需下载）。 */
-    enum class OfflineModel { SENSE_VOICE, PARAFORMER }
+    enum class OfflineModel { SENSE_VOICE, SENSE_VOICE_Q4, PARAFORMER }
 
     /** 语音识别模式。流式=边说边出字；离线=说完一句整段识别。 */
     enum class VoiceMode { OFFLINE, STREAM }
@@ -65,7 +65,7 @@ object UiPrefs {
      * 所以本开关打开时这排数字键也兼作数字选词入口；关闭时数字输入/选词走
      * QWERTY 行1 上滑 1-0 或 123 页（对齐豆包的行为）。
      */
-    /** 离线识别模型。**默认 SenseVoiceSmall q8**（自带标点、错字更少）；老 paraformer 可切回。 */
+    /** 离线识别模型。**默认 SenseVoiceSmall q8**（中英混合微调，自带标点）；q4 省流量、paraformer 轻量可切回。 */
     fun offlineModel(ctx: Context): OfflineModel = runCatching {
         OfflineModel.valueOf(prefs(ctx).getString(KEY_OFFLINE_MODEL, "SENSE_VOICE") ?: "SENSE_VOICE")
     }.getOrDefault(OfflineModel.SENSE_VOICE)

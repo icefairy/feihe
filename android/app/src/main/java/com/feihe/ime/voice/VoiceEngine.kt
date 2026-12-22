@@ -24,15 +24,15 @@ import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
 
 /**
- * 离线语音识别：sherpa-onnx + SenseVoiceSmall q8（默认）/ paraformer-zh-small + silero VAD。
+ * 离线语音识别：sherpa-onnx + SenseVoiceSmall 中英微调 q8（默认）/ q4 / paraformer-zh-small + silero VAD。
  *
  * ## 模型从哪来（默认：App 内按需下载）
  *
  * 发布包的 assets 里**不带** ASR 模型——语音是可选功能，不用它的人不该替它背
- * 82~228 MB 的下载量。用户在「设置 → 语音」点下载，走 [SenseVoiceDownloader]（默认，
- * 228 MB，自带标点与数字规整）或 [ModelDownloader]（旧 paraformer，81 MB），
- * 从魔搭拉到 `filesDir/asr_sensevoice/` / `filesDir/asr/`（断点续传 + 大小/sha256 双校验），
- * 加载时用 `OfflineRecognizer(assetManager = null, config)`，即 `newFromFile`。
+ * 82~239 MB 的下载量。用户在「设置 → 语音」点下载，走 [SenseVoiceDownloader]（默认，
+ * q8 239 MB / q4 130 MB，自带标点与数字规整）或 [ModelDownloader]（旧 paraformer，81 MB），
+ * 从魔搭拉到 `filesDir/asr_sensevoice/` / `filesDir/asr_sensevoice_q4/` / `filesDir/asr/`
+ * （断点续传 + 大小/sha256 双校验），加载时用 `OfflineRecognizer(assetManager = null, config)`，即 `newFromFile`。
  *
  * assets 内置路径仍保留（[Source] 的 ASSET 分支），只用于 `build-android.ps1 -WithAsr`
  * 打的「完全离线版」包和开发时的本机调试。两条路文件名相同，只有前缀不同。
@@ -123,14 +123,18 @@ object VoiceEngine {
     /**
      * 模型从哪来。
      *
-     * 三条路：SenseVoice 下载（默认）、旧 paraformer 下载、老内置 assets。
+     * 四条路：SenseVoice q8 下载（默认）、SenseVoice q4 下载、旧 paraformer 下载、老内置 assets。
      * **下载的优先**：用户既然下过一次，说明他想要语音功能，而下载的版本可以更新，
      * 内置的那份永远停在编译时。
      */
-    private enum class Source { SENSE_VOICE_FILE, PARAFORMER_FILE, ASSET, NONE }
+    private enum class Source { SENSE_VOICE_FILE, SENSE_VOICE_Q4_FILE, PARAFORMER_FILE, ASSET, NONE }
 
     private fun source(ctx: Context): Source {
-        if (SenseVoiceDownloader.isComplete(ctx)) return Source.SENSE_VOICE_FILE
+        if (SenseVoiceDownloader.isComplete(ctx, SenseVoiceDownloader.Tier.Q4) &&
+            UiPrefs.offlineModel(ctx) == UiPrefs.OfflineModel.SENSE_VOICE_Q4
+        ) return Source.SENSE_VOICE_Q4_FILE
+        if (SenseVoiceDownloader.isComplete(ctx, SenseVoiceDownloader.Tier.Q8)) return Source.SENSE_VOICE_FILE
+        if (SenseVoiceDownloader.isComplete(ctx, SenseVoiceDownloader.Tier.Q4)) return Source.SENSE_VOICE_Q4_FILE
         if (ModelDownloader.isComplete(ctx)) return Source.PARAFORMER_FILE
         // 内置的：assets/asr 下有这两个文件
         val present = runCatching { ctx.assets.list("asr")?.toSet() }.getOrNull() ?: emptySet()
@@ -154,16 +158,21 @@ object VoiceEngine {
 
     /** 指定档位是否已下好（含内置 assets 的旧 paraformer 兜底）。 */
     fun offlineModelReady(ctx: Context, model: UiPrefs.OfflineModel): Boolean {
-        if (model == UiPrefs.OfflineModel.SENSE_VOICE) return SenseVoiceDownloader.isComplete(ctx)
+        if (model == UiPrefs.OfflineModel.SENSE_VOICE)
+            return SenseVoiceDownloader.isComplete(ctx, SenseVoiceDownloader.Tier.Q8)
+        if (model == UiPrefs.OfflineModel.SENSE_VOICE_Q4)
+            return SenseVoiceDownloader.isComplete(ctx, SenseVoiceDownloader.Tier.Q4)
         return ModelDownloader.isComplete(ctx) ||
             runCatching { ctx.assets.list("asr")?.toSet() }.getOrNull()
                 ?.let { "model.int8.onnx" in it && "tokens.txt" in it } == true
     }
 
     /** 当前实际加载/就绪的离线模型类型（设置页展示用）。 */
-    fun activeOfflineModel(ctx: Context): UiPrefs.OfflineModel =
-        if (source(ctx) == Source.SENSE_VOICE_FILE) UiPrefs.OfflineModel.SENSE_VOICE
-        else UiPrefs.OfflineModel.PARAFORMER
+    fun activeOfflineModel(ctx: Context): UiPrefs.OfflineModel = when (source(ctx)) {
+        Source.SENSE_VOICE_FILE -> UiPrefs.OfflineModel.SENSE_VOICE
+        Source.SENSE_VOICE_Q4_FILE -> UiPrefs.OfflineModel.SENSE_VOICE_Q4
+        else -> UiPrefs.OfflineModel.PARAFORMER
+    }
 
     /** 当前已加载进内存的识别器类型（录音路径据此决定要不要分段识别）。 */
     @Synchronized
@@ -182,9 +191,10 @@ object VoiceEngine {
      * 注意：算 228 MB 的 sha256 约 5 秒（实测），只在**真正要加载**时做，不放进
      * `modelReady()` 这种每次 UI 刷新都调的路径。
      */
-    private fun verifyDownloaded(ctx: Context, sv: Boolean): String? {
-        val dir = if (sv) SenseVoiceDownloader.dir(ctx) else ModelDownloader.dir(ctx)
-        for (f in if (sv) SenseVoiceDownloader.FILES else ModelDownloader.FILES) {
+    private fun verifyDownloaded(ctx: Context, sv: Boolean, svTier: SenseVoiceDownloader.Tier): String? {
+        val dir = if (sv) SenseVoiceDownloader.dir(ctx, svTier) else ModelDownloader.dir(ctx)
+        val files = if (sv) svTier.files else ModelDownloader.FILES
+        for (f in files) {
             val p = java.io.File(dir, f.remote)
             if (!p.isFile) return "${f.remote} 缺失，请重新下载模型"
             if (p.length() != f.bytes) {
@@ -233,26 +243,31 @@ object VoiceEngine {
             return
         }
         // 用户选了 SenseVoice 但只下了旧 paraformer：明确提示，别偷偷用错模型
-        if (desired == UiPrefs.OfflineModel.SENSE_VOICE &&
-            src != Source.SENSE_VOICE_FILE &&
-            SenseVoiceDownloader.FILES.any { SenseVoiceDownloader.target(ctx, it.remote).isFile }
+        if ((desired == UiPrefs.OfflineModel.SENSE_VOICE ||
+             desired == UiPrefs.OfflineModel.SENSE_VOICE_Q4) &&
+            src != Source.SENSE_VOICE_FILE && src != Source.SENSE_VOICE_Q4_FILE &&
+            SenseVoiceDownloader.DIR_NAMES.any { d ->
+                java.io.File(ctx.filesDir, d).listFiles()?.any { it.isFile } == true
+            }
         ) {
             loadError = "SenseVoice 模型未下全，请重新下载或切回轻量模型"
             return
         }
         // 用户选了旧 paraformer 但只下了 SenseVoice：同样提示
         if (desired == UiPrefs.OfflineModel.PARAFORMER &&
-            src == Source.SENSE_VOICE_FILE &&
+            (src == Source.SENSE_VOICE_FILE || src == Source.SENSE_VOICE_Q4_FILE) &&
             ModelDownloader.FILES.any { ModelDownloader.target(ctx, it.remote).isFile }
         ) {
             loadError = "轻量模型未下全，请重新下载或切回 SenseVoice"
             return
         }
-        val useSenseVoice = src == Source.SENSE_VOICE_FILE
+        val useSenseVoice = src == Source.SENSE_VOICE_FILE || src == Source.SENSE_VOICE_Q4_FILE
+        val svTier = if (src == Source.SENSE_VOICE_Q4_FILE) SenseVoiceDownloader.Tier.Q4
+                     else SenseVoiceDownloader.Tier.Q8
         // 下载来的模型加载前验一次哈希：文件被截断/篡改/换源时，大小检查可能
         // 依然通过（攻击者补齐长度就行），只有哈希能发现。assets 内置的跳过。
         if (src != Source.ASSET) {
-            verifyDownloaded(ctx, useSenseVoice)?.let { reason ->
+            verifyDownloaded(ctx, useSenseVoice, svTier)?.let { reason ->
                 loadError = reason
                 recognizer = null
                 vad = null
@@ -285,27 +300,29 @@ object VoiceEngine {
                 // 下载来的走**绝对路径**（assetManager = null → newFromFile），
                 // 内置的走 assets。两条路给的文件名相同，只有前缀不同。
                 val fileBase = when (src) {
-                    Source.SENSE_VOICE_FILE -> SenseVoiceDownloader.dir(ctx).absolutePath
+                    Source.SENSE_VOICE_FILE -> SenseVoiceDownloader.dir(ctx, SenseVoiceDownloader.Tier.Q8).absolutePath
+                    Source.SENSE_VOICE_Q4_FILE -> SenseVoiceDownloader.dir(ctx, SenseVoiceDownloader.Tier.Q4).absolutePath
                     Source.PARAFORMER_FILE -> ModelDownloader.dir(ctx).absolutePath
                     Source.ASSET -> "asr"
                     Source.NONE -> ""
                 }
                 fun p(name: String) = if (src == Source.ASSET) "asr/$name" else "$fileBase/$name"
+                val svModel = if (svTier == SenseVoiceDownloader.Tier.Q4) "model_q4.onnx" else "model_q8.onnx"
                 // 加载前把路径和实际文件大小打到日志：识别失败时最需要区分的是
                 // 「文件没下全」和「模型本身不兼容」，而这两种在 UI 上都是同一句
                 // 「语音识别失败」。用 `ls` 看不出来，只有这里能看到路径对不对。
                 if (src != Source.ASSET) {
-                    for (n in if (useSenseVoice) listOf("model_q8.onnx", "tokens.txt")
+                    for (n in if (useSenseVoice) listOf(svModel, "tokens.txt")
                                else listOf("model.int8.onnx", "tokens.txt")) {
                         val f = java.io.File("$fileBase/$n")
                         Log.i(TAG, "加载 $n：存在=${f.exists()} 大小=${f.length()} 可读=${f.canRead()}")
                     }
                 }
                 val model = if (useSenseVoice) {
-                    Log.i(TAG, "识别器配置：SenseVoice model=${p("model_q8.onnx")} tokens=${p("tokens.txt")}")
+                    Log.i(TAG, "识别器配置：SenseVoice model=${p(svModel)} tokens=${p("tokens.txt")}")
                     OfflineModelConfig(
                         senseVoice = OfflineSenseVoiceModelConfig(
-                            model = p("model_q8.onnx"),
+                            model = p(svModel),
                             language = "zh",
                             useInverseTextNormalization = true,
                         ),
@@ -335,8 +352,11 @@ object VoiceEngine {
                 } else {
                     OfflineRecognizer(assetManager = null, config = config)
                 }
-                offlineModel = if (useSenseVoice) UiPrefs.OfflineModel.SENSE_VOICE
-                               else UiPrefs.OfflineModel.PARAFORMER
+                offlineModel = when (src) {
+                    Source.SENSE_VOICE_FILE -> UiPrefs.OfflineModel.SENSE_VOICE
+                    Source.SENSE_VOICE_Q4_FILE -> UiPrefs.OfflineModel.SENSE_VOICE_Q4
+                    else -> UiPrefs.OfflineModel.PARAFORMER
+                }
             }
             loadError = null
             Log.i(TAG, "模型加载完成（来源：${if (src == Source.ASSET) "内置" else "下载"}，模型：$offlineModel）")
