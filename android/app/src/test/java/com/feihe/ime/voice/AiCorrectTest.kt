@@ -16,18 +16,18 @@ class AiCorrectTest {
     @Test
     fun systemPrompt_钉死只改错字和标点不改原意() {
         val p = AiCorrect.SYSTEM_PROMPT
-        assertTrue("要说明输入来自本地 ASR", p.contains("语音识别"))
-        assertTrue("要允许改错别字", p.contains("错别字"))
+        assertTrue("要说明输入来自语音识别草稿", p.contains("逐字识别"))
+        assertTrue("要允许改同音错字", p.contains("同音错字"))
         assertTrue("要提标点", p.contains("标点"))
-        assertTrue("必须约束只返回文本", p.contains("只输出") || p.contains("不要输出任何"))
-        assertTrue("必须禁止解释", p.contains("解释") || p.contains("说明"))
+        assertTrue("必须约束只返回文本", p.contains("只输出"))
+        assertTrue("必须严禁删字增字", p.contains("严禁删字"))
     }
-
     @Test
-    fun userPrompt_把原文放在明确标记之间() {
+    fun userPrompt_把原文作为JSON数组字符串隔离指令() {
         val p = AiCorrect.userPrompt("今天天气不错")
-        assertTrue(p.contains("今天天气不错"))
-        assertTrue(p.contains("<文本>") && p.contains("</文本>"))
+        assertEquals("""["今天天气不错"]""", p)
+        // 原文里的引号/换行必须转义，不能被模型当成结构边界
+        assertEquals("""["a\"b\nc"]""", AiCorrect.userPrompt("a\"b\nc"))
     }
 
     // ── 请求 JSON ─────────────────────────────────────────────────────
@@ -39,6 +39,7 @@ class AiCorrectTest {
         assertTrue(json.contains("\"role\":\"system\""))
         assertTrue(json.contains("\"role\":\"user\""))
         assertTrue(json.contains("\"stream\":false"))
+        assertTrue("必须钉死 temperature=0", json.contains("\"temperature\":0.0"))
     }
 
     @Test
@@ -101,5 +102,37 @@ class AiCorrectTest {
         assertEquals("原文。", r.text)
         assertEquals(true, r.changed)
         assertEquals("原文", r.original)
+    }
+
+    // ── 结构守卫：AI 偶发删字/增字/改写时回落原文 ─────────────────────
+
+    @Test
+    fun guard_纯补标点通过() {
+        assertEquals(true, AiCorrect.isSafeCorrection("今天天气不错然后我们一起去吃饭", "今天天气不错，然后我们一起去吃饭。"))
+    }
+
+    @Test
+    fun guard_少量同音错字替换通过() {
+        assertEquals(true, AiCorrect.isSafeCorrection("测试以下语音输入", "测试一下语音输入。"))
+    }
+
+    @Test
+    fun guard_删字回落() {
+        assertEquals(false, AiCorrect.isSafeCorrection("这周以下五三点开革项目会讨论一下下个月的推广方案", "这周一下午三点开会，讨论一下个月的推广方案。"))
+    }
+
+    @Test
+    fun guard_增字回落() {
+        assertEquals(false, AiCorrect.isSafeCorrection("今天天气不错", "今天天气真不错。"))
+    }
+
+    @Test
+    fun guard_标点过多回落() {
+        assertEquals(false, AiCorrect.isSafeCorrection("今天天气不错然后我们一起去吃饭然后去看电影", "今天，天气，不错，然后，我们，一起，去吃饭，然后，去看电影。"))
+    }
+
+    @Test
+    fun guard_无变化视为可接受但decideResult不改() {
+        assertEquals(true, AiCorrect.isSafeCorrection("原文", "原文"))
     }
 }

@@ -12,33 +12,36 @@ object AiCorrect {
     /**
      * 系统提示词。
      *
-     * 要点：
-     * - 明确输入来自本地 ASR，模型才知道该纠什么（同音误识别为主）。
-     * - **只改错字和标点，不改原意、不扩写、不删减**——这是输入法场景的硬约束：
-     *   用户说一句"明天下午三点开会"，模型要是"润色"成长篇，属于帮倒忙。
-     * - **只输出文本本身**，不然 `choices[0].message.content` 里会带"纠错后："
-     *   这种前缀，上屏就成了又一句废话（[extractContent] 再做一道兜底清理）。
+     * 2026-12-22 收紧（用户反馈「有时错字很多、一小段完全不准」）：
+     * 旧版要求「补回明显漏字」且允许「合理使用标点」，实际放出了删字、增字、
+     * 整段改写的口子——实测出现过 24 字被改写成 20 字、丢失「项目/推广」
+     * 关键信息。新版把权限压到最小：**只改同音错字 + 补标点**，严禁删增字。
+     * 本地小模型认错的字，7B 模型仍可能纠不回来，但至少不会把对的内容改错。
      */
     const val SYSTEM_PROMPT =
-        "你是一个中文语音输入纠错助手。下面<文本>里的内容来自本地语音识别（ASR）小模型，" +
-            "它可能出现错别字、同音误识别、漏字、断句和标点缺失。" +
-            "请在保持原意和原用词的前提下：\n" +
-            "1. 只修正明显的错别字和同音误识别；\n" +
-            "2. 合理使用逗号、句号、问号、感叹号等标点，让文本符合日常口语场景；\n" +
-            "3. 不要改变人名、地名、专有名词和数字，不要改写句子结构，不要扩写或删减内容。\n" +
-            "只输出纠错后的文本本身，不要输出任何解释、说明、引号、前后缀或额外文字。"
+        "你是中文语音输入纠错器。输入是离线小模型对中文口语的逐字识别，可能有同音错字，也可能没加标点。\n" +
+            "只做两件事：\n" +
+            "1. 把结合上下文能唯一确定的同音错字改成正确汉字；拿不准就照抄。\n" +
+            "2. 在语义停顿处补逗号、句末补句号/问号/叹号。\n" +
+            "严禁删字、增字（标点除外）、改数字、润色、改写句子、改专有名词。\n" +
+            "输出时逐字对照输入，除改错字和补标点外每个字都必须留在原位。只输出文本本身。"
 
-    /** 用户消息：把原文放进明确标记之间，避免模型把它当成指令。 */
-    fun userPrompt(text: String): String = "<文本>\n$text\n</文本>"
+    /**
+     * 用户消息：把原文序列化成 JSON 数组字符串（如 `["今天天气不错"]`）。
+     *
+     * 比 `<文本>` 标记更抗提示注入：原文里的引号、尖括号、换行都被转义成
+     * 数据字面量，模型不会把识别内容误当成指令或结构边界。
+     */
+    fun userPrompt(text: String): String = "[\"${jsonEscape(text)}\"]"
 
-    /** 构造 OpenAI 兼容的 chat/completions 请求体。 */
+    /** 构造 OpenAI 兼容的 chat/completions 请求体。temperature 钉 0，减少随机发挥。 */
     fun buildRequestJson(model: String, system: String, user: String): String =
         "{\"model\":\"${jsonEscape(model)}\"," +
             "\"messages\":[" +
             "{\"role\":\"system\",\"content\":\"${jsonEscape(system)}\"}," +
             "{\"role\":\"user\",\"content\":\"${jsonEscape(user)}\"}" +
             "]," +
-            "\"stream\":false}"
+            "\"stream\":false,\"temperature\":0.0,\"top_p\":1.0}"
 
     /**
      * JSON 字符串转义。控制字符一律写成 `\uXXXX`，避免模型返回的文本里带
@@ -178,11 +181,41 @@ object AiCorrect {
     }
 
     /**
-     * 结果取舍：空结果 / 与原文字相同都视为"没改"，调用方据此**不留撤销入口**。
-     * 失败一律回落原文，保证开启 AI 纠错也不会让语音输入变得不可用。
+     * 结果取舍 + 结构守卫：只允许「补标点」与「少量同音错字等长替换」，
+     * 其它一律回落原文——AI 纠错失败必须静默，绝不能把对的句子改坏。
+     *
+     * 判据（去标点后的字序列）：长度必须完全一致（禁止任何删字/增字/补漏字），
+     * 逐位不同的字数 ≤ max(2, 字数×10%)，新增标点 ≤ min(6, max(2, 字数/5))。
+     * 大道至简：同音错字本来就是一字换一字，等长逐位比较顺带挡掉了
+     * 「insert+delete 抵消」和「整段改写」。
      */
     fun decideResult(original: String, corrected: String?): VoiceCorrect.Result {
-        val text = if (corrected.isNullOrBlank()) original else corrected
+        val text = if (corrected.isNullOrBlank() || !isSafeCorrection(original, corrected)) {
+            original
+        } else {
+            corrected
+        }
         return VoiceCorrect.Result(original = original, text = text)
     }
+
+    /** 去标点后逐位比较，判断这次纠错是否落在「只改错字+补标点」的安全边界内。 */
+    fun isSafeCorrection(original: String, corrected: String): Boolean {
+        val a = stripPunctuation(original)
+        val b = stripPunctuation(corrected)
+        if (a.isEmpty() || a.length != b.length) return false
+        var replaced = 0
+        for (i in a.indices) if (a[i] != b[i]) replaced++
+        if (replaced > maxOf(2, a.length / 10)) return false
+        val added = corrected.count { it in PUNCTUATION } - original.count { it in PUNCTUATION }
+        return added in 0..minOf(6, maxOf(2, a.length / 5))
+    }
+
+    private fun stripPunctuation(s: String): String = buildString(s.length) {
+        for (c in s) if (c !in PUNCTUATION) append(c)
+    }
+
+    private val PUNCTUATION = setOf(
+        '，', '。', '！', '？', '、', '；', '：', '…', '～',
+        ',', '.', '!', '?', ';', ':',
+    )
 }
