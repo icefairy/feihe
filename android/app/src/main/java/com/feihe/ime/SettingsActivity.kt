@@ -72,6 +72,8 @@ class SettingsActivity : Activity() {
      * ——这是「点一下设置项，页面唰地回到顶部」的修法（见 [rebuildUi]）。
      */
     private val scrollViewId = View.generateViewId()
+    /** 重建前记下的滚动位置。用字段而非局部变量，避免连续重建时后一次读到尚未布局好的新树（scrollY=0）。 */
+    private var savedScrollY: Int = 0
     private var schemeBox: LinearLayout? = null
     private var inputBox: LinearLayout? = null
     private var assistBox: LinearLayout? = null
@@ -94,7 +96,12 @@ class SettingsActivity : Activity() {
      * 现在：重建前记下 scrollY，等新树布局完再滚回去（内容变矮时夹到最大可滚距离）。
      */
     private fun rebuildUi() {
-        val prev = findViewById<ScrollView>(scrollViewId)?.scrollY ?: 0
+        // 只在旧树已经布局完时刷新存档：否则新树刚 setContentView、还没 layout，
+        // 此时读 scrollY 恒为 0，会把上一次的位置冲掉（连续重建跳回顶部的原因）。
+        findViewById<ScrollView>(scrollViewId)?.takeIf { it.isLaidOut }?.let {
+            savedScrollY = it.scrollY
+        }
+        val prev = savedScrollY
         setContentView(buildUi())
         // 布局完成后 `scrollTo` 才会被夹到「内容高度 - 可视高度」以内，
         // 内容变矮（比如删掉几行）时不会滚出边界，所以这里不用自己算最大位移。
@@ -117,16 +124,16 @@ class SettingsActivity : Activity() {
             when (state) {
                 // **进度只改一行文字，绝不整页重建。**
                 //
-                // 之前这里写的是 `setContentView(buildUi())`：81 MB 每 256 KB 报一次
-                // 进度，就是三百多次整页重建（几十个 View + 每次重新查引擎状态），
+                // 之前这里写的是 `rebuildUi()`：228 MB 每 256 KB 报一次进度，
+                // 就是近千次整页重建（几十个 View + 每次重新查引擎状态），
                 // 主线程全堵在这儿——用户看到的就是「设置窗口卡住」，其它按钮点不动。
+                // 顺带把「滚动条跳回顶部」也修掉。
                 ModelDownloadService.STATE_RUNNING -> {
                     val done = intent.getLongExtra(ModelDownloadService.EXTRA_DONE, 0)
                     val total = intent.getLongExtra(ModelDownloadService.EXTRA_TOTAL, 1)
                     val pct = if (total > 0) (done * 100 / total).toInt() else 0
                     val mb = done / 1024 / 1024
                     voiceModelDesc?.text = "下载中 $pct%（$mb MB）"
-                    rebuildUi()
                 }
                 // 结束态才重建一次：布局要变回「已就绪」或显示失败原因
                 ModelDownloadService.STATE_OK -> {
@@ -1207,7 +1214,9 @@ class SettingsActivity : Activity() {
             .setPositiveButton("开始下载") { _, _ ->
                 VoiceEngine.invalidate()
                 ModelDownloadService.start(this, model.name)
-                rebuildUi()
+                // 不整页重建：重建会瞬间让滚动条回到顶部（用户刚点完「下载」会一闪），
+                // 下载进度由 downloadReceiver 定点改 voiceModelDesc，完成态才重建。
+                voiceModelDesc?.text = "下载中 0%"
             }
             .setNegativeButton("取消", null)
             .show()
