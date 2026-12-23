@@ -8,6 +8,7 @@ mod clsid;
 mod config;
 mod datadir;
 mod diag;
+mod displayattr;
 mod dpi;
 mod dllcount;
 mod font;

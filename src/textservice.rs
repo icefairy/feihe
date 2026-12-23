@@ -142,7 +142,8 @@ pub(crate) enum Punct {
     ITfTextInputProcessorEx,
     ITfKeyEventSink,
     ITfEditSession,
-    ITfCompositionSink
+    ITfCompositionSink,
+    ITfDisplayAttributeProvider
 )]
 pub struct FeiheTextService {
     tid: Cell<u32>,
@@ -2935,6 +2936,10 @@ impl FeiheTextService_Impl {
         // 宿主从此不画光标、也不再把它当普通文本——用户看到的就是「输入法死了、
         // 光标没了，点一下输入框才恢复」。
         if let Some(old) = self.composition.borrow_mut().take() {
+            // 旧组合若带着显示属性一起遗留下来，先清掉（下划线不该跟着正文走）
+            if let Ok(r) = old.GetRange() {
+                crate::displayattr::clear(context, ec, &r);
+            }
             let _ = old.EndComposition(ec);
         }
         let comp_mgr: ITfContextComposition = context.cast()?;
@@ -2947,6 +2952,8 @@ impl FeiheTextService_Impl {
         let written = (|| -> Result<()> {
             let r = comp.GetRange()?;
             r.SetText(ec, 0, &to_utf16(&text))?;
+            // 整串组合码打上下划线：必须在 Collapse 之前（Collapse 后 range 是空点）
+            crate::displayattr::apply(context, ec, &r);
             r.Collapse(ec, TF_ANCHOR_END)?;
             put_caret(context, ec, &r);
             self.remember_caret(context, ec, &r);
@@ -3100,6 +3107,15 @@ impl ITfTextInputProcessor_Impl for FeiheTextService_Impl {
         self.thread_mgr.borrow_mut().replace(tim);
         *self.context.borrow_mut() = context;
         self.tid.set(tid);
+        // 组合串下划线：注册显示属性 GUID 拿到进程内 TfGuidAtom。
+        // 必须在 TIP 的 UI 线程上做（CategoryMgr 按当前 client id 记 GUID 归属）；
+        // 失败只是没下划线，不拦激活。
+        if !crate::displayattr::register_guid_atom() {
+            crate::dlog!(
+                "DisplayAttribute GUID 注册失败（组合串无下划线，fg={}）",
+                crate::diag::fg_class()
+            );
+        }
         // 软键盘 / 设置窗要靠这个 client id 才能 RequestEditSession 和改中英开关
         // （`set_client_tid` 已经在上面登记过，这里不再重复）
         statusbar::show();
@@ -3940,9 +3956,15 @@ impl ITfKeyEventSink_Impl for FeiheTextService_Impl {
 impl ITfCompositionSink_Impl for FeiheTextService_Impl {
     fn OnCompositionTerminated(
         &self,
-        _ec: u32,
-        _composition: Ref<'_, ITfComposition>,
+        ec: u32,
+        composition: Ref<'_, ITfComposition>,
     ) -> Result<()> {
+        // 宿主结束时残留文本还会留在文档里：把下划线属性一起清掉。
+        if let (Ok(comp), Some(ctx)) = (composition.ok(), self.context.borrow().as_ref()) {
+            if let Ok(range) = unsafe { comp.GetRange() } {
+                unsafe { crate::displayattr::clear(ctx, ec, &range) };
+            }
+        }
         // 系统或宿主应用主动结束了组合（点了别处、应用被关掉等）。
         // 这条**一定要记**：它会连编码一起清掉，从外面看就是「刚敲的字母没了」。
         // 以前这里是全静默的，日志里「组合没了」和「宿主没派发按键」因此分不开。
@@ -3954,6 +3976,29 @@ impl ITfCompositionSink_Impl for FeiheTextService_Impl {
         self.composition.borrow_mut().take();
         self.clear_state();
         Ok(())
+    }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 显示属性（组合串下划线）：TSF 来 QI 本对象取样式
+// ─────────────────────────────────────────────────────────────
+
+impl ITfDisplayAttributeProvider_Impl for FeiheTextService_Impl {
+    fn EnumDisplayAttributeInfo(&self) -> Result<IEnumTfDisplayAttributeInfo> {
+        Ok(crate::displayattr::DisplayAttributeEnum::new().into())
+    }
+
+    fn GetDisplayAttributeInfo(&self, guid: *const GUID) -> Result<ITfDisplayAttributeInfo> {
+        if guid.is_null() {
+            return Err(Error::from(E_INVALIDARG));
+        }
+        // SAFETY: TSF 传进来的 guid 指针在调用期间有效
+        let guid = unsafe { *guid };
+        if guid == crate::clsid::GUID_DISPLAY_FEIHE {
+            Ok(crate::displayattr::DisplayAttributeInfo.into())
+        } else {
+            Err(Error::from(E_INVALIDARG))
+        }
     }
 }
 
@@ -4004,6 +4049,7 @@ impl FeiheTextService_Impl {
                         let written = (|| -> Result<()> {
                             let r = comp.GetRange()?;
                             r.SetText(ec, 0, &to_utf16(&text))?;
+                            crate::displayattr::apply(&context, ec, &r);
                             r.Collapse(ec, TF_ANCHOR_END)?;
                             put_caret(&context, ec, &r);
                             self.remember_caret(&context, ec, &r);
@@ -4039,6 +4085,8 @@ impl FeiheTextService_Impl {
                     if let Some(comp) = comp {
                         let written = (|| -> Result<()> {
                             let r = comp.GetRange()?;
+                            // 下划线只属于组合串：上屏前清掉，别留在正文上
+                            crate::displayattr::clear(&context, ec, &r);
                             r.SetText(ec, 0, &to_utf16(&text))?;
                             r.Collapse(ec, TF_ANCHOR_END)?;
                             put_caret(&context, ec, &r);
@@ -4106,6 +4154,7 @@ impl FeiheTextService_Impl {
                         // 清空失败也**必须**结束组合，否则留下僵尸串（光标消失）。
                         let _ = (|| -> Result<()> {
                             let r = comp.GetRange()?;
+                            crate::displayattr::clear(&context, ec, &r);
                             r.SetText(ec, 0, &[])?;
                             r.Collapse(ec, TF_ANCHOR_END)?;
                             put_caret(&context, ec, &r);

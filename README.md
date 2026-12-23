@@ -35,7 +35,7 @@ Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-
 | M2 | 小鹤双拼引擎 + 内置词库 + 候选窗（纯 Rust，暂不引 librime，原因见下） | ✅ |
 | M2.5 | 状态浮窗 / 设置窗 / 符号软键盘 / 微软双拼 / 辅助码 / 全角标点 / 简繁 / 全拼模式 | ✅ |
 | M3 | 一简（首选 + 次选）、二简（370 条两键词）、手动置顶、候选点选、候选数衰减、全屏时藏浮窗（候选窗照弹）、UILess、自造词、回车=字母、Shift+字母 | ✅ |
-| M3.x | 组合串下划线（`ITfDisplayAttributeProvider`） | **未做** |
+| M3.x | 组合串下划线（`ITfDisplayAttributeProvider`） | ✅ |
 | M5 | 语音输入热键 + ASR + AI 修正（星语 SenseVoice + 璇玑网关） | **Windows 端搁置**；Android 端已换成离线 SenseVoice 中英微调（q8/q4），见下 |
 
 以上是 **Windows 端**里程碑。Android 端走的是另一条线（M1 拆 crate → M2 骨架 IME →
@@ -1085,7 +1085,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 ## 已知缺口
 
-- Windows 端无组合串下划线、无删词、无语音输入（Android 端已有离线 SenseVoice 语音）。
+- Windows 端无删词、无语音输入（Android 端已有离线 SenseVoice 语音）。
 - 安装包未签名，首次运行会撞 SmartScreen。
 - 不联网、无云同步、无皮肤商店、无手写输入。
 

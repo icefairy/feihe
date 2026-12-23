@@ -19,7 +19,7 @@
 
 ## 当前状态
 
-0.2.5 的功能全部落地，只有组合串下划线未做。这里只列「哪一块在哪、有什么讲究」，
+0.2.5 的功能全部落地。这里只列「哪一块在哪、有什么讲究」，
 细节看各自专节。
 
 | 模块 | 位置 | 备注 |
@@ -39,7 +39,7 @@
 | 弹窗策略 / UILess | `config::popup` / `fullscreen.rs` / `uielement.rs` | 前者是用户三态（自动检测 / 始终弹 / 始终不弹，不弹时候选塞组合串），中间是自动检测，后者是宿主驱动（宿主自绘），三码事 |
 | Shift | `textservice` + `insert::CHINESE` | 单击切中英；`Shift+字母` 直接上屏大写 |
 | 回车 | `textservice::raw_text` | 两态同义：上屏你敲的字母，只有手动确认过的段留汉字 |
-| 组合串下划线 | —— | ❌ 未做（`ITfDisplayAttributeProvider`） |
+| 组合串下划线 | `displayattr.rs` + `textservice.rs` | `ITfDisplayAttributeProvider`；`GUID_PROP_ATTRIBUTE` + TfGuidAtom，实线、颜色交宿主 |
 
 实测数据：安装包 1.83 MB、装完约 7.9 MB、64 位 DLL 4009 KB / 32 位 4048 KB、
 `base.bin` 46493 条 / 2895 KB（发布构建，`-NoUserDict`）、298 项单测。
@@ -2175,8 +2175,8 @@ UILess 通道，宿主才会收到 `BeginUIElement`**；走自绘窗时这三个
 > 2026-10-23 逐条核实过代码，下面每条都确认「确实没做」。已完成的一律不列——那归
 > 「当前状态」那张表管。
 
-- [ ] **组合串下划线**（M3 唯一剩余项）。`GUID_DISPLAY_FEIHE` 已在 `clsid.rs` 定义，但没实现
-      `ITfDisplayAttributeProvider`，代码里搜不到 `TF_DA_*`
+- [x] ~~**组合串下划线**（M3 唯一剩余项）~~：已做（未发版），`src/displayattr.rs` +
+      `textservice.rs` 的 `ITfDisplayAttributeProvider` 实现，见「组合串下划线」专节
 - [ ] **`/` 后的自定义短语**（八个固定命令之外的，让用户自己配）
 - [ ] **阶段二：用户词库换 SQLite**（`winsqlite3.dll` + 手写 FFI），为的是**删词**。
       词频学习用 `freq.rs`、置顶用 `pin.rs` 都已经做了，SQLite 现在只剩「删词 / 事务 /
@@ -2755,3 +2755,32 @@ b 键上滑」双路径；③ 表情按钮放**状态条**（齿轮/📋/🎤 �
 DLL 23.8MB。多进程共享 mmap，运行时内存不受影响；代价是安装包变大。
 要往回缩就在 `tools/pick_words.py` 的 `THUOCL_CAP` 里调各自的上限，
 或把 `ext_three_char()`（7.5 万条三字词）整段注掉。
+
+## 组合串下划线（2026-12-23，未发版）
+
+TSF 的下划线**不是自己画窗口**，是往文档的 `GUID_PROP_ATTRIBUTE` 属性里写一个
+进程内原子（TfGuidAtom），宿主读它来画。链路：
+
+1. `Activate` 里 `ITfCategoryMgr::RegisterGUID(GUID_DISPLAY_FEIHE)` 拿原子
+   （`displayattr::register_guid_atom`）。
+2. 写组合串（`begin_composition` / `EditOp::Update`）之后、**Collapse 之前**，
+   把原子写进该 range 的 `GUID_PROP_ATTRIBUTE`（`displayattr::apply`）。
+3. 上屏（`Commit`）/ 取消（`Cancel`）之前 `displayattr::clear` 清掉属性。
+4. TSF 回来 QI 本 TIP 的 `ITfDisplayAttributeProvider`（加在 `#[implement]` 上），
+   `GetDisplayAttributeInfo` 返回 `DisplayAttributeInfo`（`displayattr.rs`）：
+   实线下划线、`bAttr=TF_ATTR_INPUT`、三种颜色全是 `TF_CT_NONE`（交宿主）。
+
+踩过的坑：
+
+- **RegisterGUID 必须在 TIP 的 UI 线程（Activate）里调**：CategoryMgr 按当前线程的
+  client id 记「这个 GUID 属哪个 TIP」，换线程注册 TSF 不认。
+- **apply 要在 SetText 之后、Collapse 之前**：Collapse 之后 range 缩成空点，属性
+  标了也看不见。
+- **上屏/取消前要 clear**：不清的话下划线会留在已上屏的正文上。
+- **颜色别写死**：`TF_CT_NONE` 交宿主，深色主题才看得见；自己填黑色在暗色背景等于没线。
+- **失败静默降级**：注册不到原子 / 拿不到属性只是「没下划线」，不能拦 Activate。
+
+参考实现：weasel `WeaselTSF/DisplayAttribute.cpp`（同款做法）。
+单测：`cargo test -p feihe --lib displayattr` 钉线型/属性/GUID；真机手测见
+`docs/验证清单.md` M3.58。注意本机跑 `cargo test` 前要把 llvm-mingw 的 bin 加 PATH
+（`/c/llvm-mingw/llvm-mingw-20260908-ucrt-x86_64/bin`），否则 linker 找不到。
