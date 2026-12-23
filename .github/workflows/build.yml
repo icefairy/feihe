@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: 工具链
         run: |
@@ -87,7 +87,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # 注意：inline 步骤一律 `shell: pwsh`。Windows PowerShell 5.1 读 _no BOM_ 的 .ps1
       # 会按系统 ACP 解码（runner 上是 CP1252），脚本里的中文直接变乱码并把引号搞丢，
@@ -111,14 +111,25 @@ jobs:
       - name: 下载 llvm-mingw（构建输入，不入库）
         shell: pwsh
         run: |
-          $rel = Invoke-RestMethod -Headers @{ 'User-Agent' = 'feihe-ci' } `
-            'https://api.github.com/repos/mstorsjo/llvm-mingw/releases/latest'
-          $asset = $rel.assets | Where-Object { $_.name -like '*ucrt-x86_64.zip' } |
-                   Select-Object -First 1
-          if (-not $asset) { throw 'llvm-mingw 最新 release 里没有 *ucrt-x86_64.zip' }
-          Write-Host "llvm-mingw: $($asset.name) ($([math]::Round($asset.size/1MB,1)) MB)"
+          # 钉死版本直链，不调 api.github.com/releases/latest：公共仓库匿名 API
+          # 只有 60 次/小时且按出口 IP 共享，限流时 2 秒就 403 把整个 job 打红。
+          # 升级 llvm-mingw 时同步改这里的版本号和 build.ps1 的目录约定即可。
+          $tag = '20261215'
+          $url = "https://github.com/mstorsjo/llvm-mingw/releases/download/$tag/llvm-mingw-$tag-ucrt-x86_64.zip"
           New-Item -ItemType Directory -Force -Path C:\llvm-mingw | Out-Null
-          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile llvm-mingw.zip
+          $ok = $false
+          for ($i = 1; $i -le 3; $i++) {
+            try {
+              Write-Host "下载 llvm-mingw $tag（第 $i/3 次）"
+              Invoke-WebRequest -Uri $url -OutFile llvm-mingw.zip
+              $ok = $true
+              break
+            } catch {
+              Write-Host "下载失败：$($_.Exception.Message)"
+              if ($i -lt 3) { Start-Sleep -Seconds 5 }
+            }
+          }
+          if (-not $ok) { throw "llvm-mingw 下载失败（3 次重试后）" }
           Expand-Archive -Path llvm-mingw.zip -DestinationPath C:\llvm-mingw -Force
           # build.ps1 会自己在 C:\llvm-mingw 下找 llvm-mingw-*-ucrt-x86_64，这里只确认落地了
           Get-ChildItem C:\llvm-mingw | Select-Object -ExpandProperty Name
@@ -164,7 +175,7 @@ jobs:
             Write-Host ("{0}  {1:N2} MB  SHA256 {2}" -f $_.Name, ($_.Length / 1MB), $h)
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: ci-dist/*
@@ -176,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: 版本号
         id: version
@@ -186,14 +197,14 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "版本 $v"
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'   # AGP 8.5.2 硬性要求 JDK 17
 
       # packages 默认是 `tools platform-tools`，而 cmdline-tools 16 起已经没有 `tools`
       # 这个包了，默认值会让 action 直接挂在 `Failed to find package 'tools'`。
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
@@ -238,6 +249,7 @@ jobs:
           ls -l target/aarch64-linux-android/release/libfeihe_android.so
 
       - name: Gradle 单测 + assembleRelease
+        id: gradle
         run: |
           # 只改工作区里的副本（不进版本库）：这两处都是为「国内本机」调的，GitHub 机器上
           # 反而会拖后腿甚至报错——
@@ -252,6 +264,18 @@ jobs:
           cd android
           ./gradlew --no-daemon --stacktrace \
             :app:testReleaseUnitTest :app:assembleRelease -x buildRust
+
+      # 失败时把 Gradle 的 lint / 测试 / HTML 报告留下来，否则匿名只能看到
+      # "Process completed with exit code 1"，没法区分是依赖 502、lint 还是单测挂了。
+      - uses: actions/upload-artifact@v6
+        if: failure() && steps.gradle.outcome != 'skipped'
+        with:
+          name: android-gradle-reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: 校验 APK 并整理产物
         run: |
@@ -269,7 +293,7 @@ jobs:
           "$BT/apksigner" verify --print-certs "$apk" | head -n 3
           ls -lh ci-dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: android
           path: ci-dist/*
@@ -285,7 +309,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           path: dist
           merge-multiple: true
