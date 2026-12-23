@@ -111,7 +111,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
   单元测试拿官方反查结果钉死（`按钮` = `annq` 这种零声母细节）。
 - **不自动上屏**。长句一定是「你按空格才落字」，不会替你猜一半先写进文档。
 - **简码是一等公民**。一简 26 键（每键还有次选，分号直接取）、二简 370 条两键词，
-  词表就是 `src/brief2.txt` 这样一个纯文本文件，删一行就少一个，不用等发版。
+  词表是一份纯文本文件，删一行就少一个，不用等发版。
 
 **它明确不如人的地方，也说清楚：**
 
@@ -134,42 +134,21 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 
 ### 装
 
-```bash
-# 原生库不进版本库（31 MB），先拉
-python tools/fetch_sherpa_libs.py     # 4 个 arm64 .so + silero_vad.onnx
-python tools/fetch_sherpa_libs.py --verify
-
+```powershell
 powershell -ExecutionPolicy Bypass -File build-android.ps1            # release（不带 ASR 模型）
 powershell -ExecutionPolicy Bypass -File build-android.ps1 -Install   # 编完直接装进手机
-powershell -ExecutionPolicy Bypass -File build-android.ps1 -WithAsr   # 离线版：把 81 MB 旧 paraformer 模型打进包
 ```
 
-**ASR 模型默认不进 APK**。语音是可选功能，默认档 SenseVoice q8（239 MB）或省流量档
-q4（130 MB）不该让所有人替它背下载量：release 包只有 **24.6 MB**（引擎 + sherpa-onnx 原生库
-+ 键盘），用户首次在「设置 → 语音」点下载时再从魔搭拉模型（断点续传 + 大小/sha256 双校验，
-落 `filesDir/asr_sensevoice/` 或 `filesDir/asr_sensevoice_q4/`）。旧 paraformer（81.8 MB）仍可选。
-要「装上就能离线用语音」的包就加 `-WithAsr`。
+装完：系统设置 → 输入法 → 启用「飞鹤输入法」→ 切换过去。只支持 `arm64-v8a`。
+debug 与 release 用同一把自签名 key，覆盖安装不清空用户词库。
 
-**默认语音模型（2026-12-22 起）**：自托管中英微调 SenseVoiceSmall —— ModelScope
-[`icefair2026/sensevoice-small-codeswitch-q8`](https://www.modelscope.cn/models/icefair2026/sensevoice-small-codeswitch-q8)
-（由 `Yjx0404/sensevoice-small-codeswitch-ascend` 导出量化），自带标点与数字规整，中英混说更准。
-- **q8**（`model_q8.onnx`，239,234,164 B / SHA256 `67e6526e…`）为默认档，精度与原版持平；
-- **q4**（`model_q4.onnx`，130,088,746 B / SHA256 `8a1e2993…`）省约 109 MB 流量，中英混说英文单词偶发错字且无提速；
-- 旧 `xiaowangge` 原版 SenseVoice 与 paraformer（81 MB）仍在设置里保留备选。
-
-下载器按文件大小 + SHA256 双校验，旧仓库旧哈希不符会自动删除并提示重下；首次下载建议 Wi-Fi。
-
-`build-android.ps1` 把 JDK 17（`D:\soft\jdk17`）/ SDK（`D:\soft\asdk`）/
-Gradle 8.7（`D:\soft\gradle-8.7`）钉在进程环境里，缺模型或原生库会自己调
-`tools/fetch_*` 补齐，编完还会反查 APK 里「引擎 .so 在不在、模型是不是 STORED、
-v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
-
-装完：系统设置 → 输入法 → 启用「飞鹤输入法」→ 切换过去。设置页有三个入口：
-键盘状态条右侧齿轮、系统设置里的「设置」、以及桌面图标（输入法默认不出现在桌面，
-特意加的）。debug 与 release 用同一把自签名 key，覆盖安装不清空用户词库。
-
-> 只支持 `arm64-v8a`（现代机型都是）。语音模型首次使用时下载到应用私有目录，
-> **识别全程离线、不联网、录音不落盘**；关闭「语音输入」后不再申请录音权限。
+**离线语音模型默认不进 APK**（release 包约 24.6 MB），首次在「设置 → 语音」点下载，
+从魔搭拉到应用私有目录，断点续传 + 大小/SHA256 双校验，识别全程离线、不联网、录音不落盘。
+默认档是自托管中英微调 SenseVoiceSmall q8（ModelScope
+[`icefair2026/sensevoice-small-codeswitch-q8`](https://www.modelscope.cn/models/icefair2026/sensevoice-small-codeswitch-q8)，
+239 MB，自带标点与数字规整）；另有 q4 省流量档（130 MB，中英混说英文单词偶发错字）
+及旧 paraformer（81 MB）可选。旧仓库旧哈希不符会自动删除并提示重下；首次下载建议 Wi-Fi。
+要「装上就能离线用语音」的包可加 `-WithAsr`（内置旧 paraformer 模型）。
 
 ### 已实现的功能
 
@@ -199,22 +178,11 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 
 ```bash
 cd android
-JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 416 项 JVM 单测
-JAVA_HOME=D:/soft/jdk17 ./gradlew assembleDebug       # 同时交叉编译 Rust 引擎
+./gradlew testDebugUnitTest   # 416 项 JVM 单测
+./gradlew assembleDebug       # 同时交叉编译 Rust 引擎
 ```
 
-`build.gradle.kts` 在 `preBuild` 前挂了 `buildRust`（cargo 交叉编译到
-`aarch64-linux-android`）和 `syncRustLib`（拷成 jniLibs 目录形状）。需要
-`aarch64-linux-android` target、NDK r26d 的 clang、以及 `FEIHE_NO_USER_DICT=1`
-（否则本机个人词库会随包发出去）。
-
-原生库为什么用 `tools/fetch_sherpa_libs.py` 拉、以及第三方 AAR 为什么没采用，
-见 [`docs/Android-方案.md`](docs/Android-方案.md) 与 [`handoff.md`](handoff.md)。
-
-**验收状态**：单测与打包全绿，APK 内容已核对（5 个 `.so`、3 个模型 assets、
-`.onnx` 为 Stored、`RECORD_AUDIO` 在 merged manifest）。**真机手感仍待验**
-（adb WiFi 掉线），重点看：长按 ⇧ 锁定、数字行点选、分段 chip 改词、按住 🎤 说话。
-逐条操作序列见 [`docs/验证清单.md`](docs/验证清单.md) 的 Android 分组。
+环境细节与验收记录见 `docs/Android-方案.md` 与 `docs/验证清单.md`。
 
 ## 怎么打字（小鹤双拼）
 
@@ -339,7 +307,7 @@ z 自动  x 显示  c 词库   v 之     b 比较   n 内容   m 没有
 
 `d;` 出「打」、`c;` 出「词库」；不按分号时它就待在第二位，数字 `2` 一样能选。
 注意这会挤掉原来的第二位（`d` 的第 2 位从「大」变成「打」）——这是小鹤的既定排法；
-实在不想要，用 `Ctrl`+数字 把你要的字置顶，或者把 `brief.rs` 里 `ALT` 表清空。
+实在不想要，用 `Ctrl`+数字 把你要的字置顶，或者把二简表里那一行删掉。
 分号在**别的位置**仍然是手动分隔符（`nihao;ma`），只有「刚敲了一个字母」这一种情况
 才当次选键——单键后面本来也插不进分隔符（双拼要求断在完整音节之后）。
 
@@ -353,7 +321,7 @@ nd 难道   py 拼音   jd 简单   sy 所以   wm 我们   xz 现在
 jj 解决   bt 不同   um 什么   vd 知道   ux 首先   zx 在线
 ```
 
-词表 370 条（小鹤官方「二简词」首选 272 + 次选 98），在 `src/brief2.txt`，可自己改。
+词表 370 条（小鹤官方「二简词」首选 272 + 次选 98），可自己改。
 
 **首选 / 次选**：两键码是稀缺资源，好码早被单字占了（`mm` 是「面」、`uu` 是「书」）。
 所以这类码上的词算**次选**，排在那个字**后面**：打 `mm` 第一位仍是「面」，「慢慢」第二位；
@@ -361,7 +329,7 @@ jj 解决   bt 不同   um 什么   vd 知道   ux 首先   zx 在线
 
 **和单字撞码是故意的**：370 条里 103 条的两键码本身就是合法音节（`nd` 本是「奶」、
 `sy` 本是「孙」、`lj` 本是「蓝」）。小鹤就是这么排的——要那个字就按数字选，或者用下面
-的置顶把它钉回去。真嫌碍事，把 `src/brief2.txt` 里那一行删掉即可。
+的置顶把它钉回去。真嫌碍事，把词表里那一行删掉即可。
 
 只在小鹤方案下生效（微软双拼的两键码含义不同，套上去会张冠李戴）。
 
@@ -493,8 +461,7 @@ jj 解决   bt 不同   um 什么   vd 知道   ux 首先   zx 在线
   先出「钟情」（它本来就是这个词），翻到最后还有「重庆」。
 
 「易错」的判定是逐字比较：词库读音 ≠ 这个字的默认读音、且该字是多音字。全库 22.4 万条
-里只有 **753 条**（`重庆`、`弹窗`、`川芎`、`六安`、`水雷屯`…），表在 `core/src/hint.txt`，
-26 KB，随 DLL 发布。其余词的读音没有歧义，不标注也不占宽度。
+里只有 **753 条**（`重庆`、`弹窗`、`川芎`、`六安`、`水雷屯`…），表随 DLL 发布。其余词的读音没有歧义，不标注也不占宽度。
 
 设置里可以关掉标注（`reading=0`），候选窗宽度回到旧样子；错音容错不受这个开关影响
 ——它多给一个候选，不多占一个像素。
@@ -552,9 +519,9 @@ Tab   给当前段开形码（造词时直接定位生僻字，见「辅助码�
 点「学」不该把整串拼音一起清掉：它只吃掉 `xt` 两键，剩下 `xirfhenwrs` 留在组合串里
 继续打（桌面上直接进分词模式，当前段就是剩下的第一个词；Android 是先上屏「学」再把
 余码重新组合）。这是 Rime 的 `Candidate::end()` / `AppendPrefixPhrases` 语义，
-`engine.cc` 的 `OnSelect` 里 `seg.end != input.length()` 就继续 composition。
+即 Rime 的「候选只吃自己那段码」语义。
 
-吃几键由 `core/src/dict::consumed_len` 统一算（逐前缀边界查词，字数 == 音节数才认账；
+吃几键由引擎统一算（逐前缀边界查词，字数 == 音节数才认账；
 认不出就返回整串长度，退回老行为——**宁可多吃不可少算**，算少了输入法会卡在
 半串码上）。Windows 和 Android 调的是同一个函数，壳里不许再估一份。
 
@@ -635,7 +602,7 @@ nihx  →  你好 / 你还 / 你和 / 你很 / 你换 / …
 推算的。早先按 IDS 部件分解推过一版，和官方只有 12% 一致——官方有「带上 / 寿上 /
 具上 / 既左」这类专用字根，还有「孰大优先 / 相交不拆 / 插隔不取」这些得看笔顺才
 判得了的规则，推不出来。码错了不会报错，只会让你筛出一片空白，所以宁可先抓下来
-入库（`tools/xhup_cache.txt`，随仓库走）也不猜。
+入库也不猜。
 
 **分词态里的形码（造词用）**：长码被拆成逐段选择时，`Tab` 开的是**当前这一段**的
 形码——每段就是一个完整音节，和单音节态完全同一套规则。形码态会**跨段保持**，
@@ -859,9 +826,8 @@ Shift 组合是**表驱动**的（规则照搜狗），中文态下十三个键�
 
 - **内置表**（编译进 DLL，约 2 万条 / 7000 个头词）：从 rime-ice 词库的复合词反推——
   `北京时间` 拆成 `北京→时间`、`我觉得` 拆成 `我→觉得`。装完就有，覆盖常用名词、
-  动词和单字的常见搭配。生成脚本 [`tools/gen_next.py`](tools/gen_next.py)：
-  按**头词长度分桶**各取前 N 个——不分桶的话 2 字头词会把单字和长词全挤掉，那正是
-  「只有两字词有联想」这个退化的根因。参数和取舍都写在脚本注释里。
+  动词和单字的常见搭配。按**头词长度分桶**各取前 N 个——不分桶的话 2 字头词会把单字和长词全挤掉，那正是
+  「只有两字词有联想」这个退化的根因。
 - **用户表**（`<数据目录>\next.txt`，`上一个词<TAB>下一个词<TAB>次数`）：你自己打出来
   的词对，查的时候**永远排在内置表前面**——你打过的搭配比词库统计更可信。
 
@@ -962,8 +928,7 @@ Shift 组合是**表驱动**的（规则照搜狗），中文态下十三个键�
 （`GetDpiForMonitor`，多屏各算各的），再按比例放大自己的窗口；宿主本身是 DPI
 unaware 的老程序时按 100% 处理，避免系统已经虚拟化放大过一次、我们再来一次。
 
-多屏混缩放也能跟：把窗口拖到缩放不同的另一块屏，`WM_DPICHANGED` 里重排（看
-`src/dpi.rs`）。
+多屏混缩放也能跟：把窗口拖到缩放不同的另一块屏会自动重排。
 
 ### 密码框里一个字都不接管
 
@@ -1007,7 +972,7 @@ UILess 是另一条路：宿主以 `ActivateEx(TF_TMAE_UIELEMENTENABLEDONLY)` �
 不画的情况存在（Windows 11 记事本的 WinUI3 文本控件就是），这个无法探测——所以 UILess
 只在**真全屏**时才启用，窗口化宿主一律自己画。
 
-实现在 `src/uielement.rs`，实现侧的两个坑见 `handoff.md`「TSF UILess」。
+实现侧的两个坑见 `handoff.md`「TSF UILess」。
 
 ### 全屏时哪些窗口收起来
 
@@ -1044,8 +1009,7 @@ nihc  1.你好 2.拟好 3.你号 …
 只管当前这个窗口——它是应急键，不是配置项。浮窗被藏起来时，这也是唯一能回到设置窗的入口
 （没有浮窗就没有「设置」按钮），所以这个键必须在「修饰键一律交还应用」那条之前拦。
 
-拦截点放在 `candidate::show` 和 `statusbar::show`——它们是所有显示路径的唯一出口，
-拦在上层的话将来加个调用点就会漏。判断结果缓存 400ms（`src/fullscreen.rs`）：
+拦在所有显示路径的唯一出口，判断结果缓存 400ms：
 打字是最高频动作，没必要每个按键都跨进程问一次 shell。
 
 > 这个开关原来叫 `uileless`、后来叫 `no_popup`（都是 bool）。真 UILess 落地后两件事同名
@@ -1066,112 +1030,29 @@ nihc  1.你好 2.拟好 3.你号 …
 
 ## 构建（Windows 机）
 
-本机环境走 **llvm-mingw** 路线，**无需 MSVC**（VS 未装 C++ 工具集）。
-默认**同时产出 64 位和 32 位两份 DLL**。
-
-前置依赖：
-- Rust（rustup）
-- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 解压到 `C:\llvm-mingw`（需含顶层 `bin\`，即 `x86_64-w64-mingw32-gcc.exe`；`i686-w64-mingw32-*` 同一份压缩包里就有）
-- `rustup target add x86_64-pc-windows-gnullvm`
-- 32 位额外需要：`rustup target add i686-pc-windows-gnullvm`
-  （国内直连不通时用镜像：`$env:RUSTUP_DIST_SERVER='https://mirrors.ustc.edu.cn/rust-static'`
-  ——清华/阿里镜像不保留历史日期目录，会 404）
-
-一键构建（推荐）：
+走 llvm-mingw 路线，**无需 MSVC**，默认同时产出 64 位和 32 位两份 DLL。
+前置 Rust + llvm-mingw 解压到 `C:\llvm-mingw`，装好 gnullvm 两个 target：
 
 ```powershell
+rustup target add x86_64-pc-windows-gnullvm i686-pc-windows-gnullvm
 powershell -ExecutionPolicy Bypass -File build.ps1            # 64 + 32 位
 powershell -ExecutionPolicy Bypass -File build.ps1 -Arch x64  # 只编 64 位
-powershell -ExecutionPolicy Bypass -File build.ps1 -Arch x86  # 只编 32 位
-# 产物：
-#   target\x86_64-pc-windows-gnullvm\release\feihe.dll   (Machine=0x8664, 64 位)
-#   target\i686-pc-windows-gnullvm\release\feihe.dll     (Machine=0x014c, 32 位)
 ```
 
-`build.ps1` 会自动：定位 llvm-mingw → 为每个架构生成 `-lgcc`/`-lgcc_eh` 兼容库
-（compiler-rt + libunwind）→ 禁用 `libunwind.dll.a`（强制静态链接，否则 ctfmon 找不到该 DLL
-导致输入法加载失败）→ 设置 PATH → `cargo build` → **校验 PE 头机器类型** →
-用对应位数的测试程序跑一遍 `LoadLibrary` + `DllGetClassObject` + `CreateInstance`。
-
-> 背景：Rust 的 `*-gnu` target 硬编码链接 `-lgcc`/`-lgcc_eh`，而 llvm-mingw 用 compiler-rt/libunwind，故需 shim 库。
-> `rust-toolchain.toml` / `.cargo/config.toml` 已固定 toolchain 与 target，无需手动指定。
-
-运行时依赖只有一个第三方 crate：[`tyme4rs`](https://github.com/6tail/tyme4rs)（农历 / 干支 / 节气，
-MIT）。其余全部是 `windows` / `windows-core` 和标准库——没有 `chrono`、没有 `serde`、没有网络栈。
-`tyme4rs` 自己依赖 `regex`（解析中文名称用），那是 DLL 里唯一一块「不必要但甩不掉」的体积。
-
-### 为什么要两份 DLL
-
-in-proc COM 的位数**必须**和宿主进程一致，64 位 DLL 塞不进 32 位进程（反之亦然）。
-所以同一个 CLSID 背后挂了两个文件：
-
-| 宿主 | 加载 | 注册表位置 |
-| --- | --- | --- |
-| 资源管理器 / TextInputHost / 64 位 Office | `feihe.dll` | `HKLM\SOFTWARE\Classes\CLSID\{...}` |
-| 32 位 Office、IE 插件、老的 32 位应用 | `feihe32.dll` | `HKLM\SOFTWARE\Classes\Wow6432Node\CLSID\{...}` |
-
-目录本身取决于安装方式：`register.cmd` 用 `%ProgramData%\Feihe\`，
-NSIS 安装包用 `%ProgramFiles%\Feihe\`（并会在安装时尽力清掉老的 ProgramData 副本）。
-
-`installer\register.cmd` 两份都会部署并分别注册；`unregister.cmd` 两处都清。
-如果只编了 64 位，安装脚本会给出警告并只注册 64 位那份。
-
-### 32 位构建
-
-`i686-pc-windows-gnullvm` 是官方 target，和 64 位同一条路线，`build.ps1` 里就是多跑一次
-`cargo build --target i686-pc-windows-gnullvm`，没有额外垫片。
-
-> 别用 `i686-pc-windows-gnu`。它也能编出来，但会多带 `rsbegin.o`，引用 GCC 老式的
-> `___register_frame_info` / `___deregister_frame_info`；llvm-mingw 用 libunwind + SEH，
-> 没有这两个符号，链接直接失败，得自己写空实现垫上。既然有 gnullvm，没必要绕这一圈。
-> （本项目早期误判「官方没有 i686 gnullvm」，走过一次弯路，已切回 gnullvm。）
-
-### 32 位 TIP 注册表要写两遍
-
-`HKLM\SOFTWARE\Microsoft\CTF\TIP` 是**被 WOW64 重定向**的（CTF 下只有 `SystemShared` 是共享键），
-32 位进程读的是 `HKLM\SOFTWARE\Wow6432Node\Microsoft\CTF\TIP`。
-只写 64 位那份的话，32 位宿主里飞鹤根本不出现在输入法列表。
-`installer\install_tip.ps1` 用同一个函数把 CLSID + Category + LanguageProfile 写进两个视图。
-
+`build.ps1` 会自动准备垫片库、编译、校验 PE 头并跑加载冒烟测试。
+环境细节与踩坑见 `handoff.md`。
 
 ## 测试
 
 ```bash
-# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，feihe-core 共 311 项）
-cargo test --release          # 需先让 PATH 含 llvm-mingw 的 bin（build.ps1 里有）
-# 425 = feihe（TSF 壳）301 项 + feihe-core（平台无关）124 项。两个包都会跑，
-# 靠 Cargo.toml 的 default-members 保证——别去掉那行，否则 core 那 124 项会被静默跳过。
-# 注：Linux 上壳的 windows crate 编不过，CI 只跑 core 311 项（RUSTUP_TOOLCHAIN=stable
-#     cargo test -p feihe-core --target x86_64-unknown-linux-gnu）。
-
-# COM 骨架冒烟测试：加载 DLL → DllGetClassObject → CreateInstance → 引用计数归零
-python tools/smoke_com.py
-
-# Android 侧 416 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
-cd android && ./gradlew testDebugUnitTest
+cargo test --release                                   # Windows（需 llvm-mingw 在 PATH）
+RUSTUP_TOOLCHAIN=stable cargo test -p feihe-core --target x86_64-unknown-linux-gnu  # Linux
+python tools/smoke_com.py                              # COM 骨架冒烟测试
+cd android && ./gradlew testDebugUnitTest              # Android JVM 单测（416 项）
 ```
 
-**原生库要先补齐才能打 Android 包**（31 MB，不进版本库）：
-
-```bash
-python tools/fetch_sherpa_libs.py     # 4 个 arm64 .so + silero_vad.onnx
-python tools/fetch_sherpa_libs.py --verify
-```
-
-ASR 模型（SenseVoice q8 239 MB / q4 130 MB，或旧 paraformer 81.8 MB）**不在构建链里**——
-发布包不带它，App 内按需下载；只有要打 `-WithAsr` 离线版时才需要
-`python tools/fetch_asr_model.py` 先拉到 `assets/asr/`。
-
-冒烟测试覆盖：`DllCanUnloadNow` 初始 S_OK、类厂可创建、文本服务对象可实例化、
-对象存活时 S_FALSE、`LockServer` 生效、全部释放后回到 S_OK。任何一步失败都说明
-注册或导出有问题，不用去 GUI 里瞎试。
-
-原生 MSVC 路线（若日后补装 VS Build Tools C++ 工作负载）：
-
-```powershell
-rustup target add x86_64-pc-windows-msvc
-cargo build --target x86_64-pc-windows-msvc --release
-```
+Android 原生库（31 MB，不进版本库）先 `python tools/fetch_sherpa_libs.py` 补齐。
+ASR 模型不进包，App 内按需下载；只有打 `-WithAsr` 离线版才需要 `tools/fetch_asr_model.py`。
 
 ## 安装 / 卸载
 
@@ -1183,572 +1064,33 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 # 产物：dist\Feihe-Setup-0.3.112.exe
 ```
 
-**为什么必须提权**：输入法的 COM / TSF 注册要写
-`HKLM\SOFTWARE\Microsoft\CTF\TIP`。写在 HKCU 行不通——注册表结构看着完全正确、
-`CoCreateInstance` 也成功，但 `ITfInputProcessorProfiles::GetLanguageProfileDescription`
-只查 HKLM，Win+Space 的切换列表同样只来自 HKLM。用户看到的结果是「设置里多出一个
-不可用的输入法，切换列表里根本没有飞鹤」。0.3.8 及以前一直写 HKCU，唯一能用的原因
-是更早的管理员安装在 HKLM 留过一份残留；等清理步骤把它删掉，就彻底失效了。
-机器上所有能用的第三方输入法（搜狗、小狼毫、微软拼音）都注册在 HKLM。
-
-**安装目录仍在用户目录下**，运行期不需要提权：输入法的 DLL 跑在记事本 / Word /
-浏览器这些普通权限进程里，它们写不了 `Program Files`；而配置和词频都存在安装目录，
-装到 `Program Files` 的话写入会被 UAC 重定向到 `VirtualStore`（32 位宿主）或直接失败
-（64 位宿主），「压缩目录即备份」就变成假象。
-
-开发期也可以直接用脚本（**需要管理员**，注册要写 HKLM）：
-
-```cmd
-cd installer
-register.cmd      :: 初始化个人词库 + 注册 COM/TIP + 加入当前用户键盘列表
-unregister.cmd    :: 全部移除
-```
-
 安装后到 `设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘` 里应出现「飞鹤拼音」，
-用 `Win+Space` 或 `Ctrl+Shift` 切换。**若列表未刷新，注销重登一次**（输入法列表由 shell 缓存）。
+用 `Win+Space` 或 `Ctrl+Shift` 切换。**若列表未刷新，注销重登一次**。
 
-### 老软件兼容层：IMM32（给 IE 之类只认旧接口的程序）
-
-TSF 只对 TSF-aware 的宿主有效。**IE 的老编辑控件、更老的 Win32 程序**只认老一套：
-系统去 `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts` 里按 KLID 找 `IME File`，
-再用 `ImeInquire` / `ImeProcessKey` / `ImeToAsciiEx` 这套回调来问它。
-
-安装包会顺带装一个**同引擎的 IMM32 兼容层**（`src/ime.rs`，和 TSF 同一个 `feihe.dll`）：
-
-- 键盘列表里多一项 **「飞鹤拼音 (兼容)」**（KLID `E0F10804`）。`Win+Space` 切到它，
-  IE 里打字就走 IMM32 通道；词库 / 双拼 / 全拼 / 候选窗跟 TSF 模式同一份（配置也读同一个
-  `%LOCALAPPDATA%\Feihe`）；
-- 注册时会把 64 位 DLL 拷成 `%WINDIR%\System32\feihe_ime.dll`、32 位拷成
-  `%WINDIR%\SysWOW64\feihe_ime.dll`（imm32 按文件名从系统目录加载 IME，WOW64
-  重定向让 32/64 位宿主各取各的）；
-- 只做**主路**：字母编码 → 候选 → 数字/空格上屏、退格、Esc、翻页、中文标点；
-  TSF 模式里的辅助码 / 分词 / 快捷输入 / 联想在这一层没有接；
-- 脚本：`installer/install_ime.ps1 -DllPath <feihe.dll> -DllPath32 <feihe32.dll>`
-  （管理员；`-Uninstall` 卸载）。安装器和 `register.cmd` 会自动调用；
-- 自测工具在 `tools/imehost/`（`ime_direct_test.c` 协议级自检，不用注册）。
-
-**注册状态坏了不用重装**：安装目录里有 `Feihe-Repair.exe`，双击就重新写一遍
-COM / TSF 注册和键盘列表（几秒钟，**不动任何文件**，不碰词库和个人设置）。它内嵌了
-`install_tip.ps1`，所以安装目录里那份被删了也能跑。
-
-它是**先体检再修**：注册本来就是好的（大多数情况）就直接弹「不需要修复」退出，
-一个字都不写；有缺项才动手，并把缺了哪些打进日志。所以它同时是个能自证「现在到底
-正不正常」的体检工具，而不是安装包的弱化版。
-
-**出问题时先看 `feihe.log`**：安装目录里会自动生成这个文件（单文件上限 256 KB，写满就轮转成
-`feihe.log.1`，只记激活 /
-反激活 / 按键被谁拒掉这几类事件，不上传任何东西，随时可以删，删了会重建）。它是
-排查「输入法没反应」最快的一条线索：
-
-- 里面有 `Activate:` 行 → 输入法被系统调起来了，往下看是哪一步把键拒了；
-- 里面**没有** `Activate` 行 → 系统压根没激活它，去查键盘列表和 `ctfmon`，
-  跟 DLL 无关。
-
-装完**不需要重启电脑**，安装器也不会问——DLL 是改名替换的，生效靠重启 `ctfmon` 进程
-（安装脚本末尾自动做，Windows 会在下次点输入框时按需拉起），跟系统重启无关。
-卸载同理，正常不会留下需要重启才能删的文件；万一某个宿主还占着 DLL，日志里会说明
-「重启后可手动删除」，但不会弹重启提示。
-
-**从 0.2.x / 0.3.x 升级**：旧版装在 `C:\Program Files\Feihe`，注册在 HKLM（更早）或
-HKCU（0.3.0–0.3.8）。新版一律注册到 HKLM、装到 `%LOCALAPPDATA%\Feihe`；
-`config.ini` / `freq.txt` / `phrases.txt` / `pinned.txt` / `demoted.txt` / `next.txt` 会在首次启动时从
-`%APPDATA%\Feihe` **自动复制**过来（复制不删原件）。旧目录可以在「程序和功能」里卸掉。
-0.3.8 及以前写下的 HKCU 注册会被安装脚本清掉，不会留下「不可用的输入法」幽灵项。
-
-注册链路上踩过的坑（DLL 部署到稳定路径、User Profile 不是 `SortOrder`、`input.dll` 没有
-`UninstallLayoutOrTip`、隐藏的 `Enable = 0`）都记在 `handoff.md`「关键事实」里。
+开发期也可以直接跑 `installer\register.cmd` / `unregister.cmd`（需管理员）。
+另附「飞鹤拼音 (兼容)」IMM32 入口，供 IE 等老程序使用；安装目录里有
+`Feihe-Repair.exe` 可一键修复注册，异常时看安装目录里的 `feihe.log`。
+安装目录里的配置与词频文件压缩一份即完整备份。详细排障见 `handoff.md`。
 
 ## 打安装包（NSIS）
-
-开发期用 `register.cmd` 就够（需要管理员，因为要写 HKLM）；要发给别人则用安装包，一键装到 `%LOCALAPPDATA%\Feihe`（会弹一次 UAC）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 # 产物：dist\Feihe-Setup-0.3.112.exe
 ```
 
-`build_setup.ps1` 做四件事：
-
-1. `build.ps1 -NoUserDict -Arch both` —— **发布模式**重编两份 DLL
-2. 校验 `target\build_mode.txt`，确认不是拿带个人词库的构建去打包
-3. 编译 `installer\feihe.nsi`（`makensis` 默认找 `D:\soft\nsis`，可用 `-NsisDir` 改）
-4. 报告产物路径与体积
-
-只改打包不想重编时加 `-SkipBuild`。
-
-### 为什么发布模式要单独一个开关
-
-`src/user_dict.txt` 是从本机搜狗导出的**个人打字记录（约 5 万条）**，普通构建会并进
-`base.bin`。这份东西跟着 DLL 发出去就抠不回来了。所以 `build.rs` 认环境变量
-`FEIHE_NO_USER_DICT=1` 时跳过它：
-
-| 构建方式 | base.bin | 64 位 DLL |
-| --- | --- | --- |
-| 普通（含个人词库） | 274631 条 / 21 MB | 18.3 MB |
-| `-NoUserDict`（发布） | 226827 条 / 16.7 MB | 19.5 MB |
-
-`build_setup.ps1` 还会读 `src\user_dict.txt` 的条数做二次兜底 —— 万一有人用普通构建的
-产物打包，它直接报错退出；确实想带个人词库得显式加 `-AllowPersonalDict`。
-
-### 安装包里为什么没有 Python
-
-`tools\*.py`（`import_sogou.py`、`gen_assist.py`、`gen_dict.py`、`smoke_com.py`）全是**开发期**工具：
-导词库、生成辅助码、跑冒烟测试。运行时一个都不需要，所以不随安装包分发，
-也就没有内置 Python 的必要。安装包实际只装 4 个文件：
-
-```
-feihe.dll          64 位
-feihe32.dll        32 位
-install_tip.ps1    注册脚本（卸载要用，出问题也能手工重跑）
-uninstall_tip.ps1  注销脚本
-```
-
-`register.cmd` / `unregister.cmd` 是开发期的等价物，不进安装包。
-
-### 打包踩过的坑
-
-完整清单在 `handoff.md`「安装包（NSIS）」，这里只留最容易重复踩的三条：
-
-- **`.nsi` 和每个 `.ps1` 都必须带 UTF-8 BOM**。NSIS 只在有 BOM 时按 UTF-8 解析 `.nsi`；
-  PowerShell 5.1 读无 BOM 的 `.ps1` 用系统 ANSI 代码页（简中 = cp936），UTF-8 中文按 GBK
-  解码会吞掉字符串的闭合引号，整个脚本解析失败。两边的报错都完全指不到真因。
-- **DLL 必须用 `File` 内嵌**，不能 `CopyFiles`。后者是**运行时**拷贝，源路径写的是构建机上的
-  `target\...`，用户机器上根本没有，打出来的包只有 192 KB 空壳。现在是先 `File` 解到
-  `$PLUGINSDIR\ime`，再从那儿 `CopyFiles` 到 `$INSTDIR`。
-- **覆盖被占用的 DLL 只能「改名再拷」**。ctfmon / explorer 已经把旧 DLL 映射进进程，
-  直接覆盖会失败；Windows 允许**重命名**已映射的文件。改名之后还得重启 ctfmon 才生效
-  ——`install_tip.ps1` 末尾杀一次，系统会按需自动拉起。**只杀不拉**：从提权进程手动启动
-  ctfmon 会拿到高完整性令牌，UIPI 挡掉它和普通应用之间的窗口消息，输入法直接瘫痪。
-
-安装包**未签名**，首次运行会撞 SmartScreen「已保护你的电脑」提示，点「更多信息 → 仍要运行」。
-
-## 仓库结构
-
-```
-index.html            项目主页（GitHub Pages 用，单文件零依赖，内嵌全部 CSS）
-
-core/                 平台无关的核心（feihe-core）：**一个系统 API 都不许出现**，
-                      零第三方依赖。Windows 壳和 Android 壳共用这一份，`src/lib.rs`
-                      用 `pub use feihe_core::{…}` 挂回根，老路径 `crate::shuangpin::…` 不变。
-core/build.rs         生成 base.bin（词库预编码成三段码数组）
-core/src/lib.rs       模块表 + VERSION
-core/src/paths.rs     数据目录注入（放哪由壳决定，core 只存）
-core/src/config.rs    配置读写（数据目录下 config.ini）
-core/src/log.rs       诊断日志（feihe.log，带本地时间戳，256 KB 轮转）
-core/src/clock.rs     本地时间（自定义短语的 {year}/{hour}/{weekday}）
-core/src/shuangpin.rs 小鹤双拼编码（全拼→两键码）+ 全拼串切分（split_pinyin）
-core/src/dict.rs      词库查询（静态二进制 + 运行时覆盖层，二分前缀扫描）
-core/src/dictbin.rs   词库二进制的零解析读取器（段偏移 + 索引表 + 字节池）
-core/src/dictenc.rs   FHDB 编码器（core/build.rs 与运行期各 #[path] 引入一次，只此一份）
-core/src/freq.rs      动态词频（选词计数 → 稳定重排候选，freq.txt 落盘）
-core/src/phrase.rs    自造词（逐段拼出来的新词，全拼入库，phrases.txt 落盘）
-core/src/pin.rs       手动置顶（编码 → 词，pinned.txt 落盘，压过一切默认排序）
-core/src/demote.rs    手动降权（编码 → 一串词，demoted.txt 落盘，沉到候选最后）
-core/src/next.rs      上屏后联想（内置表 + 用户词对表，next.txt 落盘）
-core/src/next_builtin.txt  内置联想表源文件（gen_next.py 生成；build.rs 编成 next.bin 零解析嵌进 .so / DLL）
-core/src/custom.rs    自定义短语（custom.txt）
-core/src/fuzzy.rs     模糊音（在双拼码上按位置换键）
-core/src/correct.rs   拼写纠错（换一个键，不删不加）
-core/src/number.rs    中文数字 / 金额
-core/src/calc.rs      算式求值（`/c` 用）
-core/src/brief.rs     一级简码（26 键各配一字）
-core/src/brief2.rs    二级简码（两键一词，数据 core/src/brief2.txt）
-core/src/assist.rs    辅助码表（自然码简版 / 小鹤音形，数据 core/src/assist.txt）
-core/src/hint.rs      易错词读音提示 + 错音容错（数据 core/src/hint.txt，编译期嵌入）
-core/src/hint.txt     易错词读音表（753 条，gen_hint.py 生成，勿手改）
-core/src/fancha.rs    反查（汉字 → 音 + 辅助码，`/fc` 用；剪贴板由壳注入）
-core/src/zhconv.rs    简繁：开关 + ASCII 快路径 + 兜底（映射表由壳注入）
-core/src/segment.rs   长串切分：编码 → 音节 → 分段（桌面分词态与手机整句共用）
-core/src/backup.rs    用户数据备份清单（哪些文件算用户数据）+ 导入后重载
-
-android/              Android 壳（InputMethodService + 26 键 + 候选条）
-android/jni/          Rust 引擎的 JNI 桥（crate feihe-android，只编 Android 的 .so）
-android/app/          Kotlin：FeiheIme / keyboard / engine / voice
-android/keystore/     编译用签名（自签名，key 与密码都进库；理由见 docs/Android-方案.md §12.6）
-
-src/lib.rs            DLL 入口（DllGetClassObject / DllCanUnloadNow）
-src/clsid.rs          固定 GUID
-src/classfactory.rs   IClassFactory
-src/dllcount.rs       COM 对象计数（DllCanUnloadNow 用）
-src/textservice.rs    TSF 核心（Activate / 按键 sink / 组合态 / edit session / 候选调度）
-src/datadir.rs        数据目录策略（安装目录优先、不可写回落 %APPDATA%；只注册不执行）
-src/diag.rs           诊断日志的平台部分（前台窗口类名）
-src/dict.txt          基础词库（68573 条 / 1.24 MB，gen_dict.py 生成，勿手改）
-src/extra_dict.txt    常用词补充表（183 行，手工维护，只放基础词库里缺的词）
-src/extra_common.txt  日常常用词（7.7 万条，gen_extra.py 生成，勿手改）
-src/extra_it.txt      IT 行业词汇（1.0 万条，同上）
-src/extra_place.txt   地名（2747 条，同上）
-src/extra_drug.txt    通用药品名（601 条，同上）
-src/extra_tcm_herb.txt   中药名（428 条，同上）
-src/extra_tcm_patent.txt 中成药名 / 方剂（322 条，同上）
-src/extra_idiom.txt      成语（2.99 万条，同上；含常用四字成语）
-src/extra_xiehouyu.txt   歇后语引子（1.27 万条，同上）
-src/extra_hot.txt        近五年网络 / 科技热词（196 条，同上）
-src/user_dict.txt     用户词库（import_sogou.py 生成，可反复重跑；未导入时为空文件）
-tools/wordlists/      上面 12 份词表的源（一行一个词，手工可编辑）
-tools/gen_extra.py    词表 → 拼音 → src/extra_*.txt（拼音用 pypinyin，词库读音校验）
-tools/gen_hint.py     易错词 → 带调读音 + 错音码 → core/src/hint.txt
-tools/pinyin_overrides.txt  人工校正的多音字 / 地名古音读音
-build.rs              编译图标资源（windres）；词库构建在 core/build.rs
-src/candidate.rs      候选窗（自绘 WS_POPUP + GDI，不抢焦点，支持鼠标点选）
-src/statusbar.rs      状态浮窗（中/英、全/半、符号、设置；可拖动 + 前台判定）
-src/softkbd.rs        特殊符号软键盘（9×5 自绘网格）
-src/settings.rs       设置窗（原生控件：输入模式 / 方案 / 皮肤 / 字形 / 全角 / 不弹窗 / 调频 / 置顶 / 词库）
-src/uielement.rs      TSF UILess：把候选交给宿主自绘（ITfCandidateListUIElement）
-tools/gen_next.py     生成 core/src/next_builtin.txt：词库复合词按最短前缀拆成词对
-src/nls.rs            简繁映射的 Windows 实现（LCMapStringEx，经 set_converter 注入 core）
-src/theme.rs          皮肤调色板（浅色 / 深色 / 护眼）
-src/font.rs           自绘窗口共用字体 + 填充/描边/文字居中
-src/insert.rs         任意窗口往文档写文本、读写中英开关（同步 edit session）
-src/sogou.rs          搜狗词库导入器的运行期版本（设置窗「从搜狗导入…」）
-tools/gen_dict.py     基础词库生成器（拉雾凇拼音 rime-ice，按词频取前 N 条）
-tools/import_sogou.py 搜狗词库导入器（构建期：解析搜狗用户词库 → src/user_dict.txt）
-tools/gen_assist.py   辅助码表生成器（自然码：Unihan 部首；小鹤：官方码表缓存）
-tools/fetch_xhup.py   小鹤官方形码抓取器（增量，结果存 tools/xhup_cache.txt，随仓库走）
-tools/xhup_cache.txt  小鹤官方形码缓存（字<TAB>形码，8000+ 字，勿手改）
-tools/assist_overrides.txt  辅助码人工修正（优先级最高，改完重跑 gen_assist.py）
-tools/gen_brief2.py   二简码表生成器（按 dict.txt 拼音算两键码，--check 只比对）
-tools/smoke_com.py    COM 骨架冒烟测试（ctypes 直调 DllGetClassObject）
-shim/loadtest.c       位数无关的 DLL 冒烟测试（LoadLibrary + DllGetClassObject + CreateInstance）
-installer/install_tip.ps1    注册：COM + HKLM TIP + 用户键盘列表（UTF-8 BOM，含中文名）
-installer/uninstall_tip.ps1  卸载：ILOT_UNINSTALL + 注册表清理（UTF-8 BOM）
-installer/register.cmd       安装入口（管理员，部署 64 + 32 位 DLL）
-installer/unregister.cmd     卸载入口（管理员）
-build.ps1             一键构建（llvm-mingw，默认 64 + 32 位；-Arch / -Debug / -SkipTest）
-check_env.ps1         环境自检（llvm-mingw / rust target / NSIS 是否就位）
-docs/使用帮助.md       用户手册（随安装包装进安装目录，UTF-8 BOM 便于记事本打开）
-docs/验证清单.md       手工验收步骤（Windows 384 条按里程碑分组 + Android 15 条，发版前照着跑）
-handoff.md            开发笔记（实测事实 + 踩过的坑 + 为什么这么设计，不随包分发）
-dist/                 安装包产物（已 gitignore）
-rust-toolchain.toml   固定 gnu toolchain + gnullvm target
-.cargo/config.toml    固定构建 target 与 linker（含 i686 的 linker）
-
-android/              Android 输入法（Kotlin 壳 + JNI 桥，独立 workspace）
-  app/src/main/java/com/feihe/ime/
-    FeiheIme.kt       InputMethodService 主壳：组合态、候选条、按键路由、语音入口
-    SettingsActivity.kt  设置页（代码搭 UI，无 XML）
-    UiPrefs.kt        纯界面开关（SharedPreferences，不进 core config）
-    keyboard/         键位数据 + 渲染 + 上档状态机 + 数字选词（均有 JVM 单测）
-    segment/          SegmentState：逐段选择的纯状态机
-    voice/            VoiceEngine / VoiceRecorder / VoicePunctuator（离线 ASR）
-    engine/NativeEngine.kt  JNI 统一出口，加载失败静默降级不崩输入法
-    com/k2fsa/sherpa/onnx/  sherpa-onnx 官方 Kotlin API（Apache-2.0，vendored）
-  jni/src/lib.rs      Rust JNI 桥，只做搬运，判断全在 core
-  app/src/main/assets/asr/      离线模型（gitignore，fetch_asr_model.py 拉）
-  app/src/main/jniLibs/arm64-v8a/  原生库（gitignore，fetch_sherpa_libs.py 拉）
-  app/src/test/      JVM 单测（普通 JUnit，不需要真机 / Robolectric）
-docs/Android-方案.md  Android 技术选型、实测数据与阶段表
-docs/后续待办.md      跨平台统一待办（含每条「为什么现在不做」）
-tools/fetch_asr_model.py     拉 79 MB ASR 模型（SHA256 钉住）
-tools/fetch_sherpa_libs.py   拉 31 MB 原生库 + VAD 模型（SHA256 钉住）
-```
-
-## 词库
-
-数据源是[雾凇拼音 rime-ice](https://github.com/iDvel/rime-ice)（带真实整数词频）：
-
-- `cn_dicts/8105.dict.yaml` 单字，**全收**（8463 个可编码，不按词频截断）
-- `cn_dicts/base.dict.yaml` 词组，取词频前 60000（**2~8 字**，五字以上的成语、
-  专名、术语不再默认排除）
-- **GB2312 兜底补字**（见下）：8105 表没覆盖到的 GB2312 汉字，从
-  [pinyin-data](https://github.com/mozillazg/pinyin-data) 取音补进来
-
-最终单字 **8573 个**（去重后），三条覆盖线全绿：
-
-| 字表 | 字数 | 词库覆盖 | 缺 |
-|---|---|---|---|
-| 《通用规范汉字表》 | 8105 | 8463 可编码的全部 | 0 |
-| GB2312（一级 3755 + 二级 3008） | 6763 | 6763 | **0** |
-| 合计去重 | — | **8573** | — |
-
-```bash
-python tools/gen_dict.py               # 下载（缓存 _ice*.yaml）并生成
-python tools/gen_dict.py --no-download # 只用缓存
-```
-
-输出格式是 `词<TAB>全拼`（音节空格分隔），按词频降序。**不存双拼码**——存码等于把方案
-焊死在数据里，切小鹤/微软就得重新生成整个词库，导入导出也只能同方案流通。
-
-> **单字为什么全收而不按词频截断？**
-> 早期这里取词频前 3500 个单字，结果某个生僻姓在 8105 字表里排 5402 名
-> （词频 796，而第 3500 名的下限是 11418）——被直接截掉，翻页也翻不到，表现成
-> 「这个字根本打不出来」。生僻字在候选列表里只是尾部多一行，缺了却是硬伤，
-> 姓名、地名、古籍用字都吃这个亏。现在 8573 个可编码单字全收，回归测试
-> `rare_name_chars_are_reachable` 钉死。
-
-> **为什么还要补 GB2312？**
-> 《通用规范汉字表》并不包含全部 GB2312 二级字——实测 GB2312 的 6763 个汉字里有
-> **110 个**不在 8105 表里：`嬲 欷 榘 憝 揎 摺`，以及 `忄 亻 扌 丌 丬 丶 丿` 这类
-> 部首部件。用户输入「亻」或者打「摺」的时候同样是「这个字不存在」的体感，
-> 所以按 GB2312 做兜底补字，拼音从 `pinyin-data` 取，**词频记 0**（排序时落在
-> 每个码的最后，不影响常用字的位置）。
->
-> **GB2312 是下限，不是上限。** GBK 里那两万多个字（大量异形字、繁体字、日韩
-> 汉字）没有收：需要繁体时用「字形 = 繁体」由 `zhconv` 实时转，不需要在词库里
-> 再存一份繁体字表；异体字属于「知道全拼也未必知道该用哪个」的范畴，收了反而
-> 让候选变长。
-
-### 多音字：一个词条可以有多个读音
-
-`dict.txt` 里同一个字可能出现多行（`弹<TAB>dan`、`弹<TAB>tan`），这些是**独立条目**——
-各自编出不同的双拼码，落在不同的前缀区间里。构建期去重的键是「词 + 拼音」，不是「词」。
-
-> 早期按词去重（先出现的赢），后果是**多音字只剩第一个读音**：打 `tj`（tán）查不到
-> 「弹」，于是「弹窗」根本造不出来——只能翻页找一个形近字。同理 `的 de/di`、`行 xing/hang`、
-> `重 zhong/chong` 全都缺一边。597 个多音字吃过这个亏。
-> 回归测试在 `dictenc::tests::polyphone_keeps_every_reading`。
-
-同一个词的两个读音不会同时出现在一个候选列表里（码不同），即使出现，
-`dict::collect` 还有一层按词去重兜着。
-
-### 补充表：`src/extra_dict.txt`
-
-rime-ice 是「书面语料」词表，缺一批日常真的会打的词：电脑操作（输入框、下拉框、
-任务管理器）、网络生活（短视频、评论区、优惠券）、办公（周报、纪要、排期）。
-这些词放在 `src/extra_dict.txt`，构建时并进 `base.bin`，**优先级低于 `dict.txt`**——
-只补确实缺的，不会覆盖已有的高频词。
-
-加了就有人受益，删了用户就得自己造。改这个文件时先跑一遍去重检查（`build.rs` 会按
-「词 + 拼音」跳过重复），确认真的缺再往里加。
-
-### 分类词表：`src/extra_*.txt`（自动生成）
-
-二阶的补充词按类拆成 12 个文件，全部由 `tools/gen_extra.py` 从
-`tools/wordlists/*.txt` 生成（词表是人可读的纯文本，拼音机器算）：
-
-| 文件 | 内容 | 条数 |
-|---|---|---|
-| `src/extra_common.txt` | 日常常用词（人工按主题分片 + `rime-ice` 扩展词库里的三字词） | 77349 |
-| `src/extra_it.txt` | IT 行业词汇（THUOCL_IT，按语料频次全收） | 10496 |
-| `src/extra_medical.txt` | 医学词汇（THUOCL_medical 前 8000） | 7359 |
-| `src/extra_law.txt` | 法律词汇（THUOCL_law 前 3000） | 2978 |
-| `src/extra_finance.txt` | 财经词汇（THUOCL_caijing） | 2393 |
-| `src/extra_food.txt` | 饮食词汇（THUOCL_food 前 2000） | 1922 |
-| `src/extra_car.txt` | 汽车词汇（THUOCL_car） | 1164 |
-| `src/extra_animal.txt` | 动物词汇（THUOCL_animal 前 2500） | 2470 |
-| `src/extra_person.txt` | 历史名人（THUOCL_lishimingren 前 1500） | 1474 |
-| `src/extra_place.txt` | 地名（人工表 + THUOCL_diming 前 2500） | 2747 |
-| `src/extra_idiom.txt` | 成语（THUOCL_chengyu 全收 + 新华字典库 30895 条成语） | 29929 |
-| `src/extra_xiehouyu.txt` | 歇后语**引子**（新华字典库 14032 条，只收「周瑜打黄盖」那段） | 12712 |
-| `src/extra_hot.txt` | 近年网络 / 科技热词（`tools/wordlists/hot.txt` 手工维护） | 196 |
-| `src/extra_drug.txt` | 通用药品名（INN 中文名、剂型） | 601 |
-| `src/extra_tcm_herb.txt` | 中药名 | 428 |
-| `src/extra_tcm_patent.txt` | 中成药名 / 经典方剂 | 322 |
-| `src/extra_ganzhi.txt` | 六十甲子、干支纪年、节气、择日、太岁 | 122 |
-| `src/extra_yijing.txt` | 六十四卦（全名 / 简称 / 「X卦」）、易学通名 | 189 |
-| `src/extra_shensha.txt` | 常用神煞名、择日十二神、黄黑道 | 100 |
-| `src/extra_qimen.txt` | 奇门遁甲（九宫、八门、九星、八神、格局） | 91 |
-| `src/extra_liuren.txt` | 大六壬（四课三传、十二天将、六十课体） | 100 |
-| `src/extra_liuyao.txt` | 六爻纳甲（装卦、六亲六神、用神、卦变） | 44 |
-
-> 现在**所有分类都并进 `base.bin`**。玄学/易学那六类（干支 / 易经 / 神煞 / 奇门 /
-> 六壬 / 六爻）以前单独编成 `xuanxue.bin`、由设置里的开关决定扫不扫；用户要求
-> 「不要开关，直接集成」，于是合并了——那批词一共 600 多条，混进 16 万条的通用词库
-> 对重码的影响可以忽略，而少一个开关就少一条「开关没开所以打不出来」的排查路径。
->
-> 外部词源的抓取与挑词分两步：`tools/fetch_expand.py` 下载（THUOCL / rime-ice 扩展词库 /
-> 新华字典库成语与歇后语，缓存在 `cache/expand/`），`tools/pick_words.py` 挑词落成
-> `tools/wordlists/*.txt`。词源里已经有的词、以及本次已经进过别的分类的词都会被跳过，
-> 同一批词不会进两份。
-
-一条新词要过四道关才进得去：词库（`dict.txt` + `extra_dict.txt`）里没有、只含汉字、
-长度在分类范围内、拼音能编出双拼码。拼音用 pypinyin 的词级判断（`银行`→`yin hang`），
-生僻字和地名古音它也会错，所以 `tools/pinyin_overrides.txt` 钉了 60 多条人工校正，
-`tools/gen_extra.py` 还会把「pypinyin 读音不在词库登记读音里」的词全部列出来复核。
-
-**这条不能只靠人眼。** `dict::tests::generated_words_are_all_searchable` 把 12 份文件
-全量跑一遍：按文件里的拼音编码、按码查回来，必须命中它自己。拼音错一个（这个词
-就等于不存在）测试立刻红。
-
-改词流程：改 `tools/wordlists/<分类>.txt` → `python tools/gen_extra.py --write` →
-`cargo test --lib generated_words`。**不要手改 `src/extra_*.txt`**，下次生成会覆盖。
-
-拼音要从 `词<TAB>全拼` 两列对得上，所以词表里只写词、不写拼音（除了 overrides）。
-
-真正的双拼码在**构建期**由 `build.rs` 算好：22.4 万条 × 三套码（小鹤/微软/全拼去空格），
-各生成一张按码升序的下标表，连同偏移表和字节池写成一个扁平文件 `base.bin`，用
-`include_bytes!` 嵌进 DLL。运行时只是「读两个 u32 数组 + 二分」，**零解析**。
-
-这么做有两个直接好处：`Activate` 里原本 81ms 的编码开销归零；数据落在 DLL 的 `.rdata`
-段，由 PE 加载器 mmap，**多个进程共享同一份物理页**，不再是每个进程各背 9.2MB 私有堆。
-
-> 注意：不要换成 `luna_pinyin.dict.yaml`。它第三列是「多音字概率」不是词频
-> （`丁 ding 99.93%`），按它排序会把生僻字排到最前面。
-
-### 用户词库：txt 是源，bin 是产物
-
-装完之后还能往里加自己的词，两种形态并存：
-
-| 文件 | 角色 |
-| --- | --- |
-| `<安装目录>\user_dict.txt` | **源文件**（运行时拷到数据目录），人可读、可手改、可导出（`词<TAB>全拼`） |
-| `<安装目录>\user.bin` | 上面那份**编译出来的 FHDB 二进制**，运行时 mmap |
-
-设置窗里五个按钮：`导入词库…` / `从搜狗导入…` / `细胞词库…` / `导出词库…` / `编译个人词库`。
-**导入后会自动编译**，所以正常情况下你不用管 `user.bin`。
-
-「编译个人词库」编译的是**你的** `user_dict.txt`，不是程序本身。从没导入过个人词库时
-那个文件不存在——这时点按钮不报错，只提示「还没有个人词库」，因为它本来就无事可做
-（早期版本会甩一句 `读不到 user_dict.txt：系统找不到指定的文件`，看着像崩了）。
-
-为什么值得编译：
-
-| | 文本覆盖层（旧） | `user.bin` mmap（现在） |
-| --- | --- | --- |
-| 5 万条首次可用 | 每进程 124.6 ms | 每进程 **0.75 ms** |
-| 内存 | 每进程 ~6 MB 私有堆 | 共享页缓存，全系统一份 |
-| 查询 | 堆上二分 | 和 `base.bin` 完全同一条零解析路径 |
-| 一次性成本 | 无 | 编译 139.9 ms（点按钮时付） |
-
-判定规则是「产物不能比源旧」：如果 `user_dict.txt` 的 mtime 比 `user.bin` 新
-（说明你手改了 txt 但没重新编译），运行时自动退回文本覆盖层，避免「改了不生效」。
-点一次「编译个人词库」就回到快路径。
-
-`user.bin` 和 `base.bin` 用的是**同一个编码器**（`core/src/dictenc.rs`，`core/build.rs` 与运行期
-各以 `#[path]` 引入一次）。两边各写一份的话，改了布局忘改另一边，症状是「导入的词
-静默不生效」，极难查。
-
-> 跨进程生效时机：别的程序还映射着旧 `user.bin`。每个程序下次切换输入法
-> （`Activate`）时会重新探测文件 mtime 并重映射，不用重启。
-
-## 数据源与下载缓存
-
-生成词库和辅助码表要拉外部数据，**全部放在仓库根的 `cache/` 目录**，整个目录已被
-`.gitignore` 忽略。**它们不是产品的一部分**——`build.rs` 只读 `src/dict.txt` 和
-`src/assist.txt`，删掉缓存不影响编译。
-
-> 2026-11-07 从仓库根目录挪进 `cache/`：以前 8 个下划线前缀的大文件（合计约 30 MB）
-> 散在根目录，`ls` 一眼分不清哪些是源码、哪些只是下载缓存。名字保留 `_` 前缀，
-> 是为了和 `tools/gen_*.py` 里的引用、以及老文档里的说法对得上。
-
-| 文件 | 大小 | 谁读 | 删了会怎样 |
-|---|---|---|---|
-| `cache/_icebase.yaml` | 15.8 MB | `tools/gen_dict.py`、`gen_next.py` | 下次跑会自动重下（镜像可达） |
-| `cache/_ice8105.yaml` | 0.1 MB | `gen_dict.py`、`gen_next.py`、`import_sogou.py` | 同上 |
-| `cache/_pinyin_data.txt` | 1.0 MB | `gen_dict.py`（GB2312 补字取音） | 自动重下（`pinyin-data` 的 `pinyin.txt`，多镜像） |
-| `cache/_ids.txt` | 2.1 MB | **无人引用** | 死文件，可删（辅助码改成官方码之后不再需要 IDS） |
-| `cache/_unihan.zip` | 8.0 MB | `tools/gen_assist.py` | **别删**：unicode.org 目前连不上，删了就没法重生成自然码辅助码 |
-| `cache/_luna.yaml` | 0.8 MB | **无人引用** | 死文件，可删 |
-| `cache/_kmandarin.txt` | 0.9 MB | **无人引用** | 死文件，可删 |
-| `cache/_enc.py` | 2 KB | 无（当年手工核对编码用的小脚本） | 可删 |
-
-Unihan 没有下载代码，得手工放进去：
-
-```text
-https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip          -> cache/_unihan.zip
-```
-
-小鹤形码不在这里：它是 `tools/fetch_xhup.py` 抓官方接口的结果，存在
-`tools/xhup_cache.txt` 并**提交进仓库**（不是缓存，是数据源），换机器不用重抓。
-
-## 导入本机搜狗拼音的词库
-
-飞鹤支持把你的搜狗个人词库搬过来——**打过什么词，飞鹤里就有什么词**。
-
-### 方式一：设置窗里点一下（普通用户走这条）
-
-`设置 → 从搜狗导入…`。和下面那个 Python 脚本读同一批文件、用同一套注音规则，
-区别是**结果直接并进你当前的个人词库**（`user_dict.txt` → 立刻编译 `user.bin`），
-不重新编译 DLL，也不需要管理员权限：
-
-1. 自动找搜狗安装目录（注册表 `SogouInput` → `Program Files` → `APPDATA` 三路），
-   都没有就弹一句「没找到」再让你手动选文件夹（装在别的盘 / 绿色版走这条）；
-2. 解析 `sgim_gd_usrbg.bin` / `sgim_gd_usr.bin` / `Scd/*.scel` / 导出的 txt；
-3. 注音：先查**编进 DLL 的基础词库**（多音字准），查不到再逐字注音；
-4. 只并**还没有的**词——重复点不会越并越多；点完立刻编译 `user.bin`。
-
-结果写在设置窗那条灰字里（`已从搜狗导入 N 个新词（…跳过 M 条注不出音）`）。
-每个文件解析出多少条、多少命中词库、多少逐字注音，记在 `<安装目录>\feihe.log`，
-用户报「导入后没变化」时先看它。
-
-实现的坑和脚本版完全一样（见下两节），代码在 `src/sogou.rs`——**解析和注音逻辑
-只有一份**，Python 那份是给构建期用的（把整份词库编进 DLL），两边改动要对齐。
-
-### 方式二：Python 脚本（构建期 / 换机器）
-
-```bash
-python tools/import_sogou.py              # 自动发现并全量重建 src/user_dict.txt
-python tools/import_sogou.py --list       # 只列出发现了哪些词库文件，不写
-python tools/import_sogou.py --dry-run    # 只统计不写文件
-python tools/import_sogou.py --max-len 8  # 放宽到 8 字短语（默认 6）
-python tools/import_sogou.py --dir "D:\soft\sogoupinyin\用户数据\SogouPY.users\00000001"
-```
-
-**可反复执行**：每次都从搜狗原始文件全量重建，不累积、不残留。搜狗用久了想刷新，
-直接再跑一次，然后 `build.ps1` + 替换 DLL 即可。
-
-### 它读哪些文件
-
-自动从注册表 `HKLM\SOFTWARE\WOW6432Node\SogouInput` 找安装目录，然后扫：
-
-| 文件 | 内容 | 提取方式 |
-|---|---|---|
-| `用户数据/SogouPY.users/<id>/sgim_gd_usrbg.bin` | 背景词库（打字历史，主力） | 严格校验 |
-| `用户数据/SogouPY.users/<id>/sgim_gd_usr.bin` | 用户词库 | 宽松提取 + 注音过滤 |
-| `Scd/*.scel` | 细胞词库（要自己下载放进去） | 头部自适应解析 |
-| `用户数据/SogouPY.users/<id>/*dict*.txt` | 手动导出的文本词库 | 按行取首列 |
-
-### 格式怎么破的
-
-搜狗没有公开文档，但实测词条是**明文 UTF-16LE**，只是外面套了私有二进制头。
-`sgim_gd_usrbg.bin` 的记录尾部有个「字节长 + 6」字段，正好当校验和用，能把字节错位
-产生的假词（`吐嚕`）全滤掉；`sgim_gd_usr.bin` 没这个字段，退回宽松规则 + 注音过滤。
-细节见 `handoff.md`「关键事实」里的搜狗三行。
-
-### 注音策略（多音字为什么是准的）
-
-1. 先在基础词库 `src/dict.txt` 里查——那里已经是「词 → 小鹤双拼码」，
-   多音字天然正确（`重复`→`csfu`、`重要`→`zsyc`、`角色`→`jtse`）
-2. 查不到才逐字注音：单字取 8105 字典里词频最高的读音，再用小鹤表编码
-
-实测 5.2 万条里 3772 条命中基础词库、4.8 万条走逐字注音。逐字注音对多音字短语
-（`重要`/`重复`）可能选错读音，这类词打不出候选是正常现象——按 `--max-len` 收窄
-或手动改 `user_dict.txt` 都行。
-
-### 两个词库怎么合并
-
-分两个阶段，**不是运行时合并**：
-
-1. **构建期**：开发机的 `src/user_dict.txt`（如果有）和 `src/dict.txt` 一起喂给
-   `build.rs`，按词面去重、按码稳定排序，编成 `base.bin` 嵌进 DLL。
-   发布构建（`FEIHE_NO_USER_DICT=1`）跳过前者——个人打字记录不能随包发出去。
-2. **运行期**：`<安装目录>\user.bin`（由 `user_dict.txt` 编译而来）单独 mmap，
-   查询时**先查用户词库、再查 `base.bin`**，用户词天然排在前面，不需要合并两张表。
-
-两阶段都走 `dictbin` 的同一套零解析二分。查询成本是两次前缀区间定位，
-和词库大小基本无关——`base.bin` 4.7 万条也好、8.7 万条也好，都是「读两个 u32 数组 + 二分」。
-
-> 早期版本是运行时把两份文本解析进堆、合并、稳定排序，5 万条要 125 ms/进程、
-> 每进程多背 6 MB 私有堆。换成「构建期预编码 + 运行期 mmap」之后降到 0.75 ms 且全系统共享一份页。
+默认以发布模式重编两份 DLL（排除个人词库）、打 NSIS 包并做端到端自检；
+只改打包不想重编时加 `-SkipBuild`。坑与原理见 `handoff.md`。
+安装包**未签名**，首次运行会撞 SmartScreen，点「更多信息 → 仍要运行」。
 
 ## 已知缺口
 
-写在这里是为了让人一眼看到边界，而不是试了才发现。每一条都对照代码核实过。
-**这一节只讲 Windows 端**；Android 端已实现 / 待验的功能见
-[「Android 输入法」](#android-输入法)，两端共同的差距见开头的「还差什么」表。
-
-**没做的功能**
-
-| 项 | 说明 |
-|---|---|
-| 组合串下划线 | `GUID_DISPLAY_FEIHE` 已定义，`ITfDisplayAttributeProvider` 未实现 |
-| 模糊音 | 已做（`src/fuzzy.rs`）。在**双拼码**上按位置换键，不走 `encode_pinyin` 归并——双拼每个音节恰好两键，位置本身就是语义 |
-| 拼写纠错 | 已做（`src/correct.rs`）。同样只在双拼码上做：全拼的「删一个/加一个」在双拼里会让整串音节错位，只保留「换一个键」 |
-| 语音输入 | Windows 端 M5（v2，星语 SenseVoice + 璇玑网关）已搁置。**Android 端已做**，自托管 SenseVoice 中英微调 q8/q4，见 Android 一节 |
-| 删词 | 需要 SQLite（阶段二）。置顶已经做了（`pinned.txt`），删词还没有 |
-| 外挂式输入 | 既不接 UILess、也不显示组合串的程序里打不了字；键盘钩子 + 注入进程会被反作弊判成外挂，不做 |
-
-**已知问题**
-
-- 搜狗 `sgim_gd_usr.bin` 的宽松提取会带少量噪声词（字节错位产物），只在恰好打到对应码时出现
-- 设置窗改双拼方案后，**其它已打开的进程**要重新激活才生效（`Activate` 里会重读配置，
-  所以是「不即时」而不是「不生效」）
-- 安装包未签名
+- Windows 端无组合串下划线、无删词、无语音输入（Android 端已有离线 SenseVoice 语音）。
+- 安装包未签名，首次运行会撞 SmartScreen。
+- 不联网、无云同步、无皮肤商店、无手写输入。
 
 ## 验证清单
 
-手工验收步骤按里程碑分组，已移到 [`docs/验证清单.md`](docs/验证清单.md)
-（Windows 384 条 + Android 15 条）。不需要全跑——改到哪块就跑哪组，比如动
-`textservice.rs` 的按键路径至少要跑 M2 + 分词 + 回车三组。自动化那部分仍然是
-`cargo test -p feihe-core --target x86_64-unknown-linux-gnu`（311 项）+ `tools/smoke_com.py` + Android 的
-`gradlew testDebugUnitTest`（416 项）。
+手工验收步骤见 [`docs/验证清单.md`](docs/验证清单.md)，变更记录见
+[`docs/变更记录.md`](docs/变更记录.md)；完整用户手册见 [`docs/使用帮助.md`](docs/使用帮助.md)，
+开发笔记与踩坑见 [`handoff.md`](handoff.md)。
