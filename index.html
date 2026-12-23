@@ -627,7 +627,7 @@ rustup target add i686-pc-windows-gnullvm
 
 <span class="c"># 3. 打安装包（发布模式，排除本机个人词库）</span>
 <span class="p">powershell</span> -ExecutionPolicy Bypass -File installer\build_setup.ps1
-<span class="c"># → dist\Feihe-Setup-0.3.114.exe</span></pre>
+<span class="c"># → dist\Feihe-Setup-0.3.115.exe</span></pre>
 
     <div class="grid" style="margin-top:20px">
       <div class="card">
@@ -658,8 +658,6 @@ rustup target add i686-pc-windows-gnullvm
       <p class="sub">省得你试了半天才发现。每一条都对照代码核实过。</p>
     </div>
     <div class="todo">
-      <div>组合串下划线（ITfDisplayAttributeProvider 未实现，Windows 端）</div>
-      <div>Windows 端语音输入（Android 端已做离线 SenseVoice 中英微调 q8/q4）</div>
       <div>删词（需要 SQLite，阶段二；置顶已经做了）</div>
       <div>云同步 / 云词库</div>
       <div>安装包代码签名</div>
@@ -682,6 +680,25 @@ rustup target add i686-pc-windows-gnullvm
   </div>
 </section>
 
+<section id="sponsor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Sponsor</div>
+      <h2>觉得好用，请作者喝杯咖啡</h2>
+      <p class="sub">飞鹤是个人业余项目，不接广告、不卖数据。赞助是自愿捐赠，不改变许可，也不附带服务承诺。</p>
+    </div>
+    <div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <img src="docs/assets/wechat-pay.jpg" width="220" height="220" alt="微信收款码" style="border-radius:12px;background:#fff;padding:8px;max-width:100%">
+      <div style="flex:1;min-width:220px">
+        <h3 style="margin:0 0 8px">微信扫码</h3>
+        <p style="margin:0 0 10px">打开微信「扫一扫」即可，收款码昵称：<code>玄凌子</code>。</p>
+        <p style="margin:0;color:var(--fg-dim)">也可以走 <a href="https://github.com/sponsors/icefairy" style="text-decoration:underline">GitHub Sponsors</a>；
+          商业授权 / 私有化部署见 <a href="https://github.com/icefairy/feihe/blob/main/LICENSE-COMMERCIAL.md" style="text-decoration:underline">LICENSE-COMMERCIAL.md</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap row">
     <span>飞鹤输入法 · 一份 Rust 引擎 · Windows TSF + Android IME · 目标替换搜狗</span>
@@ -689,7 +706,7 @@ rustup target add i686-pc-windows-gnullvm
     <a href="https://github.com/icefairy/feihe/blob/main/README.md">文档</a>
     <a href="https://github.com/icefairy/feihe/blob/main/handoff.md">实现笔记</a>
     <a href="https://github.com/icefairy/feihe/blob/main/LICENSE-COMMERCIAL.md">商业授权</a>
-    <a href="https://github.com/sponsors/icefairy">赞助</a>
+    <a href="#sponsor">赞助</a>
   </div>
 </footer>
 

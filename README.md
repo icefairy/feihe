@@ -7,7 +7,7 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**当前版本 0.3.114**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
+**当前版本 0.3.115**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
 安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226827 ｜
 不联网、不弹窗、无账号、密码框不接管 ｜ 311 项 core Rust 单测 + 416 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
@@ -1068,7 +1068,7 @@ Windows 语音输入的 sherpa-onnx 运行时（约 18 MB/架构，不进版本�
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.114.exe
+# 产物：dist\Feihe-Setup-0.3.115.exe
 ```
 
 安装后到 `设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘` 里应出现「飞鹤拼音」，
@@ -1083,7 +1083,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.114.exe
+# 产物：dist\Feihe-Setup-0.3.115.exe
 ```
 
 默认以发布模式重编两份 DLL（排除个人词库）、打 NSIS 包并做端到端自检；
@@ -1097,9 +1097,14 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
     （修改后通过网络提供给他人时必须公开源码）的开源分发，免费。
   - **闭源商用、政企私有化部署、OEM 预装**等不想履行 AGPL 义务的场景需要**商业授权**，
     说明与联系方式见 [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)（邮箱 `860668820@qq.com`）。
-- **赞助**：觉得好用可以 [GitHub Sponsors](https://github.com/sponsors/icefairy) 请作者
-  喝杯咖啡；赞助是自愿捐赠，不改变许可，也不附带服务承诺。
-- 设置窗最下面的「关于」里也有这三个入口（项目主页 / 商业授权说明 / 赞助作者）。
+- **赞助**：觉得好用可以请作者喝杯咖啡——微信扫下面的收款码，或点
+  [GitHub Sponsors](https://github.com/sponsors/icefairy)。赞助是自愿捐赠，不改变许可，
+  也不附带服务承诺。
+
+  <img src="docs/assets/wechat-pay.jpg" width="240" alt="微信收款码（玄凌子）">
+
+- 设置窗最下面的「关于」里也有这三个入口（项目主页 / 商业授权说明 / 赞助作者，
+  点「赞助作者」会打开这张微信收款码）。
 
 ## 已知缺口
 

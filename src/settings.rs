@@ -79,8 +79,8 @@ fn px(v: i32) -> i32 {
 /// 写在代码里而不是读某个配置：地址是产品身份的一部分，改了要发版，不该被用户
 /// 或者一次失败的写盘悄悄改掉。
 const ABOUT_URL: &str = "https://github.com/icefairy/feihe";
-/// 赞助入口（GitHub Sponsors）
-const SPONSOR_URL: &str = "https://github.com/sponsors/icefairy";
+/// 赞助用的微信收款码（内嵌进 DLL，点「赞助作者」写到数据目录再打开）
+const SPONSOR_QR: &[u8] = include_bytes!("../docs/assets/wechat-pay.jpg");
 /// 商业授权说明（双授权：AGPL-3.0-only / 商业授权）
 const COMMERCIAL_URL: &str = "https://github.com/icefairy/feihe/blob/main/LICENSE-COMMERCIAL.md";
 
@@ -762,7 +762,7 @@ unsafe fn on_command(h: HWND, id: i32) {
             }
         }
         ID_ABOUT | ID_ABOUT_LINK => open_url(ABOUT_URL),
-        ID_SPONSOR => open_url(SPONSOR_URL),
+        ID_SPONSOR => open_sponsor(),
         ID_COMMERCIAL => open_url(COMMERCIAL_URL),
         // 自定义短语：交给系统默认的编辑器（.txt → 记事本），我们不内建编辑器
         ID_CUSTOM => open_custom(),
@@ -788,7 +788,27 @@ unsafe fn on_command(h: HWND, id: i32) {
 ///
 /// 走 shell 而不是自己 `CreateProcess`：用哪个浏览器、是不是要提权，全由系统决定；
 /// 也不校验成功与否——设置窗不该因为浏览器打不开而弹错误框。
-/// 用系统默认浏览器打开一个 URL（项目主页 / 赞助 / 商业授权说明都用它）。
+/// 赞助：把内嵌的微信收款码写到数据目录，用系统默认图片查看器打开。
+///
+/// 不走网页——只有一张二维码，本地看最直接；图片内嵌在 DLL 里（约 120 KB），
+/// 不联网也能看。
+unsafe fn open_sponsor() {
+    let path = crate::config::dir().join("sponsor_wechat.jpg");
+    if std::fs::write(&path, SPONSOR_QR).is_ok() {
+        let op = to_wide("open");
+        let p = to_wide(&path.to_string_lossy());
+        let _ = ShellExecuteW(
+            None,
+            PCWSTR(op.as_ptr()),
+            PCWSTR(p.as_ptr()),
+            PCWSTR::null(),
+            PCWSTR::null(),
+            SW_SHOWNORMAL,
+        );
+    }
+}
+
+/// 用系统默认浏览器打开一个 URL（项目主页 / 商业授权说明用）。
 unsafe fn open_url(url: &str) {
     let op = to_wide("open");
     let u = to_wide(url);
@@ -1344,7 +1364,7 @@ unsafe fn build(h: HWND) {
     push(h, "赞助作者", 320, about_y + 63, 124, 26, ID_SPONSOR);
     label(
         h,
-        "赞助不改变许可、不附带服务承诺；喜欢这个输入法就请作者喝杯咖啡 ☕",
+        "点「赞助作者」看微信收款码；赞助不改变许可、不附带服务承诺 ☕",
         16,
         about_y + 88,
         428,

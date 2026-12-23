@@ -2842,3 +2842,12 @@ sha256 `f449eb28…`）。不随安装包，设置窗点「下载语音模型」
   「商业授权说明」链接（`COMMERCIAL_URL`）、「赞助作者」按钮（`SPONSOR_URL` =
   GitHub Sponsors）。三个 URL 都是 `settings.rs` 顶部的常量，改地址只改那几行。
 - 赞助是自愿捐赠，不改变许可，也不附带服务承诺。
+
+## 0.3.115：赞助微信收款码
+
+- `docs/assets/wechat-pay.jpg` 是微信个人收款码（用户提供），README 和 index.html
+  「Sponsor」一节展示。
+- 设置窗「赞助作者」不走网页了：`SPONSOR_QR = include_bytes!("../docs/assets/wechat-pay.jpg")`
+  内嵌进 DLL，点击时写到 `config::dir()/sponsor_wechat.jpg` 再 ShellExecute 打开
+  （电脑上没装图片查看器就什么都没发生——正常，文件已写在那儿）。
+- `SPONSOR_URL` 常量已删；`COMMERCIAL_URL` 还在。
