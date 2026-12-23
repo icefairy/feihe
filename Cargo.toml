@@ -1,9 +1,9 @@
 [package]
 name = "feihe"
-version = "0.3.113"
+version = "0.3.114"
 edition = "2021"
 description = "飞鹤输入法 - TSF (Text Services Framework) 中文输入法，小鹤双拼"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [lib]
 name = "feihe"

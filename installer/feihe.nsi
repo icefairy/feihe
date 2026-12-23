@@ -108,7 +108,7 @@ VIAddVersionKey /LANG=2052 "FileDescription" "${APP_NAME} 安装程序"
 VIAddVersionKey /LANG=2052 "FileVersion"     "${APP_VER}"
 VIAddVersionKey /LANG=2052 "ProductVersion"  "${APP_VER}"
 VIAddVersionKey /LANG=2052 "CompanyName"     "${APP_PUBLISHER}"
-VIAddVersionKey /LANG=2052 "LegalCopyright"  "MIT License"
+VIAddVersionKey /LANG=2052 "LegalCopyright"  "AGPL-3.0-only / Commercial License"
 
 Icon "assets\feihe.ico"
 UninstallIcon "assets\feihe.ico"

@@ -7,7 +7,7 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**当前版本 0.3.113**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
+**当前版本 0.3.114**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
 安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226827 ｜
 不联网、不弹窗、无账号、密码框不接管 ｜ 311 项 core Rust 单测 + 416 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
@@ -77,7 +77,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 | 装完占用 | **约 39 MB**（两份 DLL 各约 19.5 MB + 词库数据） | 134 MB + 用户数据 | 随系统 |
 | 广告 / 热点推送 | **没有这功能** | 有（可在设置里关） | 无 |
 | 账号 / 联网 | **完全不需要** | 登录后云同步 | 微软账户可选 |
-| 开源 | **是**（Rust，全文可改） | 否 | 否 |
+| 开源 | **是**（Rust，AGPL-3.0，全文可改；闭源商用可买商业授权） | 否 | 否 |
 | 小鹤双拼 | **原生**，不用装方案 | 支持 | 支持 |
 | 一简 / 二简 | **原生**（一简 26 键含次选，二简 370 词） | 随方案 | 无 |
 | 词库规模 | 22.4 万条 | 数百万级云词库 | 系统词库 |
@@ -1068,7 +1068,7 @@ Windows 语音输入的 sherpa-onnx 运行时（约 18 MB/架构，不进版本�
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.113.exe
+# 产物：dist\Feihe-Setup-0.3.114.exe
 ```
 
 安装后到 `设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘` 里应出现「飞鹤拼音」，
@@ -1083,12 +1083,23 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.113.exe
+# 产物：dist\Feihe-Setup-0.3.114.exe
 ```
 
 默认以发布模式重编两份 DLL（排除个人词库）、打 NSIS 包并做端到端自检；
 只改打包不想重编时加 `-SkipBuild`。坑与原理见 `handoff.md`。
 安装包**未签名**，首次运行会撞 SmartScreen，点「更多信息 → 仍要运行」。
+
+## 许可与赞助
+
+- **双授权（dual license）**：
+  - 默认 **AGPL-3.0-only**（[LICENSE](LICENSE)）——个人使用、学习、修改，以及遵守 AGPL
+    （修改后通过网络提供给他人时必须公开源码）的开源分发，免费。
+  - **闭源商用、政企私有化部署、OEM 预装**等不想履行 AGPL 义务的场景需要**商业授权**，
+    说明与联系方式见 [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)（邮箱 `860668820@qq.com`）。
+- **赞助**：觉得好用可以 [GitHub Sponsors](https://github.com/sponsors/icefairy) 请作者
+  喝杯咖啡；赞助是自愿捐赠，不改变许可，也不附带服务承诺。
+- 设置窗最下面的「关于」里也有这三个入口（项目主页 / 商业授权说明 / 赞助作者）。
 
 ## 已知缺口
 

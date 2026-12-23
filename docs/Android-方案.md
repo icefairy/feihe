@@ -41,7 +41,7 @@
 | 引擎 | 双拼 / 音形 / 联想 / 词库 / 短语，全在 `src/*.rs` | `qingjian-core`，双拼 / 音形 / 五笔 / 云联想 | 无引擎 |
 | 语音 | 无 | 有（火山云 + 本地离线预留接口 `Transcriber`） | **sherpa-onnx：SenseVoice ASR + CAM++ 声纹 + VAD，有可跑的 Android demo** |
 | 跨平台 | 无抽象（`cdylib` 直接绑 TSF） | **core 已抽象，Android/桌面同一套** | 单平台 |
-| 许可 | MIT | — | — |
+| 许可 | AGPL-3.0-only（或商业授权） | — | — |
 
 ### 能从青简直接借鉴的（按价值排序）
 

@@ -79,6 +79,10 @@ fn px(v: i32) -> i32 {
 /// 写在代码里而不是读某个配置：地址是产品身份的一部分，改了要发版，不该被用户
 /// 或者一次失败的写盘悄悄改掉。
 const ABOUT_URL: &str = "https://github.com/icefairy/feihe";
+/// 赞助入口（GitHub Sponsors）
+const SPONSOR_URL: &str = "https://github.com/sponsors/icefairy";
+/// 商业授权说明（双授权：AGPL-3.0-only / 商业授权）
+const COMMERCIAL_URL: &str = "https://github.com/icefairy/feihe/blob/main/LICENSE-COMMERCIAL.md";
 
 /// 上一次「从搜狗导入」的时间，配合 `IMPORT_DEBOUNCE` 给按钮双击去抖。
 static LAST_IMPORT: Mutex<Option<Instant>> = Mutex::new(None);
@@ -136,6 +140,8 @@ const ID_SOGOU: i32 = 157;
 const ID_SOGOU_FILE: i32 = 158;
 const ID_ABOUT: i32 = 155;
 const ID_ABOUT_LINK: i32 = 156;
+const ID_SPONSOR: i32 = 194;
+const ID_COMMERCIAL: i32 = 195;
 /// 语音输入开关 / 下载模型 / 状态文案
 const ID_VOICE: i32 = 191;
 const ID_VOICE_DOWNLOAD: i32 = 192;
@@ -755,7 +761,9 @@ unsafe fn on_command(h: HWND, id: i32) {
                 sync_voice(h);
             }
         }
-        ID_ABOUT | ID_ABOUT_LINK => open_about(),
+        ID_ABOUT | ID_ABOUT_LINK => open_url(ABOUT_URL),
+        ID_SPONSOR => open_url(SPONSOR_URL),
+        ID_COMMERCIAL => open_url(COMMERCIAL_URL),
         // 自定义短语：交给系统默认的编辑器（.txt → 记事本），我们不内建编辑器
         ID_CUSTOM => open_custom(),
         // 模糊音九条：ID 连续，按 `NAMES` 的下标一次派发完
@@ -780,13 +788,14 @@ unsafe fn on_command(h: HWND, id: i32) {
 ///
 /// 走 shell 而不是自己 `CreateProcess`：用哪个浏览器、是不是要提权，全由系统决定；
 /// 也不校验成功与否——设置窗不该因为浏览器打不开而弹错误框。
-unsafe fn open_about() {
+/// 用系统默认浏览器打开一个 URL（项目主页 / 赞助 / 商业授权说明都用它）。
+unsafe fn open_url(url: &str) {
     let op = to_wide("open");
-    let url = to_wide(ABOUT_URL);
+    let u = to_wide(url);
     let _ = ShellExecuteW(
         None,
         PCWSTR(op.as_ptr()),
-        PCWSTR(url.as_ptr()),
+        PCWSTR(u.as_ptr()),
         PCWSTR::null(),
         PCWSTR::null(),
         SW_SHOWNORMAL,
@@ -1289,7 +1298,7 @@ unsafe fn build(h: HWND) {
     let about_y = y + 26 + rows * 20 + 4 + 30;
     // 内容比可视区高是**正常**的（靠滚动看），但总高度得是个合理值：
     // 算错了会得到一条能拖到天涯海角的滚动条，或者底部内容永远滚不到。
-    let content_h = about_y + 60;
+    let content_h = about_y + 104;
     debug_assert!(
         (200..4000).contains(&content_h),
         "设置窗内容高度不像话：{content_h}"
@@ -1298,7 +1307,10 @@ unsafe fn build(h: HWND) {
     CONTENT_H.store(px(content_h), Ordering::Release);
     label(
         h,
-        "关于：开源输入法 · Rust + windows-rs 实现 · 不联网、不弹窗、无账号",
+        &format!(
+            "关于：飞鹤输入法 v{} · 开源输入法 · Rust + windows-rs · 不联网、不弹窗、无账号",
+            env!("CARGO_PKG_VERSION")
+        ),
         16,
         about_y,
         428,
@@ -1313,6 +1325,31 @@ unsafe fn build(h: HWND) {
         ID_ABOUT_LINK,
     );
     push(h, "打开项目主页", 320, about_y + 19, 124, 26, ID_ABOUT);
+    label(
+        h,
+        "许可：AGPL-3.0-only（个人/开源免费）· 闭源商用/私有化部署需商业授权",
+        16,
+        about_y + 44,
+        428,
+        0,
+    );
+    link_label(
+        h,
+        "商业授权说明：LICENSE-COMMERCIAL.md（点击查看）",
+        16,
+        about_y + 66,
+        280,
+        ID_COMMERCIAL,
+    );
+    push(h, "赞助作者", 320, about_y + 63, 124, 26, ID_SPONSOR);
+    label(
+        h,
+        "赞助不改变许可、不附带服务承诺；喜欢这个输入法就请作者喝杯咖啡 ☕",
+        16,
+        about_y + 88,
+        428,
+        0,
+    );
 
     // 底部这一栏**不参与滚动**：滚到底时它依然在，任何时候都能关掉窗口。
     //

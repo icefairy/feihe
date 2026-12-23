@@ -48,7 +48,7 @@ VIProductVersion "1.0.0.0"
 VIAddVersionKey /LANG=2052 "ProductName"     "${APP_NAME} 修复工具"
 VIAddVersionKey /LANG=2052 "FileDescription" "重新注册输入法（不改动任何文件）"
 VIAddVersionKey /LANG=2052 "FileVersion"     "1.0.0.0"
-VIAddVersionKey /LANG=2052 "LegalCopyright"  "MIT License"
+VIAddVersionKey /LANG=2052 "LegalCopyright"  "AGPL-3.0-only / Commercial License"
 
 !define MUI_ICON "assets\feihe.ico"
 !define MUI_FINISHPAGE_NOAUTOCLOSE
