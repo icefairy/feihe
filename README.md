@@ -36,7 +36,7 @@ Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-
 | M2.5 | 状态浮窗 / 设置窗 / 符号软键盘 / 微软双拼 / 辅助码 / 全角标点 / 简繁 / 全拼模式 | ✅ |
 | M3 | 一简（首选 + 次选）、二简（370 条两键词）、手动置顶、候选点选、候选数衰减、全屏时藏浮窗（候选窗照弹）、UILess、自造词、回车=字母、Shift+字母 | ✅ |
 | M3.x | 组合串下划线（`ITfDisplayAttributeProvider`） | ✅ |
-| M5 | 语音输入热键 + ASR + AI 修正（星语 SenseVoice + 璇玑网关） | **Windows 端搁置**；Android 端已换成离线 SenseVoice 中英微调（q8/q4），见下 |
+| M5 | 语音输入热键 + ASR + AI 修正 | ✅ Windows / Android 均已接**离线 SenseVoice 中英微调（q8 默认 / q4 可选）**；模型按需下载（239 MB），Windows 默认关（设置里勾选 + `Ctrl+Alt+V`） |
 
 以上是 **Windows 端**里程碑。Android 端走的是另一条线（M1 拆 crate → M2 骨架 IME →
 M3 功能补齐 → M4 语音），见 [`docs/Android-方案.md`](docs/Android-方案.md) 的阶段表：
@@ -87,7 +87,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 | 皮肤 | 3 套内置 | 皮肤商店 | 少量 |
 | 模糊音 | **原生 9 条**（声母 6 + 韵母 3，默认关） | 有 | 有 |
 | 拼写纠错 | **零候选时一键猜回来**（双拼专用） | 有 | 有 |
-| 语音输入 | **Android 有**（离线 SenseVoice 中英微调 q8 默认 / q4 可选，不联网），Windows 端暂无 | 有 | 有 |
+| 语音输入 | **两端都有**（离线 SenseVoice 中英微调 q8 默认 / q4 可选，不联网；Windows 需在设置里下载模型并勾选，默认关） | 有 | 有 |
 | 云同步 / 云词库 | **无** | 有 | 有 |
 | 候选窗点击选词 | **有**（左键选词 / 右键置顶 / Ctrl+左键降权） | 有 | 有 |
 | 平台 | **Windows + Android**，共用一份引擎 | Windows / macOS / Android | Windows |
@@ -97,9 +97,11 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 - **体积差两个数量级**。词库在构建期预编码成扁平二进制，`include_bytes!` 嵌进 DLL 的
   `.rdata`；PE 加载器 mmap 它，**多个进程共享同一份物理页**。没有运行时解析、没有
   每进程私有堆，所以 22.4 万条词库（16.4 MB）在所有进程里只占一份物理页。
-- **没有联网代码**。整个 DLL 的导入表里没有任何网络 API，这不是「隐私承诺」，是
-  「没写这个功能」。实测 18 个导入 DLL 全是 `kernel32` / `user32` / `ole32` / CRT 这一层，
-  没有 `wininet` / `winhttp` / `ws2_32` / `urlmon`。自己验：
+- **没有默认联网**。整个 DLL 的导入表里没有任何网络 API，这不是「隐私承诺」，是
+  「没写这个功能」。导入 DLL 全是 `kernel32` / `user32` / `ole32` / `winmm`（录音）/ CRT
+  这一层，没有 `wininet` / `winhttp` / `ws2_32` / `urlmon`。**唯一会联网的是 Windows
+  语音输入点「下载语音模型」那一下**——动态 `LoadLibrary("urlmon.dll")` 调
+  `URLDownloadToFileW`（所以导入表还是干净的）；语音识别本身离线。自己验：
 
   ```cmd
   objdump -p feihe.dll | findstr /i "DLL Name"
@@ -1054,6 +1056,11 @@ cd android && ./gradlew testDebugUnitTest              # Android JVM 单测（41
 Android 原生库（31 MB，不进版本库）先 `python tools/fetch_sherpa_libs.py` 补齐。
 ASR 模型不进包，App 内按需下载；只有打 `-WithAsr` 离线版才需要 `tools/fetch_asr_model.py`。
 
+Windows 语音输入的 sherpa-onnx 运行时（约 18 MB/架构，不进版本库）：
+`python tools/fetch_sherpa_win.py` 把 DLL 拉到 `installer/voice/{x64,x86}/`，打安装包时
+（`installer/feihe.nsi`）自动带上（没跑就跳过，语音不可用）。Windows 的 ASR 模型（q8，
+239 MB）不随包走：设置 →「语音输入」→ 下载语音模型，按需下到数据目录 `asr_sensevoice/`。
+
 ## 安装 / 卸载
 
 安装包需要**管理员权限**（`RequestExecutionLevel admin`，会弹一次 UAC），默认装到
@@ -1085,7 +1092,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 ## 已知缺口
 
-- Windows 端无删词、无语音输入（Android 端已有离线 SenseVoice 语音）。
+- Windows 端无删词（语音输入已有：SenseVoice q8 按需下载 + `Ctrl+Alt+V`）。
 - 安装包未签名，首次运行会撞 SmartScreen。
 - 不联网、无云同步、无皮肤商店、无手写输入。
 

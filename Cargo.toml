@@ -69,6 +69,8 @@ windows = { version = "0.62", features = [
     "Win32_UI_Shell_Common",
     # 从搜狗导入：读注册表里搜狗的安装目录（RegGetValueW）
     "Win32_System_Registry",
+    # 语音输入录音：waveInOpen / WAVEHDR（winmm）
+    "Win32_Media_Audio",
 ] }
 
 # 必须保留：#[implement] 是 windows-core 导出的过程宏，代码里 `use windows_core::...`

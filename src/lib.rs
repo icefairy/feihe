@@ -26,6 +26,7 @@ mod statusbar;
 mod textservice;
 mod theme;
 mod uielement;
+mod voice;
 
 // ── 已经搬进 `feihe-core` 的平台无关模块 ────────────────────────────
 //

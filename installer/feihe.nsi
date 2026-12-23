@@ -301,6 +301,23 @@ Section "主程序" SecMain
   File /oname=feihe.dll   "${DLL64}"
   File /oname=feihe32.dll "${DLL32}"
 
+  ; 语音输入运行时（可选）：先跑 tools/fetch_sherpa_win.py 才有；没跑就跳过，
+  ; 只是设置里点语音会提示缺少运行时。模型（239 MB）不在安装包里，App 里按需下载。
+  !if /FILEEXISTS "voiced\sherpa-onnx-c-api.dll"
+    SetOutPath "$INSTDIR\sherpad"
+    File "voiced\sherpa-onnx-c-api.dll"
+    File "voiced\onnxruntime.dll"
+    File "voiced\onnxruntime_providers_shared.dll"
+    SetOutPath "$INSTDIR"
+  !endif
+  !if /FILEEXISTS "voice\sherpa-onnx-c-api.dll"
+    SetOutPath "$INSTDIR\sherpa"
+    File "voice\sherpa-onnx-c-api.dll"
+    File "voice\onnxruntime.dll"
+    File "voice\onnxruntime_providers_shared.dll"
+    SetOutPath "$INSTDIR"
+  !endif
+
   SetOutPath "$INSTDIR"
   StrCpy $R5 0
 

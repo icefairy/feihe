@@ -136,6 +136,14 @@ const ID_SOGOU: i32 = 157;
 const ID_SOGOU_FILE: i32 = 158;
 const ID_ABOUT: i32 = 155;
 const ID_ABOUT_LINK: i32 = 156;
+/// 语音输入开关 / 下载模型 / 状态文案
+const ID_VOICE: i32 = 191;
+const ID_VOICE_DOWNLOAD: i32 = 192;
+const ID_VOICE_HINT: i32 = 193;
+/// 设置窗里刷新下载进度用的定时器 id
+const VOICE_TIMER_ID: usize = 0xF3;
+/// 上一次 tick 时是不是在下载（用来在下载刚结束时再刷一次文案）
+static VOICE_WAS_DL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 static WND: AtomicIsize = AtomicIsize::new(0);
 
@@ -319,6 +327,23 @@ unsafe fn set_text(parent: HWND, id: i32, text: &str) {
 }
 
 /// 按当前配置刷新所有控件的勾选状态与词库统计
+/// 语音输入那几行：勾选态 + 模型状态文案 + 下载按钮可不可点。
+unsafe fn sync_voice(h: HWND) {
+    set_checked(h, ID_VOICE, config::get().voice);
+    set_text(h, ID_VOICE_HINT, &crate::voice::status_text());
+    let btn = if crate::voice::is_downloading() {
+        "下载中…"
+    } else if crate::voice::model_ready() {
+        "已下载"
+    } else {
+        "下载语音模型"
+    };
+    set_text(h, ID_VOICE_DOWNLOAD, btn);
+    if let Ok(ctl) = GetDlgItem(Some(h), ID_VOICE_DOWNLOAD) {
+        let _ = EnableWindow(ctl, !crate::voice::is_downloading() && !crate::voice::model_ready());
+    }
+}
+
 unsafe fn sync(h: HWND) {
     let cfg = config::get();
     set_checked(h, ID_MODE_DS, !cfg.pinyin_mode);
@@ -348,6 +373,7 @@ unsafe fn sync(h: HWND) {
     }
     set_checked(h, ID_LEARN, cfg.learn);
     set_checked(h, ID_SUGGEST, cfg.suggest);
+    sync_voice(h);
     // 「联想」的数据量级和「置顶/降权」一样小，直接把条数写出来，用户能判断
     // 它到底学没学到东西。内置表（发货就带的）单独列——清空只能清掉前者，
     // 不写清楚的话「清空完还能联想」看起来就像没生效。
@@ -719,6 +745,16 @@ unsafe fn on_command(h: HWND, id: i32) {
             return;
         }
         // 项目主页：交给默认浏览器，自己不联网
+        ID_VOICE => {
+            let on = checked(GetDlgItem(Some(h), ID_VOICE).unwrap_or_default());
+            config::update(|c| c.voice = on);
+            sync_voice(h);
+        }
+        ID_VOICE_DOWNLOAD => {
+            if crate::voice::start_download() {
+                sync_voice(h);
+            }
+        }
         ID_ABOUT | ID_ABOUT_LINK => open_about(),
         // 自定义短语：交给系统默认的编辑器（.txt → 记事本），我们不内建编辑器
         ID_CUSTOM => open_custom(),
@@ -1159,6 +1195,20 @@ unsafe fn build(h: HWND) {
     y += 26;
     label(h, "", 16, y, 428, ID_SUGGEST_HINT);
 
+    // 语音输入：默认关，模型按需下载（239 MB）——不用语音的人不该背这体积
+    y += 30;
+    check(
+        h,
+        "语音输入（Ctrl+Alt+V 开始/结束，要麦克风）",
+        16,
+        y - 2,
+        270,
+        ID_VOICE,
+    );
+    push(h, "下载语音模型", 300, y - 5, 124, 26, ID_VOICE_DOWNLOAD);
+    y += 26;
+    label(h, "", 16, y, 428, ID_VOICE_HINT);
+
     // 置顶：和一简字一样属于「候选顺序」这件事，紧跟在动态调频下面
     y += 26;
     label(h, "", 16, y, 300, ID_PIN_HINT);
@@ -1278,6 +1328,16 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
         WM_CREATE => {
             build(h);
             sync(h);
+            let _ = SetTimer(Some(h), VOICE_TIMER_ID, 500, None);
+            LRESULT(0)
+        }
+        WM_TIMER if w.0 == VOICE_TIMER_ID => {
+            // 下载中每 500ms 刷一次进度；刚结束那一拍再刷一次。平时不重绘
+            let now = crate::voice::is_downloading();
+            let was = VOICE_WAS_DL.swap(now, Ordering::AcqRel);
+            if now || was {
+                sync_voice(h);
+            }
             LRESULT(0)
         }
         WM_COMMAND => {

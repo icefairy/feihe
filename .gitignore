@@ -61,3 +61,7 @@ __pycache__/
 # ── 词表生成器的每次运行报告（随时可重跑，不进版本库）────────────
 /tools/wordlists/_review.txt
 /tools/wordlists/_dropped.txt
+
+# Windows 语音输入运行时（tools/fetch_sherpa_win.py 拉的 DLL，不进版本库）
+/installer/voice/
+/cache/sherpa-onnx-*.tar.bz2

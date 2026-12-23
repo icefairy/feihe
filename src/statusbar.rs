@@ -46,7 +46,7 @@ const HEIGHT_L: i32 = 30;
 /// 按钮上下各留的空，让高亮块不顶到边框
 const BTN_INSET_L: i32 = 3;
 /// 按钮宽度（逻辑像素）
-const BTN_W: [i32; 4] = [34, 34, 44, 44];
+const BTN_W: [i32; 5] = [34, 34, 44, 44, 44];
 
 fn pad() -> i32 {
     crate::dpi::px(PAD_L)
@@ -70,13 +70,14 @@ enum Btn {
     Width,
     Symbols,
     Settings,
+    Voice,
 }
 
-/// 四个按钮，从左到右
-const LAYOUT: [Btn; 4] = [Btn::Mode, Btn::Width, Btn::Symbols, Btn::Settings];
+/// 五个按钮，从左到右
+const LAYOUT: [Btn; 5] = [Btn::Mode, Btn::Width, Btn::Symbols, Btn::Settings, Btn::Voice];
 
-fn button_rects() -> [(Btn, RECT); 4] {
-    let mut out = [(Btn::Mode, RECT::default()); 4];
+fn button_rects() -> [(Btn, RECT); 5] {
+    let mut out = [(Btn::Mode, RECT::default()); 5];
     let mut x = pad();
     for (i, btn) in LAYOUT.iter().enumerate() {
         let w = crate::dpi::px(BTN_W[i]);
@@ -170,10 +171,17 @@ fn tip_for(btn: Btn) -> &'static str {
         Btn::Width => "全角 / 半角（点一下切换）",
         Btn::Symbols => "符号软键盘",
         Btn::Settings => "设置",
+        Btn::Voice => "语音输入（Ctrl+Alt+V）",
     }
 }
 static CLASS_REGISTERED: AtomicBool = AtomicBool::new(false);
 static VISIBLE: AtomicBool = AtomicBool::new(false);
+
+/// 浮窗当前是否显示（语音热键只在浮窗可见时注册——多个宿主进程各注册一个
+/// 全局热键会互相冲突，只有前台那个该生效）。
+pub fn is_visible() -> bool {
+    VISIBLE.load(Ordering::Acquire)
+}
 static HOVER: AtomicI32 = AtomicI32::new(-1);
 /// 创建浮窗的进程 id。比线程 id 稳：WinUI3/CoreText 宿主里 TIP 的激活线程
 /// 不一定是拥有窗口的那个线程，比线程会永远判成「不是前台」而不显示。
@@ -452,6 +460,7 @@ pub fn show() {
         let _ = InvalidateRect(Some(h), None, true);
     }
     VISIBLE.store(true, Ordering::Release);
+    crate::voice::sync_hotkey(h);
 }
 
 /// 隐藏状态浮窗（不弹窗模式、UILess 宿主、以及设置窗切换开关时用）
@@ -464,6 +473,7 @@ pub fn hide() {
         let _ = ShowWindow(h, SW_HIDE);
     }
     VISIBLE.store(false, Ordering::Release);
+    crate::voice::sync_hotkey(h);
 }
 
 /// 反激活/卸载时销毁。
@@ -483,6 +493,7 @@ pub fn destroy() {
     }
     WND.store(0, Ordering::Release);
     VISIBLE.store(false, Ordering::Release);
+    crate::voice::sync_hotkey(h);
     unsafe {
         let h = HWND(raw as *mut core::ffi::c_void);
         let _ = KillTimer(Some(h), TIMER_ID);
@@ -593,6 +604,13 @@ unsafe fn paint(h: HWND) {
             }
             Btn::Symbols => ("符号", p.text),
             Btn::Settings => ("设置", p.text),
+            Btn::Voice => {
+                if crate::voice::is_recording() {
+                    ("录音", p.on)
+                } else {
+                    ("语音", p.text)
+                }
+            }
         };
         font::text_center(hdc, r, label, color);
     }
@@ -844,6 +862,10 @@ unsafe fn on_click(idx: usize) {
             softkbd::toggle(rc.left, rc.bottom + 4);
         }
         Btn::Settings => settings::open(),
+        Btn::Voice => {
+            let h = hwnd();
+            crate::voice::toggle(h.0 as isize);
+        }
     }
     let h = hwnd();
     if !h.is_invalid() {
@@ -993,7 +1015,26 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
                 let _ = ShowWindow(h, SW_HIDE);
                 VISIBLE.store(false, Ordering::Release);
             }
+            crate::voice::sync_hotkey(h);
             tip_follow_mouse(h);
+            LRESULT(0)
+        }
+        WM_HOTKEY if w.0 as i32 == crate::voice::HOTKEY_ID => {
+            crate::voice::toggle(h.0 as isize);
+            LRESULT(0)
+        }
+        msg if msg == crate::voice::WM_VOICE_RESULT => {
+            if let Some(res) = crate::voice::take_result() {
+                match res {
+                    Ok(text) if !text.is_empty() => {
+                        if !crate::insert::insert_text(&text) {
+                            crate::dlog!("voice: 识别成功但插入失败：{:?}", text);
+                        }
+                    }
+                    Ok(_) => crate::dlog!("voice: 识别结果为空"),
+                    Err(e) => crate::dlog!("voice: 识别失败：{e}"),
+                }
+            }
             LRESULT(0)
         }
         // 拖动中丢了鼠标捕获（本线程弹模态框、别的窗口 `SetCapture`），

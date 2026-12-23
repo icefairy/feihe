@@ -39,6 +39,7 @@
 | 弹窗策略 / UILess | `config::popup` / `fullscreen.rs` / `uielement.rs` | 前者是用户三态（自动检测 / 始终弹 / 始终不弹，不弹时候选塞组合串），中间是自动检测，后者是宿主驱动（宿主自绘），三码事 |
 | Shift | `textservice` + `insert::CHINESE` | 单击切中英；`Shift+字母` 直接上屏大写 |
 | 回车 | `textservice::raw_text` | 两态同义：上屏你敲的字母，只有手动确认过的段留汉字 |
+| 语音输入（Windows） | `voice.rs` | SenseVoice q8 按需下载（urlmon 动态加载）+ sherpa-onnx C API + waveIn 录音；`Ctrl+Alt+V` 热键，默认关 |
 | 组合串下划线 | `displayattr.rs` + `textservice.rs` | `ITfDisplayAttributeProvider`；`GUID_PROP_ATTRIBUTE` + TfGuidAtom，实线、颜色交宿主 |
 
 实测数据：安装包 1.83 MB、装完约 7.9 MB、64 位 DLL 4009 KB / 32 位 4048 KB、
@@ -2183,8 +2184,8 @@ UILess 通道，宿主才会收到 `BeginUIElement`**；走自绘窗时这三个
       单文件一致性」这点价值，别再拿「支持词频学习」「支持置顶」当迁移理由
 - [ ] **模糊音**，未排期。真要做建议在 `shuangpin::encode_pinyin` 之后加一层等价类归并，
       而不是改词库
-- [ ] **M5（v2）· 已搁置（2026-10-23 决定，不再排期）**：语音输入热键 + ASR + AI 修正
-      （星语 SenseVoice + 璇玑网关）
+- [x] ~~**M5（v2）· 语音输入热键 + ASR + AI 修正**~~：2026-12-23 Windows 端已接
+      SenseVoice q8（和 Android 同一份模型，按需下载，默认关）；见「Windows 语音输入」专节
 
 **工程债**
 
@@ -2784,3 +2785,49 @@ TSF 的下划线**不是自己画窗口**，是往文档的 `GUID_PROP_ATTRIBUTE
 单测：`cargo test -p feihe --lib displayattr` 钉线型/属性/GUID；真机手测见
 `docs/验证清单.md` M3.58。注意本机跑 `cargo test` 前要把 llvm-mingw 的 bin 加 PATH
 （`/c/llvm-mingw/llvm-mingw-20260908-ucrt-x86_64/bin`），否则 linker 找不到。
+
+## Windows 语音输入（M5，2026-12-23，未发版）
+
+**模型和 Android 同一份**：ModelScope `icefair2026/sensevoice-small-codeswitch-q8` 的
+`model_q8.onnx`（239,234,164 B，sha256 `67e6526e…`）+ `tokens.txt`（315,894 B，
+sha256 `f449eb28…`）。不随安装包，设置窗点「下载语音模型」按需下载到数据目录
+`asr_sensevoice/`（和 Android 的目录名一致）。**默认关**：`config.voice = false`
+（`CONFIG_VER` 12→13，缺省即关，不需要迁移）。
+
+三块：
+
+1. **下载**：动态 `LoadLibraryW("urlmon.dll")` + `GetProcAddress("URLDownloadToFileW")`，
+   所以 DLL 的导入表里**仍然没有网络 API**（README 那条 `objdump | findstr urlmon` 自查
+   还成立）。下载线程要先 `CoInitializeEx(COINIT_APARTMENTTHREADED)`，完事 `CoUninitialize`。
+   下完 `大小 + SHA-256` 双校验（`Sha256` 自己写了 80 行，不引依赖），坏文件删掉重下。
+   进度靠轮询 `.part` 文件大小（URLDownloadToFileW 没有进度回调）。
+2. **识别**：`sherpa-onnx-c-api.dll` v1.12.21（`tools/fetch_sherpa_win.py` 拉，放
+   `installer/voice/{x64,x86}/`，`feihe.nsi` 打进 `$INSTDIR\sherpa\{x64,x86}\`）。
+   `LoadLibraryExW(..., LOAD_WITH_ALTERED_SEARCH_PATH)`——**必须带这个 flag**，否则
+   `onnxruntime.dll`（同目录）找不到。`ITfDisplayAttributeProvider` 一样的动态
+   `GetProcAddress` 取 8 个 C API。
+3. **录音**：winmm `waveInOpen`（16k 单声道 16bit，8 块 × 8000 采样、`CALLBACK_NULL`
+   轮询 `WHDR_DONE`）、最长 60 秒；i16 → f32（/32768）后喂 `SherpaOnnxAcceptWaveformOffline`。
+
+**踩过的坑**：
+
+- **结构体布局必须和 `c-api.h` 一模一样**：`SherpaOnnxOfflineRecognizerConfig` 464 B，
+  `OfflineModelConfig` 360 B，`sense_voice` 偏移 144，`decoding_method` 偏移 384。
+  用 v1.12.21 的 `c-api.h` 编 C 程序 `offsetof` 对过；`ffi_layout_sanity` 单测钉住。
+  错一个字段偏移就是「读到乱指针直接崩」。
+- **线程模型**：`WM_HOTKEY` 和 `insert::insert_text` 必须在 TIP 的 UI 线程（insert 用的是
+  本线程 thread manager）。所以录音+识别在 worker 线程，结果 `Mutex<Option<Result>>` 存好
+  后 `PostMessageW(hwnd, WM_APP+0x51)` 回 UI 线程，`statusbar` 的 wndproc 取走再 insert。
+- **热键不能 Activate 时注册**：`RegisterHotKey` 全局独占，每个宿主进程一份 TIP，先抢到的
+  那个会永久占着。热键跟随「浮窗可见 && config.voice」——在 `statusbar` 的 300ms 定时器里
+  `voice::sync_hotkey(h)`：要就注册、不要就注销。`Ctrl+Alt+V`，冲突时写一行日志。
+- **`onnxruntime.dll` 依赖 MSVC 运行库**（MSVCP140/VCRUNTIME140）：缺了 LoadLibrary 会失败，
+  日志里是「加载 sherpa 运行时失败」。
+- **32 位 / 64 位 DLL 分开**：`$INSTDIR\sherpa\x64` 给 64 位 feihe.dll，`sherpa\x86` 给
+  feihe32.dll（`config::dir()` / `datadir::module_dir()` 的 DLL 目录决定）。
+- **`voice` 默认关**：热键按下先查 `config.voice`，没勾直接返回；模型没下就写日志返回。
+- 测试：`cargo test -p feihe --lib voice`（sha256 已知向量、模型 pin、FFI 偏移）；
+  `-- --ignored` 有两条要模型的（`e2e_recognize_wav`：TTS 合成的「你好，今天天气怎么样？」
+  识别出「你好今天天气怎么样？」；`e2e_urlmon_download_tokens`：真从魔搭拉 tokens）。
+  跑 `e2e_recognize_wav` 要 `APPDATA` 指向放了 `Feihe\asr_sensevoice` 的目录，并把
+  `installer/voice/x64` 拷到测试 exe 同目录的 `sherpa\x64\`（`module_dir()` 是 exe 目录）。

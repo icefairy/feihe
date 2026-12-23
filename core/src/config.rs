@@ -185,6 +185,12 @@ pub struct Config {
     /// 这里只存「初值」：`Activate` 时读出来初始化 `insert`，之后进程内的切换照旧
     /// 只改进程内缓存，不会因为别处改了配置就打断正在打的字。
     pub chinese: bool,
+    /// 语音输入（Windows）：按住热键说话，松开识别上屏。**默认关**。
+    ///
+    /// 模型（239 MB 的 SenseVoice q8）不随安装包走，要在设置窗里按需下载；
+    /// 没下载时开关勾上也不会有反应（设置页会显示「模型未下载」）。
+    /// 默认关的理由：这个功能会用麦克风，必须先得到用户明确同意。
+    pub voice: bool,
 }
 
 impl Config {
@@ -217,6 +223,8 @@ impl Config {
         candidate_rows: 5,
         // 默认中文：中文输入法装完就该能直接打中文。
         chinese: true,
+        // 默认关：要用麦克风，必须用户自己开。
+        voice: false,
     };
 }
 
@@ -375,7 +383,7 @@ fn path() -> PathBuf {
 /// 之前只有 v1→v2 时，代码是 `if ver < CONFIG_VER { 强改 fullwidth }`，看起来没问题；
 /// 一旦把 CONFIG_VER 提到 3，v2 用户的 `fullwidth=0`（明确关掉全角标点）就会被
 /// 再「迁移」一次、强行改回 true。所以下面按 `ver < 2` 精确判阶段。
-const CONFIG_VER: u32 = 12;
+const CONFIG_VER: u32 = 13;
 
 /// 从磁盘读配置到内存。文件不存在就用默认值。
 pub fn load() -> Config {
@@ -431,6 +439,9 @@ pub fn load() -> Config {
     // v12 曾新增过 `xuanxue`（玄学分类词库开关），后来按用户反馈**去掉了**：
     // 那些词（干支 / 易经 / 奇门 / 六壬 / 六爻 / 神煞）现在默认并进 `base.bin`，
     // 直接能打出来。老配置里残留的 `xuanxue=...` 键解析时会被忽略。
+
+    // v12 → v13：新增 `voice`（Windows 语音输入开关）。缺省 false = 关，
+    // 不需要迁移动作——旧配置里没有这个键，解析出来就是默认的关。
 
     // v10 → v11：新增 `suggest`（上屏后联想）。缺省 true，不需要迁移动作——
     // 它只是「上屏后多一个候选窗」，不改变任何既有按键的行为；不想要的人在
@@ -488,6 +499,7 @@ fn parse(text: &str) -> (Config, u32) {
             "fuzzy" => cfg.fuzzy = crate::fuzzy::Rules::from_key(v),
             "candidate_rows" => cfg.candidate_rows = v.parse().map_or(5, clamp_rows),
             "chinese" => cfg.chinese = parse_bool(v),
+            "voice" => cfg.voice = parse_bool(v),
             // v5 及更早的键名。`no_popup=1` 是用户勾过的 → 保持「一律不弹」；
             // `0` 是默认值 → 升级到自动检测（见 `load` 里的 v5→v6 说明）。
             "no_popup" | "uileless" => {
@@ -607,7 +619,8 @@ fn render(cfg: &Config) -> String {
          assist_direct={}\n\
          fuzzy={}\n\
          candidate_rows={}\n\
-         chinese={}\n",
+         chinese={}\n\
+         voice={}\n",
         cfg.scheme.key(),
         cfg.assist_mode.key(),
         cfg.fullwidth as u8,
@@ -624,7 +637,8 @@ fn render(cfg: &Config) -> String {
         cfg.assist_direct as u8,
         cfg.fuzzy.to_key(),
         clamp_rows(cfg.candidate_rows),
-        cfg.chinese as u8
+        cfg.chinese as u8,
+        cfg.voice as u8
     )
 }
 
@@ -745,6 +759,7 @@ mod tests {
             !cfg.assist_direct,
             "3 键直出默认关：那 1 键更可能是在打下一个音节"
         );
+        assert!(!cfg.voice, "语音输入默认关：要用麦克风必须用户自己开");
     }
 
     #[test]

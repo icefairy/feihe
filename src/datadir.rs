@@ -62,7 +62,7 @@ fn local_dir() -> Option<PathBuf> {
 }
 
 /// 本 DLL 所在目录（不是宿主 EXE 的目录）。
-fn module_dir() -> Option<PathBuf> {
+pub(crate) fn module_dir() -> Option<PathBuf> {
     unsafe {
         let mut m = windows::Win32::Foundation::HMODULE::default();
         let addr = module_dir as *const core::ffi::c_void;
