@@ -7,11 +7,12 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**Windows 端当前版本 0.3.97** ｜ 安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226846 ｜
-不联网、不弹窗、无账号、密码框不接管 ｜ 438 项 Rust 单测 + 358 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
+**当前版本 0.3.112**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
+安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226827 ｜
+不联网、不弹窗、无账号、密码框不接管 ｜ 311 项 core Rust 单测 + 416 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
 > **Android 版**见 [「Android 输入法」](#android-输入法) 一节：26 键键盘、双拼/全拼、逐段选择、
-> 上档锁定、数字选词、离线语音输入、数据备份，已可装机（真机验收待补）。
+> 上档锁定、数字选词、**离线语音输入（自托管中英微调 SenseVoice，q8/q4 可选）**、AI 纠错、数据备份，已可装机（真机验收待补）。
 > 设计文档在 [`docs/Android-方案.md`](docs/Android-方案.md)，待办在 [`docs/后续待办.md`](docs/后续待办.md)。
 
 > 数据全部和 DLL 放在**安装目录**里（默认 `%LOCALAPPDATA%\Feihe`）：`config.ini`、
@@ -35,7 +36,7 @@ Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-
 | M2.5 | 状态浮窗 / 设置窗 / 符号软键盘 / 微软双拼 / 辅助码 / 全角标点 / 简繁 / 全拼模式 | ✅ |
 | M3 | 一简（首选 + 次选）、二简（370 条两键词）、手动置顶、候选点选、候选数衰减、全屏时藏浮窗（候选窗照弹）、UILess、自造词、回车=字母、Shift+字母 | ✅ |
 | M3.x | 组合串下划线（`ITfDisplayAttributeProvider`） | **未做** |
-| M5 | 语音输入热键 + ASR + AI 修正（星语 SenseVoice + 璇玑网关） | **Windows 端搁置**；Android 端已换成离线 paraformer，见下 |
+| M5 | 语音输入热键 + ASR + AI 修正（星语 SenseVoice + 璇玑网关） | **Windows 端搁置**；Android 端已换成离线 SenseVoice 中英微调（q8/q4），见下 |
 
 以上是 **Windows 端**里程碑。Android 端走的是另一条线（M1 拆 crate → M2 骨架 IME →
 M3 功能补齐 → M4 语音），见 [`docs/Android-方案.md`](docs/Android-方案.md) 的阶段表：
@@ -86,7 +87,7 @@ M1/M2/M3 已完成，M4 代码完成、真机验收待补。
 | 皮肤 | 3 套内置 | 皮肤商店 | 少量 |
 | 模糊音 | **原生 9 条**（声母 6 + 韵母 3，默认关） | 有 | 有 |
 | 拼写纠错 | **零候选时一键猜回来**（双拼专用） | 有 | 有 |
-| 语音输入 | **Android 有**（离线 paraformer，不联网），Windows 端暂无 | 有 | 有 |
+| 语音输入 | **Android 有**（离线 SenseVoice 中英微调 q8 默认 / q4 可选，不联网），Windows 端暂无 | 有 | 有 |
 | 云同步 / 云词库 | **无** | 有 | 有 |
 | 候选窗点击选词 | **有**（左键选词 / 右键置顶 / Ctrl+左键降权） | 有 | 有 |
 | 平台 | **Windows + Android**，共用一份引擎 | Windows / macOS / Android | Windows |
@@ -140,13 +141,23 @@ python tools/fetch_sherpa_libs.py --verify
 
 powershell -ExecutionPolicy Bypass -File build-android.ps1            # release（不带 ASR 模型）
 powershell -ExecutionPolicy Bypass -File build-android.ps1 -Install   # 编完直接装进手机
-powershell -ExecutionPolicy Bypass -File build-android.ps1 -WithAsr   # 离线版：把 81 MB 模型打进包
+powershell -ExecutionPolicy Bypass -File build-android.ps1 -WithAsr   # 离线版：把 81 MB 旧 paraformer 模型打进包
 ```
 
-**ASR 模型默认不进 APK**。语音是可选功能，81.8 MB 的 paraformer 不该让所有人替它背下载量：
-release 包只有 **50.2 MB**（引擎 + onnxruntime + 键盘），用户首次在「设置 → 语音」点下载时
-再从魔搭拉模型（断点续传 + sha256 校验，落 `filesDir/asr/`）。要「装上就能离线用语音」的
-包就加 `-WithAsr`，那份是 128 MB。
+**ASR 模型默认不进 APK**。语音是可选功能，默认档 SenseVoice q8（239 MB）或省流量档
+q4（130 MB）不该让所有人替它背下载量：release 包只有 **24.6 MB**（引擎 + sherpa-onnx 原生库
++ 键盘），用户首次在「设置 → 语音」点下载时再从魔搭拉模型（断点续传 + 大小/sha256 双校验，
+落 `filesDir/asr_sensevoice/` 或 `filesDir/asr_sensevoice_q4/`）。旧 paraformer（81.8 MB）仍可选。
+要「装上就能离线用语音」的包就加 `-WithAsr`。
+
+**默认语音模型（2026-12-22 起）**：自托管中英微调 SenseVoiceSmall —— ModelScope
+[`icefair2026/sensevoice-small-codeswitch-q8`](https://www.modelscope.cn/models/icefair2026/sensevoice-small-codeswitch-q8)
+（由 `Yjx0404/sensevoice-small-codeswitch-ascend` 导出量化），自带标点与数字规整，中英混说更准。
+- **q8**（`model_q8.onnx`，239,234,164 B / SHA256 `67e6526e…`）为默认档，精度与原版持平；
+- **q4**（`model_q4.onnx`，130,088,746 B / SHA256 `8a1e2993…`）省约 109 MB 流量，中英混说英文单词偶发错字且无提速；
+- 旧 `xiaowangge` 原版 SenseVoice 与 paraformer（81 MB）仍在设置里保留备选。
+
+下载器按文件大小 + SHA256 双校验，旧仓库旧哈希不符会自动删除并提示重下；首次下载建议 Wi-Fi。
 
 `build-android.ps1` 把 JDK 17（`D:\soft\jdk17`）/ SDK（`D:\soft\asdk`）/
 Gradle 8.7（`D:\soft\gradle-8.7`）钉在进程环境里，缺模型或原生库会自己调
@@ -178,7 +189,7 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 | 上档锁定 | 单击 ⇧ 一次性大写，**长按**锁定（⇪），再点解除 |
 | 联想 | 单字 / 两字 / 三字 / 更长（后缀回退）都联想；会读宿主前文，切窗口后第一个词也有上下文 |
 | 数字 / 符号页 | 3×3 九宫格 + 独立标点页，两页形状一致，切页键盘不跳 |
-| 离线语音 | 按住 🎤 说话、松手上屏；silero VAD 裁静音、paraformer 识别、句末补标点 |
+| 离线语音 | 按住 🎤 说话、松手上屏；silero VAD 裁静音、SenseVoice 中英微调（q8 默认 / q4 省流量）识别、句末补标点 |
 | 验证码提示 | 剪贴板里是验证码（或当前是数字框）时，候选条第一个位置出「验证码 123456」，点一下填进去 |
 | 剪贴板历史 | 状态条 📋 打开，最多 30 条、点一下上屏、长按删除；只在键盘出现 / 切输入框时抓（Android 10+ 不允许后台读） |
 | 数据备份 | 导出 / 导入 zip（系统文件选择器，不申请存储权限） |
@@ -188,7 +199,7 @@ v2 签名有没有开」。命令清单见 `docs/Android-方案.md` §12.3。
 
 ```bash
 cd android
-JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 358 项 JVM 单测
+JAVA_HOME=D:/soft/jdk17 ./gradlew testDebugUnitTest   # 416 项 JVM 单测
 JAVA_HOME=D:/soft/jdk17 ./gradlew assembleDebug       # 同时交叉编译 Rust 引擎
 ```
 
@@ -1126,15 +1137,17 @@ NSIS 安装包用 `%ProgramFiles%\Feihe\`（并会在安装时尽力清掉老的
 ## 测试
 
 ```bash
-# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，共 438 项）
+# 单元测试（双拼编码 / 词库查询 / 简繁 / 动态词频 / 自造词 / 分词 / 一简 / 二简 / 置顶 / 读音提示 / 辅助码 / 模糊音 / 拼写纠错 / 中文数字 / 算式 / 自定义短语 / 降权 / 联想 / 分段候选 / 高 DPI 换算，feihe-core 共 311 项）
 cargo test --release          # 需先让 PATH 含 llvm-mingw 的 bin（build.ps1 里有）
 # 425 = feihe（TSF 壳）301 项 + feihe-core（平台无关）124 项。两个包都会跑，
 # 靠 Cargo.toml 的 default-members 保证——别去掉那行，否则 core 那 124 项会被静默跳过。
+# 注：Linux 上壳的 windows crate 编不过，CI 只跑 core 311 项（RUSTUP_TOOLCHAIN=stable
+#     cargo test -p feihe-core --target x86_64-unknown-linux-gnu）。
 
 # COM 骨架冒烟测试：加载 DLL → DllGetClassObject → CreateInstance → 引用计数归零
 python tools/smoke_com.py
 
-# Android 侧 358 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
+# Android 侧 416 项 JVM 单测（键盘布局 / 上档状态机 / 数字选词 / 逐段选择 / 联想策略 / 句末标点 / PCM 换算 / 验证码识别 / 剪贴板历史 / 形码按词选择）
 cd android && ./gradlew testDebugUnitTest
 ```
 
@@ -1145,8 +1158,9 @@ python tools/fetch_sherpa_libs.py     # 4 个 arm64 .so + silero_vad.onnx
 python tools/fetch_sherpa_libs.py --verify
 ```
 
-ASR 模型（81.8 MB）**不在构建链里**——发布包不带它，App 内按需下载；只有要打
-`-WithAsr` 离线版时才需要 `python tools/fetch_asr_model.py` 先拉到 `assets/asr/`。
+ASR 模型（SenseVoice q8 239 MB / q4 130 MB，或旧 paraformer 81.8 MB）**不在构建链里**——
+发布包不带它，App 内按需下载；只有要打 `-WithAsr` 离线版时才需要
+`python tools/fetch_asr_model.py` 先拉到 `assets/asr/`。
 
 冒烟测试覆盖：`DllCanUnloadNow` 初始 S_OK、类厂可创建、文本服务对象可实例化、
 对象存活时 S_FALSE、`LockServer` 生效、全部释放后回到 S_OK。任何一步失败都说明
@@ -1166,7 +1180,7 @@ cargo build --target x86_64-pc-windows-msvc --release
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.97.exe
+# 产物：dist\Feihe-Setup-0.3.112.exe
 ```
 
 **为什么必须提权**：输入法的 COM / TSF 注册要写
@@ -1250,7 +1264,7 @@ HKCU（0.3.0–0.3.8）。新版一律注册到 HKLM、装到 `%LOCALAPPDATA%\Fe
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.97.exe
+# 产物：dist\Feihe-Setup-0.3.112.exe
 ```
 
 `build_setup.ps1` 做四件事：
@@ -1271,7 +1285,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 | 构建方式 | base.bin | 64 位 DLL |
 | --- | --- | --- |
 | 普通（含个人词库） | 274631 条 / 21 MB | 18.3 MB |
-| `-NoUserDict`（发布） | 226846 条 / 16.6 MB | 19.5 MB |
+| `-NoUserDict`（发布） | 226827 条 / 16.7 MB | 19.5 MB |
 
 `build_setup.ps1` 还会读 `src\user_dict.txt` 的条数做二次兜底 —— 万一有人用普通构建的
 产物打包，它直接报错退出；确实想带个人词库得显式加 `-AllowPersonalDict`。
@@ -1720,7 +1734,7 @@ python tools/import_sogou.py --dir "D:\soft\sogoupinyin\用户数据\SogouPY.use
 | 组合串下划线 | `GUID_DISPLAY_FEIHE` 已定义，`ITfDisplayAttributeProvider` 未实现 |
 | 模糊音 | 已做（`src/fuzzy.rs`）。在**双拼码**上按位置换键，不走 `encode_pinyin` 归并——双拼每个音节恰好两键，位置本身就是语义 |
 | 拼写纠错 | 已做（`src/correct.rs`）。同样只在双拼码上做：全拼的「删一个/加一个」在双拼里会让整串音节错位，只保留「换一个键」 |
-| 语音输入 | Windows 端 M5（v2，星语 SenseVoice + 璇玑网关）已搁置。**Android 端已做**，见 Android 一节 |
+| 语音输入 | Windows 端 M5（v2，星语 SenseVoice + 璇玑网关）已搁置。**Android 端已做**，自托管 SenseVoice 中英微调 q8/q4，见 Android 一节 |
 | 删词 | 需要 SQLite（阶段二）。置顶已经做了（`pinned.txt`），删词还没有 |
 | 外挂式输入 | 既不接 UILess、也不显示组合串的程序里打不了字；键盘钩子 + 注入进程会被反作弊判成外挂，不做 |
 
@@ -1736,5 +1750,5 @@ python tools/import_sogou.py --dir "D:\soft\sogoupinyin\用户数据\SogouPY.use
 手工验收步骤按里程碑分组，已移到 [`docs/验证清单.md`](docs/验证清单.md)
 （Windows 384 条 + Android 15 条）。不需要全跑——改到哪块就跑哪组，比如动
 `textservice.rs` 的按键路径至少要跑 M2 + 分词 + 回车三组。自动化那部分仍然是
-`cargo test --workspace`（438 项）+ `tools/smoke_com.py` + Android 的
-`gradlew testDebugUnitTest`（358 项）。
+`cargo test -p feihe-core --target x86_64-unknown-linux-gnu`（311 项）+ `tools/smoke_com.py` + Android 的
+`gradlew testDebugUnitTest`（416 项）。
