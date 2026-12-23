@@ -2176,7 +2176,7 @@ UILess 通道，宿主才会收到 `BeginUIElement`**；走自绘窗时这三个
 > 2026-10-23 逐条核实过代码，下面每条都确认「确实没做」。已完成的一律不列——那归
 > 「当前状态」那张表管。
 
-- [x] ~~**组合串下划线**（M3 唯一剩余项）~~：已做（未发版），`src/displayattr.rs` +
+- [x] ~~**组合串下划线**（M3 唯一剩余项）~~：已做（0.3.113），`src/displayattr.rs` +
       `textservice.rs` 的 `ITfDisplayAttributeProvider` 实现，见「组合串下划线」专节
 - [ ] **`/` 后的自定义短语**（八个固定命令之外的，让用户自己配）
 - [ ] **阶段二：用户词库换 SQLite**（`winsqlite3.dll` + 手写 FFI），为的是**删词**。
@@ -2757,7 +2757,7 @@ DLL 23.8MB。多进程共享 mmap，运行时内存不受影响；代价是安�
 要往回缩就在 `tools/pick_words.py` 的 `THUOCL_CAP` 里调各自的上限，
 或把 `ext_three_char()`（7.5 万条三字词）整段注掉。
 
-## 组合串下划线（2026-12-23，未发版）
+## 组合串下划线（0.3.113）
 
 TSF 的下划线**不是自己画窗口**，是往文档的 `GUID_PROP_ATTRIBUTE` 属性里写一个
 进程内原子（TfGuidAtom），宿主读它来画。链路：
@@ -2786,7 +2786,7 @@ TSF 的下划线**不是自己画窗口**，是往文档的 `GUID_PROP_ATTRIBUTE
 `docs/验证清单.md` M3.58。注意本机跑 `cargo test` 前要把 llvm-mingw 的 bin 加 PATH
 （`/c/llvm-mingw/llvm-mingw-20260908-ucrt-x86_64/bin`），否则 linker 找不到。
 
-## Windows 语音输入（M5，2026-12-23，未发版）
+## Windows 语音输入（M5，0.3.113）
 
 **模型和 Android 同一份**：ModelScope `icefair2026/sensevoice-small-codeswitch-q8` 的
 `model_q8.onnx`（239,234,164 B，sha256 `67e6526e…`）+ `tokens.txt`（315,894 B，
