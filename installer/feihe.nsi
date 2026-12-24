@@ -303,6 +303,14 @@ Section "主程序" SecMain
 
   ; 语音输入运行时（可选）：先跑 tools/fetch_sherpa_win.py 才有；没跑就跳过，
   ; 只是设置里点语音会提示缺少运行时。模型（239 MB）不在安装包里，App 里按需下载。
+  ;
+  ; **这几个 DLL 可能正被占着**：voice.rs 的 `load_sherpa()` 是 LoadLibraryExW 之后
+  ; 一直留着句柄的，用过一次语音的那个输入法进程（ctfmon / 宿主）就映射着它们。
+  ; 默认的 `SetOverwrite on` 下 `File` 写不进去会直接弹「无法写入文件」并中止安装，
+  ; 用户升级到一半卡死。而这些第三方运行时基本不随版本变——**能写就写，写不进去
+  ; 就跳过**，绝不中止安装（用 `try`：失败不弹错误、只置错误标志）。
+  SetOverwrite try
+  ClearErrors
   !if /FILEEXISTS "voice\x64\sherpa-onnx-c-api.dll"
     SetOutPath "$INSTDIR\sherpa\x64"
     File "voice\x64\sherpa-onnx-c-api.dll"
@@ -317,6 +325,11 @@ Section "主程序" SecMain
     File "voice\x86\onnxruntime_providers_shared.dll"
     SetOutPath "$INSTDIR"
   !endif
+  ${If} ${Errors}
+    DetailPrint "[提示] 语音运行时 sherpa\ 下有文件被占用，本次跳过更新（不影响使用）"
+    ClearErrors
+  ${EndIf}
+  SetOverwrite on
 
   SetOutPath "$INSTDIR"
   StrCpy $R5 0
