@@ -2871,5 +2871,5 @@ sha256 `f449eb28…`）。不随安装包，设置窗点「下载语音模型」
 4. **波形 HUD**（`src/voicehud.rs`）：`voice::toggle` 开始时 `voicehud::show()` 立刻弹窗；
    `statusbar` 的 `WM_VOICE_RESULT` 分支 `voicehud::hide()`。数据源 `voice::levels()`
    （`record_until_stop` 里每 30ms 取峰值塞进 `LEVELS`，最多 96 段）。窗口
-   `WS_POPUP|WS_EX_TOPMOST|WS_EX_NOACTIVATE`，顶部居中（`screen::work_at(光标)`），
+   `WS_POPUP|WS_EX_TOPMOST|WS_EX_NOACTIVATE`，正中偏下（`screen::work_at(光标)`，中心线以下 +72px），
    33ms 定时器重绘，点窗 = `voice::toggle(0)` 停止录音；`phase()==IDLE` 时定时器自己收窗。

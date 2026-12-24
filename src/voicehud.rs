@@ -112,13 +112,18 @@ unsafe fn ensure_window() -> Option<HWND> {
     Some(h)
 }
 
-/// 顶部居中显示（那块屏的工作区里）。
-unsafe fn place_top_center(h: HWND) {
+/// 放在光标本屏的**正中偏下**（水平居中）。
+///
+/// 原来放在顶部居中，用户反馈「把输入光标所在的位置挡住了」——光标通常在屏幕
+/// 中上部/编辑区，顶部正好压在它上面。中间偏下一段（约中心线以下 70 逻辑像素）
+/// 离输入区和候选窗最远，又不至于贴到任务栏。
+unsafe fn place_center_below(h: HWND) {
     let mut pt = POINT::default();
     let _ = GetCursorPos(&mut pt);
     let area = crate::screen::work_at(pt.x, pt.y);
     let x = area.left + (area.right - area.left - width()) / 2;
-    let y = area.top + crate::dpi::px(64);
+    let mid = area.top + (area.bottom - area.top - height()) / 2;
+    let y = (mid + crate::dpi::px(72)).min(area.bottom - height() - crate::dpi::px(8));
     let _ = SetWindowPos(
         h,
         Some(HWND_TOPMOST),
@@ -137,7 +142,7 @@ pub fn show() {
         if let Ok(mut g) = STARTED.lock() {
             *g = Some(Instant::now());
         }
-        place_top_center(h);
+        place_center_below(h);
         let _ = SetTimer(Some(h), TIMER_ID, TIMER_MS, None);
         let _ = InvalidateRect(Some(h), None, true);
     }
@@ -267,7 +272,7 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
         WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
         WM_DPICHANGED => {
             crate::dpi::update_for_window(h);
-            place_top_center(h);
+            place_center_below(h);
             let _ = InvalidateRect(Some(h), None, true);
             LRESULT(0)
         }
