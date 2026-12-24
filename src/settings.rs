@@ -754,6 +754,9 @@ unsafe fn on_command(h: HWND, id: i32) {
         ID_VOICE => {
             let on = checked(GetDlgItem(Some(h), ID_VOICE).unwrap_or_default());
             config::update(|c| c.voice = on);
+            if on {
+                crate::voice::warmup(); // 把第一次 waveInOpen 的 1~2 秒冷启动提前付掉
+            }
             sync_voice(h);
         }
         ID_VOICE_DOWNLOAD => {

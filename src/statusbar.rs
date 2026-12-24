@@ -1024,6 +1024,7 @@ unsafe extern "system" fn wndproc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LR
             LRESULT(0)
         }
         msg if msg == crate::voice::WM_VOICE_RESULT => {
+            crate::voicehud::hide(); // 波形窗收掉（不管结果如何）
             if let Some(res) = crate::voice::take_result() {
                 match res {
                     Ok(text) if !text.is_empty() => {

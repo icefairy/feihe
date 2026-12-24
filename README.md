@@ -7,7 +7,7 @@
 Windows 侧是 TSF（Text Services Framework）中文输入法，Rust + windows-rs 实现 COM 组件。
 编码上**小鹤 / 微软双拼**和**全拼**都支持：默认双拼，查不到时自动按全拼再试，设置里也能切成纯全拼模式。
 
-**当前版本 0.3.115**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
+**当前版本 0.3.116**（Windows 安装包 / Android APK 同版本号，由根 `Cargo.toml` 推导）｜
 安装包 5.64 MB ｜ 装完约 39 MB ｜ 单字 8573 ｜ 词条 226827 ｜
 不联网、不弹窗、无账号、密码框不接管 ｜ 311 项 core Rust 单测 + 416 项 Android JVM 单测 ｜ 安装需要管理员（注册写 HKLM）
 
@@ -1068,7 +1068,7 @@ Windows 语音输入的 sherpa-onnx 运行时（约 18 MB/架构，不进版本�
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.115.exe
+# 产物：dist\Feihe-Setup-0.3.116.exe
 ```
 
 安装后到 `设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘` 里应出现「飞鹤拼音」，
@@ -1083,7 +1083,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1
-# 产物：dist\Feihe-Setup-0.3.115.exe
+# 产物：dist\Feihe-Setup-0.3.116.exe
 ```
 
 默认以发布模式重编两份 DLL（排除个人词库）、打 NSIS 包并做端到端自检；

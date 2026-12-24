@@ -27,6 +27,7 @@ mod textservice;
 mod theme;
 mod uielement;
 mod voice;
+mod voicehud;
 
 // ── 已经搬进 `feihe-core` 的平台无关模块 ────────────────────────────
 //

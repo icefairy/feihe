@@ -2851,3 +2851,25 @@ sha256 `f449eb28…`）。不随安装包，设置窗点「下载语音模型」
   内嵌进 DLL，点击时写到 `config::dir()/sponsor_wechat.jpg` 再 ShellExecute 打开
   （电脑上没装图片查看器就什么都没发生——正常，文件已写在那儿）。
 - `SPONSOR_URL` 常量已删；`COMMERCIAL_URL` 还在。
+
+## 0.3.116：语音「只出句号」的两个根因 + 波形 HUD
+
+用户实测 0.3.115 语音：没报错，但识别结果只有一个「。」。查出来是**两个 bug 叠在一起**：
+
+1. **缓冲没回队**（`record_until_stop`）。每块缓冲 `WHDR_DONE` 之后代码写
+   `hdrs[i].dwFlags = 0`——把 `WHDR_PREPARED` 也清了，`waveInAddBuffer` 返回
+   34（`MMSYSERR_INVALPARAM`），8 块 0.5s 缓冲只录到**第一块**就再也不回来。
+   正确写法是 `dwFlags &= !WHDR_DONE`（只清 DONE，留着 PREPARED）。
+   用 `probe_record_level`（3 秒应得 ~48000 采样）钉住：修前 8000，修后 40000+。
+2. **第一次 `waveInOpen` 要 1.8~2.3 秒**（音频设备冷启动；第二次起 ~0.09 秒）。
+   热键按下才开始开会话 → 前 2 秒说的话直接丢；加上 bug 1，只剩静音 → SenseVoice 出「。」。
+   修：`voice::warmup()`（开一次立刻关）在「勾上语音输入」和 `sync_hotkey` 里后台做一次，
+   每次进程一次。
+3. 顺手补可观测性：`voice::PHASE` 拆成 0 空闲 / 1 打开麦克风 / 2 录音中 / 3 识别中；
+   `voice: 麦克风就绪（Nms）`、`voice: 录音 X.XXs（峰值 … rms …）`、`voice: 识别 → "…"`
+   都进 `feihe.log`。
+4. **波形 HUD**（`src/voicehud.rs`）：`voice::toggle` 开始时 `voicehud::show()` 立刻弹窗；
+   `statusbar` 的 `WM_VOICE_RESULT` 分支 `voicehud::hide()`。数据源 `voice::levels()`
+   （`record_until_stop` 里每 30ms 取峰值塞进 `LEVELS`，最多 96 段）。窗口
+   `WS_POPUP|WS_EX_TOPMOST|WS_EX_NOACTIVATE`，顶部居中（`screen::work_at(光标)`），
+   33ms 定时器重绘，点窗 = `voice::toggle(0)` 停止录音；`phase()==IDLE` 时定时器自己收窗。

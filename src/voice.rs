@@ -669,19 +669,42 @@ const MAX_SECS: u64 = 60;
 const BUF_SAMPLES: usize = 8_000;
 const NBUF: usize = 8;
 
-static PHASE: AtomicU8 = AtomicU8::new(0); // 0 idle / 1 录音中 / 2 识别中
+/// 状态：0 空闲 / 1 打开麦克风（waveInOpen 第一次要 1~2 秒）/ 2 录音中 / 3 识别中
+pub const PHASE_IDLE: u8 = 0;
+pub const PHASE_OPENING: u8 = 1;
+pub const PHASE_RECORDING: u8 = 2;
+pub const PHASE_RECOGNIZING: u8 = 3;
+
+static PHASE: AtomicU8 = AtomicU8::new(PHASE_IDLE);
 static STOP_REC: AtomicBool = AtomicBool::new(false);
 static NOTIFY_HWND: AtomicIsize = AtomicIsize::new(0);
 static LAST: Mutex<Option<std::result::Result<String, String>>> = Mutex::new(None);
 
-pub fn is_recording() -> bool {
-    PHASE.load(Ordering::Acquire) == 1
+/// 波形电平：每 ~30ms 一段的绝对值峰值（0..1），供 HUD 画柱状图。
+const LEVEL_SEG: usize = SAMPLE_RATE as usize / 33;
+/// 保留最近多少段（≈ 2.9 秒历史）
+const LEVEL_N: usize = 96;
+static LEVELS: Mutex<Vec<f32>> = Mutex::new(Vec::new());
+
+/// 给 HUD 用：最近 `LEVEL_N` 段电平，末尾是最新的。
+pub fn levels() -> Vec<f32> {
+    LEVELS.lock().map(|g| g.clone()).unwrap_or_default()
 }
 
-/// 热键 / 浮窗按钮都走这里：空闲→开始录，录音中→停，识别中→忽略。
+/// 当前阶段（`voicehud` 用）。
+pub fn phase() -> u8 {
+    PHASE.load(Ordering::Acquire)
+}
+
+/// 正在录音（含「打开麦克风」那一两秒）——状态浮窗按钮按它切「录音」。
+pub fn is_recording() -> bool {
+    matches!(PHASE.load(Ordering::Acquire), PHASE_OPENING | PHASE_RECORDING)
+}
+
+/// 热键 / 浮窗按钮 / HUD 点击都走这里：空闲→开始录，录音中→停，识别中→忽略。
 pub fn toggle(hwnd: isize) {
     match PHASE.load(Ordering::Acquire) {
-        0 => {
+        PHASE_IDLE => {
             if !crate::config::get().voice {
                 return; // 设置里没开，热键不干活
             }
@@ -691,14 +714,47 @@ pub fn toggle(hwnd: isize) {
             }
             STOP_REC.store(false, Ordering::Release);
             NOTIFY_HWND.store(hwnd, Ordering::Release);
-            PHASE.store(1, Ordering::Release);
+            PHASE.store(PHASE_OPENING, Ordering::Release);
+            crate::voicehud::show(); // 立刻弹波形窗（先显示「打开麦克风…」）
             thread::spawn(record_and_recognize);
         }
-        1 => {
+        PHASE_OPENING | PHASE_RECORDING => {
             STOP_REC.store(true, Ordering::Release);
         }
         _ => {}
     }
+}
+
+static WARMED: AtomicBool = AtomicBool::new(false);
+
+/// 麦克风「预热」。
+///
+/// 本机实测：`waveInOpen` **第一次**要 1.8~2.3 秒（音频设备从省电状态唤醒），
+/// 第二次只要 ~0.09 秒。热键按下去才开始开会话，前半秒说的话就直接丢了
+/// （识别结果只剩「。」）。语音启用后在后台先开一次再关掉，之后每次热键都是秒开。
+pub fn warmup() {
+    if WARMED.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    thread::spawn(|| {
+        let t = std::time::Instant::now();
+        unsafe {
+            let wfx = WAVEFORMATEX {
+                wFormatTag: WAVE_FORMAT_PCM as u16,
+                nChannels: 1,
+                nSamplesPerSec: SAMPLE_RATE,
+                nAvgBytesPerSec: SAMPLE_RATE * 2,
+                nBlockAlign: 2,
+                wBitsPerSample: 16,
+                cbSize: 0,
+            };
+            let mut hwi = HWAVEIN::default();
+            if waveInOpen(Some(&mut hwi), WAVE_MAPPER, &wfx, None, None, CALLBACK_NULL) == 0 {
+                let _ = waveInClose(hwi);
+            }
+        }
+        crate::dlog!("voice: 麦克风预热完成（{}ms）", t.elapsed().as_millis());
+    });
 }
 
 static HOTKEY_REG: AtomicBool = AtomicBool::new(false);
@@ -716,6 +772,9 @@ pub fn sync_hotkey(hwnd: HWND) {
     // 别的进程里改了设置（勾掉语音），这里下一次 300ms 定时器就能跟上
     crate::config::refresh_if_changed();
     let want = crate::statusbar::is_visible() && crate::config::get().voice;
+    if want {
+        warmup(); // 只跑一次；把「第一次 waveInOpen 2 秒」的冷启动挪到用户看不见的地方
+    }
     let reg = HOTKEY_REG.load(Ordering::Acquire);
     if want && !reg {
         let ok = unsafe {
@@ -741,10 +800,24 @@ pub fn sync_hotkey(hwnd: HWND) {
 }
 
 fn record_and_recognize() {
+    if let Ok(mut g) = LEVELS.lock() {
+        g.clear();
+    }
     let res = match record_until_stop() {
         Ok(samples) if samples.len() >= SAMPLE_RATE as usize / 5 => {
-            PHASE.store(2, Ordering::Release);
-            recognize(&samples)
+            PHASE.store(PHASE_RECOGNIZING, Ordering::Release);
+            let peak = samples.iter().fold(0f32, |a, &s| a.max(s.abs()));
+            let rms = (samples.iter().map(|x| x * x).sum::<f32>() / samples.len() as f32).sqrt();
+            crate::dlog!(
+                "voice: 录音 {:.2}s（峰值 {peak:.3}，rms {rms:.4}）",
+                samples.len() as f32 / SAMPLE_RATE as f32
+            );
+            let r = recognize(&samples);
+            match &r {
+                Ok(t) => crate::dlog!("voice: 识别 → {t:?}"),
+                Err(e) => crate::dlog!("voice: 识别失败：{e}"),
+            }
+            r
         }
         Ok(_) => Err("录音太短".to_string()),
         Err(e) => Err(e),
@@ -752,11 +825,16 @@ fn record_and_recognize() {
     if let Ok(mut g) = LAST.lock() {
         *g = Some(res);
     }
-    PHASE.store(0, Ordering::Release);
+    PHASE.store(PHASE_IDLE, Ordering::Release);
     let h = NOTIFY_HWND.load(Ordering::Acquire);
     if h != 0 {
         unsafe {
-            let _ = PostMessageW(Some(HWND(h as *mut c_void)), WM_VOICE_RESULT, WPARAM(0), LPARAM(0));
+            let _ = PostMessageW(
+                Some(HWND(h as *mut c_void)),
+                WM_VOICE_RESULT,
+                WPARAM(0),
+                LPARAM(0),
+            );
         }
     }
 }
@@ -767,6 +845,7 @@ pub fn take_result() -> Option<std::result::Result<String, String>> {
 }
 
 fn record_until_stop() -> std::result::Result<Vec<f32>, String> {
+    let t_fn = std::time::Instant::now();
     unsafe {
         let wfx = WAVEFORMATEX {
             wFormatTag: WAVE_FORMAT_PCM as u16,
@@ -800,27 +879,45 @@ fn record_until_stop() -> std::result::Result<Vec<f32>, String> {
             waveInAddBuffer(hwi, h, hdr_size);
         }
         waveInStart(hwi);
+        crate::dlog!("voice: 麦克风就绪（{}ms）", t_fn.elapsed().as_millis());
+        PHASE.store(PHASE_RECORDING, Ordering::Release);
 
         let mut out: Vec<f32> = Vec::new();
         let started = std::time::Instant::now();
         loop {
-            let mut any = false;
             for i in 0..NBUF {
                 if hdrs[i].dwFlags & WHDR_DONE != 0 {
                     let n = ((hdrs[i].dwBytesRecorded as usize) / 2).min(BUF_SAMPLES);
-                    out.extend(data[i][..n].iter().map(|&s| s as f32 / 32768.0));
-                    hdrs[i].dwFlags = 0;
+                    let chunk = &data[i][..n];
+                    out.extend(chunk.iter().map(|&s| s as f32 / 32768.0));
+                    // 波形电平：每 ~30ms 一段取峰值，追加给 HUD。
+                    if let Ok(mut g) = LEVELS.lock() {
+                        for seg in chunk.chunks(LEVEL_SEG) {
+                            let peak = seg
+                                .iter()
+                                .fold(0f32, |a, &s| a.max((s as f32 / 32768.0).abs()));
+                            g.push(peak);
+                        }
+                        if g.len() > LEVEL_N {
+                            let drop = g.len() - LEVEL_N;
+                            g.drain(..drop);
+                        }
+                    }
+                    // 只清 WHDR_DONE，**必须保留 WHDR_PREPARED**：把 dwFlags 整个清零
+                    // 会让 waveInAddBuffer 返回 34（MMSYSERR_INVALPARAM，"缓冲区没 prepare"），
+                    // 于是 8 块缓冲只录到第一块（0.5 秒）就再也不回来了——识别只有「。」。
+                    hdrs[i].dwFlags &= !WHDR_DONE;
                     hdrs[i].dwBytesRecorded = 0;
-                    waveInAddBuffer(hwi, &mut hdrs[i], hdr_size);
-                    any = true;
+                    let rc = waveInAddBuffer(hwi, &mut hdrs[i], hdr_size);
+                    if rc != 0 {
+                        crate::dlog!("voice: waveInAddBuffer 失败（{rc}）");
+                    }
                 }
             }
             if STOP_REC.load(Ordering::Acquire) || started.elapsed().as_secs() >= MAX_SECS {
                 break;
             }
-            if !any {
-                thread::sleep(std::time::Duration::from_millis(10));
-            }
+            thread::sleep(std::time::Duration::from_millis(10));
         }
         waveInStop(hwi);
         waveInReset(hwi);
@@ -948,5 +1045,38 @@ mod tests {
             );
             assert_eq!(std::mem::size_of::<OfflineRecognizerResult>(), 88);
         }
+    }
+
+    /// 探测真实麦克风电平（手动跑：`cargo test -p feihe --lib probe_record_level -- --ignored --nocapture`）。
+    ///
+    /// 用来确认「录音到底拿到没有」：3 秒里 samples 应该 ≈ 48000，peak/rms 随环境音量变。
+    /// 2026-12-24 靠它抓到两个 bug：① `dwFlags = 0` 把 WHDR_PREPARED 也清了，
+    /// waveInAddBuffer 返回 34，只录到第一块 0.5s；② 第一次 waveInOpen 要 ~2 秒。
+    #[test]
+    #[ignore]
+    fn probe_record_level() {
+        let _g = crate::config::test_guard(); // dlog 要数据目录
+        // 先预热（真机上语音启用后 sync_hotkey 会做同一件事），否则第一下 waveInOpen 要 2 秒
+        warmup();
+        std::thread::sleep(std::time::Duration::from_millis(2600));
+        STOP_REC.store(false, Ordering::Release);
+        let stopper = std::thread::spawn(|| {
+            std::thread::sleep(std::time::Duration::from_secs(3));
+            STOP_REC.store(true, Ordering::Release);
+        });
+        let s = record_until_stop().unwrap();
+        let _ = stopper.join();
+        let peak = s.iter().fold(0f32, |a, &b| a.max(b.abs()));
+        let rms = (s.iter().map(|x| x * x).sum::<f32>() / s.len().max(1) as f32).sqrt();
+        eprintln!(
+            "samples={} secs={:.2} peak={peak:.4} rms={rms:.4}",
+            s.len(),
+            s.len() as f32 / 16000.0
+        );
+        assert!(
+            s.len() >= 16000 * 2,
+            "3 秒只录到 {:.2}s——缓冲没有回队，或者 waveInOpen 吃了冷启动",
+            s.len() as f32 / 16000.0
+        );
     }
 }
