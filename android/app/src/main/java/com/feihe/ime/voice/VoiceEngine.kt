@@ -100,6 +100,17 @@ object VoiceEngine {
     @Volatile
     private var loadError: String? = null
 
+    // ---- 声纹（说话人区分，按需加载：只有开了开关且下了模型才用得到）----
+    @Volatile
+    private var speakerExtractor: com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor? = null
+
+    @Volatile
+    private var speakerLoadError: String? = null
+
+    /** 声纹模型的 sha256 是否已经验过（验一次就够，别每次录音都算 28 MB 的哈希）。 */
+    @Volatile
+    private var speakerVerified = false
+
     // ---- 流式（在线）识别：与离线路径并存，各自独立加载/释放 ----
     @Volatile
     private var streamRecognizer: OnlineRecognizer? = null
@@ -382,6 +393,8 @@ object VoiceEngine {
         runCatching { vad?.release() }
         vad = null
         loadError = null
+        // 模型变了（切档/重下/删除），声纹库那份也可能要重新校验
+        releaseSpeaker()
     }
 
     /**
@@ -403,6 +416,103 @@ object VoiceEngine {
             loadError = e.message ?: e.javaClass.simpleName
             Log.e(TAG, "识别失败：${loadError}")
             null
+        }
+    }
+
+    // ============ 声纹（说话人区分）：按需加载 ============
+
+    /**
+     * 声纹模型是否已下载（设置页/录音路径据此决定要不要走「只识别一个人」的路径）。
+     *
+     * 只是文件在不在，不加载。加载与哈希校验在 [ensureSpeaker] 里做一次。
+     */
+    fun speakerReady(ctx: Context): Boolean = SpeakerModelDownloader.isComplete(ctx)
+
+    /** 声纹模型加载/校验失败的原因，null = 正常或没试过。诊断用。 */
+    fun lastSpeakerError(): String? = speakerLoadError
+
+    /**
+     * 确保声纹提取器已加载（**后台线程调**）。幂等；失败记原因，下次还会重试。
+     *
+     * 哈希校验只在第一次加载前做一次（28 MB 约 0.5 秒）——被截断/换源的文件
+     * 大小可能对得上，只有哈希能发现。
+     */
+    @Synchronized
+    private fun ensureSpeaker(ctx: Context): Boolean {
+        speakerExtractor?.let { return true }
+        if (!SpeakerModelDownloader.isComplete(ctx)) {
+            speakerLoadError = "声纹模型未下载"
+            return false
+        }
+        if (!speakerVerified) {
+            SpeakerModelDownloader.verify(ctx)?.let { reason ->
+                speakerLoadError = reason
+                Log.e(TAG, "声纹模型校验失败：$reason")
+                return false
+            }
+            speakerVerified = true
+        }
+        return try {
+            speakerExtractor = com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor(
+                assetManager = null,
+                config = com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractorConfig(
+                    model = SpeakerModelDownloader.target(ctx).absolutePath,
+                    numThreads = 1,
+                    debug = false,
+                    provider = "cpu",
+                ),
+            )
+            speakerLoadError = null
+            Log.i(TAG, "声纹模型加载完成（dim=${speakerExtractor?.dim()}）")
+            true
+        } catch (e: Throwable) {
+            speakerLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "声纹模型加载失败：$speakerLoadError")
+            runCatching { speakerExtractor?.release() }
+            speakerExtractor = null
+            false
+        }
+    }
+
+    /** 释放声纹提取器（切模型/内存紧张/设置里删了模型时）。 */
+    @Synchronized
+    fun releaseSpeaker() {
+        runCatching { speakerExtractor?.release() }
+        speakerExtractor = null
+        speakerVerified = false
+        speakerLoadError = null
+    }
+
+    /**
+     * 取一段音频的声纹向量（CAM++ 192 维）。
+     *
+     * @return null = 模型没下/加载失败/这段太短取不出（[com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor.isReady]
+     *   为 false）。调用方对 null 要能降级，不能丢字。
+     *
+     * `@Synchronized` 和 [withEngine] 同一把锁：两者都持有原生指针，不许并发。
+     */
+    @Synchronized
+    fun speakerEmbedding(ctx: Context, samples: FloatArray): FloatArray? {
+        if (samples.isEmpty()) return null
+        if (!ensureSpeaker(ctx)) return null
+        val ex = speakerExtractor ?: return null
+        val stream = try {
+            ex.createStream()
+        } catch (e: Throwable) {
+            speakerLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "创建声纹 stream 失败：$speakerLoadError")
+            return null
+        }
+        return try {
+            stream.acceptWaveform(samples, SAMPLE_RATE)
+            stream.inputFinished()
+            if (!ex.isReady(stream)) null else ex.compute(stream)
+        } catch (e: Throwable) {
+            speakerLoadError = e.message ?: e.javaClass.simpleName
+            Log.e(TAG, "声纹提取失败：$speakerLoadError")
+            null
+        } finally {
+            runCatching { stream.release() }
         }
     }
 
@@ -568,7 +678,7 @@ object VoiceEngine {
      */
     @Synchronized
     private fun releaseIdle() {
-        if (recognizer == null && vad == null && streamRecognizer == null) return
+        if (recognizer == null && vad == null && streamRecognizer == null && speakerExtractor == null) return
         Log.i(TAG, "空闲 ${idleTimeoutMs / 1000}s，释放语音模型（离线+流式）")
         runCatching { recognizer?.release() }
         recognizer = null
@@ -582,6 +692,8 @@ object VoiceEngine {
         streamRecognizer = null
         streamTier = null
         streamLoadError = null
+        // 声纹提取器（28 MB 模型）同样常驻，内存紧张时一起让出
+        releaseSpeaker()
     }
 
     /** 纯判断：哪些 trim level 需要让出模型。抽出来供 JVM 单测锁契约。 */
@@ -611,7 +723,7 @@ object VoiceEngine {
     @Synchronized
     fun onTrimMemory(level: Int) {
         if (shouldReleaseOnTrim(level)) {
-            if (recognizer != null || vad != null || streamRecognizer != null) {
+            if (recognizer != null || vad != null || streamRecognizer != null || speakerExtractor != null) {
                 Log.i(TAG, "系统内存紧张(level=$level)，让出语音模型内存")
                 releaseIdle()
             }

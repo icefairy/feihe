@@ -65,7 +65,7 @@ object ModelDownloader {
 
     fun target(ctx: Context, remote: String): File = File(dir(ctx), remote)
 
-    fun url(remote: String): String = "$BASE/$remote"
+    fun url(remote: String, base: String = BASE): String = "$base/$remote"
 
     /** 总字节数（下载进度按它算百分比）。 */
     val totalBytes: Long get() = FILES.sumOf { it.bytes }
@@ -134,10 +134,13 @@ object ModelDownloader {
      * 下单个文件，带 Range 续传。
      *
      * @param onBytes 本文件已下字节数（不含前一个文件）
+     * @param base 下载源前缀（默认本对象自己的魔搭仓库）。声纹模型复用同一套下载逻辑，
+     *   只是仓库不同——所以抽成参数而不是复制一遍 60 行 Range/续传代码。
      */
-    private fun downloadOne(
+    internal fun downloadOne(
         f: ModelFile,
         dest: File,
+        base: String = BASE,
         onBytes: (Long) -> Unit,
     ): String? {
         val part = File(dest.parentFile, dest.name + ".part")
@@ -152,7 +155,7 @@ object ModelDownloader {
             return if (part.renameTo(dest)) null else "改名失败"
         }
         val conn = try {
-            (URL(url(f.remote)).openConnection() as HttpURLConnection).apply {
+            (URL(url(f.remote, base)).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 20_000
                 readTimeout = 20_000
                 instanceFollowRedirects = true

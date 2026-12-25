@@ -22,6 +22,7 @@ object UiPrefs {
     private const val KEY_VOICE = "voice"
     private const val KEY_SMS_OTP = "sms_otp"
     private const val KEY_VOICE_CORRECT = "voice_correct"
+    private const val KEY_SPEAKER_FILTER = "speaker_filter"
     private const val KEY_DEBUG_BIG_KEYS = "debug_big_keys"
     private const val KEY_VOICE_MODE = "voice_mode"
     private const val KEY_STREAM_TIER = "stream_tier"
@@ -98,6 +99,21 @@ object UiPrefs {
 
     fun setVoiceCorrect(ctx: Context, on: Boolean) =
         prefs(ctx).edit().putBoolean(KEY_VOICE_CORRECT, on).apply()
+
+    /**
+     * 说话人区分（「只识别一个人说的话」）。**默认关。**
+     *
+     * 开了之后：一次录音里按 VAD 段分别取声纹，按相似度归成若干人，**只留说得最多的
+     * 那个人**（按识别出的字数算），旁人的话丢掉——解决「旁边有人插话，识别结果穿插在
+     * 一起很乱」。不绑具体声纹、不需要注册，每次录音现场判定。
+     *
+     * 需要额外下一个 28 MB 的声纹模型（[com.feihe.ime.voice.SpeakerModelDownloader]）；
+     * 没下模型时该开关不起作用（识别照旧，不会丢字）。
+     */
+    fun speakerFilter(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_SPEAKER_FILTER, false)
+
+    fun setSpeakerFilter(ctx: Context, on: Boolean) =
+        prefs(ctx).edit().putBoolean(KEY_SPEAKER_FILTER, on).apply()
 
     // ── AI 纠错（直连硅基流动等 OpenAI 兼容接口，用户自带 key）──────────
     //

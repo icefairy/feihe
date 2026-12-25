@@ -202,6 +202,37 @@ class VoiceRecorder(
     @Volatile
     private var finalStreamText: String? = null
 
+    /**
+     * 「只识别一个人说话」的分段识别（**后台线程调**）。
+     *
+     * 每个 VAD 段独立识别 + 独立取声纹，然后交给 [SpeakerFilter.pickDominant] 挑出
+     * 说得最多的那个人。为什么按 VAD 段而不是整段：声纹必须一段一取，整段混着说
+     * 取出来的向量是「两个声音的平均」，谁都认不出来。
+     *
+     * 段太短取不出声纹（`isReady` false）时 embedding 为 null，[SpeakerFilter] 会把它
+     * 挂到主角名下——丢「嗯」「对」这种短词比混进旁人一句话更糟。
+     */
+    private fun recognizeBySpeaker(segments: List<FloatArray>): List<String> {
+        val segs = ArrayList<SpeakerFilter.Segment>()
+        for (samples in segments) {
+            if (samples.isEmpty()) continue
+            val text = VoiceEngine.withEngine(ctx) { recognizer, _ ->
+                val stream = recognizer.createStream()
+                try {
+                    stream.acceptWaveform(samples, VoiceEngine.SAMPLE_RATE)
+                    recognizer.decode(stream)
+                    recognizer.getResult(stream).text
+                } finally {
+                    stream.release()
+                }
+            }.orEmpty()
+            // 这段没识别出字（静音/噪声）：不参与聚类，也不占字数
+            if (text.isBlank()) continue
+            segs.add(SpeakerFilter.Segment(text, VoiceEngine.speakerEmbedding(ctx, samples)))
+        }
+        return SpeakerFilter.pickDominant(segs)
+    }
+
     private fun run() {
         main.post { onState(State.LOADING) }
         // 先确保模型加载完（81MB 冷加载几秒），LOADING 状态就是给这几秒看的。
@@ -236,6 +267,10 @@ class VoiceRecorder(
 
         // VAD 是全局复用的，每次录音前 reset，否则上一段的端点状态会带进来。
         val speech = ArrayList<Float>()
+        // 每个 VAD 段的**原始样本**（不拼在一起）。只有「只识别一个人说话」那条路要用：
+        // 声纹必须按段取，拼成一整段就没法分清谁在说了。平时这里只是零拷贝的引用，
+        // 内存开销可以忽略。
+        val vadSegments = ArrayList<FloatArray>()
         // 按停顿断句要的是**原始时间轴**上的音频和音量：VAD 会把长停顿切成多段
         // 并丢掉中间静音，speech 里已经没有停顿了。所以每帧的原始 PCM 全留下
         // （rawPcm），音量也逐帧记（levels）。切点落在静音中点，切开各段独立识别，
@@ -266,6 +301,7 @@ class VoiceRecorder(
                     while (!vad.empty()) {
                         val seg = vad.front()
                         speech.addAll(seg.samples.asList())
+                        vadSegments.add(seg.samples)
                         vad.pop()
                     }
                 } ?: break
@@ -276,6 +312,7 @@ class VoiceRecorder(
                 vad.flush()
                 while (!vad.empty()) {
                     speech.addAll(vad.front().samples.asList())
+                    vadSegments.add(vad.front().samples)
                     vad.pop()
                 }
                 vad.reset()
@@ -294,6 +331,10 @@ class VoiceRecorder(
         }
 
         main.post { onState(State.RECOGNIZING) }
+        // 「只识别一个人说话」：开了开关且声纹模型已下载时，按 VAD 段分别识别 + 每段取声纹，
+        // 归簇后只留说得最多的那个人（判定逻辑在 [SpeakerFilter]，纯函数可单测）。
+        // 模型没下/开关没开时走原来的路，一个字都不会少。
+        val speakerFiltered = UiPrefs.speakerFilter(ctx) && VoiceEngine.speakerReady(ctx)
         // 识别器实际加载的就是 SenseVoice 时，整段一次识别（自带标点与数字规整）；
         // 旧 paraformer 无标点，仍按静音中点切原始 PCM 分段识别拼逗号。
         val isSenseVoice = VoiceEngine.loadedOfflineModel().let {
@@ -301,7 +342,9 @@ class VoiceRecorder(
         }
         // SenseVoice 自带标点与数字规整，整段一次识别即可，不需要按静音中点切分；
         // 旧 paraformer 无标点，仍需切原始 PCM 分段识别拼逗号。
-        val texts: List<String> = if (isSenseVoice) {
+        val texts: List<String> = if (speakerFiltered) {
+            recognizeBySpeaker(vadSegments)
+        } else if (isSenseVoice) {
             VoiceEngine.withEngine(ctx) { recognizer, _ ->
                 val stream = recognizer.createStream()
                 try {

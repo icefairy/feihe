@@ -52,6 +52,13 @@ class ModelDownloadService : Service() {
         const val EXTRA_MODEL = "model"
         const val EXTRA_TIER = "tier"
 
+        /**
+         * `EXTRA_MODEL` 传这个值 = 本次下的是**声纹模型**（说话人区分用，28 MB），
+         * 不是 [UiPrefs.OfflineModel] 里那几档 ASR 模型。复用同一个前台服务，
+         * 通知栏进度/取消/断点续传全都照旧。
+         */
+        const val MODEL_SPEAKER = "SPEAKER"
+
         /** 下载状态广播（只给本应用内部用，SettingsActivity 订阅着刷新 UI）。 */
         const val ACTION_PROGRESS = "com.feihe.ime.MODEL_DOWNLOAD_PROGRESS"
         const val EXTRA_DONE = "done"
@@ -106,9 +113,14 @@ class ModelDownloadService : Service() {
     @Volatile
     private var offlineModel: UiPrefs.OfflineModel = UiPrefs.OfflineModel.SENSE_VOICE
 
-    /** 当前任务的总字节（离线或流式）。 */
+    /** 本次下的是声纹模型（说话人区分），跟 ASR 模型互斥。 */
+    @Volatile
+    private var speakerOnly: Boolean = false
+
+    /** 当前任务的总字节（声纹 / 离线 / 流式）。 */
     private val taskTotal: Long
-        get() = tier?.let { StreamModelDownloader.totalBytes(it) }
+        get() = if (speakerOnly) SpeakerModelDownloader.totalBytes
+        else tier?.let { StreamModelDownloader.totalBytes(it) }
             ?: if (offlineModel == UiPrefs.OfflineModel.SENSE_VOICE ||
                    offlineModel == UiPrefs.OfflineModel.SENSE_VOICE_Q4)
                 SenseVoiceDownloader.tierOf(offlineModel).totalBytes else ModelDownloader.totalBytes
@@ -124,7 +136,9 @@ class ModelDownloadService : Service() {
             ACTION_START -> {
                 if (running) return START_NOT_STICKY
                 tier = intent.getStringExtra(EXTRA_TIER)?.let { runCatching { StreamModelDownloader.Tier.valueOf(it) }.getOrNull() }
-                offlineModel = intent.getStringExtra(EXTRA_MODEL)?.let {
+                val requested = intent.getStringExtra(EXTRA_MODEL)
+                speakerOnly = requested == MODEL_SPEAKER
+                offlineModel = requested?.let {
                     runCatching { UiPrefs.OfflineModel.valueOf(it) }.getOrNull()
                 } ?: UiPrefs.offlineModel(this)
                 VoiceEngine.invalidate()
@@ -179,6 +193,7 @@ class ModelDownloadService : Service() {
                 Intent(ACTION_PROGRESS)
                     .setPackage(packageName)
                     .putExtra(EXTRA_STATE, STATE_FAIL)
+                    .putExtra(EXTRA_MODEL, currentModelTag())
                     .putExtra(EXTRA_NAME, "无法启动下载服务：${e.message}"),
             )
             false
@@ -230,15 +245,27 @@ class ModelDownloadService : Service() {
                 .putExtra(EXTRA_DONE, done)
                 .putExtra(EXTRA_TOTAL, total)
                 .putExtra(EXTRA_NAME, name)
+                // 设置页据此判断该更新「语音模型」还是「声纹模型」那一行
+                .putExtra(EXTRA_MODEL, currentModelTag())
                 .putExtra(EXTRA_STATE, STATE_RUNNING),
         )
     }
+
+    /** 本次任务的标识：声纹 = [MODEL_SPEAKER]，其余 = 离线模型名。 */
+    private fun currentModelTag(): String =
+        if (speakerOnly) MODEL_SPEAKER else offlineModel.name
 
     private fun begin() {
         running = true
         thread = Thread {
             val currentTier = tier
-            val err = if (currentTier != null) {
+            val err = if (speakerOnly) {
+                SpeakerModelDownloader.downloadAll(
+                    this,
+                    onProgress = { done, total, name -> notifyProgress(done, total, name) },
+                    isCancelled = { cancelled.get() },
+                )
+            } else if (currentTier != null) {
                 StreamModelDownloader.download(
                     this, currentTier,
                     onProgress = { done, total, name -> notifyProgress(done, total, name) },
@@ -266,7 +293,9 @@ class ModelDownloadService : Service() {
                 err == null -> STATE_OK
                 else -> STATE_FAIL
             }
-            val doneFinal = if (currentTier != null) {
+            val doneFinal = if (speakerOnly) {
+                if (SpeakerModelDownloader.isComplete(this)) SpeakerModelDownloader.totalBytes else 0L
+            } else if (currentTier != null) {
                 if (StreamModelDownloader.isComplete(this, currentTier)) StreamModelDownloader.totalBytes(currentTier) else 0L
             } else {
                 (if (offlineModel == UiPrefs.OfflineModel.SENSE_VOICE ||
@@ -279,6 +308,7 @@ class ModelDownloadService : Service() {
                 Intent(ACTION_PROGRESS)
                     .setPackage(packageName)
                     .putExtra(EXTRA_STATE, state)
+                    .putExtra(EXTRA_MODEL, currentModelTag())
                     .putExtra(EXTRA_NAME, err ?: "")
                     .putExtra(EXTRA_DONE, doneFinal)
                     .putExtra(EXTRA_TOTAL, taskTotal),

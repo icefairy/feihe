@@ -2873,3 +2873,43 @@ sha256 `f449eb28…`）。不随安装包，设置窗点「下载语音模型」
    （`record_until_stop` 里每 30ms 取峰值塞进 `LEVELS`，最多 96 段）。窗口
    `WS_POPUP|WS_EX_TOPMOST|WS_EX_NOACTIVATE`，正中偏下（`screen::work_at(光标)`，中心线以下 +72px），
    33ms 定时器重绘，点窗 = `voice::toggle(0)` 停止录音；`phase()==IDLE` 时定时器自己收窗。
+
+## Android 语音：只识别一个人说话（说话人区分，2026-12-25）
+
+**需求**：一次录音里如果有旁人在说话，识别结果会和本人穿插在一起很乱。
+加一个**默认关**的开关，开了之后按声纹只留「说得最多的那个人」的文本。
+**不绑具体声纹**：每次录音现场比较、当场选主角，录完即忘，不存任何声纹数据。
+
+- **模型**：`3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx`（CAM++ 中文，
+  28,281,138 B，sha256 `f682b514…`，192 维 embedding），和 xingyu 项目同一份。
+  自托管在 ModelScope **`icefair2026/speaker-embedding-models`**（2026-12-25 上传，
+  `resolve/master/...` 302 后支持 Range/206）。**按需下载**到 `filesDir/speaker/`
+  （`SpeakerModelDownloader`，复用 `ModelDownloader.downloadOne`，Range 续传 + sha256）。
+  下载走同一个前台服务：`ModelDownloadService.start(ctx, MODEL_SPEAKER)`。
+- **JNI 封装**：`com/k2fsa/sherpa/onnx/SpeakerEmbeddingExtractor.kt`。原生符号一直在
+  `libsherpa-onnx-jni.so` 里（`nm -D … | grep SpeakerEmbedding` 可见
+  `newFromFile/createStream/isReady/compute/dim`），只是 feihe 之前没写 Kotlin 侧。
+  类名/包名/`SpeakerEmbeddingExtractorConfig` 字段名必须 verbatim，JNI 按名字反射取字段。
+  xingyu 项目（同一份 .so）的 `Speaker.kt` 是同版本可用的写法。
+- **判定逻辑** `voice/SpeakerFilter.kt`（纯函数，可 JVM 单测）：
+  VAD 段 → 段内识别 + 取 embedding → 与已有簇质心余弦 ≥ 0.5 并入，否则新起一簇 →
+  按**识别出的字数**选最大簇 → 只留这一簇的文本。
+  - 取不出声纹的短段（`isReady` false）挂到主角名下，**不丢字**；
+  - 全部没声纹（模型没下）时降级为不过滤。
+  - 阈值 0.5：同人一般 0.6~0.9、异人 0.1~0.4。改它要连单测一起改。
+- **录音路径**：`VoiceRecorder.run()` 现在额外保留每个 VAD 段的原始样本（`vadSegments`，
+  只是引用，平时零开销）；开关开 + 模型就绪时走 `recognizeBySpeaker()`：每段单独送
+  SenseVoice + CAM++，再交给 `SpeakerFilter.pickDominant`.
+  **为什么用 VAD 段而不是静音切点**：VAD（silero）给的是纯人声段（0.25~5s，静音被丢掉、
+  长句按 `maxSpeechDuration=5s` 自动切），正适合取声纹；`VoiceWave.findSplitPoints` 是纯
+  能量阈值，风扇/外放音乐都算「非静音」，切出来的段还碎（换气就切），CAM++ 要 ≥0.5s 才稳。
+- **耗时**：开关关着 = 路径一字未改，声纹模型根本不加载。开着时多的是：拆段识别的每段
+  固定开销 + 每段一次声纹提取（192 维，几十~一百多 ms）+ 首次冷加载 28 MB（~1s，之后常驻，
+  `onTrimMemory`/`releaseIdle` 一起让出）。粗估整次识别 +0.3~1s，**未在真机实测**。
+- **单测**：`app/src/test/java/com/feihe/ime/voice/SpeakerFilterTest.kt`（11 条）。
+  WSL 里跑 Android 单测的办法（本机 JDK 只有 8、SDK 是 Windows 布局）：
+  ① `sdkmanager` 用 java 直接跑 jar，装 Linux 版 `build-tools;34.0.0` 到
+  `/mnt/d/soft/asdk-linux`（platforms/platform-tools/licenses/ndk 用软链指回 Windows SDK）；
+  ② 临时把 `android/local.properties` 的 `sdk.dir`改成 `/mnt/d/soft/asdk-linux`（跑完**记得改回**
+  `D:/soft/asdk`）；③ `./gradlew :app:testDebugUnitTest -x buildRust -x syncRustLib`
+  （rust toolchain 是 windows-gnu，跑不了；`-x` 跳过）。全量 427 条通过。

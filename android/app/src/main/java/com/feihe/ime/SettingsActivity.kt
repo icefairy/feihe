@@ -23,6 +23,7 @@ import com.feihe.ime.engine.NativeEngine
 import com.feihe.ime.voice.ModelDownloadService
 import com.feihe.ime.voice.ModelDownloader
 import com.feihe.ime.voice.SenseVoiceDownloader
+import com.feihe.ime.voice.SpeakerModelDownloader
 import com.feihe.ime.voice.StreamModelDownloader
 import com.feihe.ime.voice.VoiceEngine
 import java.io.File
@@ -64,6 +65,9 @@ class SettingsActivity : Activity() {
      * 表现就是「设置窗口卡住」。
      */
     private var voiceModelDesc: TextView? = null
+
+    /** 「声纹模型」那一行的描述文字控件。理由同上：下载进度只改这一个 TextView。 */
+    private var speakerModelDesc: TextView? = null
 
     /**
      * 整页那个 ScrollView 的 id。
@@ -133,7 +137,11 @@ class SettingsActivity : Activity() {
                     val total = intent.getLongExtra(ModelDownloadService.EXTRA_TOTAL, 1)
                     val pct = if (total > 0) (done * 100 / total).toInt() else 0
                     val mb = done / 1024 / 1024
-                    voiceModelDesc?.text = "下载中 $pct%（$mb MB）"
+                    // 只改正在下的那一行（声纹模型 / 语音模型），别把另一行也写乱
+                    val isSpeaker = intent.getStringExtra(ModelDownloadService.EXTRA_MODEL) ==
+                        ModelDownloadService.MODEL_SPEAKER
+                    (if (isSpeaker) speakerModelDesc else voiceModelDesc)
+                        ?.text = "下载中 $pct%（$mb MB）"
                 }
                 // 结束态才重建一次：布局要变回「已就绪」或显示失败原因
                 ModelDownloadService.STATE_OK -> {
@@ -289,6 +297,18 @@ class SettingsActivity : Activity() {
                     UiPrefs.voiceCorrect(this),
                     alwaysEnabled = true,
                 ) { UiPrefs.setVoiceCorrect(this, it) },
+                switchRow(
+                    "只识别一个人说话（说话人区分）",
+                    speakerFilterSummary(),
+                    UiPrefs.speakerFilter(this),
+                    alwaysEnabled = true,
+                ) { on ->
+                    UiPrefs.setSpeakerFilter(this, on)
+                    // 没下声纹模型就打开：直接引到下载，否则开关开了没效果，用户会以为坏了
+                    if (on && !VoiceEngine.speakerReady(this)) downloadSpeakerModel()
+                    rebuildUi()
+                },
+                actionRow("声纹模型", speakerModelSummary()) { downloadSpeakerModel() },
                 switchRow(
                     "AI 纠错（联网）",
                     aiCorrectSummary(),
@@ -713,6 +733,7 @@ class SettingsActivity : Activity() {
         // 「语音模型」那一行要把描述留个引用：下载进度每 256 KB 就发一次广播，
         // 只有它的文字会变，整页重建是灾难（见 downloadReceiver 的注释）。
         if (label == "语音模型") voiceModelDesc = descView
+        if (label == "声纹模型") speakerModelDesc = descView
         row.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         row.addView(
             TextView(this).apply {
@@ -1151,6 +1172,72 @@ class SettingsActivity : Activity() {
             return "未下载，点此下载（约 $mb MB）"
         }
         return if (VoiceEngine.fromDownload(this)) "已就绪（已下载）" else "已就绪（内置）"
+    }
+
+    /**
+     * 「说话人区分」开关的说明文字。
+     *
+     * 没下声纹模型时要**明说**还缺什么——否则开关打开了没效果，用户会以为坏了。
+     */
+    private fun speakerFilterSummary(): String = if (VoiceEngine.speakerReady(this)) {
+        "按声纹只留说得最多的那个人，旁人的话丢掉（不绑声纹、不注册，每次现场判定）"
+    } else {
+        "需先下载声纹模型（约 28 MB）；开启后按声纹只留说得最多的那个人（默认关）"
+    }
+
+    /** 「声纹模型」那一行的状态文字。 */
+    private fun speakerModelSummary(): String {
+        val mb = SpeakerModelDownloader.totalBytes / 1024 / 1024
+        if (ModelDownloadService.running) {
+            val total = ModelDownloadService.lastTotal
+            val pct = if (total > 0) (ModelDownloadService.lastDone * 100 / total).toInt() else 0
+            return "下载中 $pct%（$mb MB）"
+        }
+        return if (VoiceEngine.speakerReady(this)) "已就绪" else "未下载，点此下载（约 $mb MB）"
+    }
+
+    /**
+     * 下载声纹模型（说话人区分用，28 MB）。
+     *
+     * 和 ASR 模型一样走前台服务（通知栏看进度、可取消、断点续传），只是
+     * `EXTRA_MODEL` 传 [ModelDownloadService.MODEL_SPEAKER]。
+     */
+    private fun downloadSpeakerModel() {
+        if (VoiceEngine.speakerReady(this)) {
+            AlertDialog.Builder(this)
+                .setTitle("声纹模型")
+                .setMessage(
+                    "模型：CAM++ 中文说话人（3dspeaker campplus zh-cn，192 维）\n" +
+                        "大小：约 28 MB\n来源：魔搭社区（ModelScope）icefair2026/speaker-embedding-models\n\n" +
+                        "只用于「只识别一个人说话」：把每段话的声纹两两比较，留下说得最多的那个人。" +
+                        "声纹不上传、不保存、不绑定任何人。\n\n" +
+                        "删除：重新点这一行可以删掉模型（删除后该开关自动失效）。",
+                )
+                .setNeutralButton("删除模型") { _, _ ->
+                    SpeakerModelDownloader.dir(this).deleteRecursively()
+                    VoiceEngine.releaseSpeaker()
+                    toast("已删除声纹模型")
+                    rebuildUi()
+                }
+                .setPositiveButton("知道了", null)
+                .show()
+            return
+        }
+        val mb = SpeakerModelDownloader.totalBytes / 1024 / 1024
+        AlertDialog.Builder(this)
+            .setTitle("下载声纹模型")
+            .setMessage(
+                "模型：CAM++ 中文说话人（3dspeaker campplus zh-cn）\n" +
+                    "大小：约 $mb MB\n来源：魔搭社区（ModelScope）icefair2026/speaker-embedding-models\n\n" +
+                    "用途：语音输入时按声纹只保留说得最多的那个人的话，旁边有人插话也不会混进来。" +
+                    "建议在 Wi-Fi 下进行。",
+            )
+            .setPositiveButton("开始下载") { _, _ ->
+                ModelDownloadService.start(this, ModelDownloadService.MODEL_SPEAKER)
+                speakerModelDesc?.text = "下载中 0%"
+            }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
     /** 当前流式档位的下载状态。 */
